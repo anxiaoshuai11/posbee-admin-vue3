@@ -291,6 +291,7 @@ export default {
         addMealFun() {
             this.closePopup();
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 offline: true
@@ -375,6 +376,7 @@ export default {
         editFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
+            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,
@@ -386,6 +388,7 @@ export default {
         copyFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
+            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,

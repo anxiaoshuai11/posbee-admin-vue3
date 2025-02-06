@@ -114,7 +114,8 @@ export default {
             tableData: [], //当前列表
             initData: [], //初始列表
             tableChecked: [], //当前选中
-            historyChecked: [] //历史选中
+            historyChecked: [], //历史选中
+            selectAllButton: false //按下全选按钮
         };
     },
     computed: {
@@ -165,9 +166,18 @@ export default {
     },
     methods: {
         submitFun() {
-            const selectedList = this.initData.filter((item) => {
-                return this.historyChecked.includes(item.id);
-            });
+            let selectedList = [];
+            if (this.selectAllButton) {
+                //全选时
+                //前部:在历史选中项里去除当前页数据
+                const frontChecked = this.historyChecked.filter((id) => !this.tableChecked.includes(id));
+                const frontList = this.initData.filter((item) => frontChecked.includes(item.id));
+                //后部为this.tableData(当前页数据)
+                //前+后
+                selectedList = frontList.concat(this.tableData);
+            } else {
+                selectedList = this.historyChecked.map((id) => this.initData.find((item) => item.id === id)).filter(Boolean);
+            }
             this.$emit('addMaterial', selectedList);
             this.visible = false;
         },
@@ -218,13 +228,8 @@ export default {
         },
         //全选
         checkAllChange(val) {
-            if (val) {
-                // this.$refs.selectableTable.selectAllRows()
-            } else {
-                //取消全选的时候清除tableChecked
-                // this.$refs.selectableTable.clearSelected()
-                this.tableChecked = [];
-            }
+            this.selectAllButton = val;
+            if (!val) this.tableChecked = [];
         }
     }
 };

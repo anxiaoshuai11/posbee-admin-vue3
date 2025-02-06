@@ -177,8 +177,9 @@ export default {
 
         //添加口味加料库
         addMaterial(selectedList) {
-            selectedList.map((newObj) => {
+            selectedList.map((newObj, index) => {
                 newObj.optionSetting = this.setOptionSetting(newObj);
+                newObj.sort = index + 1;
             });
             //下发多规格：initMealSpecificationList；
             //当前规格：useMaterialAssList[tabIndex]
@@ -201,15 +202,22 @@ export default {
                     });
                 });
             }
-            const unchangedList = selectedList.filter((oldObj) => this.sortList.some((newObj) => oldObj.materialId === newObj.materialId));
-            const newList = selectedList.filter((newObj) => !this.sortList.some((oldObj) => oldObj.materialId === newObj.materialId));
-            this.sortList = unchangedList.concat(newList);
-            this.sortList.map((item, index) => (item.sort = index + 1));
+            this.sortList = selectedList;
             //更新所有口味加料表
-            this.useMaterialAssList.map((listItem) => {
-                listItem.materialList = listItem.materialList.map((item) => {
-                    const match = selectedList.find((newItem) => newItem.id === item.id);
-                    return match ? { ...item, ...match } : item;
+            this.$nextTick(() => {
+                this.useMaterialAssList.map((listItem, tabIndex) => {
+                    //当前规格的口味加料
+                    if (tabIndex === this.tabIndex) {
+                        //赋值最新口味加料
+                        listItem.materialList = selectedList;
+                    } else {
+                        //其他规格的口味加料
+                        //将相同的口味同步（因为新增了编辑口味加料，需要同步）
+                        listItem.materialList = listItem.materialList.map((item) => {
+                            const match = selectedList.find((newItem) => newItem.id === item.id);
+                            return match ? { ...item, ...match, sort: item.sort } : item;
+                        });
+                    }
                 });
             });
         },
