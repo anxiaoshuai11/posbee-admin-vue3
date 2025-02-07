@@ -155,8 +155,9 @@ export default {
                     merchantId: obj.merId,
                     ...res
                 };
-                store.dispatch('user/silentLogin', userInfo);
-                this.$router.replace('/');
+                store.dispatch('user/silentLogin', userInfo).then(() => {
+                    this.$router.replace('/');
+                });
             }
         },
         // 修改中文模式下的字体

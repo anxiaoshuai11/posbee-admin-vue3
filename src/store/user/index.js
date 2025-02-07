@@ -127,14 +127,21 @@ export default {
         },
         // 静默登录
         silentLogin({ commit }, info) {
-            commit('UPDATE_USERINFO', info);
-            commit('UPDATE_TIMEZONE', info.timeZone);
-            // 短信用量
-            commit('UPDATE_SENDSMSNUM', info.sendSmsNum);
-            commit('UPDATE_USERINFO', { merchantId: info.merchantId });
-            commit('UPDATE_VIRTUALMOBILE', info.businessMobile);
-            // 保存店铺详情
-            commit('SET_MERCHANT_DETAIL', info);
+            return new Promise((resolve) => {
+                commit('UPDATE_USERINFO', info);
+                if (info.timeZone !== undefined) {
+                    commit('UPDATE_TIMEZONE', info.timeZone);
+                }
+                // 短信用量
+                commit('UPDATE_SENDSMSNUM', info.sendSmsNum);
+                if (info.merchantId) {
+                    commit('UPDATE_USERINFO', { merchantId: info.merchantId });
+                }
+                commit('UPDATE_VIRTUALMOBILE', info.businessMobile);
+                // 保存店铺详情
+                commit('SET_MERCHANT_DETAIL', info);
+                resolve();
+            });
         },
         // 获取visits time
         getVisitTimeList({ commit }, params) {
