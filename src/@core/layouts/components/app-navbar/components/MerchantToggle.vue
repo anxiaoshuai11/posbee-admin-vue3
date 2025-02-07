@@ -72,12 +72,12 @@ export default {
     },
     methods: {
         initData() {
-            this.merchantId = this.$store.state.user.userInfo?.merchantId;
+            this.merchantId = this.merchantDetail.merchantId || this.$store.state.user.userInfo?.merchantId;
             if (!this.merchantId) {
                 return;
             }
             getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
-                console.log('页面刚刚进来时候调用了merchant/detail接口');
+                console.log('页面刚刚进来时候调用的接口');
 
                 const { timeZone, sendSmsNum } = res;
                 this.$store.commit('user/UPDATE_TIMEZONE', timeZone);
