@@ -91,7 +91,8 @@ export default {
                     time: item.getTime()
                 })),
                 mealType: [''],
-                orderWay: ['']
+                orderWay: [''],
+                shortValue: 0
             },
             searchRandom: 0,
             totalText: this.$t('total'),
@@ -147,7 +148,8 @@ export default {
                     time: item.getTime()
                 })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                shortValue: 0
             };
             this.searchRandom = Math.random();
             setTimeout(() => {
@@ -242,6 +244,9 @@ export default {
     created() {
         this.$nextTick(() => {
             this.isMounted = true;
+            if (Object.keys(this.$route.params).length > 0) {
+                this.searchParams = { ...this.$route.params };
+            }
             this.getCardData();
         });
     },

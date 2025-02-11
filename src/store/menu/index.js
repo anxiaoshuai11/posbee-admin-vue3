@@ -3,7 +3,7 @@ import i18n from '@/libs/i18n';
 export default {
     namespaced: true,
     state: {
-        keepAliveList: [],
+        keepAliveList: ['sales-report'],
         meuns: [
             {
                 //主页
@@ -126,6 +126,9 @@ export default {
         //     state.meuns[3].tag = tag
         // },
         PUSH_KEEP_ALIVE_LIST(state, routeName) {
+            if (state.keepAliveList.includes(routeName)) {
+                return;
+            }
             state.keepAliveList.push(routeName);
         },
         REMOVE_KEEP_ALIVE_LIST(state, routeName) {

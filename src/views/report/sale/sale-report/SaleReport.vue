@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card w-full flex-row align-content-center justify-content-between export-header" @touchmove.prevent>
-                <SubTitle :title="$t('salesReport')" back-rou ter="report"></SubTitle>
+                <SubTitle :title="$t('salesReport')" back-router="report"></SubTitle>
                 <div class="export-box">
                     <el-button type="success" @click="exportOverview">{{ $t('export') }}</el-button>
                     <div class="export-menu pc-show" v-show="menuShow">
@@ -34,6 +34,7 @@
                     @export="exportData"
                     @reset="resetSearchBtn"
                     @default="getExportFilter"
+                    @shortChange="shortChange"
                 >
                     <template slot="selection">
                         <MenuTab :defaultChoose="exportFilterList" @change="getSelectArr" />
@@ -60,9 +61,9 @@
                         <!-- 就餐方式 -->
                         <EatWay :tableData="dineWay" />
                         <!-- 支付方式 -->
-                        <PayMethod :tableData="payMethods" />
+                        <PayMethod :searchParams="searchParams" :tableData="payMethods" />
                         <!-- 信用卡类型 -->
-                        <CardType :tableData="cardType" />
+                        <CardType :searchParams="searchParams" :tableData="cardType" />
                         <!-- 刷卡设备列表 -->
                         <CardEquipment :tableData="CardEquipMsg" />
                         <!-- 现金报表 -->
@@ -112,6 +113,7 @@ import FilterSearch from '@/views/report/components/FilterSearch';
 import HeaderCount from './components/HeaderCount.vue';
 import { get_table_header, update_table_header } from '@/api/modules/tableSet';
 export default {
+    name: 'sales-report',
     components: { FilterSearch, MealSaleTop, MenuTab, HeaderCount, OverView, PayMethod, OrderReport, EatWay, CardType, CardEquipment, Cash, UnPaid, GiftCard },
     data() {
         return {
@@ -130,7 +132,8 @@ export default {
                     time: item.getTime()
                 })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                shortValue: 0
             },
             filterModules: false,
             menuShow: false, // 是否展示导出筛选项
@@ -146,7 +149,8 @@ export default {
             UnpaidList: [], // 未付报表
             popData: {},
             replaceTimes: [],
-            giftCardList: [] // 礼品卡列表
+            giftCardList: [], // 礼品卡列表
+            fromRouter: ''
         };
     },
     created() {
@@ -255,7 +259,8 @@ export default {
                     time: item.getTime()
                 })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                shortValue: 0
             };
             this.random = Math.random();
         },
@@ -299,15 +304,16 @@ export default {
                 }
             }
         },
-        // 查看更多
-        jumpMorePage(route) {
-            this.$router.push({
-                name: route,
-                query: {
-                    params: JSON.stringify(this.searchParams)
-                }
-            });
+        shortChange(val) {
+            this.searchParams.shortValue = val;
         }
+    },
+    beforeRouteLeave(to, from, next) {
+        if (to.name == 'report') {
+            this.resetSearchBtn();
+            this.updateTableData();
+        }
+        next();
     }
 };
 </script>

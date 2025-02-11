@@ -40,6 +40,11 @@ export default {
         };
     },
     watch: {
+        shortValue: {
+            handler(newVal) {
+                this.shortcutValue = this.shortcuts[this.shortValue];
+            }
+        },
         datePicker: {
             handler(newVal) {
                 this.dateValue = newVal;
@@ -47,6 +52,8 @@ export default {
         },
         shortcutValue: {
             handler(newVal) {
+                const shortValue = this.shortcuts.findIndex((item) => item.value == newVal.value);
+                this.$emit('shortChange', shortValue);
                 if (this.dateWatch) {
                     this.shortcutWatch = false;
 
