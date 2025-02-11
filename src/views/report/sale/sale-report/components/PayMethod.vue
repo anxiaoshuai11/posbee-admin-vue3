@@ -42,6 +42,10 @@ export default {
         tableData: {
             type: Array,
             default: []
+        },
+        searchParams: {
+            type: Object,
+            default: {}
         }
     },
     computed: {
@@ -51,7 +55,8 @@ export default {
         divide100,
         goRouter() {
             this.$router.push({
-                name: 'pay-method'
+                name: 'pay-method',
+                params: this.searchParams
             });
         }
     }

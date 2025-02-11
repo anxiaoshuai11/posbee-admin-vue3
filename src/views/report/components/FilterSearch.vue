@@ -3,7 +3,13 @@
         <!-- pc -->
         <el-form inline label-position="top" label-width="140px" class="pc-filter">
             <el-form-item :label="$t('dayTime')" class="formItemNone">
-                <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="searchParams.shortValue" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" />
+                <ShortcutDatePicker
+                    ref="shortcutDatePicker"
+                    :shortValue.sync="searchParams.shortValue"
+                    :date-picker.sync="searchParams.datePicker"
+                    :shortcuts="searchParams.shortcuts"
+                    @shortChange="shortChange"
+                />
             </el-form-item>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
                 <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
@@ -179,6 +185,10 @@ export default {
         },
         updateDatePicker(time) {
             this.searchParams.datePicker = time;
+        },
+        shortChange(val) {
+            this.searchParams.shortValue = val;
+            this.$emit('shortChange', val);
         },
         closeDialog() {
             this.selectionShow = false;

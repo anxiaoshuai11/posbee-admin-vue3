@@ -252,6 +252,9 @@ export default {
     created() {
         document.documentElement.scrollTop = 0;
         this.$nextTick(() => {
+            if (Object.keys(this.$route.params).length > 0) {
+                this.searchParams = { ...this.$route.params };
+            }
             this.getPaymentData();
         });
     },

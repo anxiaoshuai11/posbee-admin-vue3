@@ -52,6 +52,10 @@ export default {
         tableData: {
             type: Array,
             default: []
+        },
+        searchParams: {
+            type: Object,
+            default: {}
         }
     },
     watch: {
@@ -71,7 +75,8 @@ export default {
         dealPrice,
         goRouter() {
             this.$router.push({
-                name: 'pay-card'
+                name: 'pay-card',
+                params: this.searchParams
             });
         },
         // 转换表格
