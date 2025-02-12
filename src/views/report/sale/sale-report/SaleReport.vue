@@ -308,12 +308,13 @@ export default {
             this.searchParams.shortValue = val;
         }
     },
-    beforeRouteLeave(to, from, next) {
-        if (to.name == 'report') {
-            this.resetSearchBtn();
-            this.updateTableData();
-        }
-        next();
+    beforeRouteEnter(to, from, next) {
+        next((vm) => {
+            if (from.name == 'report') {
+                vm.resetSearchBtn();
+                vm.updateTableData();
+            }
+        });
     }
 };
 </script>
