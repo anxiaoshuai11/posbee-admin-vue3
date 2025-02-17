@@ -54,6 +54,8 @@
         <ChargingConflictModal ref="ChargingConflictModal" :conflictTable.sync="conflictTable" @conflictChange="chargingConflictChange" @cancel="chargingCancelFun"></ChargingConflictModal>
         <!--餐品冲突-->
         <MealConflictModal ref="MealConflictModal" :conflictTable.sync="mealConflictList" @conflictChange="mealConflictChange" @cancel="mealCancelFun"></MealConflictModal>
+        <!--特殊要求-->
+        <SpecialConflictModal ref="SpecialConflictModal" :conflictTable.sync="specialRequestConflictList" @conflictChange="SpecialConflictChange" @cancel="SpecialCancelFun"></SpecialConflictModal>
         <!-- 文件检查 -->
         <FileChecking
             ref="fileChecked"
@@ -72,6 +74,7 @@ import ReplaceModal from '../ReplaceModal';
 import TypeModal from '../TypeModal';
 import ChargingConflictModal from './ChargingConflictModal';
 import MealConflictModal from './MealConflictModal';
+import SpecialConflictModal from './SpecialConflictModal';
 import { mapState } from 'vuex';
 import i18n from '@/libs/i18n';
 import FileChecking from '../ImportChecked/Checking';
@@ -84,7 +87,8 @@ export default {
         ReplaceModal,
         ChargingConflictModal,
         MealConflictModal,
-        FileChecking
+        FileChecking,
+        SpecialConflictModal
     },
     data() {
         this.modeOptions = [
@@ -198,6 +202,7 @@ export default {
                     if (res.stage == 2) {
                         this.conflictTable = res.materialConflictList;
                         this.mealConflictList = res.mealConflictList;
+                        this.specialRequestConflictList = res.specialRequestConflictList;
                         this.failedTable = [];
                         for (let i in res.importCheckVOs) {
                             if (Object.keys(res.importCheckVOs[i].reasonMap).length) {
@@ -207,6 +212,9 @@ export default {
                         if (res.materialConflictList.length) {
                             clearInterval(this.progressInter);
                             this.$refs.ChargingConflictModal.visible = true;
+                        } else if (res.specialRequestConflictList.length) {
+                            clearInterval(this.progressInter);
+                            this.$refs.SpecialConflictModal.visible = true;
                         } else if (res.mealConflictList.length) {
                             clearInterval(this.progressInter);
                             this.$refs.MealConflictModal.visible = true;
@@ -241,7 +249,7 @@ export default {
                         this.conflictTable = conflictList || [];
                         this.$refs.ChargingConflictModal.visible = true;
                     } else {
-                        this.menuImport();
+                        this.demandImport();
                     }
                 })
                 .catch((err) => {
@@ -341,6 +349,12 @@ export default {
             }
             this.chargingCancelFun();
         },
+        SpecialConflictChange(val) {
+            if (val.length) {
+                return;
+            }
+            this.SpecialCancelFun();
+        },
         mealConflictChange(val) {
             this.progressNum();
             this.$refs.MealConflictModal.visible = false;
@@ -368,8 +382,17 @@ export default {
         //跳过口味加料库
         chargingCancelFun() {
             this.progressNum();
-            this.mealImport();
             this.$refs.ChargingConflictModal.visible = false;
+            if (this.specialRequestConflictList.length) {
+                clearInterval(this.progressInter);
+                this.$refs.SpecialConflictModal.visible = true;
+            }
+        },
+        //跳过特殊需求
+        SpecialCancelFun() {
+            this.progressNum();
+            this.mealImport();
+            this.$refs.SpecialConflictModal.visible = false;
         },
         //跳过餐品
         mealCancelFun() {
