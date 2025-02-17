@@ -1,6 +1,6 @@
 <template>
     <section>
-        <el-table :data="normalTable" border style="width: 100%; margin-top: 20px" height="500" v-loading="loading" :span-method="objectSpanMethod">
+        <!-- <el-table :data="normalTable" border style="width: 100%; margin-top: 20px" height="500" v-loading="loading" :span-method="objectSpanMethod">
             <el-table-column prop="indexs" :label="$t('index')" width="100"></el-table-column>
             <el-table-column prop="name" :label="$t('groupName')"></el-table-column>
             <el-table-column prop="optionName" :label="$t('demandName')"></el-table-column>
@@ -14,7 +14,41 @@
                     <el-button size="mini" type="text" @click="handleDelete(scope.$index, scope.row)">{{ $t('delete') }}</el-button>
                 </template>
             </el-table-column>
-        </el-table>
+        </el-table> -->
+
+        <div class="mt-20">
+            <b-table-simple>
+                <!-- 表头 -->
+                <b-thead>
+                    <b-tr>
+                        <b-th>{{ $t('index') }}</b-th>
+                        <b-th>{{ $t('groupName') }}</b-th>
+                        <b-th>{{ $t('demandName') }}</b-th>
+                        <b-th>{{ $t('Alt Name') + `（${firstLanguageName}）` }}</b-th>
+                        <b-th>{{ $t('cost') }}</b-th>
+                        <b-th>{{ $t('actions') }}</b-th>
+                    </b-tr>
+                </b-thead>
+
+                <!-- 表体 -->
+                <b-tbody>
+                    <!-- 第一行 -->
+                    <b-tr v-for="(item, index) in normalTable">
+                        <b-td v-if="item.count == 1" :rowspan="item.num">{{ item.indexs }}</b-td>
+                        <!-- 合并两行 -->
+                        <b-td v-if="item.count == 1" :rowspan="item.num">{{ item.name }}</b-td>
+                        <b-td>{{ item.optionName }}</b-td>
+                        <b-td>{{ item.altName }}</b-td>
+                        <b-td>{{ item.price }}</b-td>
+                        <b-td v-if="item.count == 1" :rowspan="item.num">
+                            <el-button size="mini" type="text" @click="handleEdit(index, item)">{{ $t('edit') }}</el-button>
+                            <el-button size="mini" type="text" @click="handleDelete(index, item)">{{ $t('delete') }}</el-button>
+                        </b-td>
+                    </b-tr>
+                </b-tbody>
+            </b-table-simple>
+        </div>
+
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
     </section>
 </template>
@@ -120,13 +154,11 @@ export default {
                         name: item.name,
                         altName: target.altName,
                         optionName: target.name,
-                        price: target.price,
-                        indexs: index + 1,
-                        filter: idx == 0 ? item.optionList.length : 0
+                        price: target.price
                     });
                 });
             });
-            return array;
+            return this.groupedData(array);
         },
 
         // 默认接受四个值 { 当前行的值, 当前列的值, 行的下标, 列的下标 }
@@ -162,9 +194,33 @@ export default {
                     });
                 })
                 .catch(() => {});
+        },
+        groupedData(data) {
+            const map = new Map();
+            let indexs = 0;
+            data.map((item) => {
+                if (map.has(item.id)) {
+                    let value = map.get(item.id) + 1;
+                    map.set(item.id, value);
+                    this.$set(item, 'count', value);
+                } else {
+                    map.set(item.id, 1);
+                    this.$set(item, 'count', 1);
+                    indexs++;
+                    this.$set(item, 'indexs', indexs);
+                }
+                let array = data.filter((tar) => tar.id == item.id);
+                this.$set(item, 'num', array.length);
+            });
+
+            return data;
         }
     }
 };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+.mt-20 {
+    margin-top: 20px;
+}
+</style>

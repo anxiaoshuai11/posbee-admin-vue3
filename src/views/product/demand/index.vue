@@ -15,7 +15,9 @@
             <div class="bodyHeader">
                 <div class="title">{{ $t('all') }}({{ tableData.total }})</div>
                 <div class="action">
-                    <el-button class="mr-8" type="defalut" @click="openSortTable">{{ $t('groupSort') }}</el-button>
+                    <b-button variant="outline-primary" style="border: 1px solid #e6e6e6 !important; color: #000000; background-color: #ffffff" class="mr-8" @click="openSortTable">
+                        {{ $t('groupSort') }}
+                    </b-button>
                     <!-- <el-input v-trim :placeholder="$t('demandPlaceholder')" style="width: 20vw" v-model="kewords" class="input-with-select">
                         <el-button type="primary" slot="append" icon="el-icon-search" style="background-color: #8157e9; color: #fff" @click="getList"></el-button>
                     </el-input> -->
@@ -75,7 +77,6 @@ export default {
         },
         getInfo(val) {
             this.tableData = val;
-            console.log(this.tableData);
         },
         getList() {
             this.kewords = this.kewords.trim();
