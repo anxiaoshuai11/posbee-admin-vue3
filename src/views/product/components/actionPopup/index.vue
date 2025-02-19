@@ -161,9 +161,10 @@ export default {
                         });
                     });
                 }
-
+                //单规格
                 if (mealSpecificationList.length === 1) {
                     mealSpecificationList[0].name = '';
+                    mealSpecificationList[0].altName = '';
                 }
 
                 //点餐渠道
