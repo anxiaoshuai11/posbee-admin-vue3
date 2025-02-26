@@ -40,7 +40,7 @@ export const orderAllStatus = {
             payTypeOption: [
                 { label: this.$t('all'), value: '' },
                 { label: this.$t('money'), value: '1' },
-                { label: this.$t('CardPoint'), value: '2' },
+                { label: this.$t('cardPoint'), value: '2' },
                 { label: 'Apple Pay', value: '6' },
                 { label: this.$t('multiplePay'), value: '11' },
                 { label: this.$t('bankCard_2'), value: '12' },
