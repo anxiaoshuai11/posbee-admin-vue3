@@ -161,45 +161,7 @@
                 </div>
             </div>
         </el-form>
-        <!-- 打包费 -->
-        <div class="default-card p-40 p-xs-28 mt-1">
-            <b-row>
-                <b-col lg="6" md="12" sm="12">
-                    <div class="d-flex algin-items-center justify-content-between">
-                        <div class="d-flex">
-                            <LineTitle :title="$t('package')"></LineTitle>
-                            <b-form-checkbox class="ml-2" v-model="packFeeEnable" name="check-button" switch inline @change="(val) => waitSwitchChange('pack', val)"></b-form-checkbox>
-                        </div>
-                        <div>
-                            <img src="@/assets/image/common/set-primary.svg" alt="" />
-                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="toEditPacking">
-                                {{ $t('editPackage') }}
-                            </b-button>
-                        </div>
-                    </div>
-                </b-col>
-            </b-row>
-            <b-row v-if="!packFeeEnable">
-                <b-col lg="6" md="12" sm="12">
-                    <div class="ml-1 mt-1">{{ $t('packPopover') }}</div>
-                </b-col>
-            </b-row>
-            <b-row>
-                <b-col lg="6" md="12" sm="12">
-                    <b-table class="w-100 mt-2" outlined :items="packTable" responsive="lg" :fields="packTableColumns">
-                        <template #cell(type)="{ item }">
-                            {{ item.type === 1 ? $t('fixedPrice') : $t('pricePercent') }}
-                        </template>
-                        <template #cell(packfee)="{ item }">
-                            {{ item.packfee }}
-                        </template>
-                        <template #cell(packFeeType)="{ item }">
-                            {{ packFeeStatus[item.packFeeType] }}
-                        </template>
-                    </b-table>
-                </b-col>
-            </b-row>
-        </div>
+
         <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
             <!--展示名称仅用于报表统计-->
             <span>{{ $t('gratuityAliasPopover') }}</span>
@@ -217,24 +179,19 @@
         <TaxPopup ref="taxPopup"></TaxPopup>
         <!-- 编辑小费 -->
         <TipModal ref="tipModal" :tipsDatas="tipsDatas" @confirm="tipModalConfirm"></TipModal>
-        <!-- 编辑打包费 -->
-        <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
     </div>
 </template>
 <script>
 import { payment_transaction_name, payment_packfee, payment_tip, payment_tax, card_tip_setting, gratuity_setting, get_gratuity_setting, save_card_tip, save_gratuity } from '@/api/modules/pay';
 import { mapState, mapActions } from 'vuex';
-import md5 from 'js-md5';
 import TaxPopup from './components/TaxPopup.vue';
 import TipModal from './components/TipModal.vue';
-import PackingModal from './components/PackingModal.vue';
 import TaxTable from '@/views/pay/tax-others/components/TaxTable.vue';
 
 export default {
     components: {
         TaxPopup,
         TipModal,
-        PackingModal,
         TaxTable
     },
     data() {
@@ -255,11 +212,7 @@ export default {
             { key: 'tipOP', label: this.$t('tipOP') },
             { key: 'actions', label: this.$t('actions') }
         ];
-        this.packTableColumns = [
-            { key: 'type', label: this.$t('packageType') },
-            { key: 'packfee', label: this.$t('package') },
-            { key: 'packFeeType', label: this.$t('caluWay') }
-        ];
+
         return {
             packageData: null,
             taxType: 1,
@@ -270,8 +223,6 @@ export default {
             name: 'Other Fee',
             taxTable: [],
             tipTable: [],
-            packTable: [{ id: 1, type: '', packfee: '', packFeeType: '' }],
-            packFeeEnable: true,
             tipEnable: true,
             ruleForm: {
                 cardTipEnable: false,
@@ -398,12 +349,6 @@ export default {
                 ];
                 this.calculateType = calculateType;
             }
-
-            this.packageData = packFeeVO;
-            this.packFeeEnable = packFeeVO.packFeeEnable === 1;
-            this.packTable[0].type = packFeeVO.packFeeType;
-            this.packTable[0].packFeeType = packFeeVO.packFeeType;
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + this.except100(packFeeVO.packFeeCents) : this.formatBy100(packFeeVO.packFeePercent) + '%';
         },
         // 税名称 - 保存
         taxNameSave() {
@@ -506,16 +451,6 @@ export default {
                         this.posSettingFun('gratuityEnable', data, val);
                     }
                     break;
-                case 'pack':
-                    data.packFeeEnable = val ? 1 : 0;
-                    payment_packfee(data)
-                        .then((res) => {
-                            this.$message.success();
-                        })
-                        .catch((err) => {
-                            this.packFeeEnable = !val;
-                        });
-                    break;
                 default:
             }
         },
@@ -532,37 +467,7 @@ export default {
                     hideModal();
                 });
         },
-        //打包费modal
-        toEditPacking() {
-            this.$refs.packFee.visible = true;
-        },
-        savePackfeeBtn({ hideModal, showSubmitLoading }, val) {
-            let obj = {
-                type: val.type,
-                merchantId: this.userInfo.merchantId,
-                packFeeEnable: this.packFeeEnable ? 1 : 0
-            };
-            let data;
-            if (val.type === 1) {
-                data = {
-                    ...obj,
-                    packFeeCents: val.packFeeCents
-                };
-            } else {
-                data = {
-                    ...obj,
-                    packFeePercent: val.packFeePercent
-                };
-            }
 
-            showSubmitLoading(true);
-            payment_packfee(data).then((res) => {
-                this.$message.success();
-                hideModal();
-                showSubmitLoading(false);
-                this.getList({ merchantId: this.userInfo.merchantId });
-            });
-        },
         validCardTip() {
             this.$refs['ruleForm'].validateField('cardTipPercent', (valid) => {
                 if (!valid) {

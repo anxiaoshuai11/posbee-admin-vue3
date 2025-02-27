@@ -252,7 +252,44 @@
             <LineTitle :title="$t('takeWaySetting')"></LineTitle>
             <SelfTakeaway />
         </div>
-
+        <div class="default-card p-40 p-xs-28 mt-1">
+            <b-row>
+                <b-col lg="6" md="12" sm="12">
+                    <div class="d-flex algin-items-center justify-content-between">
+                        <div class="d-flex">
+                            <LineTitle :title="$t('package')"></LineTitle>
+                            <b-form-checkbox class="ml-2" v-model="packFeeEnable" name="check-button" switch inline @change="(val) => waitSwitchChange(val)"></b-form-checkbox>
+                        </div>
+                        <div>
+                            <img src="@/assets/image/common/set-primary.svg" alt="" />
+                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="toEditPacking">
+                                {{ $t('editPackage') }}
+                            </b-button>
+                        </div>
+                    </div>
+                </b-col>
+            </b-row>
+            <b-row v-if="!packFeeEnable">
+                <b-col lg="6" md="12" sm="12">
+                    <div class="ml-1 mt-1">{{ $t('packPopover') }}</div>
+                </b-col>
+            </b-row>
+            <b-row>
+                <b-col lg="6" md="12" sm="12">
+                    <b-table class="w-100 mt-2" outlined :items="packTable" responsive="lg" :fields="packTableColumns">
+                        <template #cell(type)="{ item }">
+                            {{ item.type === 1 ? $t('fixedPrice') : $t('pricePercent') }}
+                        </template>
+                        <template #cell(packfee)="{ item }">
+                            {{ item.packfee }}
+                        </template>
+                        <template #cell(packFeeType)="{ item }">
+                            {{ packFeeStatus[item.packFeeType] }}
+                        </template>
+                    </b-table>
+                </b-col>
+            </b-row>
+        </div>
         <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
         <AddContactNotificationModal ref="AddContactNotificationModal" @confirm="addOrderNotice"></AddContactNotificationModal>
         <!-- 暂停营业弹框 -->
@@ -263,6 +300,8 @@
             :business-time-type="limitTmeType.type"
             @confirm="updateBusinessState"
         ></BusinessStateSwitchModal>
+        <!-- 编辑打包费 -->
+        <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
     </div>
 </template>
 
@@ -280,12 +319,11 @@ import { merchant_business } from '@/api/modules/wait';
 import { language_online_list } from '@/api/modules/language';
 import NoticeFailModal from './NoticeFailModal.vue';
 import BusinessStateSwitchModal from './BusinessStateSwitchModal.vue';
-import dayjs from '@/utils/dayjs';
 import { getFunctionSwitch } from '@/api/modules/permission';
 import AddContactNotificationModal from '@/views/order/ordering-setting/components/AddContactNotificationModal.vue';
 import SelfTakeaway from './SelfTakeaway';
-import { noZoneFormatAMPM } from '@/utils/time';
-
+import PackingModal from './PackingModal.vue';
+import { payment_setting_get, payment_packfee } from '@/api/modules/pay.js';
 export default {
     components: {
         AddContactNotificationModal,
@@ -296,7 +334,8 @@ export default {
         draggable,
         NoticeFailModal,
         BusinessStateSwitchModal,
-        SelfTakeaway
+        SelfTakeaway,
+        PackingModal
     },
     mixins: [businessHours],
     data() {
@@ -305,6 +344,11 @@ export default {
             { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             //按周设置
             { type: 'week', title: this.$t('weeklySetting'), availableType: 2, active: false }
+        ];
+        this.packTableColumns = [
+            { key: 'type', label: this.$t('packageType') },
+            { key: 'packfee', label: this.$t('package') },
+            { key: 'packFeeType', label: this.$t('caluWay') }
         ];
         return {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
@@ -315,6 +359,7 @@ export default {
                 { key: 'curbsideEnable', label: this.$t('carPickUp') },
                 { key: 'deliveryEnable', label: this.$t('delivery') }
             ],
+            packTable: [{ id: 1, type: '', packfee: '', packFeeType: '' }],
             tableList: [{ dineinEnable: true, pickupEnable: false, curbsideEnable: false, deliveryEnable: false }],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
@@ -330,6 +375,7 @@ export default {
             tableType: 0,
             //订单通知设备失败
             tableColumns: [],
+            packageData: null,
             propertyPrarms: {
                 noticeVoice: [],
                 noticeMobile: [],
@@ -365,7 +411,9 @@ export default {
             weekAvailableTimeVO: [],
             // 恢复营业时间
             recoverBusinessTime: 0,
-            touristOrderEnable: 1
+            touristOrderEnable: 1,
+            packFeeEnable: true,
+            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')]
         };
     },
     computed: {
@@ -418,6 +466,7 @@ export default {
         this.getFunctionSwitch();
         this.getOnlineBaseSet();
         this.getMobileEmail();
+        this.getPaySetting();
     },
     methods: {
         //获取页面配置
@@ -916,6 +965,63 @@ export default {
             } catch (e) {
                 this.$message.error();
             }
+        },
+        //获取打包费数据
+        getPaySetting() {
+            payment_setting_get({
+                merchantId: this.userInfo.merchantId
+            }).then((res) => {
+                const { packFeeVO } = res;
+                this.packageData = packFeeVO;
+                this.packFeeEnable = packFeeVO.packFeeEnable === 1;
+                this.packTable[0].type = packFeeVO.packFeeType;
+                this.packTable[0].packFeeType = packFeeVO.packFeeType;
+                this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + this.except100(packFeeVO.packFeeCents) : this.formatBy100(packFeeVO.packFeePercent) + '%';
+            });
+        },
+        //修改打包费值
+        waitSwitchChange(val) {
+            payment_packfee({
+                merchantId: this.userInfo.merchantId,
+                packFeeEnable: val ? 1 : 0
+            })
+                .then((res) => {
+                    this.$message.success();
+                })
+                .catch((err) => {
+                    this.packFeeEnable = !val;
+                });
+        },
+        //打包费modal
+        toEditPacking() {
+            this.$refs.packFee.visible = true;
+        },
+        savePackfeeBtn({ hideModal, showSubmitLoading }, val) {
+            let obj = {
+                type: val.type,
+                merchantId: this.userInfo.merchantId,
+                packFeeEnable: this.packFeeEnable ? 1 : 0
+            };
+            let data;
+            if (val.type === 1) {
+                data = {
+                    ...obj,
+                    packFeeCents: val.packFeeCents
+                };
+            } else {
+                data = {
+                    ...obj,
+                    packFeePercent: val.packFeePercent
+                };
+            }
+
+            showSubmitLoading(true);
+            payment_packfee(data).then((res) => {
+                this.$message.success();
+                hideModal();
+                showSubmitLoading(false);
+                this.getPaySetting();
+            });
         }
     }
 };
