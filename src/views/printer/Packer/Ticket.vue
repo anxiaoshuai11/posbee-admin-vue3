@@ -273,6 +273,23 @@
                 <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
+                <div v-if="totalItems.showPart">
+                    <div :class="activeFun(totalItems)" @click="selectPartFun('totalItems')" :style="setFontSize(totalItems.size_1_0, totalItems)">
+                        <div class="font-weight-bolder" v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(totalItems[`size_1_${zh_hans_id}`], totalItems)">数量合计</span>
+                            <span v-if="english || diy" :style="setFontSize(totalItems[`size_1_${expense_diy_id}`], totalItems)">Total Items</span>
+                            <span>: 6</span>
+                        </div>
+                        <div class="font-weight-bolder" v-else>
+                            <span v-if="english || diy" :style="setFontSize(totalItems[`size_1_${expense_diy_id}`], totalItems)">Total Items</span>
+                            <span v-if="zhHans" :style="setFontSize(totalItems[`size_1_${zh_hans_id}`], totalItems)">数量合计</span>
+                            <span>: 6</span>
+                        </div>
+                    </div>
+                    <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                </div>
                 <div class="canvas--expense" :class="activeFun(expense)" @click="selectPartFun('expense')" v-if="expense.showPart">
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
                         <div v-if="defaultLangCode === 'zh_hans'">
@@ -535,19 +552,19 @@
 
 <script>
 import { mapState } from 'vuex';
-import { packagingTicket } from '@/dictionary/template/packagingTicket';
-import { foregroundLogic } from '@/mixins/printer/foregroundLogic';
+import { packerTicket } from '@/dictionary/template/packerTicket';
+import { packerLogic } from '@/mixins/printer/packerLogic';
 import Draggable from 'vuedraggable';
 
 export default {
     components: {
         Draggable
     },
-    mixins: [foregroundLogic],
+    mixins: [packerLogic],
     data() {
         return {
             curPart: null,
-            ticketConfig: packagingTicket(),
+            ticketConfig: packerTicket(),
             orderMsgType: 1
         };
     },
@@ -591,7 +608,7 @@ export default {
                     let config = JSON.parse(JSON.stringify(newVal.ticketConfig));
 
                     //处理存量数据，sortList为boolean的时候
-                    let foreground = packagingTicket();
+                    let foreground = packerTicket();
                     if (!config.meal.hasOwnProperty('sortList') || (config.meal.hasOwnProperty('sortList') && typeof config.meal.sortList === 'boolean')) {
                         config.meal.sortList = foreground.meal.sortList;
                     }

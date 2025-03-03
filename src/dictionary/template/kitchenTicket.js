@@ -165,7 +165,7 @@ export function kitchenTicket() {
             slider_note_0: 50,
             lineSpacing: 3
         },
-        //数量合计(20241121新增)
+        //数量合计(2024/11/21新增)
         totalItems: {
             type: 'totalItems',
             showPart: true,

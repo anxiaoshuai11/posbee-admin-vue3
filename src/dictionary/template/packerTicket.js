@@ -1,7 +1,7 @@
 //前台打印模板
 import { foregroundTicket } from './foregroundTicket';
 
-export function packagingTicket() {
+export function packerTicket() {
     return {
         other: {
             type: 'other',
@@ -162,6 +162,15 @@ export function packagingTicket() {
             slider_note_0: 50,
             lineSpacing: 3
         },
+        //数量合计(2024/02/19)
+        totalItems: {
+            type: 'totalItems',
+            showPart: false,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
         note: {
             type: 'note',
             orderNote: true,
@@ -318,6 +327,6 @@ export function packerSettingInit() {
         merchantId: null,
         name: '',
         printerType: null,
-        ticketConfig: packagingTicket()
+        ticketConfig: packerTicket()
     };
 }

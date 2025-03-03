@@ -5,7 +5,7 @@ import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
 import { labelTicket } from '@/dictionary/template/labelTicket';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
-import { packagingTicket } from '@/dictionary/template/packagingTicket';
+import { packerTicket } from '@/dictionary/template/packerTicket';
 
 export default {
     namespaced: true,
@@ -107,7 +107,7 @@ export default {
                         } else if (res?.type === 4) {
                             defaultOptions = transactionTicket();
                         } else if (res?.type === 5) {
-                            defaultOptions = packagingTicket();
+                            defaultOptions = packerTicket();
                         }
                         if (defaultOptions) {
                             for (let type in defaultOptions) {

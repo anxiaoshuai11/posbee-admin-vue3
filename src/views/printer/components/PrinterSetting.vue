@@ -90,7 +90,7 @@ import { device_app_names_by_types, printing_printer_check_device_ass } from '@/
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { packagingTicket } from '@/dictionary/template/packagingTicket';
+import { packerTicket } from '@/dictionary/template/packerTicket';
 import { labelTicket } from '@/dictionary/template/labelTicket';
 import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
