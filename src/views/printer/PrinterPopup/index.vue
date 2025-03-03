@@ -70,7 +70,7 @@ import { mapState } from 'vuex';
 import { foregroundSettingInit } from '@/dictionary/template/foregroundTicket';
 import { kitchenSettingInit } from '@/dictionary/template/kitchenTicket';
 import { labelSettingInit, labelTicket } from '@/dictionary/template/labelTicket';
-import { packerSettingInit } from '@/dictionary/template/packagingTicket';
+import { packerSettingInit } from '@/dictionary/template/packerTicket';
 import { transactionSettingInit } from '@/dictionary/template/transactionTicket';
 import { reportSettingInit } from '@/dictionary/template/reportTicket';
 import { printing_create, printing_remove, printing_update, printing_printer_detail, device_app_names_by_types } from '@/api/modules/printer';

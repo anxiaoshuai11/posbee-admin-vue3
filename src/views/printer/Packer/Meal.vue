@@ -18,15 +18,27 @@
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
-import { mealOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 export default {
     components: {
         CollapseHeader
     },
     data() {
-        this.mealOptions = mealOptions;
-        this.defaultMeal = mealOptions.map((item) => item.value);
+        this.mealOptions = [
+            { label: this.$t('mealsNumber'), value: 'quantity' },
+            { label: this.$t('mealName'), value: 'mealName' },
+            { label: this.$t('mealTotalPrice'), value: 'mealPrice' },
+            //Modifier单价
+            { label: this.$t('modifierPrice'), value: 'modifierPrice' },
+            //单品折扣
+            { label: this.$t('itemDiscount'), value: 'itemDiscount' },
+            { label: this.$t('itemNotes'), value: 'note' },
+            { label: this.$t('divingLine'), value: 'partingLine' },
+            { label: this.$t('orderNotes'), value: 'orderNote' },
+            //数量合计
+            { label: this.$t('totalItems'), value: 'totalItems' }
+        ];
+        this.defaultMeal = this.mealOptions.map((item) => item.value);
         return {
             contraction: true,
             defaultVisible: true,
@@ -37,12 +49,11 @@ export default {
         ...mapState('printer', ['schemeDetail', 'submitParams']),
         isCheckAll: {
             get() {
-                const { mealChecked, mealOptions } = this;
-                return mealChecked.length === mealOptions.length;
+                return this.mealChecked.length === this.mealOptions.length;
             },
             set(val) {
                 if (val) {
-                    this.mealChecked = mealOptions.map((item) => item.value);
+                    this.mealChecked = this.mealOptions.map((item) => item.value);
                 }
             }
         },
@@ -63,8 +74,11 @@ export default {
                     }
                     return;
                 }
-                Object.assign(this.$data, this.$options.data());
                 const { ticketConfig } = newVal;
+                this.contraction = true;
+                this.defaultVisible = true;
+                this.mealChecked = [];
+
                 this.defaultMeal.map((val) => {
                     if (ticketConfig.meal[val]) {
                         if (!this.mealChecked.includes(val)) {
@@ -83,6 +97,9 @@ export default {
                         this.mealChecked.push('orderNote');
                     }
                 }
+                if (ticketConfig.totalItems?.showPart) {
+                    this.mealChecked.push('totalItems');
+                }
                 if (!this.mealChecked.length) {
                     this.defaultVisible = false;
                     this.contraction = false;
@@ -93,7 +110,10 @@ export default {
         mealChecked(newVal) {
             let obj = {};
             this.defaultMeal.map((key) => {
-                obj[key] = newVal.includes(key);
+                //meal中不需要totalItems
+                if (key !== 'totalItems') {
+                    obj[key] = newVal.includes(key);
+                }
             });
             this.$bus.$emit('updateTicketConfig', 'meal', {
                 showPart: newVal.length !== 0,
@@ -101,6 +121,9 @@ export default {
             });
             this.$bus.$emit('updateTicketConfig', 'note', {
                 orderNote: newVal.includes('orderNote')
+            });
+            this.$bus.$emit('updateTicketConfig', 'totalItems', {
+                showPart: newVal.includes('totalItems')
             });
         }
     },
