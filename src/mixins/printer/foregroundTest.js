@@ -145,6 +145,8 @@ export const foregroundTest = {
             let total = '';
             let service = '';
             let processingFee = '';
+            let cutleryDom = '';
+            let needCutleryDom = '';
 
             selectLanguageList.map((item, index) => {
                 if (index > 1) {
@@ -167,6 +169,11 @@ export const foregroundTest = {
                     otherFee = otherFee + `<span style="${expenseZhHans}">信用卡手续费</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${zh_hans_id}`])}px;font-weight: 700;">总计</span>`;
                     processingFee = processingFee + `<span style="${expenseZhHans}">POS刷卡手续费</span>`;
+                    //餐具
+                    if (config.cutlery) {
+                        cutleryDom = cutleryDom + `<span style="font-size:${this.fontSizeFun(config.cutlery[`size_1_${zh_hans_id}`])}px">餐具</span>`;
+                        needCutleryDom = needCutleryDom + `<span style="${this.fontSizeFun(config.cutlery[`size_1_${zh_hans_id}`])}">需要餐具</span>`;
+                    }
                 } else {
                     subtotal = subtotal + `<span style="${expenseDiy}">subtotal</span>`;
                     redeem = redeem + `<span style="${expenseDiy}">Redeem Points</span>`;
@@ -182,7 +189,12 @@ export const foregroundTest = {
                     convenience = convenience + `<span style="${expenseDiy}">Other Fee</span>`;
                     otherFee = otherFee + `<span style="${expenseDiy}">Total</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${expense_diy_id}`])}px;font-weight: 700;">Total</span>`;
-                    processingFee = processingFee + `<span style="${expenseZhHans}">Processing Fee</span>`;
+                    processingFee = processingFee + `<span style="${expenseDiy}">Processing Fee</span>`;
+                    //餐具
+                    if (config.cutlery) {
+                        cutleryDom = cutleryDom + `<span style="${this.fontSizeFun(config.cutlery[`size_1_${expense_diy_id}`])}">Utensils required</span>`;
+                        needCutleryDom = needCutleryDom + `<span style="${this.fontSizeFun(config.cutlery[`size_1_${expense_diy_id}`])}">Yes</span>`;
+                    }
                 }
             });
 
@@ -198,6 +210,8 @@ export const foregroundTest = {
             ];
             //取餐时间的label
             let pickUpTime = selectLanguageList[0].code === 'zh_hans' ? 'Customer PickUp Time' : '顾客取餐时间';
+            //餐具
+            let cutleryInfo = null;
             if (orderMsgType === 1) {
                 orderChannel = 55;
                 orderAmountContentList = [
@@ -382,6 +396,18 @@ export const foregroundTest = {
                         bold: 700
                     }
                 ];
+                cutleryInfo = {
+                    block: {
+                        lineSpace: config.cutlery.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [`${cutleryDom}: ${needCutleryDom}`],
+                            fontSize: this.fontSizeFun(config.cutlery.size_1_0),
+                            bold: 400
+                        }
+                    ]
+                };
             }
             //商家联顾客联
             let merchantCustomerList = [];
@@ -523,13 +549,14 @@ export const foregroundTest = {
                     },
                     contentList: this.mealContentList(mealNameLanguageList, meal, defaultLangId)
                 },
+                cutleryInfo: cutleryInfo,
                 orderNoteInfo: {
                     block: {
                         lineSpace: note.lineSpacing
                     },
                     contentList: [
                         {
-                            content: ['Note：no utensil needed, thank you.'],
+                            content: ['Note：This is a customer note.'],
                             fontSize: this.fontSizeFun(note.size_1_0),
                             bold: 400
                         }

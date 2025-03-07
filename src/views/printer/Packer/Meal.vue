@@ -36,7 +36,9 @@ export default {
             { label: this.$t('divingLine'), value: 'partingLine' },
             { label: this.$t('orderNotes'), value: 'orderNote' },
             //数量合计
-            { label: this.$t('totalItems'), value: 'totalItems' }
+            { label: this.$t('totalItems'), value: 'totalItems' },
+            //餐具
+            { label: this.$t('cutlery'), value: 'cutlery' }
         ];
         this.defaultMeal = this.mealOptions.map((item) => item.value);
         return {
@@ -100,6 +102,10 @@ export default {
                 if (ticketConfig.totalItems?.showPart) {
                     this.mealChecked.push('totalItems');
                 }
+                //餐具
+                if (ticketConfig.cutlery?.showPart) {
+                    this.mealChecked.push('cutlery');
+                }
                 if (!this.mealChecked.length) {
                     this.defaultVisible = false;
                     this.contraction = false;
@@ -111,13 +117,16 @@ export default {
             let obj = {};
             this.defaultMeal.map((key) => {
                 //meal中不需要totalItems
-                if (key !== 'totalItems') {
+                if (!['totalItems', 'cutlery'].includes(key)) {
                     obj[key] = newVal.includes(key);
                 }
             });
             this.$bus.$emit('updateTicketConfig', 'meal', {
                 showPart: newVal.length !== 0,
                 ...obj
+            });
+            this.$bus.$emit('updateTicketConfig', 'cutlery', {
+                showPart: newVal.includes('cutlery')
             });
             this.$bus.$emit('updateTicketConfig', 'note', {
                 orderNote: newVal.includes('orderNote')

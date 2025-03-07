@@ -171,6 +171,14 @@ export function packerTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
+        cutlery: {
+            type: 'cutlery',
+            showPart: false,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
         note: {
             type: 'note',
             orderNote: true,

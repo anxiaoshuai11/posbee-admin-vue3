@@ -558,7 +558,7 @@ export const kitchenTest = {
                     },
                     contentList: [
                         {
-                            content: ['Note：no utensil needed, thank you.'],
+                            content: ['Note：This is a customer note.'],
                             fontSize: this.fontSizeFun(note.size_1_0),
                             bold: 400
                         }

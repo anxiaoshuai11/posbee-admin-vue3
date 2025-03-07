@@ -15,7 +15,7 @@ export const packerLogic = {
             oldSliderVal: 50,
             curPart: null,
             //需要多语言的模块
-            langKeyList: ['order', 'meal', 'expense', 'footer', 'pay', 'trading', 'totalItems', 'orderType', 'channel']
+            langKeyList: ['order', 'meal', 'expense', 'footer', 'pay', 'trading', 'totalItems', 'orderType', 'channel', 'cutlery']
         };
     },
     computed: {
@@ -55,6 +55,9 @@ export const packerLogic = {
         },
         totalItems() {
             return this.ticketConfig.totalItems;
+        },
+        cutlery() {
+            return this.ticketConfig.cutlery;
         },
         note() {
             return this.ticketConfig.note;
@@ -201,7 +204,8 @@ export const packerLogic = {
                     if (key !== 'other' && !this.ticketConfig[key][`slider_${item.id}`]) {
                         this.ticketConfig[key][`slider_${item.id}`] = 50;
                     }
-                    if (key === 'expense' && ['diy', 'en'].includes(item.code)) {
+                    //自定义语言和英文
+                    if (['expense', 'cutlery'].includes(key) && ['diy', 'en'].includes(item.code)) {
                         let langCode = item.code === 'en' ? 'diy' : 'en';
 
                         let obj = this.selectLanguageList.find((diy) => diy.code === langCode);
@@ -221,7 +225,7 @@ export const packerLogic = {
                             let diySize = this.ticketConfig[key][`slider_${obj.id}`];
                             this.$set(this.ticketConfig[key], `slider_${item.id}`, diySize || 50);
                         }
-                    } else if (['order', 'meal', 'expense', 'footer', 'pay', 'totalItems', 'orderType', 'channel'].includes(key)) {
+                    } else if (['order', 'meal', 'expense', 'footer', 'pay', 'totalItems', 'orderType', 'channel', 'cutlery'].includes(key)) {
                         if (!this.ticketConfig[key][`size_1_${item.id}`] && initOptions[key].size_1_0) {
                             this.$set(this.ticketConfig[key], `size_1_${item.id}`, initOptions[key].size_1_0);
                         }
@@ -329,7 +333,7 @@ export const packerLogic = {
                     return;
                 }
                 //expense模块diy===en
-                if (curPart.type === 'expense' && ['diy', 'en'].includes(language.code)) {
+                if (['expense', 'cutlery'].includes(curPart.type) && ['diy', 'en'].includes(language.code)) {
                     this.enDiyLanguageList.map((item) => {
                         this.ticketConfig[curPart.type][`slider_${item.id}`] = val;
                     });
@@ -411,7 +415,7 @@ export const packerLogic = {
                     return;
                 }
                 //diy===en
-                if (curPart.type === 'expense' && ['diy', 'en'].includes(language.code)) {
+                if (['expense', 'cutlery'].includes(curPart.type) && ['diy', 'en'].includes(language.code)) {
                     this.enDiyLanguageList.map((item) => {
                         if (curPart.size_1_0) {
                             let s_result_1 = curPart[`default_size_1_${item.id}`] * changeVal;

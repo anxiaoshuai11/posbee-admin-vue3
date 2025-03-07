@@ -267,12 +267,33 @@
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">
-                    Note：no utensil needed, thank you.
+                <div v-if="cutlery.showPart && orderMsgType === 3">
+                    <div class="canvas-note" :class="activeFun(cutlery)" @click="selectPartFun('cutlery')" :style="setFontSize(cutlery.size_1_0, cutlery)">
+                        <span v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(cutlery[`size_1_${zh_hans_id}`], cutlery)">餐具</span>
+                            <span v-if="english || diy" :style="setFontSize(cutlery[`size_1_${expense_diy_id}`], cutlery)">Utensils required</span>
+                            <span>:</span>
+                            <span v-if="zhHans" :style="setFontSize(cutlery[`size_1_${zh_hans_id}`], cutlery)">需要餐具</span>
+                            <span v-if="english || diy" :style="setFontSize(cutlery[`size_1_${expense_diy_id}`], cutlery)">Yes</span>
+                        </span>
+                        <span v-else>
+                            <span v-if="english || diy" :style="setFontSize(cutlery[`size_1_${expense_diy_id}`], cutlery)">Utensils required</span>
+                            <span v-if="zhHans" :style="setFontSize(cutlery[`size_1_${zh_hans_id}`], cutlery)">餐具</span>
+                            <span>:</span>
+                            <span v-if="english || diy" :style="setFontSize(cutlery[`size_1_${expense_diy_id}`], cutlery)">Yes</span>
+                            <span v-if="zhHans" :style="setFontSize(cutlery[`size_1_${zh_hans_id}`], cutlery)">需要餐具</span>
+                        </span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
+                <div v-if="note.orderNote">
+                    <div class="canvas-note" :class="activeFun(note)" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">Note：This is a customer note.</div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                </div>
                 <div v-if="totalItems.showPart">
                     <div :class="activeFun(totalItems)" @click="selectPartFun('totalItems')" :style="setFontSize(totalItems.size_1_0, totalItems)">
                         <div class="font-weight-bolder" v-if="defaultLangCode === 'zh_hans'">

@@ -137,6 +137,11 @@
                         <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: formData.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </b-form-group>
                 </b-col>
+                <b-col cols="12" v-if="formData.orderChannel < 0">
+                    <b-form-group :label="$t('needCutlery')" :label-cols-md="colsMd">
+                        <div class="mt-half">{{ formData.includeCutlery == 1 ? $t('need') : $t('noNeed') }}</div>
+                    </b-form-group>
+                </b-col>
             </b-row>
         </b-form>
 
