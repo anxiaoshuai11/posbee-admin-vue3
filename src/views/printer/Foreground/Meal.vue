@@ -18,15 +18,26 @@
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
-import { mealOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
+import i18n from '@/libs/i18n';
 export default {
     components: {
         CollapseHeader
     },
     data() {
-        this.mealOptions = mealOptions;
-        this.defaultMeal = mealOptions.map((item) => item.value);
+        this.mealOptions = [
+            { label: i18n.t('mealsNumber'), value: 'quantity' },
+            { label: i18n.t('mealName'), value: 'mealName' },
+            { label: i18n.t('mealTotalPrice'), value: 'mealPrice' },
+            //单品折扣
+            { label: i18n.t('itemDiscount'), value: 'itemDiscount' },
+            { label: i18n.t('itemNotes'), value: 'note' },
+            { label: i18n.t('divingLine'), value: 'partingLine' },
+            //餐具
+            { label: i18n.t('cutlery'), value: 'cutlery' },
+            { label: i18n.t('orderNotes'), value: 'orderNote' }
+        ];
+        this.defaultMeal = this.mealOptions.map((item) => item.value);
         return {
             contraction: true,
             defaultVisible: true,
@@ -42,7 +53,7 @@ export default {
             },
             set(val) {
                 if (val) {
-                    this.mealChecked = mealOptions.map((item) => item.value);
+                    this.mealChecked = this.mealOptions.map((item) => item.value);
                 }
             }
         },
@@ -83,6 +94,10 @@ export default {
                         this.mealChecked.push('orderNote');
                     }
                 }
+                //餐具
+                if (ticketConfig.cutlery?.showPart) {
+                    this.mealChecked.push('cutlery');
+                }
                 if (!this.mealChecked.length) {
                     this.defaultVisible = false;
                     this.contraction = false;
@@ -93,11 +108,16 @@ export default {
         mealChecked(newVal) {
             let obj = {};
             this.defaultMeal.map((key) => {
-                obj[key] = newVal.includes(key);
+                if (key !== 'cutlery') {
+                    obj[key] = newVal.includes(key);
+                }
             });
             this.$bus.$emit('updateTicketConfig', 'meal', {
                 showPart: newVal.length !== 0,
                 ...obj
+            });
+            this.$bus.$emit('updateTicketConfig', 'cutlery', {
+                showPart: newVal.includes('cutlery')
             });
             this.$bus.$emit('updateTicketConfig', 'note', {
                 orderNote: newVal.includes('orderNote')

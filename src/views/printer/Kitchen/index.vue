@@ -29,6 +29,10 @@
                             <div class="mb-12 font-weight-bolder">{{ $t('fontSizeAdjustment') }}</div>
                             <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr" />
                         </div>
+                    </b-col>
+                </b-row>
+                <b-row class="px-16 pb-12">
+                    <b-col lg="12" md="12" sm="12" class="p-0">
                         <div class="ticket-instructions mt-12">{{ $t('textAdjustmentTips') }}</div>
                         <div class="mt-12">
                             <span class="mr-12">{{ $t('lineSpacing') }}</span>
@@ -36,11 +40,11 @@
                         </div>
                     </b-col>
                 </b-row>
-                <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 480px)">
+                <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 490px)">
                     <b-row class="p-0 m-0">
                         <b-col lg="12" md="12" sm="12" class="p-0 m-0">
                             <b-row class="p-0 m-0">
-                                <b-col lg="6" md="6" sm="12">
+                                <b-col lg="6" md="6" sm="12" class="p-0 m-0">
                                     <b-form-group :label="$t('font')">
                                         <v-select
                                             v-model="font"
