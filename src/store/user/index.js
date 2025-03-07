@@ -1,7 +1,7 @@
-import { getVisitTimeList, batchSend, get_account_detail } from '@/api/modules/user';
-import { getCustomerList } from '@/api/modules/customer';
+import { get_visit_time_list, batch_send, get_account_detail } from '@/api/modules/user';
+import { get_customer_list } from '@/api/modules/customer';
 import { get_pin_value, get_role_list } from '@/api/modules/employee';
-import { getDict } from '@/api/modules/common';
+import { get_dict } from '@/api/modules/common';
 export default {
     namespaced: true,
     state: {
@@ -146,7 +146,7 @@ export default {
         // 获取visits time
         getVisitTimeList({ commit }, params) {
             return new Promise(async (resolve, reject) => {
-                const res = await getVisitTimeList(params);
+                const res = await get_visit_time_list(params);
                 if (res) {
                     commit('UPDATA_VISITTIME_LIST', res);
                     resolve();
@@ -158,7 +158,7 @@ export default {
         // 获取所有的Customer
         getAllCustomer({ commit }, params) {
             return new Promise(async (resolve, reject) => {
-                const res = await getCustomerList(params);
+                const res = await get_customer_list(params);
                 if (res) {
                     commit('UPDATE_ALL_CUSTOMER_OBJ', res);
                     resolve();
@@ -170,7 +170,7 @@ export default {
         // 批量发送短信
         batchSend({ commit }, params) {
             return new Promise((resolve, reject) => {
-                batchSend(params).then(
+                batch_send(params).then(
                     () => {
                         resolve();
                     },
@@ -218,7 +218,7 @@ export default {
         },
         getPermissionList({ state, commit }) {
             return new Promise(async (resolve, reject) => {
-                getDict({
+                get_dict({
                     code: 'MERCHANT_POWER'
                 }).then((res) => {
                     commit('SET_PERMISSION_LIST', res.codeValue);

@@ -115,7 +115,7 @@ import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue
 import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 import { mapState } from 'vuex';
-import { getFilterMethods } from '@/api/modules/order';
+import { get_filte_methods } from '@/api/modules/order';
 export default {
     /*
         searchParams : {
@@ -142,7 +142,7 @@ export default {
         ...mapState('user', ['userInfo'])
     },
     created() {
-        getFilterMethods({
+        get_filte_methods({
             merchantId: this.userInfo.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 3

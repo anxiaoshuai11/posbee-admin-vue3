@@ -126,10 +126,10 @@
 </template>
 
 <script>
-import { userIdOrderList } from '@/api/modules/order';
+import { userId_order_list } from '@/api/modules/order';
 import UserChangeModal from '../users-list/components/UserChangeModal.vue';
 import { mapState, mapActions } from 'vuex';
-import { updateUserAvatar } from '@/api/modules/customer';
+import { update_user_avatar } from '@/api/modules/customer';
 import { dealPrice } from '@/utils/calculate';
 export default {
     components: { UserChangeModal },
@@ -171,7 +171,7 @@ export default {
         dealPrice,
         //订单列表
         getOrderList() {
-            userIdOrderList({
+            userId_order_list({
                 merchantId: this.merchantDetail.merchantId,
                 ...this.queryParams
             }).then((res) => {
@@ -195,7 +195,7 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 userId: this.userData.id
             };
-            updateUserAvatar(data).then((res) => {
+            update_user_avatar(data).then((res) => {
                 this.$message.success();
             });
         },

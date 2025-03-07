@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import { getGenerateShortLink } from '@/api/modules/common';
+import { get_generate_short_link } from '@/api/modules/common';
 import { orderOption } from './option';
 import { mapState } from 'vuex';
 import { domainNameList } from '@/dictionary/domain';
@@ -51,7 +51,7 @@ export default {
                 code: null,
                 url
             };
-            const shortLink = await getGenerateShortLink(params);
+            const shortLink = await get_generate_short_link(params);
             this.$copyFun(shortLink, this.$t('copyOnlineOrderUrlSuccess'), this.$t('copyOnlineOrderUrlFailed'));
         },
         openCodeModal() {

@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 获取联系人列表
-export function getContactList(params) {
+export function get_contact_list(params) {
     return request({
         url: 'sms/chat/list',
         method: 'get',
@@ -10,7 +10,7 @@ export function getContactList(params) {
 }
 
 // 获取聊天记录
-export function getChatRecord(data) {
+export function get_chat_record(data) {
     return request({
         url: 'sms/record',
         method: 'post',
@@ -19,7 +19,7 @@ export function getChatRecord(data) {
 }
 
 // 设为已读
-export function setMsgRead(data) {
+export function set_msg_read(data) {
     return request({
         url: 'sms/read',
         method: 'post',
@@ -28,7 +28,7 @@ export function setMsgRead(data) {
 }
 
 // 发送消息
-export function sendMsg(data) {
+export function send_im_msg(data) {
     return request({
         url: 'sms/send',
         method: 'post',
@@ -37,7 +37,7 @@ export function sendMsg(data) {
 }
 
 // 发送测试消息
-export function sendTestMsg(params) {
+export function send_test_msg(params) {
     return request({
         url: 'sms/receive',
         method: 'get',
@@ -46,7 +46,7 @@ export function sendTestMsg(params) {
 }
 
 // 获取未读总数
-export function getUnreadCnt(params) {
+export function get_unread_cnt(params) {
     return request({
         url: 'sms/unread',
         method: 'get',

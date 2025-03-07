@@ -100,7 +100,7 @@
 </template>
 
 <script>
-import { resetPwd, sendResetPwdValidateCode } from '@/api/modules/user';
+import { reset_pwd, send_reset_pwd_validate_code } from '@/api/modules/user';
 import md5 from 'js-md5';
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate';
@@ -122,7 +122,7 @@ import {
 } from 'bootstrap-vue';
 import { required, email } from '@validations';
 import store from '@/store/index';
-import { getMerchantList, getOtherStoreList } from '@/api/modules/merchant';
+import { get_merchant_list, get_other_store_list } from '@/api/modules/merchant';
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 
 export default {
@@ -193,7 +193,7 @@ export default {
             }
         },
         sendValidateCode() {
-            sendResetPwdValidateCode({
+            send_reset_pwd_validate_code({
                 mobile: this.mobile
             }).then((res) => {
                 this.startCountdown();
@@ -202,7 +202,7 @@ export default {
         resetPassword() {
             this.$refs.resetPasswordForm.validate().then((success) => {
                 if (success) {
-                    resetPwd({
+                    reset_pwd({
                         mobile: this.mobile,
                         password: md5(this.password + process.env.VUE_APP_PSW_KEY),
                         ver: this.validateCode

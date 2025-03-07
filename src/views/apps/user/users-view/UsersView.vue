@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import { getCustomerDetail } from '@/api/modules/customer';
+import { get_customer_detail } from '@/api/modules/customer';
 import { BRow, BCol, BAlert, BLink } from 'bootstrap-vue';
 import UserViewUserInfoCard from './UserViewUserInfoCard.vue';
 import { mapState } from 'vuex';
@@ -58,7 +58,7 @@ export default {
                 userId: this.$router.currentRoute.params.id,
                 merchantId: this.userInfo.merchantId
             };
-            getCustomerDetail(params).then((res) => {
+            get_customer_detail(params).then((res) => {
                 this.userData = res;
                 this.userData.userId = params.userId;
                 this.userData.headImg = res.headImg ? [{ url: res.headImg }] : [];

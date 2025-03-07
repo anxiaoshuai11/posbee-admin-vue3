@@ -52,8 +52,8 @@
 </template>
 
 <script>
-import { merchantPosSettingPayFirst, saveMerchantPosSettingPayFirst } from '@/api/modules/business';
-import { getDict } from '@/api/modules/common';
+import { merchant_pos_setting_pay_first, save_merchant_pos_setting_pay_first } from '@/api/modules/business';
+import { get_dict } from '@/api/modules/common';
 import { BCard } from 'bootstrap-vue';
 import { mapState } from 'vuex';
 export default {
@@ -81,7 +81,7 @@ export default {
         }
     },
     created() {
-        getDict({ code: 'POS_PAY_FIRST_TYPE' }).then(({ codeValue }) => {
+        get_dict({ code: 'POS_PAY_FIRST_TYPE' }).then(({ codeValue }) => {
             this.checkOptions = codeValue;
         });
         this.getPayFirstSetting();
@@ -91,7 +91,7 @@ export default {
             let params = {
                 merchantId: this.merchantDetail.merchantId
             };
-            merchantPosSettingPayFirst(params).then((res) => {
+            merchant_pos_setting_pay_first(params).then((res) => {
                 let payFirstSetting = res.payFirstSetting ? JSON.parse(res.payFirstSetting) : res.payFirstSetting;
                 let orderEnterSetting = res.orderEnterSetting ? JSON.parse(res.orderEnterSetting) : res.orderEnterSetting;
                 this.payFirstEnable = res.payFirstEnable === 1;
@@ -131,7 +131,7 @@ export default {
                 orderEnterSetting: JSON.stringify(orderEnterSetting)
             };
 
-            saveMerchantPosSettingPayFirst(data)
+            save_merchant_pos_setting_pay_first(data)
                 .then(() => {
                     this.$message.success();
                     this.getPayFirstSetting();

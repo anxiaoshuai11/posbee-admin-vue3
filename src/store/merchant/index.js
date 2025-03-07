@@ -1,4 +1,4 @@
-import { getBirthdayContent, updateBirthdayContent } from '@/api/modules/merchant';
+import { get_birthday_content, update_birthday_content } from '@/api/modules/merchant';
 
 export default {
     namespaced: true,
@@ -16,7 +16,7 @@ export default {
         //获取生日的短信内容
         getBirthdayContent({ commit }, merchantId) {
             return new Promise(async (resolve, reject) => {
-                const res = await getBirthdayContent(merchantId);
+                const res = await get_birthday_content(merchantId);
                 if (res) {
                     commit('SET_BIRTHDAY_CONTENT', res.content);
                     resolve(res);
@@ -28,7 +28,7 @@ export default {
         //更新生日短信的内容
         updateBirthdayContent({ commit }, params) {
             return new Promise(async (resolve, reject) => {
-                const res = await updateBirthdayContent(params);
+                const res = await update_birthday_content(params);
                 if (res) {
                     resolve();
                 } else {

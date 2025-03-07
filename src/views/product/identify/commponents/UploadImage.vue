@@ -19,7 +19,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import { uploadMenuImage } from '@/api/modules/merchant';
+import { upload_menu_image } from '@/api/modules/merchant';
 import { common_upload } from '@/api/modules/upload';
 
 export default {
@@ -49,7 +49,7 @@ export default {
                         merchantId: this.userInfo.merchantId,
                         image: res.Location
                     };
-                    uploadMenuImage(data)
+                    upload_menu_image(data)
                         .then((res) => {
                             this.$emit('setImageId', res.id);
                             console.log(res);

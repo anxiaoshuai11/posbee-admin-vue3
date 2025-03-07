@@ -43,7 +43,7 @@
     </Modal>
 </template>
 <script>
-import { disorganizationMerchantList, organizationMerchantAdd } from '@/api/modules/organization';
+import { disorganization_merchant_list, organization_merchant_add } from '@/api/modules/organization';
 export default {
     props: {
         organizationId: {
@@ -76,7 +76,7 @@ export default {
     methods: {
         //没有组织的门店列表
         getDisorganizationMerchantList() {
-            disorganizationMerchantList().then((res) => {
+            disorganization_merchant_list().then((res) => {
                 this.tableList = res;
             });
         },
@@ -90,7 +90,7 @@ export default {
                 merchantId: item.merchantId,
                 organizationId: this.organizationId
             };
-            organizationMerchantAdd(params)
+            organization_merchant_add(params)
                 .then(() => {
                     this.$message.success();
                     this.getDisorganizationMerchantList();

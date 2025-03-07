@@ -167,7 +167,6 @@
     </PSidebar>
 </template>
 <script>
-import { getDict } from '@/api/modules/common';
 import { coupon_code, coupon_detail } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
 import { timeStamp, getDateTimeZone, setDateTimeZone } from '@/utils/time.js';

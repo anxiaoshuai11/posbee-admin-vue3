@@ -182,8 +182,8 @@
 
 <script>
 import AWS from 'aws-sdk';
-import { getAwsSts, getDict } from '@/api/modules/common';
-import { getMerchantDetail, updateMerchant, getMerchantList } from '@/api/modules/merchant';
+import { get_aws_sts, get_dict } from '@/api/modules/common';
+import { get_merchant_detail, update_merchant, get_merchant_list } from '@/api/modules/merchant';
 import { required, email } from '@validations';
 import DaySet from '@/components/BusinessHours/DaySet';
 import WeekSet from '@/components/BusinessHours/WeekSet';
@@ -263,10 +263,10 @@ export default {
             message: `{_field_}${this.$t('typeError')}`
         });
         this.getMerchantDetail();
-        getDict({ code: 'TIME_ZONE' }).then((res) => {
+        get_dict({ code: 'TIME_ZONE' }).then((res) => {
             this.timezoneOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
         });
-        getDict({ code: 'BUSINESS_TIME' }).then((res) => {
+        get_dict({ code: 'BUSINESS_TIME' }).then((res) => {
             this.weekDayOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
         });
         this.stateOptions = state_json.map((x) => ({ value: x.abbreviation, text: x.name }));
@@ -274,7 +274,7 @@ export default {
     methods: {
         ...mapActions('merchant', ['getBirthdayContent', 'updateBirthdayContent']),
         getMerchantDetail() {
-            getMerchantDetail({ merchantId: this.$router.currentRoute.params.id }).then((res) => {
+            get_merchant_detail({ merchantId: this.$router.currentRoute.params.id }).then((res) => {
                 this.form = {
                     address: res.address,
                     businessTime: this.isJSON(res.businessTime) ? JSON.parse(res.businessTime) : [],
@@ -314,7 +314,7 @@ export default {
         },
         inputImageRenderer() {
             const file = this.$refs.refInputEl.files[0];
-            getAwsSts().then((res) => {
+            get_aws_sts().then((res) => {
                 AWS.config.update({
                     region: 'us-east-2',
                     credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken)
@@ -443,7 +443,7 @@ export default {
                     this.$message.error(this.$t('getLatLongError'));
                 }
             }
-            updateMerchant(params)
+            update_merchant(params)
                 .then(async (res) => {
                     if (params.updateBusinessInfoDTO.merchantId == this.merchantDetail?.merchantId) {
                         this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone));

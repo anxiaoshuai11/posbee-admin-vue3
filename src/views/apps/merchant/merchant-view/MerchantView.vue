@@ -41,7 +41,7 @@
 </template>
 
 <script>
-import { getMerchantDetail } from '@/api/modules/merchant';
+import { get_merchant_detail } from '@/api/modules/merchant';
 import store from '@/store';
 import router from '@/router';
 import { ref, onUnmounted } from '@vue/composition-api';
@@ -87,7 +87,7 @@ export default {
             if (this.$route.query?.id) {
                 merchantId = this.$route.query.id;
             }
-            getMerchantDetail({ merchantId }).then((res) => {
+            get_merchant_detail({ merchantId }).then((res) => {
                 this.timeZone = res.timeZone;
                 this.userData = res;
                 // this.$store.commit('user/SET_MERCHANT_DETAIL', res)

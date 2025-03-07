@@ -110,7 +110,7 @@
 </template>
 
 <script>
-import { order_list, export_order_list, getFilterMethods } from '@/api/modules/order';
+import { order_list, export_order_list, get_filte_methods } from '@/api/modules/order';
 import { validatorNum } from '@/utils/validators';
 import { multiply100 } from '@/utils/calculate.js';
 import AllistTable from './components/ListTable.vue';
@@ -186,7 +186,7 @@ export default {
         }
     },
     created() {
-        getFilterMethods({
+        get_filte_methods({
             merchantId: this.userInfo.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 1

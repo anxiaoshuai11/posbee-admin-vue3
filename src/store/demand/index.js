@@ -4,7 +4,7 @@
  *@description:
  *@param:
  */
-import { getList } from '@/api/modules/demand';
+import { get_list } from '@/api/modules/demand';
 export default {
     namespaced: true,
     state: {
@@ -24,7 +24,7 @@ export default {
         getDemandList({ commit }, param) {
             commit('SET_LOADING', true);
             return new Promise(async (resolve, reject) => {
-                const data = await getList(param);
+                const data = await get_list(param);
                 if (data) {
                     data.list &&
                         data.list.map((item) => {

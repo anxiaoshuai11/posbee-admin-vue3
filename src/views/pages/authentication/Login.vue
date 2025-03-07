@@ -179,8 +179,8 @@
 </template>
 
 <script>
-import { pwdLogin, validateCodeLogin, sendLoginValidateCode } from '@/api/modules/user';
-import { getLastMerchant, getMerchantList, getOtherStoreList } from '@/api/modules/merchant';
+import { pwd_login, validate_code_login, send_login_validate_code } from '@/api/modules/user';
+import { getLastMerchant, get_merchant_list, get_other_store_list } from '@/api/modules/merchant';
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate';
 import VuexyLogo from '@core/layouts/components/Logo.vue';
@@ -265,7 +265,7 @@ export default {
             }
         },
         sendValidateCode() {
-            sendLoginValidateCode({
+            send_login_validate_code({
                 mobile: this.mobile
             }).then(async () => {
                 this.startCountdown();
@@ -273,9 +273,9 @@ export default {
         },
         //先判断merchant有没有数据，没有再判断是不是员工账号
         async getMerchantStoreList() {
-            const merchantList = await getMerchantList();
+            const merchantList = await get_merchant_list();
             this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
-            const otherMerchant = await getOtherStoreList();
+            const otherMerchant = await get_other_store_list();
             this.$store.commit('user/UPDATE_OHTER_MERCHANT_LIST', otherMerchant);
             if (this.merchantList.length === 0 && this.otherMerchantList.length === 0) {
                 this.$router.replace({ name: 'apps-merchant-add' });
@@ -285,7 +285,7 @@ export default {
             this.$refs.loginForm.validate().then((success) => {
                 if (success) {
                     if (this.signType == 'pwd') {
-                        pwdLogin({
+                        pwd_login({
                             mobile: this.mobile,
                             password: md5(this.password + process.env.VUE_APP_PSW_KEY)
                         })
@@ -303,7 +303,7 @@ export default {
                                 this.$refs.loginForm.setErrors(`${err}`);
                             });
                     } else if (this.signType == 'validateCode') {
-                        validateCodeLogin({
+                        validate_code_login({
                             mobile: this.mobile,
                             ver: this.validateCode
                         })

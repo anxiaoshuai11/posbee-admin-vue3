@@ -125,9 +125,9 @@
 import { getDateTimeZone } from '@/utils/time';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
-import { organizationMerchantList } from '@/api/modules/organization';
+import { organization_merchant_list } from '@/api/modules/organization';
 import { get_user_list } from '@/api/modules/employee.js';
-import { getGiftCardList } from '@/api/modules/giftCard.js';
+import { get_gift_card_list } from '@/api/modules/giftCard.js';
 import Dialogs from './components/dialog.vue';
 export default {
     components: {
@@ -194,7 +194,7 @@ export default {
     },
     methods: {
         getStoreList() {
-            organizationMerchantList({
+            organization_merchant_list({
                 organizationId: this.merchantDetail.organizationId
             }).then((res) => {
                 this.storeList = res;
@@ -224,7 +224,7 @@ export default {
             param.remainAmountMin = this.form.remainAmountMin * 100;
             param.remainAmountMax = this.form.remainAmountMax ? this.form.remainAmountMax * 100 : null;
             this.loading = true;
-            getGiftCardList(param).then((res) => {
+            get_gift_card_list(param).then((res) => {
                 this.loading = false;
                 this.listDetail = res;
             });

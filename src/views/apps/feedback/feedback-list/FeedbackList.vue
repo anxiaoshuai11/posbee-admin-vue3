@@ -72,15 +72,7 @@
 </template>
 
 <script>
-import { getFeedbackList } from '@/api/modules/feedback';
-import store from '@/store';
-import {
-    ref,
-    onUnmounted,
-    computed,
-    watch
-    // ref, watch, computed, onUnmounted,
-} from '@vue/composition-api';
+import { get_feedback_list } from '@/api/modules/feedback';
 import {
     BCard,
     BRow,
@@ -100,9 +92,6 @@ import {
     BAvatar
 } from 'bootstrap-vue';
 import VuePerfectScrollbar from 'vue-perfect-scrollbar';
-import { filterTags, formatDateToMonthShort } from '@core/utils/filter';
-import { useRouter } from '@core/utils/utils';
-import { useResponsiveAppLeftSidebarVisibility } from '@core/comp-functions/ui/app';
 import vSelect from 'vue-select';
 
 export default {
@@ -197,7 +186,7 @@ export default {
     },
     methods: {
         getFeedbackList() {
-            getFeedbackList(this.queryParams).then((res) => {
+            get_feedback_list(this.queryParams).then((res) => {
                 this.list = res.records;
                 this.total = res.total;
             });

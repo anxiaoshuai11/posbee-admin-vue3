@@ -33,7 +33,7 @@ import draggable from 'vuedraggable';
 import { Sortable } from 'sortablejs';
 import { positiveInteger } from '@/utils/validators';
 import { mapState } from 'vuex';
-import { getListForSort, sortGroup } from '@/api/modules/demand';
+import { get_list_for_sort, sort_group } from '@/api/modules/demand';
 export default {
     components: {
         draggable
@@ -108,7 +108,7 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 pbSortDTO: { sorts }
             };
-            sortGroup(params).then(() => {
+            sort_group(params).then(() => {
                 this.$emit('getLists');
                 this.visible = false;
                 this.$message.success();
@@ -116,7 +116,7 @@ export default {
         },
 
         getSordList() {
-            getListForSort({
+            get_list_for_sort({
                 merchantId: this.$store.state.user.userInfo.merchantId,
                 type: 1
             }).then((res) => {

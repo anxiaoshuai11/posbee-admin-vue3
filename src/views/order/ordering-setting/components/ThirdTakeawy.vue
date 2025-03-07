@@ -105,7 +105,7 @@
     </div>
 </template>
 <script>
-import { pushMeal, getMerchantThirdPartyChannel, thirdSetting, thirdSettingCancel, getThirdSettingCancel } from '@/api/modules/order';
+import { push_meal, get_merchant_third_party_channel, third_setting, third_setting_cancel, get_third_setting_cancel } from '@/api/modules/order';
 import addTags from './addTags';
 import { mapState } from 'vuex';
 export default {
@@ -157,7 +157,7 @@ export default {
     },
     methods: {
         getThirdList() {
-            getMerchantThirdPartyChannel({
+            get_merchant_third_party_channel({
                 merchantId: this.userInfo.merchantId
             }).then((data) => {
                 if (data) {
@@ -169,7 +169,7 @@ export default {
         },
         getThirdCancel() {
             // 三方外卖取消
-            getThirdSettingCancel({
+            get_third_setting_cancel({
                 merchantId: this.userInfo.merchantId
             }).then((data) => {
                 if (data) {
@@ -196,7 +196,7 @@ export default {
         },
         thirdSettings(item) {
             const third = item ? item : this.currenItem;
-            thirdSetting({
+            third_setting({
                 channelLinkIds: [third.channelLinkId],
                 locationId: this.locationId,
                 reason: this.ruleForm.resource,
@@ -212,7 +212,7 @@ export default {
             this.dialogShow = false;
         },
         saveAutoAccept() {
-            pushMeal({ merchantId: this.userInfo.merchantId }).then((res) => {
+            push_meal({ merchantId: this.userInfo.merchantId }).then((res) => {
                 this.$message.success();
             });
         },
@@ -221,7 +221,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 [type]: JSON.stringify(val.map((item) => ({ [type == 'noticeEmail' ? 'email' : 'mobile']: item })))
             };
-            thirdSettingCancel(params)
+            third_setting_cancel(params)
                 .then((res) => {
                     this.$message.success();
                 })

@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 密码登录
-export function pwdLogin(data) {
+export function pwd_login(data) {
     return request({
         url: 'merchant/account/login',
         method: 'post',
@@ -10,7 +10,7 @@ export function pwdLogin(data) {
 }
 
 // 验证码登录
-export function validateCodeLogin(data) {
+export function validate_code_login(data) {
     return request({
         url: 'merchant/account/sms/login',
         method: 'post',
@@ -19,7 +19,7 @@ export function validateCodeLogin(data) {
 }
 
 // 用户注册
-export function userRegister(data) {
+export function user_register(data) {
     return request({
         url: 'merchant/account/reg',
         method: 'post',
@@ -28,7 +28,7 @@ export function userRegister(data) {
 }
 
 // 重置密码
-export function resetPwd(data) {
+export function reset_pwd(data) {
     return request({
         url: 'merchant/account/reset',
         method: 'post',
@@ -37,7 +37,7 @@ export function resetPwd(data) {
 }
 
 // 发送登录验证码
-export function sendLoginValidateCode(params) {
+export function send_login_validate_code(params) {
     return request({
         url: 'merchant/account/sms/log/send',
         method: 'get',
@@ -46,7 +46,7 @@ export function sendLoginValidateCode(params) {
 }
 
 // 发送注册验证码
-export function sendRegisterValidateCode(params) {
+export function send_register_validate_code(params) {
     return request({
         url: 'merchant/account/sms/reg/send',
         method: 'get',
@@ -54,7 +54,7 @@ export function sendRegisterValidateCode(params) {
     });
 }
 // 发送重置密码验证码
-export function sendResetPwdValidateCode(params) {
+export function send_reset_pwd_validate_code(params) {
     return request({
         url: 'merchant/account/send/reset',
         method: 'get',
@@ -63,7 +63,7 @@ export function sendResetPwdValidateCode(params) {
 }
 
 // 获取visitTimes、GET /user/checkin/detail
-export function getVisitTimeList(params) {
+export function get_visit_time_list(params) {
     return request({
         url: 'user/checkin/detail',
         method: 'get',
@@ -72,7 +72,7 @@ export function getVisitTimeList(params) {
 }
 
 // 批量发送短信POST /sms/send/batch
-export function batchSend(data) {
+export function batch_send(data) {
     return request({
         url: 'sms/send/batch',
         method: 'post',

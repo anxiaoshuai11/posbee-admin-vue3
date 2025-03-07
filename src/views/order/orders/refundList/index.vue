@@ -263,7 +263,7 @@
     </div>
 </template>
 <script>
-import { refund_list, refund_retry, order_refund_info, refund_points, getFilterMethods, editOrCancleRefund } from '@/api/modules/order';
+import { refund_list, refund_retry, order_refund_info, refund_points, get_filte_methods, edit_or_cancle_refund } from '@/api/modules/order';
 import { mapState } from 'vuex';
 import vSelect from 'vue-select';
 import showTipCallBack from './components/RefundToolTip.vue';
@@ -333,7 +333,7 @@ export default {
         };
     },
     created() {
-        getFilterMethods({
+        get_filte_methods({
             merchantId: this.userInfo.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 1
@@ -506,7 +506,7 @@ export default {
                 status: type == 'repeal' ? 4 : this.refundInfo.refundStatus,
                 amount: type == 'repeal' ? this.refundInfo.refundAmount : this.formatBy100(this.refundAmount)
             };
-            editOrCancleRefund(params).then((res) => {
+            edit_or_cancle_refund(params).then((res) => {
                 this.$message.success();
                 this.visible = false;
                 this.getList();

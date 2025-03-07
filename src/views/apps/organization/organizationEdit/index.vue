@@ -60,7 +60,7 @@
     </div>
 </template>
 <script>
-import { organizationMerchantList, organizationDetail, updateOrganization, organizationMerchantRemove } from '@/api/modules/organization';
+import { organization_merchant_list, organization_detail, update_organization, organization_merchant_remove } from '@/api/modules/organization';
 import AddStores from '../addStores';
 import EditOrganizationModal from '../components/EditOrganizationModal';
 import { mapState } from 'vuex';
@@ -96,13 +96,13 @@ export default {
     methods: {
         //组织内门店列表
         getOrganizationMerchantList() {
-            organizationMerchantList({ organizationId: this.$route.query.oId }).then((res) => {
+            organization_merchant_list({ organizationId: this.$route.query.oId }).then((res) => {
                 this.tableList = res;
             });
         },
         //组织详情
         getOrganizationDetail() {
-            organizationDetail({ id: this.$route.query.oId }).then((res) => {
+            organization_detail({ id: this.$route.query.oId }).then((res) => {
                 this.organizationObj = res;
             });
         },
@@ -124,7 +124,7 @@ export default {
                 organizationId: item.id,
                 name: item.name
             };
-            updateOrganization(params)
+            update_organization(params)
                 .then(() => {
                     this.getOrganizationDetail();
                     this.$message.success();
@@ -156,7 +156,7 @@ export default {
                 merchantId: item.merchantId,
                 organizationId: this.$route.query.oId
             };
-            organizationMerchantRemove(params)
+            organization_merchant_remove(params)
                 .then(() => {
                     this.$message.success();
                     this.getOrganizationMerchantList();

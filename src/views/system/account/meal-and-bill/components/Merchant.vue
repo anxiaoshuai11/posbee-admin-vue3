@@ -48,7 +48,7 @@ import { mapState } from 'vuex';
 import { get_payment_list } from '@/api/modules/pay';
 import { domainNameList } from '@/dictionary/domain';
 import { getRandomKey } from '@/utils/tools';
-import { getDict } from '@/api/modules/common';
+import { get_dict } from '@/api/modules/common';
 
 export default {
     computed: {
@@ -96,7 +96,7 @@ export default {
             this.url = `${base}/pbee/#/pages/payment?merchantId=${this.merchantDetail.merchantId}&isPass=true&lang=${localStorage.getItem('posbee_lang')}`;
         },
         geDictionary() {
-            getDict({
+            get_dict({
                 code: 'MANAGE_PAYMENT_INFO_BUTTON'
             }).then((res) => {
                 if (res.codeValue.length) {

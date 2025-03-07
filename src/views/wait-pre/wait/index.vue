@@ -19,7 +19,7 @@
     </div>
 </template>
 <script>
-import { getGenerateShortLink } from '@/api/modules/common';
+import { get_generate_short_link } from '@/api/modules/common';
 import WaitList from './list/index.vue';
 import BaseSetting from './base-setting/index.vue';
 import SMS from './SMS/index.vue';
@@ -65,7 +65,7 @@ export default {
                 code: null,
                 url
             };
-            const shortLink = await getGenerateShortLink(params);
+            const shortLink = await get_generate_short_link(params);
             this.$copyFun(shortLink, this.$t('copyWaitUrlSuccess'), this.$t('copyWaitUrlError'));
         }
     }

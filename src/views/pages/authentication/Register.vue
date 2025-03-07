@@ -151,7 +151,7 @@
 </template>
 
 <script>
-import { sendRegisterValidateCode, userRegister } from '@/api/modules/user';
+import { send_register_validate_code, user_register } from '@/api/modules/user';
 import md5 from 'js-md5';
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate';
@@ -228,7 +228,7 @@ export default {
             }
         },
         sendValidateCode() {
-            sendRegisterValidateCode({
+            send_register_validate_code({
                 mobile: this.mobile
             }).then((res) => {
                 this.startCountdown();
@@ -237,7 +237,7 @@ export default {
         register() {
             this.$refs.registerForm.validate().then((success) => {
                 if (success) {
-                    userRegister({
+                    user_register({
                         mobile: this.mobile,
                         password: md5(this.password + process.env.VUE_APP_PSW_KEY),
                         username: this.username,

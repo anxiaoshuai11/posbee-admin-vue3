@@ -341,7 +341,7 @@ export function meal_update(data) {
 }
 
 //修改单个餐品名字/Alt Name
-export function mealUpdateNameAlt(data) {
+export function meal_update_name_alt(data) {
     return request({
         url: '/meal/list/update',
         method: 'put',
@@ -349,7 +349,7 @@ export function mealUpdateNameAlt(data) {
     });
 }
 // 获取计量单位列表
-export function getWeightUnitList() {
+export function get_weight_unitList() {
     return request({
         url: `meal/weight/unit/list`,
         method: 'post'

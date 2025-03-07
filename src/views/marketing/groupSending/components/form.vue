@@ -38,7 +38,7 @@
 </template>
 <script>
 import { mapState } from 'vuex';
-import { getshortUrl } from '@/api/modules/message.js';
+import { get_short_url } from '@/api/modules/message.js';
 import { domainNameList } from '@/dictionary/domain';
 import { getDateTimeZone, timeStamp, dateFormate, noZoneDateFormate } from '@/utils/time';
 export default {
@@ -117,7 +117,7 @@ export default {
             const param = {
                 url: encodeURIComponent(`${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`)
             };
-            this.url = await getshortUrl(param);
+            this.url = await get_short_url(param);
         },
         addUrl() {
             const input = document.getElementById('elInputs');

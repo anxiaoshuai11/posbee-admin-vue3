@@ -3,14 +3,14 @@ import request from '../index';
 //================================================================ 退款
 
 //获取组织列表
-export function organizationList() {
+export function organization_list() {
     return request({
         url: `organization/list`,
         method: 'get'
     });
 }
 //组织详情
-export function organizationDetail(params) {
+export function organization_detail(params) {
     return request({
         url: `organization/info/id`,
         method: 'get',
@@ -18,7 +18,7 @@ export function organizationDetail(params) {
     });
 }
 //新增组织
-export function addOrganization(params) {
+export function add_organization(params) {
     return request({
         url: `organization/add`,
         method: 'get',
@@ -26,7 +26,7 @@ export function addOrganization(params) {
     });
 }
 //修改组织信息
-export function updateOrganization(params) {
+export function update_organization(params) {
     return request({
         url: `organization/update`,
         method: 'get',
@@ -34,7 +34,7 @@ export function updateOrganization(params) {
     });
 }
 //根据组织id查询店铺列表
-export function organizationMerchantList(params) {
+export function organization_merchant_list(params) {
     return request({
         url: `organization/merchant/List`,
         method: 'get',
@@ -43,7 +43,7 @@ export function organizationMerchantList(params) {
 }
 
 //没有组织的门店
-export function disorganizationMerchantList() {
+export function disorganization_merchant_list() {
     return request({
         url: `organization/merchant/list/user`,
         method: 'get'
@@ -51,7 +51,7 @@ export function disorganizationMerchantList() {
 }
 
 //组织添加门店
-export function organizationMerchantAdd(params) {
+export function organization_merchant_add(params) {
     return request({
         url: `organization/merchant/add`,
         method: 'get',
@@ -59,7 +59,7 @@ export function organizationMerchantAdd(params) {
     });
 }
 //组织移除门店
-export function organizationMerchantRemove(params) {
+export function organization_merchant_remove(params) {
     return request({
         url: `organization/merchant/remove`,
         method: 'get',

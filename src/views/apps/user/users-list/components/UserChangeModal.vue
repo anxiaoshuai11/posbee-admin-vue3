@@ -161,7 +161,7 @@
 </template>
 
 <script>
-import { addCustomer, updateCustomer, getCustomerDetail, checkEmail } from '@/api/modules/customer';
+import { add_customer, update_customer, get_customer_detail, check_email } from '@/api/modules/customer';
 import flatPickr from 'vue-flatpickr-component';
 import { Mandarin } from 'flatpickr/dist/l10n/zh.js'; //引入普通话语言包
 import { get_tag_category } from '@/api/modules/setting';
@@ -237,7 +237,7 @@ export default {
                 userId: this.userId,
                 merchantId: this.userInfo.merchantId
             };
-            getCustomerDetail(params)
+            get_customer_detail(params)
                 .then((res) => {
                     this.form.username = res.username;
                     this.form.mobile = res.mobile;
@@ -301,7 +301,7 @@ export default {
         //新增
         addCustomer(hideModal, showSubmitLoading) {
             showSubmitLoading(true);
-            addCustomer({
+            add_customer({
                 birthday: this.form.birthday ? `${this.form.birthday} 12:00:00` : '',
                 isOpenSms: this.form.isOpen,
                 username: this.form.username,
@@ -332,7 +332,7 @@ export default {
         //修改
         updateCustomer(hideModal, showSubmitLoading) {
             showSubmitLoading(true);
-            updateCustomer({
+            update_customer({
                 // ...this.form,
                 birthday: this.form.birthday ? `${this.form.birthday} 12:00:00` : '',
                 isOpen: this.form.isOpen,
@@ -381,7 +381,7 @@ export default {
         },
         handleCheckEmail(val) {
             this.debounceFun(() => {
-                checkEmail({ email: val })
+                check_email({ email: val })
                     .then((res) => {
                         this.emailCheck = true;
                     })

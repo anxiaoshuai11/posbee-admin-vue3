@@ -3,8 +3,6 @@
 </template>
 
 <script>
-import { getContactList, sendTestMsg, getUnreadCnt } from '@/api/modules/im';
-
 export default {
     data() {
         return {
@@ -38,7 +36,7 @@ export default {
                 this.ws = new WebSocket(wssUrl);
                 this.ws.onopen = () => {
                     console.log('websocket连接成功');
-                    // getContactList({
+                    // get_contact_list({
                     //     merchantId: this.$store.state.user.userInfo.merchantId,
                     //     pageNum: 1,
                     //     pageSize: 100,
@@ -48,7 +46,7 @@ export default {
                     //     this.$store.commit('im/UPDATE_CONTACTS', contacts)
                     // })
 
-                    // getUnreadCnt({
+                    // get_unread_cnt({
                     //   merchantId: this.$store.state.user.userInfo.merchantId,
                     // }).then((res) => {
                     //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
@@ -65,7 +63,7 @@ export default {
                     if (this.$route.name === 'apps-chat') {
                         this.$store.commit('im/SET_NEW_MESSAGE', JSON.parse(res.data));
                     } else {
-                        // getContactList({
+                        // get_contact_list({
                         //     merchantId: this.$store.state.user.userInfo.merchantId,
                         //     pageNum: 1,
                         //     pageSize: 1000,
@@ -74,7 +72,7 @@ export default {
                         //     const contacts = obj.records || []
                         //     this.$store.commit('im/UPDATE_CONTACTS', contacts)
                         // })
-                        // getUnreadCnt({
+                        // get_unread_cnt({
                         //   merchantId: this.$store.state.user.userInfo.merchantId,
                         // }).then((res) => {
                         //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)

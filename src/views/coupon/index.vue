@@ -74,7 +74,7 @@ import AddCoupon from '@/views/coupon/components/AddCoupon.vue';
 import { coupon_list, add_coupon, update_coupon, del_coupon } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
 import moment from 'moment';
-import { getDict } from '@/api/modules/common';
+import { get_dict } from '@/api/modules/common';
 
 export default {
     name: 'coupon',
@@ -129,7 +129,7 @@ export default {
     },
     mounted() {
         this.getCouponList();
-        getDict({ code: 'TIME_ZONE' }).then((res) => {
+        get_dict({ code: 'TIME_ZONE' }).then((res) => {
             this.timezoneOptions = res.codeValue;
         });
     },

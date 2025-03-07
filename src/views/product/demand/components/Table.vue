@@ -57,7 +57,7 @@
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { salesclass_remove } from '@/api/modules/product';
-import { groupDelete } from '@/api/modules/demand';
+import { group_delete } from '@/api/modules/demand';
 export default {
     props: {
         kewords: {
@@ -184,7 +184,7 @@ export default {
                 type: 'warning'
             })
                 .then(() => {
-                    groupDelete({
+                    group_delete({
                         ids: [row.id],
                         merchantId: this.$store.state.user.userInfo.merchantId,
                         type: 1
