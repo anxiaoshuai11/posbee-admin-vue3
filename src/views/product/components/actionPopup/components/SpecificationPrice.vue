@@ -150,7 +150,7 @@ import { positiveIntegerFractionalPart, positiveInteger, validatorNum, priceLimi
 import draggable from 'vuedraggable';
 import { Sortable } from 'sortablejs';
 import Charging from './Charging';
-import { getWeightUnitList } from '@/api/modules/product';
+import { get_weight_unitList } from '@/api/modules/product';
 
 export default {
     components: {
@@ -275,7 +275,7 @@ export default {
             Object.assign(this.$data, this.$options.data());
         },
         getUnitList() {
-            getWeightUnitList().then((data) => {
+            get_weight_unitList().then((data) => {
                 this.weightUnitList = data;
             });
         },

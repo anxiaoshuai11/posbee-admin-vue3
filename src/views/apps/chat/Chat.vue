@@ -116,7 +116,7 @@
 </template>
 
 <script>
-import { getChatRecord, sendMsg, setMsgRead, getContactList, getUnreadCnt } from '@/api/modules/im';
+import { get_chat_record, send_im_msg, set_msg_read, get_contact_list, get_unread_cnt } from '@/api/modules/im';
 import store from '@/store';
 import { ref, onUnmounted, nextTick } from '@vue/composition-api';
 import { BAvatar, BDropdown, BDropdownItem, BForm, BInputGroup, BFormInput, BButton } from 'bootstrap-vue';
@@ -180,7 +180,7 @@ export default {
 
             if (!msgContact) {
                 //新的联系人
-                getContactList({
+                get_contact_list({
                     merchantId: this.$store.state.user.userInfo.merchantId,
                     pageNum: 1,
                     pageSize: 1000,
@@ -194,7 +194,7 @@ export default {
                     }
                     this.$store.commit('im/UPDATE_CONTACTS', contacts);
                 });
-                // getUnreadCnt({
+                // get_unread_cnt({
                 //   merchantId: this.$store.state.user.userInfo.merchantId,
                 // }).then((res) => {
                 //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
@@ -210,7 +210,7 @@ export default {
                             scrollEl.scrollTop = scrollEl.scrollHeight;
                         });
                     } else {
-                        getContactList({
+                        get_contact_list({
                             merchantId: this.$store.state.user.userInfo.merchantId,
                             pageNum: 1,
                             pageSize: 1000,
@@ -219,14 +219,14 @@ export default {
                             const contacts = res.records || [];
                             this.$store.commit('im/UPDATE_CONTACTS', contacts);
                         });
-                        // getUnreadCnt({
+                        // get_unread_cnt({
                         //   merchantId: this.$store.state.user.userInfo.merchantId,
                         // }).then((res) => {
                         //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
                         // })
                     }
                 } else {
-                    getContactList({
+                    get_contact_list({
                         merchantId: this.$store.state.user.userInfo.merchantId,
                         pageNum: 1,
                         pageSize: 1000,
@@ -235,7 +235,7 @@ export default {
                         const contacts = res.records || [];
                         this.$store.commit('im/UPDATE_CONTACTS', contacts);
                     });
-                    // getUnreadCnt({
+                    // get_unread_cnt({
                     //   merchantId: this.$store.state.user.userInfo.merchantId,
                     // }).then((res) => {
                     //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
@@ -304,7 +304,7 @@ export default {
             // Reset send message input value
             //20220916修复偶发无法发送消息的问题
             // chatInputMessage.value = ''
-            getChatRecord({
+            get_chat_record({
                 merchantId: store.state.user.userInfo.merchantId,
                 pageVO: {
                     pageNum: 1,
@@ -316,7 +316,7 @@ export default {
                     contact,
                     records: res.records || []
                 };
-                setMsgRead({
+                set_msg_read({
                     userId: contact.userId,
                     fromMobile: contact.userMobile,
                     merchantId: store.state.user.userInfo.merchantId
@@ -353,7 +353,7 @@ export default {
         const sendMessage = () => {
             console.log('======准备发送消息', chatInputMessage.value);
             if (!chatInputMessage.value) return;
-            sendMsg({
+            send_im_msg({
                 context: chatInputMessage.value,
                 merchantId: store.state.user.userInfo.merchantId,
                 toMobile: activeChat.value.contact.userMobile,

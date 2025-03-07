@@ -193,7 +193,7 @@
 <script>
 import CustomerInfoImportModal from './components/CustomerInfoImportModal.vue';
 import UserChangeModal from './components/UserChangeModal.vue';
-import { getCustomerList, user_export } from '@/api/modules/customer';
+import { get_customer_list, user_export } from '@/api/modules/customer';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
@@ -395,7 +395,7 @@ export default {
             return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm a' });
         },
         getCustomerList() {
-            getCustomerList({
+            get_customer_list({
                 ...this.listParams,
                 pageVO: this.queryParams.pageVO
             }).then((res) => {

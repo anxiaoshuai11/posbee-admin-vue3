@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 礼品卡列表
-export function getGiftCardList(data) {
+export function get_gift_card_list(data) {
     return request({
         url: 'gift/page',
         method: 'post',
@@ -10,7 +10,7 @@ export function getGiftCardList(data) {
 }
 
 //礼品卡详情
-export function giftDetail(data) {
+export function gift_detail(data) {
     return request({
         url: `gift/detail/${data.giftCardId}`,
         method: 'post'
@@ -18,7 +18,7 @@ export function giftDetail(data) {
 }
 
 //充值列表
-export function giftPayPage(data) {
+export function gift_pay_page(data) {
     return request({
         url: 'gift/pay/page',
         method: 'post',
@@ -27,7 +27,7 @@ export function giftPayPage(data) {
 }
 
 //使用列表
-export function giftTransactionPage(data) {
+export function gift_transaction_page(data) {
     return request({
         url: 'gift/transaction/page',
         method: 'post',

@@ -86,8 +86,8 @@
 </template>
 
 <script>
-import { getCheckinHistory, getCheckinToday } from '@/api/modules/checkin';
-import { getMerchantDetail } from '@/api/modules/merchant';
+import { get_checkin_history, get_checkin_today } from '@/api/modules/checkin';
+import { get_merchant_detail } from '@/api/modules/merchant';
 
 import { BCard, BRow, BButtonGroup, BCol, BFormInput, BButton, BTable, BMedia, BAvatar, BLink, BBadge, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
 import vueQr from 'vue-qr';
@@ -197,7 +197,7 @@ export default {
             window.open(this.checkInUrl, '_blank');
         },
         getMerchantDetail() {
-            getMerchantDetail(this.queryParams).then((res) => {
+            get_merchant_detail(this.queryParams).then((res) => {
                 this.checkInUrl = `https://checkin.posbee.app/#/c/${res.mid}`;
             });
         },
@@ -220,7 +220,7 @@ export default {
         getCheckinList() {
             const d1 = new Date();
             if (this.isToday) {
-                getCheckinToday({
+                get_checkin_today({
                     ...this.queryParams,
                     startTime: new Date(d1.getFullYear(), d1.getMonth(), d1.getDate(), 0, 0, 0).getTime(),
                     endTime: new Date(d1.getFullYear(), d1.getMonth(), d1.getDate(), 23, 59, 59).getTime()
@@ -229,7 +229,7 @@ export default {
                     this.list = res.records || res.checkInListIPage.records;
                 });
             } else {
-                getCheckinHistory({
+                get_checkin_history({
                     ...this.queryParams,
                     startTime: new Date(d1.getFullYear(), d1.getMonth(), d1.getDate(), 0, 0, 0).getTime(),
                     endTime: new Date(d1.getFullYear(), d1.getMonth(), d1.getDate(), 23, 59, 59).getTime()

@@ -154,7 +154,7 @@
 </template>
 
 <script>
-import { menu_detail, meal_others_remove, meal_channel_update_batch, mealUpdateNameAlt } from '@/api/modules/product';
+import { menu_detail, meal_others_remove, meal_channel_update_batch, meal_update_name_alt } from '@/api/modules/product';
 import { tableCheck } from '@/mixins/tableCheck';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveMealModal from '@/views/product/components/MoveMealModal';
@@ -525,7 +525,7 @@ export default {
                 name: this.editTarge.name,
                 altName: this.editTarge.altName
             };
-            mealUpdateNameAlt(param).then((res) => {
+            meal_update_name_alt(param).then((res) => {
                 this.$message.success();
                 this.$store.dispatch('mealList/getMealList');
             });

@@ -1,4 +1,4 @@
-import { getAwsSts, getDict } from '@/api/modules/common';
+import { get_aws_sts } from '@/api/modules/common';
 import AWS from 'aws-sdk';
 
 /**
@@ -9,7 +9,7 @@ import AWS from 'aws-sdk';
  */
 export function common_upload(file, folder = 'common-files') {
     return new Promise((resolve, reject) => {
-        getAwsSts().then((res) => {
+        get_aws_sts().then((res) => {
             AWS.config.update({
                 region: 'us-east-2',
                 credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken)

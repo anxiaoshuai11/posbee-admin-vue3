@@ -35,7 +35,7 @@
     </Modal>
 </template>
 <script>
-import { userImportExcel, userImportExcelProgress, deleteImportExcelProgress } from '@/api/modules/customer';
+import { user_import_excel, user_import_excel_progress, delete_import_excel_progress } from '@/api/modules/customer';
 export default {
     data() {
         return {
@@ -59,20 +59,20 @@ export default {
         //导入客户信息
         importInfo(fileUrl, merchantId) {
             // 导入客户信息
-            userImportExcel({ fileUrl, merchantId }).then((res) => {
+            user_import_excel({ fileUrl, merchantId }).then((res) => {
                 this.getProgress(fileUrl, merchantId);
             });
         },
         //获取进度条
         getProgress(fileUrl, merchantId) {
             // 获取进度
-            userImportExcelProgress({ fileUrl, merchantId }).then((res) => {
+            user_import_excel_progress({ fileUrl, merchantId }).then((res) => {
                 this.result = res;
                 if (this.result.progress < 100) {
                     this.getProgress(fileUrl, merchantId);
                 } else {
                     this.$bus.$emit('customerList');
-                    deleteImportExcelProgress({ fileUrl, merchantId });
+                    delete_import_excel_progress({ fileUrl, merchantId });
                 }
             });
         }

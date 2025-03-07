@@ -1,6 +1,6 @@
 import request from '../index';
 // 获取短链
-export function getshortUrl(params) {
+export function get_short_url(params) {
     return request({
         url: 'common/generate/short/url',
         method: 'get',

@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 获取checkin历史
-export function getCheckinHistory(data) {
+export function get_checkin_history(data) {
     return request({
         url: `user/checkin/history`,
         method: 'post',
@@ -10,7 +10,7 @@ export function getCheckinHistory(data) {
 }
 
 // 获取checkinToday
-export function getCheckinToday(data) {
+export function get_checkin_today(data) {
     return request({
         url: `user/checkin/today`,
         method: 'post',

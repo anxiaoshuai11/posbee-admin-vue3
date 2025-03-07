@@ -167,8 +167,8 @@
 
 <script>
 import AWS from 'aws-sdk';
-import { getAwsSts, getDict } from '@/api/modules/common';
-import { addMerchant, setLastMerchant, getMerchantList } from '@/api/modules/merchant';
+import { get_aws_sts, get_dict } from '@/api/modules/common';
+import { add_merchant, set_last_merchant, get_merchant_list } from '@/api/modules/merchant';
 import state_json from '@/utils/states_titlecase.json';
 import AddressSelectModal from './AddressMaps.vue';
 import { BFormSelect } from 'bootstrap-vue';
@@ -181,12 +181,12 @@ import flatPickr from 'vue-flatpickr-component';
 import { ref } from '@vue/composition-api';
 
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
-import { getMerchantDetail } from '@/api/modules/merchant';
+import { get_merchant_detail } from '@/api/modules/merchant';
 import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
 import { merchant_domain_check } from '@/api/modules/merchant';
 import { mapGetters } from 'vuex';
-import { getFunctionSwitch } from '@/api/modules/permission';
+import { get_function_switch } from '@/api/modules/permission';
 
 export default {
     components: {
@@ -248,10 +248,10 @@ export default {
             },
             message: `{_field_}${this.$t('typeError')}`
         });
-        getDict({ code: 'TIME_ZONE' }).then((res) => {
+        get_dict({ code: 'TIME_ZONE' }).then((res) => {
             this.timezoneOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
         });
-        getDict({ code: 'BUSINESS_TIME' }).then((res) => {
+        get_dict({ code: 'BUSINESS_TIME' }).then((res) => {
             this.weekDayOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
         });
         this.stateOptions = state_json.map((x) => ({ value: x.abbreviation, text: x.name }));
@@ -259,7 +259,7 @@ export default {
     methods: {
         inputImageRenderer() {
             const file = this.$refs.refInputEl.files[0];
-            getAwsSts().then((res) => {
+            get_aws_sts().then((res) => {
                 AWS.config.update({
                     region: 'us-east-2',
                     credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken)
@@ -401,18 +401,18 @@ export default {
                         ?.replace(/[^a-z0-9-]/g, '')
                         .replace(/-/g, '');
                 }
-                addMerchant(params)
+                add_merchant(params)
                     .then((res) => {
                         this.submitLoading = false;
                         const merchantId = res.id;
                         this.$message.success();
                         this.getMerchantDetailAjax(merchantId);
-                        getFunctionSwitch(merchantId).then((res) => {
+                        get_function_switch(merchantId).then((res) => {
                             //保存功能开关权限
                             this.$store.commit('user/SET_SWITCH_PERMISSION', res);
                         });
-                        setLastMerchant({ merchantId }).then((_) => {
-                            getMerchantList().then((list) => {
+                        set_last_merchant({ merchantId }).then((_) => {
+                            get_merchant_list().then((list) => {
                                 this.$store.commit('user/UPDATE_USERINFO', { merchantId });
                                 this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
                                 if (this.$route.query.type == 'home') {
@@ -430,7 +430,7 @@ export default {
         },
         //获取新的门店详情
         async getMerchantDetailAjax(merchantId) {
-            const res = await getMerchantDetail({ merchantId });
+            const res = await get_merchant_detail({ merchantId });
             if (res) {
                 //跟新virtualMobile字段
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile);

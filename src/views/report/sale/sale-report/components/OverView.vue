@@ -254,7 +254,7 @@ import TextPopper from './common/textPopper.vue';
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate';
 import { get_gratuity_setting } from '@/api/modules/pay';
-import { getOverView, replaceAboutLocalZone, report_sale_tax, getCardDetail, getTipDetail, getDiscountDetail, getOtherDetail, getRefundDetail } from '@/api/modules/report';
+import { get_over_view, replaceAboutLocalZone, report_sale_tax, get_card_detail, get_tip_detail, get_discount_detail, get_other_detail, get_refund_detail } from '@/api/modules/report';
 import { mapState } from 'vuex';
 export default {
     components: { Title, TextPopper, Liner },
@@ -319,19 +319,19 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.params.orderWay.join(',')
             };
-            const saleDatas = await getOverView(params); // 销售概览
+            const saleDatas = await get_over_view(params); // 销售概览
             this.saleDatas = saleDatas ?? {};
             const taxDetail = await report_sale_tax(params); // 税详情
             this.taxDetail = taxDetail ?? [];
-            const cardDetail = await getCardDetail(params); // 刷卡费详情
+            const cardDetail = await get_card_detail(params); // 刷卡费详情
             this.cardDetail = cardDetail ?? [];
-            const tipDetail = await getTipDetail(params); // 小费详情
+            const tipDetail = await get_tip_detail(params); // 小费详情
             this.tipDetail = tipDetail ?? {};
-            const discountDetail = await getDiscountDetail(params); // 折扣详情
+            const discountDetail = await get_discount_detail(params); // 折扣详情
             this.discountDetail = discountDetail ?? [];
-            const otherFeeDetail = await getOtherDetail(params); // 其他费用详情
+            const otherFeeDetail = await get_other_detail(params); // 其他费用详情
             if (otherFeeDetail) this.otherFeeDetail = otherFeeDetail;
-            const refundDetail = await getRefundDetail(params); // 退款信息详情
+            const refundDetail = await get_refund_detail(params); // 退款信息详情
             this.refundDetail = refundDetail ?? {};
             this.$emit('nextGo', params); // 继续走外面下面的接口
         }

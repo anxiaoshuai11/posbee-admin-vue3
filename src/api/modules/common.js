@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 获取oss临时密钥
-export function getAwsSts(data) {
+export function get_aws_sts(data) {
     return request({
         url: 'common/sts',
         method: 'post',
@@ -10,7 +10,7 @@ export function getAwsSts(data) {
 }
 
 // 插入字典
-export function createDict(data) {
+export function create_dict(data) {
     return request({
         url: 'common/dictionary',
         method: 'post',
@@ -19,7 +19,7 @@ export function createDict(data) {
 }
 
 // 插入字典
-export function getDict(params) {
+export function get_dict(params) {
     return request({
         url: 'common/dictionary',
         method: 'get',
@@ -28,7 +28,7 @@ export function getDict(params) {
 }
 
 // 菜单识别
-export function getOCRResult(data) {
+export function get_OCR_result(data) {
     return request({
         url: 'common/orc',
         method: 'post',
@@ -37,7 +37,7 @@ export function getOCRResult(data) {
 }
 
 // 新增导出excel次数
-export function addExportNumber() {
+export function add_export_number() {
     return request({
         url: 'common/ocr/num/increment',
         method: 'get'
@@ -45,7 +45,7 @@ export function addExportNumber() {
 }
 
 // 查询已导出excel次数
-export function getExportNumber() {
+export function get_export_number() {
     return request({
         url: 'common/ocr/num/get',
         method: 'get'
@@ -53,7 +53,7 @@ export function getExportNumber() {
 }
 
 // 获取短链接
-export function getGenerateShortLink(params) {
+export function get_generate_short_link(params) {
     return request({
         url: 'common/generate/short/url',
         method: 'get',

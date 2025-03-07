@@ -74,7 +74,7 @@
     </div>
 </template>
 <script>
-import { userImportExcelVerify } from '@/api/modules/customer';
+import { user_import_excel_verify } from '@/api/modules/customer';
 import { common_upload } from '@/api/modules/upload';
 import ImportNextModal from './ImportNextModal.vue';
 import { mapState } from 'vuex';
@@ -163,7 +163,7 @@ export default {
                 fileUrl: this.xlsUrl,
                 merchantId: this.merchantDetail.merchantId
             };
-            userImportExcelVerify(params)
+            user_import_excel_verify(params)
                 .then((res) => {
                     this.checkFileResult = res;
                     this.duplicateTotal = res.duplicateInfoList.length;

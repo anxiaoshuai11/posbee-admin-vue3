@@ -71,7 +71,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import { addMaterial, getGroupDetail, groupUpdate, groupCheck } from '@/api/modules/demand';
+import { add_material, get_group_detail, group_update, group_check } from '@/api/modules/demand';
 import { validatorNum } from '@/utils/validators';
 export default {
     props: {
@@ -170,7 +170,7 @@ export default {
                 param.id = this.selectedId;
             }
             if (this.isEdit) {
-                groupUpdate(param)
+                group_update(param)
                     .then((res) => {
                         this.loading = false;
                         this.$emit('getLists');
@@ -179,7 +179,7 @@ export default {
                     })
                     .catch(() => [(this.loading = false)]);
             } else {
-                addMaterial(param)
+                add_material(param)
                     .then((res) => {
                         this.loading = false;
                         this.$emit('getLists');
@@ -203,7 +203,7 @@ export default {
             }
         },
         getDetail(id) {
-            getGroupDetail(id).then((res) => {
+            get_group_detail(id).then((res) => {
                 res.optionList.map((item) => {
                     item.price = item.price ? (item.price / 100).toFixed(2) : 0;
                 });
@@ -221,7 +221,7 @@ export default {
         //后端重复性验证
         async check(list) {
             this.loading = true;
-            const res = await groupCheck({
+            const res = await group_check({
                 merchantId: this.$store.state.user.userInfo.merchantId,
                 optionList: list,
                 type: 1

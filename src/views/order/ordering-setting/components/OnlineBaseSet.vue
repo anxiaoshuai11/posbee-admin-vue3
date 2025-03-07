@@ -319,7 +319,8 @@ import { merchant_business } from '@/api/modules/wait';
 import { language_online_list } from '@/api/modules/language';
 import NoticeFailModal from './NoticeFailModal.vue';
 import BusinessStateSwitchModal from './BusinessStateSwitchModal.vue';
-import { getFunctionSwitch } from '@/api/modules/permission';
+import dayjs from '@/utils/dayjs';
+import { get_function_switch } from '@/api/modules/permission';
 import AddContactNotificationModal from '@/views/order/ordering-setting/components/AddContactNotificationModal.vue';
 import SelfTakeaway from './SelfTakeaway';
 import PackingModal from './PackingModal.vue';
@@ -623,7 +624,7 @@ export default {
         // 获取功能开关
         getFunctionSwitch() {
             try {
-                getFunctionSwitch(this.userInfo.merchantId).then((res) => {
+                get_function_switch(this.userInfo.merchantId).then((res) => {
                     this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1;
                     this.$emit('getFunSwitch', JSON.stringify(res));
                 });

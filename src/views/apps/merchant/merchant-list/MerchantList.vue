@@ -100,7 +100,7 @@ import UsersListFilters from './UsersListFilters.vue';
 import useUsersList from './useUsersList';
 import userStoreModule from '../userStoreModule';
 import UserListAddNew from './UserListAddNew.vue';
-import { getMerchantList } from '@/api/modules/merchant';
+import { get_merchant_list } from '@/api/modules/merchant';
 
 export default {
     components: {
@@ -143,7 +143,7 @@ export default {
     },
     methods: {
         getMerchant() {
-            getMerchantList().then((list) => {
+            get_merchant_list().then((list) => {
                 this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
             });
         }

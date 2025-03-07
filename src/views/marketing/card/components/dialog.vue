@@ -124,7 +124,7 @@
     </div>
 </template>
 <script>
-import { giftDetail, giftPayPage, giftTransactionPage } from '@/api/modules/giftCard.js';
+import { gift_detail, gift_pay_page, gift_transaction_page } from '@/api/modules/giftCard.js';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { getDateTimeZone } from '@/utils/time';
 import DetailModal from './DetailModal.vue';
@@ -195,7 +195,7 @@ export default {
     },
     methods: {
         searchDetail(id) {
-            giftDetail({
+            gift_detail({
                 giftCardId: id
             }).then((res) => {
                 this.detail = res;
@@ -209,7 +209,7 @@ export default {
             this.payParam.giftCardId = id;
 
             this.payLoading = true;
-            giftPayPage(this.payParam).then((res) => {
+            gift_pay_page(this.payParam).then((res) => {
                 this.payPageList = res;
                 this.payLoading = false;
             });
@@ -218,7 +218,7 @@ export default {
         getUsePage(id) {
             this.useParam.giftCardId = id;
             this.useLoading = true;
-            giftTransactionPage(this.useParam).then((res) => {
+            gift_transaction_page(this.useParam).then((res) => {
                 this.usePageList = res;
                 this.useLoading = false;
             });

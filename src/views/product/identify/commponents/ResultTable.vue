@@ -85,7 +85,7 @@ import { batch_import_meal } from '@/api/modules/product';
 import cloneDeep from 'lodash/cloneDeep';
 import localXLSX from '@/assets/menuTemplate.xlsx';
 import * as ExcelJS from 'exceljs';
-import { addExportNumber, getExportNumber } from '@/api/modules/common';
+import { add_export_number, get_export_number } from '@/api/modules/common';
 
 export default {
     props: {
@@ -134,7 +134,7 @@ export default {
         };
     },
     created() {
-        getExportNumber().then((res) => {
+        get_export_number().then((res) => {
             this.exportNumber = Number(res);
         });
     },
@@ -192,7 +192,7 @@ export default {
             };
             batch_import_meal(data).then((res) => {
                 //增加导出次数
-                addExportNumber().then((res) => {
+                add_export_number().then((res) => {
                     this.exportNumber += 1;
                 });
                 this.$message.success('餐品导入成功！');
@@ -264,7 +264,7 @@ export default {
                         document.body.removeChild(downloadElement);
                         window.URL.revokeObjectURL(url);
                         //增加导出次数
-                        addExportNumber().then((res) => {
+                        add_export_number().then((res) => {
                             console.log(res);
                             this.exportNumber += 1;
                         });

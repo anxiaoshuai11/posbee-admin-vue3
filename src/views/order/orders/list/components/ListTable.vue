@@ -134,7 +134,7 @@
 </template>
 
 <script>
-import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, markRefund } from '@/api/modules/order';
+import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, mark_refund } from '@/api/modules/order';
 import DetailModal from './DetailModal.vue';
 import POSDetailModal from '../../offlineList/components/DetailModal.vue';
 import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
@@ -355,7 +355,7 @@ export default {
                     reasonId: 0,
                     refundText: localStorage.getItem('posbee_lang') == 'en' ? 'Mark Refund' : '手动标记退款'
                 };
-                markRefund(params)
+                mark_refund(params)
                     .then((res) => {
                         this.$message.success(this.$t('refundSuccess'));
                         this.markRefundShow = false;

@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 添加用户
-export function addCustomer(data) {
+export function add_customer(data) {
     return request({
         url: 'user/create/new',
         method: 'post',
@@ -9,7 +9,7 @@ export function addCustomer(data) {
     });
 }
 // 批量添加用户
-export function addCustomerBatch(data) {
+export function add_customer_batch(data) {
     return request({
         url: 'user/add/batch',
         method: 'post',
@@ -18,7 +18,7 @@ export function addCustomerBatch(data) {
 }
 
 //校验邮箱是否重复
-export function checkEmail(params) {
+export function check_email(params) {
     return request({
         url: 'user/email/check',
         method: 'get',
@@ -27,7 +27,7 @@ export function checkEmail(params) {
 }
 
 // 获取客户详情
-export function getCustomerDetail(params) {
+export function get_customer_detail(params) {
     return request({
         url: 'user/detail',
         method: 'get',
@@ -36,7 +36,7 @@ export function getCustomerDetail(params) {
 }
 
 // 获取客户列表
-export function getCustomerList(data) {
+export function get_customer_list(data) {
     return request({
         url: 'user/list/total',
         method: 'post',
@@ -45,7 +45,7 @@ export function getCustomerList(data) {
 }
 
 // 客户添加标签
-export function addCustomerTag(params) {
+export function add_customer_tag(params) {
     return request({
         url: 'user/tag/add',
         method: 'get',
@@ -54,7 +54,7 @@ export function addCustomerTag(params) {
 }
 
 // 修改用户信息
-export function updateCustomer(data) {
+export function update_customer(data) {
     return request({
         url: 'user/update/detail',
         method: 'post',
@@ -63,7 +63,7 @@ export function updateCustomer(data) {
 }
 
 // 更新用户头像
-export function updateUserAvatar(data) {
+export function update_user_avatar(data) {
     return request({
         url: 'user/headimg/update',
         method: 'post',
@@ -81,7 +81,7 @@ export function user_import(data) {
 }
 
 // 导入客户信息前校验Excel文件
-export function userImportExcelVerify(data) {
+export function user_import_excel_verify(data) {
     return request({
         url: 'user/import/excel/verify',
         method: 'post',
@@ -89,7 +89,7 @@ export function userImportExcelVerify(data) {
     });
 }
 // 导入客户信息Excel文件
-export function userImportExcel(data) {
+export function user_import_excel(data) {
     return request({
         url: 'user/import/excel',
         method: 'post',
@@ -97,7 +97,7 @@ export function userImportExcel(data) {
     });
 }
 // 导入客户信息Excel文件进度
-export function userImportExcelProgress(data) {
+export function user_import_excel_progress(data) {
     return request({
         url: 'user/import/excel/progress',
         method: 'post',
@@ -105,7 +105,7 @@ export function userImportExcelProgress(data) {
     });
 }
 // 删除导入客户信息Excel文件进度
-export function deleteImportExcelProgress(data) {
+export function delete_import_excel_progress(data) {
     return request({
         url: 'user/import/excel/progress',
         method: 'delete',

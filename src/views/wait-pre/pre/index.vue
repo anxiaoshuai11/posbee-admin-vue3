@@ -18,7 +18,7 @@
     </div>
 </template>
 <script>
-import { getGenerateShortLink } from '@/api/modules/common';
+import { get_generate_short_link } from '@/api/modules/common';
 import ReservationList from './list/index.vue';
 import BaseSetting from './base-setting/index.vue';
 import { domainNameList } from '@/dictionary/domain';
@@ -59,7 +59,7 @@ export default {
                 code: null,
                 url
             };
-            const shortLink = await getGenerateShortLink(params);
+            const shortLink = await get_generate_short_link(params);
             this.$copyFun(shortLink, this.$t('copyReservationUrlSuccess'));
         }
     }

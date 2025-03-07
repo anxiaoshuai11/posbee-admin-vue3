@@ -15,8 +15,8 @@
 </template>
 
 <script>
-import { setLastMerchant, getMerchantDetail } from '@/api/modules/merchant';
-import { getFunctionSwitch } from '@/api/modules/permission';
+import { set_last_merchant, get_merchant_detail } from '@/api/modules/merchant';
+import { get_function_switch } from '@/api/modules/permission';
 import { BNavbarNav, BNavItem, BTooltip, BNavItemDropdown, BRow, BCol, BFormInput, BFormGroup, BDropdownItem } from 'bootstrap-vue';
 import vSelect from 'vue-select';
 import VuePerfectScrollbar from 'vue-perfect-scrollbar';
@@ -76,8 +76,8 @@ export default {
             if (!this.merchantId) {
                 return;
             }
-            getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
-                console.log('页面刚刚进来时候调用的接口');
+            get_merchant_detail({ merchantId: this.merchantId }).then((res) => {
+                console.log('页面刚刚进来时候调用了merchant/detail接口');
 
                 const { timeZone, sendSmsNum } = res;
                 this.$store.commit('user/UPDATE_TIMEZONE', timeZone);
@@ -89,14 +89,14 @@ export default {
             });
         },
         toggleMerchant() {
-            setLastMerchant({ merchantId: this.merchantId }).then((_) => {
+            set_last_merchant({ merchantId: this.merchantId }).then((_) => {
                 this.getMerchantDetailAjax(this.merchantId);
                 this.$store.commit('user/UPDATE_USERINFO', { merchantId: this.merchantId });
             });
         },
         //获取新的门店详情
         async getMerchantDetailAjax(merchantId) {
-            const res = await getMerchantDetail({ merchantId });
+            const res = await get_merchant_detail({ merchantId });
             if (res) {
                 //跟新virtualMobile字段
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile);
@@ -110,7 +110,7 @@ export default {
             if (!merchantId) {
                 return Promise.reject();
             }
-            const res = await getFunctionSwitch(merchantId);
+            const res = await get_function_switch(merchantId);
             if (res) {
                 //保存功能开关权限
                 this.$store.commit('user/SET_SWITCH_PERMISSION', res);

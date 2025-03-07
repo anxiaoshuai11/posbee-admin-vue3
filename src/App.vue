@@ -30,7 +30,7 @@ import useAppConfig from '@core/app-config/useAppConfig';
 import { useWindowSize, useCssVar } from '@vueuse/core';
 
 import store from '@/store';
-import { getMerchantDetail, getManageUserVO } from '@/api/modules/merchant';
+import { get_manage_user_VO } from '@/api/modules/merchant';
 import { parseURLParams } from './utils/URL';
 import Modal from './components/Modal/Modal.vue';
 
@@ -150,7 +150,7 @@ export default {
             const obj = await parseURLParams(location.href);
             if (obj?.visit) {
                 this.$store.commit('user/UPDATE_VISIT_TOKEN', obj.visit);
-                const res = await getManageUserVO();
+                const res = await get_manage_user_VO();
                 const userInfo = {
                     merchantId: obj.merId,
                     ...res

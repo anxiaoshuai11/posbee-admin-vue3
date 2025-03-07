@@ -86,15 +86,15 @@ import { timeCount, getDateTimeZone, noZoneFormatAMPM, timeStamp } from '@/utils
 import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import {
-    getSaleCounts,
+    get_sale_counts,
     replaceAboutLocalZone,
-    getOrderReport,
+    get_order_report,
     report_sale_order_type,
     report_sale_pay,
     report_sale_card,
-    getCardEquipMsg,
-    getRevenueCash,
-    getUnpaidList,
+    get_card_equip_msg,
+    get_revenue_cash,
+    get_unpaid_list,
     export_report_overview,
     report_sale_giftcard,
     replace_local_zone
@@ -217,7 +217,7 @@ export default {
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
             // 报表实收金额&&有效订单&&配送费用
-            getSaleCounts(params)
+            get_sale_counts(params)
                 .then((res) => {
                     if (res) {
                         this.saleCounts = res;
@@ -232,7 +232,7 @@ export default {
         },
         async getOtherDatas(params) {
             // 非pos kiosk隐藏现金、刷卡设备报表
-            const orderReport = await getOrderReport(params); // 订单报表
+            const orderReport = await get_order_report(params); // 订单报表
             this.orderReport = orderReport ?? [];
             const dineWay = await report_sale_order_type(params); // 就餐方式
             this.dineWay = dineWay ?? [];
@@ -241,13 +241,13 @@ export default {
             const cardType = await report_sale_card(params); // 信用卡类型
             this.cardType = cardType ?? [];
             // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
-            const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
+            const CardEquipMsg = await get_card_equip_msg(params); // 刷卡设备信息
             this.CardEquipMsg = CardEquipMsg ?? [];
-            const CashReport = await getRevenueCash(params); // 现金金额报表
+            const CashReport = await get_revenue_cash(params); // 现金金额报表
             this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
             const giftCard = await report_sale_giftcard(params);
             this.giftCardList = giftCard ?? [];
-            const UnpaidList = await getUnpaidList(params); // 获取未付报表
+            const UnpaidList = await get_unpaid_list(params); // 获取未付报表
             this.UnpaidList = UnpaidList ?? [];
         },
         resetSearchBtn() {

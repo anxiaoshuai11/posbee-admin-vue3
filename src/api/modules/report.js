@@ -20,7 +20,7 @@ export function export_report_overview(data) {
 }
 
 // 报表实收金额&&有效订单&&配送费用
-export function getSaleCounts(data) {
+export function get_sale_counts(data) {
     return request({
         url: `report/new/sale/overview`,
         method: 'POST',
@@ -56,7 +56,7 @@ export function report_sale_card(data) {
 }
 
 // 刷卡设备信息
-export function getCardEquipMsg(data) {
+export function get_card_equip_msg(data) {
     return request({
         url: 'report/new/revenue/pay',
         method: 'post',
@@ -65,7 +65,7 @@ export function getCardEquipMsg(data) {
 }
 
 // 订单报表
-export function getOrderReport(data) {
+export function get_order_report(data) {
     return request({
         url: 'report/new/revenue/channel',
         method: 'post',
@@ -74,7 +74,7 @@ export function getOrderReport(data) {
 }
 
 // 销售概览/收入报表
-export function getOverView(data) {
+export function get_over_view(data) {
     return request({
         url: 'report/new/revenue',
         method: 'post',
@@ -83,7 +83,7 @@ export function getOverView(data) {
 }
 
 // 现金金额报表
-export function getRevenueCash(data) {
+export function get_revenue_cash(data) {
     return request({
         url: 'report/new/revenue/cash',
         method: 'post',
@@ -92,7 +92,7 @@ export function getRevenueCash(data) {
 }
 
 // 获取未付报表
-export function getUnpaidList(data) {
+export function get_unpaid_list(data) {
     return request({
         url: 'report/new/revenue/unpaid',
         method: 'post',
@@ -101,7 +101,7 @@ export function getUnpaidList(data) {
 }
 
 // 刷卡费详情
-export function getCardDetail(data) {
+export function get_card_detail(data) {
     return request({
         url: 'report/new/revenue/card',
         method: 'post',
@@ -110,7 +110,7 @@ export function getCardDetail(data) {
 }
 
 // 折扣详情
-export function getDiscountDetail(data) {
+export function get_discount_detail(data) {
     return request({
         url: 'report/new/revenue/discount',
         method: 'post',
@@ -119,7 +119,7 @@ export function getDiscountDetail(data) {
 }
 
 // 其他费用详情
-export function getOtherDetail(data) {
+export function get_other_detail(data) {
     return request({
         url: 'report/new/revenue/other',
         method: 'post',
@@ -128,7 +128,7 @@ export function getOtherDetail(data) {
 }
 
 // 退款详情
-export function getRefundDetail(data) {
+export function get_refund_detail(data) {
     return request({
         url: 'report/new/revenue/refund',
         method: 'post',
@@ -137,7 +137,7 @@ export function getRefundDetail(data) {
 }
 
 // 小费详情
-export function getTipDetail(data) {
+export function get_tip_detail(data) {
     return request({
         url: 'report/new/revenue/tip',
         method: 'post',

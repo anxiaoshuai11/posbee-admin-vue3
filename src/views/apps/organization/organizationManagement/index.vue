@@ -45,7 +45,7 @@
     </div>
 </template>
 <script>
-import { organizationList, addOrganization } from '@/api/modules/organization';
+import { organization_list, add_organization } from '@/api/modules/organization';
 import AddOrganizationModal from '../components/EditOrganizationModal';
 import { mapState } from 'vuex';
 export default {
@@ -75,7 +75,7 @@ export default {
     methods: {
         //组织列表
         getOrganizationList() {
-            organizationList(this.userInfo.merchantId).then((res) => {
+            organization_list(this.userInfo.merchantId).then((res) => {
                 this.tableList = res;
             });
         },
@@ -99,7 +99,7 @@ export default {
         //提交新增
         submitAdd(obj, showSubmitLoading) {
             showSubmitLoading(true);
-            addOrganization(obj)
+            add_organization(obj)
                 .then(() => {
                     this.$message.success();
                     this.getOrganizationList();

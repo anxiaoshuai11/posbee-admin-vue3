@@ -12,7 +12,7 @@ export function refund_list(data) {
 }
 
 // 获取点餐渠道	/ 支付方式
-export function getFilterMethods(data) {
+export function get_filte_methods(data) {
     return request({
         url: `third/select/info`,
         method: 'POST',
@@ -21,7 +21,7 @@ export function getFilterMethods(data) {
 }
 
 // 三方-撤销退款 -修改标记退款
-export function editOrCancleRefund(data) {
+export function edit_or_cancle_refund(data) {
     return request({
         url: `online/order/refund/update`,
         method: 'POST',
@@ -297,7 +297,7 @@ export function order_cancel_reason_detail(orderId) {
 }
 
 // 获取三方平台设置列表
-export function getMerchantThirdPartyChannel(params) {
+export function get_merchant_third_party_channel(params) {
     return request({
         url: `third/channel/info`,
         method: 'GET',
@@ -306,7 +306,7 @@ export function getMerchantThirdPartyChannel(params) {
 }
 
 // 三方外卖平台设置~开关店
-export function thirdSetting(data) {
+export function third_setting(data) {
     return request({
         url: `third/store/status`,
         method: 'PUT',
@@ -315,7 +315,7 @@ export function thirdSetting(data) {
 }
 
 // 更新菜单
-export function pushMeal(params) {
+export function push_meal(params) {
     return request({
         url: `third/meal/push`,
         method: 'GET',
@@ -324,7 +324,7 @@ export function pushMeal(params) {
 }
 
 // 标记退款
-export function markRefund(data) {
+export function mark_refund(data) {
     return request({
         url: `third/order/refund`,
         method: 'PUT',
@@ -341,7 +341,7 @@ export function order_online_order_pos_refund(data) {
 }
 
 // 保存三方外卖平台设置
-export function thirdSettingCancel(data) {
+export function third_setting_cancel(data) {
     return request({
         url: `third/order/setting`,
         method: 'POST',
@@ -350,7 +350,7 @@ export function thirdSettingCancel(data) {
 }
 
 // 查询三方外卖平台设置
-export function getThirdSettingCancel(params) {
+export function get_third_setting_cancel(params) {
     return request({
         url: `third/order/setting`,
         method: 'GET',
@@ -359,7 +359,7 @@ export function getThirdSettingCancel(params) {
 }
 
 // 根据userId获取订单列表
-export function userIdOrderList(params) {
+export function userId_order_list(params) {
     return request({
         url: 'order/user/list',
         method: 'GET',

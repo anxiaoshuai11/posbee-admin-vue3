@@ -64,7 +64,7 @@ import ResultTable from '@/views/product/identify/commponents/ResultTable.vue';
 import axios from 'axios';
 import { v4 as uuidV4 } from 'uuid';
 import { mapState } from 'vuex';
-import { deleteMenuImage, getMenuImage } from '@/api/modules/merchant';
+import { delete_menu_image, get_menu_image } from '@/api/modules/merchant';
 
 export default {
     components: {
@@ -129,7 +129,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 createTime: timestamp
             };
-            getMenuImage(data)
+            get_menu_image(data)
                 .then((res) => {
                     this.imgUrlList = res.map((item) => ({
                         id: item.id,
@@ -209,7 +209,7 @@ export default {
             this.switchImage(this.currentImgUrl);
         },
         removeImg(file) {
-            deleteMenuImage(file.id)
+            delete_menu_image(file.id)
                 .then((res) => {
                     this.imgUrlList = this.imgUrlList.filter((img) => img.url !== file.url);
                     this.currentImgIndex = 0;

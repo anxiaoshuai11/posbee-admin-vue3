@@ -1,7 +1,7 @@
 import request from '../index';
 
 // 设置默认门店
-export function setLastMerchant(params) {
+export function set_last_merchant(params) {
     return request({
         url: 'merchant/account/last',
         method: 'get',
@@ -10,7 +10,7 @@ export function setLastMerchant(params) {
 }
 
 // 获取列表
-export function getMerchantList(params) {
+export function get_merchant_list(params) {
     return request({
         url: 'merchant',
         method: 'get',
@@ -19,7 +19,7 @@ export function getMerchantList(params) {
 }
 
 // 获取门店列表 未创建门店已加入其他门店的门店列表
-export function getOtherStoreList() {
+export function get_other_store_list() {
     return request({
         url: 'merchant/server',
         method: 'get'
@@ -27,7 +27,7 @@ export function getOtherStoreList() {
 }
 
 // 创建门店
-export function addMerchant(data) {
+export function add_merchant(data) {
     return request({
         url: 'merchant',
         method: 'post',
@@ -36,7 +36,7 @@ export function addMerchant(data) {
 }
 
 // 用户注册
-export function userRegister(data) {
+export function user_register(data) {
     return request({
         url: 'merchant/account/reg',
         method: 'post',
@@ -45,7 +45,7 @@ export function userRegister(data) {
 }
 
 // 门店详情
-export function getMerchantDetail(params) {
+export function get_merchant_detail(params) {
     return request({
         url: 'merchant/detail',
         method: 'get',
@@ -54,7 +54,7 @@ export function getMerchantDetail(params) {
 }
 
 // 用户详情
-export function getManageUserVO(params) {
+export function get_manage_user_VO(params) {
     return request({
         url: 'merchant/account/manage/user',
         method: 'get',
@@ -63,7 +63,7 @@ export function getManageUserVO(params) {
 }
 
 // 编辑门店
-export function updateMerchant(data) {
+export function update_merchant(data) {
     return request({
         url: 'merchant/detail',
         method: 'put',
@@ -71,14 +71,14 @@ export function updateMerchant(data) {
     });
 }
 //获取生日短信的内容 GET /merchant/birthday/{merchantId}
-export function getBirthdayContent(merchantId) {
+export function get_birthday_content(merchantId) {
     return request({
         url: `merchant/birthday/${merchantId}`,
         method: 'get'
     });
 }
 //跟新生日短信的内容/merchant/birthday
-export function updateBirthdayContent(data) {
+export function update_birthday_content(data) {
     return request({
         url: `/merchant/birthday`,
         method: 'put',
@@ -87,7 +87,7 @@ export function updateBirthdayContent(data) {
 }
 
 // 用户上传菜单图片
-export function uploadMenuImage(data) {
+export function upload_menu_image(data) {
     return request({
         url: 'merchant/ocr/create',
         method: 'post',
@@ -96,7 +96,7 @@ export function uploadMenuImage(data) {
 }
 
 // 用户获取菜单图片
-export function getMenuImage(data) {
+export function get_menu_image(data) {
     return request({
         url: 'merchant/ocr/list',
         method: 'post',
@@ -105,7 +105,7 @@ export function getMenuImage(data) {
 }
 
 // 用户删除菜单图片
-export function deleteMenuImage(id) {
+export function delete_menu_image(id) {
     return request({
         url: `merchant/ocr/remove/${id}`,
         method: 'delete'

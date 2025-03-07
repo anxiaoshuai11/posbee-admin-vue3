@@ -28,7 +28,7 @@ export function language_list(merchantId) {
 }
 
 // 第一语言详情
-export function getFirstLanguageDetail(params) {
+export function get_first_language_detail(params) {
     return request({
         url: 'language/merchant/first',
         method: 'get',
