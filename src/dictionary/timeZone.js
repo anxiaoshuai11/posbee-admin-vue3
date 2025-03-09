@@ -24,6 +24,7 @@
 export const intlTimeZonesOptions = [
     { label: 'Pacific/Honolulu', offset: -10 },
     { label: 'America/Los_Angeles', offset: -9 }, // 对应夏令时
+    { label: 'America/Los_Angeles', offset: -8 },
     { label: 'America/Los_Angeles', offset: -7 }, // 对应标准时
     { label: 'America/Denver', offset: -6 },
     { label: 'America/Chicago', offset: -5 },
