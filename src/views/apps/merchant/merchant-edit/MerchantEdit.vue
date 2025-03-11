@@ -458,7 +458,7 @@ export default {
                         if (detail) {
                             this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
                         }
-                        getMerchantList()
+                        get_merchant_list()
                             .then((list) => {
                                 this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
                                 this.$router.replace({ name: 'apps-merchant-list' });
