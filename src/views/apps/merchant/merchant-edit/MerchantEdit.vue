@@ -454,7 +454,7 @@ export default {
                         this.$router.go(-1);
                     } else {
                         //非静默登录
-                        const detail = await getMerchantDetail({ merchantId: this.$router.currentRoute.params.id });
+                        const detail = await get_merchant_detail({ merchantId: this.$router.currentRoute.params.id });
                         if (detail) {
                             this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
                         }
