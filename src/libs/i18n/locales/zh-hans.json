@@ -1600,6 +1600,8 @@
     "brandLogo": "品牌logo",
     "designatedStore": "指定门店",
     "brandIntroduce": "品牌介绍",
+    "useCount":"按固定金额",
+    "usePercent":"按百分比",
     "cardtipSetting": "Card Tip审核设置",
     "posCardInputBefore": "POS端Card Tip比例超过",
     "posCardInputAfter": "%时，需管理员输入PIN码验证",

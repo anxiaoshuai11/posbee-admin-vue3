@@ -1540,6 +1540,8 @@
     "saveAndPublish": "Save and publish",
     "peopleunit": "",
     "notSend": "not Send",
+    "useCount":"By Amount",
+    "usePercent":"By Percentage",
     "sendTimeError": "The send time must be later than the current time.",
     "PaidInAmount": "Paid-in amount",
     "couponTotal": "total",
