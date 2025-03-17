@@ -70,6 +70,14 @@
                                 <span v-else>Guests:1</span>
                             </span>
                         </div>
+                        <div v-if="deviceName.showPart" class="font-weight-bolder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                                <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                            </svg>
+                            <div class="d-flex justify-content-center" :class="activeFun(deviceName)" @click="selectPartFun('deviceName')" :style="setFontSize(deviceName.size_1_0, deviceName)">
+                                Kiosk(8888)
+                            </div>
+                        </div>
                     </div>
                     <div class="canvas--order--online" v-if="orderMsgType == 2">
                         <div class="canvas--order--flex">

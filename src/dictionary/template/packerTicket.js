@@ -123,6 +123,15 @@ export function packerTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
+        //Kiosk设备名称
+        deviceName: {
+            type: 'deviceName',
+            showPart: false,
+            size_1_0: 28,
+            default_size_1_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
         user: {
             type: 'user',
             showPart: true,

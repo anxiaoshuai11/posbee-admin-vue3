@@ -244,6 +244,10 @@ export default {
             this.orderInfoChecked.map((key) => {
                 obj[key] = newVal.includes(key);
             });
+            //去掉deviceName
+            if (obj.hasOwnProperty('deviceName')) {
+                delete obj.deviceName;
+            }
             this.$bus.$emit('updateTicketConfig', 'order', {
                 ...obj
             });
@@ -280,6 +284,10 @@ export default {
                 table: newVal.includes('table'),
                 customers: newVal.includes('customers')
             });
+            //设备名称
+            this.$bus.$emit('updateTicketConfig', 'deviceName', {
+                showPart: newVal.includes('deviceName')
+            });
         },
         schemeDetail: {
             handler(newVal) {
@@ -308,6 +316,7 @@ export default {
                 ticketConfig.server?.showPart && this.otherChecked.push('server');
                 ticketConfig.tableInfo?.table && this.otherChecked.push('table');
                 ticketConfig.tableInfo?.customers && this.otherChecked.push('customers');
+                ticketConfig.deviceName?.showPart && this.otherChecked.push('deviceName');
 
                 if (ticketConfig.other?.topBlank) {
                     this.topBlank = this.blankOptions.find((item) => item.value === ticketConfig.other?.topBlank);

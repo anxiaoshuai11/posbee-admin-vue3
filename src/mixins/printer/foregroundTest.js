@@ -436,7 +436,7 @@ export const foregroundTest = {
             } else if (orderMsgType === 3) {
                 orderingChannelText = 'UberEats';
             }
-            let mockData = {
+            return {
                 emailInfo: '',
                 updateInfo: '',
                 merchantInfo: {
@@ -484,7 +484,7 @@ export const foregroundTest = {
                     //就餐方式
                     diningOption: {
                         content: [diningOptionDom],
-                        fontSize: this.fontSizeFun(config.orderType[`size_1_${defaultLangId}`]),
+                        fontSize: this.fontSizeFun(config.orderType[`size_2_${defaultLangId}`]),
                         bold: 400
                     },
                     //服务员
@@ -529,6 +529,18 @@ export const foregroundTest = {
                         fontSize: this.fontSizeFun(config.orderType.size_2_0),
                         bold: 700
                     }
+                },
+                deviceNameInfo: {
+                    block: {
+                        lineSpace: config.deviceName.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            bold: 700,
+                            content: ['Kiosk(8888)'],
+                            fontSize: this.fontSizeFun(config.deviceName.size_1_0)
+                        }
+                    ]
                 },
                 //后厨小票才有数量总计
                 totalItemsInfo: {
@@ -679,7 +691,6 @@ export const foregroundTest = {
                     ]
                 }
             };
-            return mockData;
         },
         mealContentList(languageList, meal, defaultLangId) {
             let mealList = [
