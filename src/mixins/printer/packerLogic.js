@@ -53,6 +53,9 @@ export const packerLogic = {
         meal() {
             return this.ticketConfig.meal;
         },
+        deviceName() {
+            return this.ticketConfig.deviceName;
+        },
         totalItems() {
             return this.ticketConfig.totalItems;
         },

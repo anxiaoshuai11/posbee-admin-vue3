@@ -83,6 +83,8 @@ export default {
         orderInfoCheckAll: {
             get() {
                 const { otherChecked, orderInfoOptions } = this;
+                console.log('otherChecked.length', otherChecked.length);
+                console.log('otherChecked.length66666', orderInfoOptions.length);
                 return otherChecked.length === orderInfoOptions.length;
             },
             set(val) {
@@ -102,6 +104,10 @@ export default {
             this.orderInfoChecked.map((key) => {
                 obj[key] = newVal.includes(key);
             });
+            //去掉deviceName
+            if (obj.hasOwnProperty('deviceName')) {
+                delete obj.deviceName;
+            }
             //旧版本使用的是order模块，现在可以废弃
             this.$bus.$emit('updateTicketConfig', 'order', {
                 ...obj
@@ -135,6 +141,10 @@ export default {
                 showPart: newVal.includes('table') || newVal.includes('customers'),
                 table: newVal.includes('table'),
                 customers: newVal.includes('customers')
+            });
+            //设备名称
+            this.$bus.$emit('updateTicketConfig', 'deviceName', {
+                showPart: newVal.includes('deviceName')
             });
         },
         schemeDetail: {
@@ -173,6 +183,9 @@ export default {
                         }
                     }
                     this.otherChecked = check;
+                }
+                if (ticketConfig.deviceName?.showPart && !this.otherChecked.includes('deviceName')) {
+                    this.otherChecked.push('deviceName');
                 }
                 //全部不勾选默认折叠
                 if (!this.storeInfo.length && !this.otherChecked?.length) {

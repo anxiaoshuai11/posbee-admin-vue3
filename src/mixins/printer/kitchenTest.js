@@ -533,6 +533,18 @@ export const kitchenTest = {
                         bold: 700
                     }
                 },
+                deviceNameInfo: {
+                    block: {
+                        lineSpace: config.deviceName.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            bold: 700,
+                            content: ['Kiosk(8888)'],
+                            fontSize: this.fontSizeFun(config.deviceName.size_1_0)
+                        }
+                    ]
+                },
                 //后厨小票才有数量总计
                 totalItemsInfo: {
                     block: {

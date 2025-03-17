@@ -107,7 +107,8 @@ export const orderInfoOptions = [
     { label: i18n.t('timeofOrder'), value: 'createTime' },
     { label: i18n.t('server'), value: 'server' },
     { label: i18n.t('diningTable'), value: 'table' },
-    { label: i18n.t('customersNumber'), value: 'customers' }
+    { label: i18n.t('customersNumber'), value: 'customers' },
+    { label: i18n.t('kioskDeviceName'), value: 'deviceName' }
 ];
 //底部留白
 export const blankOptions = [

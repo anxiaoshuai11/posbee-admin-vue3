@@ -47,6 +47,9 @@ export const foregroundLogic = {
         tableInfo() {
             return this.ticketConfig.tableInfo;
         },
+        deviceName() {
+            return this.ticketConfig.deviceName;
+        },
         user() {
             return this.ticketConfig.user;
         },
