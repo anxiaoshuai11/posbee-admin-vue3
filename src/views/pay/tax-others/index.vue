@@ -143,10 +143,16 @@
                             <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityNumber"></el-input>
                         </el-form-item>
                         <div>{{ $t('gratuityInputAfter') }}</div>
+                        <el-select v-model="ruleForm.gratuityType">
+                            <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                        </el-select>
                         <el-form-item style="margin: 0 10px" label="" prop="gratuityPercent">
-                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent"></el-input>
+                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent">
+                                <template v-if="ruleForm.gratuityType == 1" slot="prepend">$</template>
+                                <template v-else slot="append">%</template>
+                            </el-input>
                         </el-form-item>
-                        <div>% {{ $t('gratuity') }}</div>
+                        <div>{{ $t('gratuity') }}</div>
                     </div>
                     <div class="d-flex align-items-center my-28">
                         <div class="d-flex align-items-center">
@@ -231,7 +237,8 @@ export default {
                 gratuityNumber: '',
                 gratuityPercent: '',
                 //报表展示名称
-                gratuityAlias: ''
+                gratuityAlias: '',
+                gratuityType: 1
             },
             rules: {
                 cardTipPercent: [
@@ -246,7 +253,7 @@ export default {
                 ],
                 gratuityPercent: [
                     { required: true, message: this.$t('required'), trigger: 'blur' },
-                    { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
+                    { pattern: /^\d+(\.\d{1,2})?$/, message: this.$t('validatorPostiveDigits'), trigger: 'blur' },
                     { validator: overNumber, trigger: 'blur' }
                 ],
                 gratuityAlias: [{ validator: gratuityAliasCheck, trigger: ['blur', 'change'] }]
@@ -257,7 +264,11 @@ export default {
                 { text: this.$t('beforeTax'), value: 1, i18n: 'calculateTipsBasedOnBill' },
                 { text: this.$t('afterTax'), value: 2, i18n: 'calculateTipsBasedOnTotalAmount' }
             ],
-            tipsDatas: {}
+            tipsDatas: {},
+            options: [
+                { label: this.$t('useCount'), value: 1 },
+                { label: this.$t('usePercent'), value: 2 }
+            ]
         };
     },
     computed: {
@@ -492,7 +503,8 @@ export default {
                     merchantId: this.userInfo.merchantId,
                     number: this.ruleForm.gratuityNumber,
                     percent: this.ruleForm.gratuityPercent,
-                    gratuityAlias: this.ruleForm.gratuityAlias
+                    gratuityAlias: this.ruleForm.gratuityAlias,
+                    gratuityType: this.ruleForm.gratuityType
                 }).then(() => {
                     this.$message.success();
                 });
