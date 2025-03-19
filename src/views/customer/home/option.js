@@ -70,19 +70,19 @@ export const customerOption = [
                 }
             }
         ]
-    },
-    {
-        menus: {
-            id: 4,
-            type: 'SMS',
-            label: 'smsRecord'
-        },
-        list: [
-            {
-                label: 'smsRecord',
-                remark: 'template.SMSManager',
-                name: 'apps-chat'
-            }
-        ]
     }
+    // {
+    //     menus: {
+    //         id: 4,
+    //         type: 'SMS',
+    //         label: 'smsRecord'
+    //     },
+    //     list: [
+    //         {
+    //             label: 'smsRecord',
+    //             remark: 'template.SMSManager',
+    //             name: 'apps-chat'
+    //         }
+    //     ]
+    // }
 ];

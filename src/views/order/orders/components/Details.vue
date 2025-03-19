@@ -257,12 +257,12 @@
             <b-form @submit.prevent class="mt-1">
                 <b-row v-for="(item, index) in formData.paymentVOS" :key="index">
                     <b-col cols="12">
-                        <b-form-group :label-cols-md="colsMd">
+                        <b-form-group :label-cols-md="9">
                             <template #label>
                                 <span>{{ payMethod(item) }}</span>
                                 <span v-show="item.cardLastNum">(****{{ item.cardLastNum }})</span>
                             </template>
-                            <div class="mt-half">${{ except100(item.userPaidAmount) }}</div>
+                            <div class="mt-half" style="text-align: right; padding-right: 2rem">${{ except100(item.userPaidAmount) }}</div>
                         </b-form-group>
                     </b-col>
                 </b-row>
