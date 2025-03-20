@@ -267,7 +267,7 @@ export default {
             tipsDatas: {},
             options: [
                 { label: this.$t('useCount'), value: 1 },
-                { label: this.$t('usePercent'), value: 2 }
+                { label: this.$t('usePercent'), value: 0 }
             ]
         };
     },
