@@ -3,6 +3,10 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('userAttendanceTable')"></SubTitle>
             <div>
+                <!--打卡设置-->
+                <b-button class="mr-20" size="md" variant="outline-primary" @click="clockOutSet">
+                    {{ $t('clockInSet') }}
+                </b-button>
                 <b-button class="mr-20" size="md" variant="primary" @click="addCheckIn">
                     <feather-icon class="mr-8 align-middle" icon="PlusIcon" size="16" />
                     <span class="align-middle">{{ $t('addCheckInRecord') }}</span>
@@ -50,13 +54,20 @@
                 ></AllistTable>
             </div>
         </div>
+        <!-- 打卡设置 -->
+        <Modal v-model="visible" :title="$t('clockInSet')" :cancel-text="$t('cancel')" size="lg" @confirm="saveClockOutSet" @cancel="visible = false">
+            <div class="clockInSet">
+                {{ $t('noCompleteTip') }}
+                <b-form-checkbox v-model="isAllow" switch />
+            </div>
+        </Modal>
         <!-- 新增打卡记录 -->
         <AddModal ref="addModalRef" :accountList="allAccountList" @confirm="addClock" />
     </div>
 </template>
 
 <script>
-import { get_account_clock_list, get_user_list, get_role_list, clock_add, clock_export } from '@/api/modules/employee.js';
+import { get_account_clock_list, get_user_list, get_role_list, clock_add, clock_export, get_clockout_setting, set_clockout_setting } from '@/api/modules/employee.js';
 import ShortcutDatePicker from './components/ShortcutDatePicker';
 import AllistTable from './components/ListTable.vue';
 import AddModal from './components/AddModal';
@@ -90,7 +101,9 @@ export default {
             roleList: [],
             accountList: [],
             allAccountList: [],
-            submitLoading: false
+            submitLoading: false,
+            visible: false,
+            isAllow: true
         };
     },
     computed: {
@@ -110,6 +123,23 @@ export default {
         this.getUserList();
     },
     methods: {
+        // 打卡设置
+        clockOutSet() {
+            get_clockout_setting(this.userInfo.merchantId).then((data) => {
+                this.isAllow = data;
+                this.visible = true;
+            });
+        },
+        // 保存打卡设置
+        saveClockOutSet() {
+            set_clockout_setting({
+                clockSetting: this.isAllow ? 1 : 0,
+                merchantId: this.userInfo.merchantId
+            }).then((res) => {
+                this.$message.success(this.$t('saveSuccessful'));
+                this.visible = false;
+            });
+        },
         //获取打卡列表
         getClockList() {
             const params = {
@@ -256,5 +286,14 @@ export default {
 }
 .search-box {
     margin-top: 37px;
+}
+
+.clockInSet {
+    padding: 10px;
+    margin: 10px;
+    display: flex;
+    background: #f5f5f5;
+    border-radius: 5px;
+    justify-content: space-between;
 }
 </style>

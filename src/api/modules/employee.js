@@ -126,3 +126,21 @@ export function clock_export(data) {
         data
     });
 }
+
+// 读取打卡是否忽略未完成订单
+export function get_clockout_setting(merchantId) {
+    return request({
+        url: 'merchant/pos/setting/clock',
+        method: 'get',
+        params: { merchantId }
+    });
+}
+
+// 设置打卡是否忽略未完成订单
+export function set_clockout_setting(data) {
+    return request({
+        url: 'merchant/pos/setting/clock',
+        method: 'POST',
+        params: data
+    });
+}
