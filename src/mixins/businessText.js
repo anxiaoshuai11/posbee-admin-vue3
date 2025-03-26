@@ -5,8 +5,6 @@
  *@param:
  */
 
-import { intlDateTimeFormat } from '@/utils/time';
-
 export const businessText = {
     data() {
         this.weekArr = [
@@ -32,13 +30,12 @@ export const businessText = {
     },
     methods: {
         showBusinessTextFun(val) {
-            const { businessTimeList, businessTimeType, businessTime } = val;
             //按天
-            if (businessTimeType === 1) {
-                return this.setDayText(JSON.parse(businessTime));
+            if (val.businessTimeType === 1) {
+                return this.setDayText(JSON.parse(val.businessTime));
             } else {
                 //按周
-                return this.setWeekText(businessTimeList);
+                return this.setWeekText(val.businessTimeList);
             }
         },
         //天
@@ -46,11 +43,11 @@ export const businessText = {
             let timeList = [];
             let business = '';
             businessTime.map((obj, index) => {
-                let time = intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
+                let time = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
                 if (index === businessTime.length - 1) {
-                    business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
+                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
                 } else {
-                    business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} /`;
+                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} /`;
                 }
             });
             this.weekArr.map((item) => {
@@ -80,11 +77,11 @@ export const businessText = {
                 } else {
                     //正常营业
                     businessTimeList[key].map((obj, index) => {
-                        let time = intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
+                        let time = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
                         if (index === businessTimeList[key].length - 1) {
-                            business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
+                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
                         } else {
-                            business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}/`;
+                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}/`;
                         }
                     });
                     timeList.push({

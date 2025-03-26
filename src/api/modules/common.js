@@ -60,3 +60,11 @@ export function get_generate_short_link(params) {
         params
     });
 }
+//判断时间戳对应，在某个时区是否在夏令时
+export function common_dst_check(params) {
+    return request({
+        url: `common/dst/check`,
+        method: 'get',
+        params
+    });
+}

@@ -24,7 +24,6 @@
 </template>
 <script>
 import dayjs from '@/utils/dayjs';
-import { getweekday, noZoneDateFormate, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
 export default {
     name: 'BusinessStateSwitchModal',
     props: {
@@ -49,17 +48,17 @@ export default {
             // 半个小时后的营业时间
             halfHourBusinessTime: Date.zoneDate(),
             // 明天的营业时间
-            tomorrowBusinessTime: dayjs(TimeZoneDate())
+            tomorrowBusinessTime: Date.zoneDate()
         };
     },
     computed: {
         // 格式化明天的营业时间
         tomorrowBusinessTimeText() {
-            return noZoneFormatAMPM(this.tomorrowBusinessTime.$d.getTime(), 'MM/dd hh:mm AM/PM');
+            return Date.intlDateTimeFormat({ timestamp: this.tomorrowBusinessTime.valueOf(), format: 'MM/DD hh:mm A' });
         },
         // 格式化半个小时后的营业时间
         halfHourBusinessTimeText() {
-            return Date.intlDateTimeFormat({ timestamp: this.halfHourBusinessTime.valueOf(), format: 'hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: this.halfHourBusinessTime.valueOf(), format: 'hh:mm A' });
         }
     },
     methods: {
@@ -79,7 +78,7 @@ export default {
                 // 暂停营业半个小时
                 2: this.halfHourBusinessTime.valueOf(),
                 // 暂停营业一天
-                3: Date.getDateTimeZone(this.tomorrowBusinessTime.valueOf())
+                3: this.tomorrowBusinessTime.valueOf()
             };
             const data = {
                 pauseBusinessType: type,
@@ -102,14 +101,14 @@ export default {
         // 获取下一个营业
         getNextBusinessTime(businessTime, count) {
             const [first = {}] = businessTime;
-            const dates = Date.intlDateTimeFormat({ timestamp: first.startTime, format: 'hh:mm', hour12: false });
+            const dates = Date.intlDateTimeFormat({ timestamp: first.startTime, format: 'HH:mm' });
             const [hourStr, minuteStr] = dates.split(':');
             // 获取营业时间的分钟和小时
             const minute = Number(minuteStr);
             const hour = Number(hourStr);
 
-            // 获取明天的营业时间
-            let nextBusinessTime = dayjs(TimeZoneDate().getTime() + 24 * 60 * 60 * 1000);
+            // 获取明天的营业时间, + 24 小时
+            let nextBusinessTime = Date.zoneDate().add(24, 'hour');
             // 如果传入的是星期数组，设置时间为目标星期
             if (first.dayNum) {
                 nextBusinessTime = nextBusinessTime.isoWeekday(first.dayNum);
@@ -123,7 +122,7 @@ export default {
         // 获取下一个每周营业时间
         getNextWeekBusinessTime(businessTime, getBusinessTime, week = 1, maxWeeks = 7) {
             // 当前星期数，不能超过7
-            let currentWeek = dayjs(TimeZoneDate()).isoWeekday() + week;
+            let currentWeek = week === 1 ? Date.zoneDate().isoWeekday() + week : week;
             // 记录超过多少周了
             let count = 0;
 
@@ -135,7 +134,6 @@ export default {
                 // 周数加1
                 count++;
             }
-
             // 获取指定星期的营业时间列表
             const weekList = businessTime[currentWeek];
 
@@ -150,7 +148,7 @@ export default {
         // 获取半个小时后的营业时间
         getHalfHourBusinessTime(businessTime, currentIndex = 0, nextIndex = 1) {
             // 获取当前时间加半小时
-            const currentTime = dayjs(TimeZoneDate()).add(30, 'minute');
+            const currentTime = Date.zoneDate().add(30, 'minute');
             const currentItem = businessTime[currentIndex];
             const nextItem = businessTime[nextIndex];
 
@@ -179,7 +177,6 @@ export default {
         // 处理时间戳为今天
         handleTimeStamp(timestamp) {
             const currentDate = dayjs.unix(timestamp / 1000);
-
             return dayjs().set('minute', currentDate.minute()).set('hour', currentDate.hour());
         }
     }

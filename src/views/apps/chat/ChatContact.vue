@@ -60,9 +60,9 @@ export default {
             if (isToday(timestr)) {
                 return Date.intlDateTimeFormat({ timestamp: date, format: 'hh:mm a' });
             } else if (new Date().getFullYear() === new Date(date).getFullYear()) {
-                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd' });
+                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD' });
             } else {
-                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy' });
+                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY' });
             }
             // const { timeZone } = this.$store.state.user
             // return new Intl.DateTimeFormat('en-US', {

@@ -117,7 +117,7 @@
 
 <script>
 import vSelect from 'vue-select';
-import { timeStamp, format24AMPM, noZoneFormatAMPM } from '@/utils/time';
+import { timeStamp, localTimeFormat } from '@/utils/time';
 import { mapState } from 'vuex';
 import { point_setting_post, point_setting_get } from '@/api/modules/customer';
 import { businessHours } from '@/mixins/businessHours';
@@ -144,7 +144,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     created() {
         this.getSetting();
@@ -154,17 +154,16 @@ export default {
         saveIntervalBtn() {
             let expireTime = this.expireTime + ' 23:59:59';
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
                 obtainType: this.obtainType ? Number(this.obtainType) : 1,
                 obtainTime: this.obtainTime ? Number(this.obtainTime) : '',
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: Date.getDateTimeZone(timeStamp(expireTime))
+                expireTime: Date.localTimestampToTimezone({ timestamp: timeStamp(expireTime) })
             };
-
-            point_setting_post(data).then((res) => {
+            point_setting_post(data).then(() => {
                 this.$message.success();
                 this.getSetting();
             });
@@ -172,7 +171,7 @@ export default {
         //获取页面配置
         getSetting() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             point_setting_get(params).then((res) => {
                 this.pointsEnable = res.pointsEnable === 1;
@@ -183,14 +182,14 @@ export default {
                 this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum;
                 this.redeemNum = res.redeemNum;
                 this.expireType = JSON.stringify(res.expireType);
-                this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'yyyy-MM-dd hh:mm:ss' });
+                this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'YYYY-MM-DD hh:mm:ss' });
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
             });
         },
         //开关设置
         pointsSwitchChange(type, val) {
             let base = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : ''
             };

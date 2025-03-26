@@ -150,7 +150,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'merchantDetail']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('taxList', ['actionPopup'])
     },
     created() {
@@ -171,7 +171,7 @@ export default {
     methods: {
         getTax() {
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 isAll: true
             };
             payment_tax_get(params).then((res) => {
@@ -190,7 +190,7 @@ export default {
         deleteGroup(index, taxId) {
             // 从服务端删除
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 taxId
             };
             this.deleteTax(data, index);
@@ -285,7 +285,7 @@ export default {
                     return el;
                 });
                 let data = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     noTaxEnable: this.noTaxEnable ? 1 : 0,
                     roundingType: this.roundingCardActive,
                     taxCalculateType: this.taxCalculateType,

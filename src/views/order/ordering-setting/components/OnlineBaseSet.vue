@@ -418,7 +418,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         // 营业状态文本
         businessStatusText() {
             return this.pauseBusinessType === 0 ? this.$t('normalBusiness') : this.$t('stopBusines');
@@ -440,13 +440,13 @@ export default {
         businessTime() {
             return this.limitTmeType.type === 'day' ? this.dayAvailableTimeVO : this.weekAvailableTimeVO;
         },
-        //  恢复营业时间文本
+        //恢复营业时间文本
         recoverBusinessTimeText() {
             if (this.pauseBusinessType === 2) {
                 return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'hh:mm a' });
             }
             if (this.pauseBusinessType === 3) {
-                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/dd hh:mm a' });
+                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/DD hh:mm a' });
             }
             return '';
         }
@@ -473,7 +473,7 @@ export default {
         //获取页面配置
         getOnlineBaseSet() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             online_setting_get(params)
                 .then((res) => {
@@ -555,7 +555,7 @@ export default {
         getMobileEmail() {
             let that = this;
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_base_get({
                 ...params
@@ -624,7 +624,7 @@ export default {
         // 获取功能开关
         getFunctionSwitch() {
             try {
-                get_function_switch(this.userInfo.merchantId).then((res) => {
+                get_function_switch(this.merchantDetail.merchantId).then((res) => {
                     this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1;
                     this.$emit('getFunSwitch', JSON.stringify(res));
                 });
@@ -665,7 +665,7 @@ export default {
             const { noticeVoice } = this.propertyPrarms;
             this.propertyPrarms.noticeVoice = noticeVoice.filter((item) => item !== tag);
             // let data = {
-            //     merchantId: this.userInfo.merchantId,
+            //     merchantId: this.merchantDetail.merchantId,
             //     noticeCallPhone: JSON.stringify(noticeVoice.filter(item => item !== tag))
             // }
             // order_base_post(data).then(res =>{
@@ -678,7 +678,7 @@ export default {
             const { noticeMobile } = this.propertyPrarms;
             this.propertyPrarms.noticeMobile = noticeMobile.filter((item) => item !== tag);
             // let data = {
-            //     merchantId: this.userInfo.merchantId,
+            //     merchantId: this.merchantDetail.merchantId,
             //     noticeMobile: JSON.stringify(noticeMobile.filter(item => item !== tag))
             // }
             // order_base_post(data).then(res =>{
@@ -691,7 +691,7 @@ export default {
             const { noticeEmail } = this.propertyPrarms;
             this.propertyPrarms.noticeEmail = noticeEmail.filter((item) => item !== tag);
             // let data = {
-            //     merchantId: this.userInfo.merchantId,
+            //     merchantId: this.merchantDetail.merchantId,
             //     noticeEmail: JSON.stringify(noticeEmail.filter(item => item !== tag))
             // }
             // order_base_post(data).then(res =>{
@@ -703,7 +703,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let baseParams = {
                 availableType: this.limitTmeType.availableType,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 type: 4
             };
             if (this.limitTmeType.type === 'day') {
@@ -754,7 +754,7 @@ export default {
         },
         //获取默认语言
         getDefaultLangue() {
-            language_online_list(this.userInfo.merchantId).then((res) => {
+            language_online_list(this.merchantDetail.merchantId).then((res) => {
                 let data = res;
                 const targetIndex = data.findIndex((obj) => obj.code === 'en');
                 if (targetIndex !== -1) {
@@ -779,7 +779,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
                 orderAheadEnable: val ? 1 : 0,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_online_base_post(params)
                 .then((res) => {
@@ -794,7 +794,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
                 preOrderPrintNowEnable: val ? 1 : 0,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_online_base_post(params)
                 .then((res) => {
@@ -812,7 +812,7 @@ export default {
                 dineinEnable: this.tableList[0].dineinEnable ? 1 : 0,
                 pickupEnable: this.tableList[0].pickupEnable ? 1 : 0,
                 deliveryEnable: this.tableList[0].deliveryEnable ? 1 : 0,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 this.$message.success();
                 this.getOnlineBaseSet();
@@ -825,7 +825,7 @@ export default {
         saveImgBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 homePageImg: this.homeFileList[0]?.url || '',
                 orderPageImg: this.orderFileList[0]?.url || ''
             };
@@ -860,7 +860,7 @@ export default {
                 langObj = '';
             }
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 langSwitchEnable: this.langSwitchEnable ? 1 : 0,
                 langOption: this.langSwitchEnable ? langArr : langObj
             };
@@ -886,7 +886,7 @@ export default {
             } = this;
 
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 noticeEnable: notifyFailOrderEnable ? 1 : 0,
                 noticeCallPhone: JSON.stringify(noticeVoice.filter((item) => !!item)),
                 noticeMobile: JSON.stringify(noticeMobile.filter((item) => !!item)),
@@ -921,7 +921,7 @@ export default {
         async updateOnlineOrdering(check) {
             try {
                 const data = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     // 网络点餐是否开启 0 否 1 开启
                     merchantOnlineOrdering: this.merchantOnlineOrdering ? 1 : 0
                 };
@@ -942,7 +942,7 @@ export default {
             try {
                 const { pauseBusinessType = 0, recoverBusinessTime = null } = evnt;
                 const data = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     // 暂停营业类型 1:永久暂停 2:暂停半小时 3:暂停一天
                     pauseBusinessType,
                     // 恢复营业时间
@@ -958,7 +958,7 @@ export default {
         async touristChangeFun() {
             try {
                 const data = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     touristOrderEnable: this.touristOrderEnable
                 };
                 await order_online_base_post(data);
@@ -970,7 +970,7 @@ export default {
         //获取打包费数据
         getPaySetting() {
             payment_setting_get({
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 const { packFeeVO } = res;
                 this.packageData = packFeeVO;
@@ -983,7 +983,7 @@ export default {
         //修改打包费值
         waitSwitchChange(val) {
             payment_packfee({
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 packFeeEnable: val ? 1 : 0
             })
                 .then((res) => {
@@ -1000,7 +1000,7 @@ export default {
         savePackfeeBtn({ hideModal, showSubmitLoading }, val) {
             let obj = {
                 type: val.type,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 packFeeEnable: this.packFeeEnable ? 1 : 0
             };
             let data;

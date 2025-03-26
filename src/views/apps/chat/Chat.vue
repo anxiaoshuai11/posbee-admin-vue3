@@ -181,7 +181,7 @@ export default {
             if (!msgContact) {
                 //新的联系人
                 get_contact_list({
-                    merchantId: this.$store.state.user.userInfo.merchantId,
+                    merchantId: this.$store.state.user.merchantDetail.merchantId,
                     pageNum: 1,
                     pageSize: 1000,
                     search: ''
@@ -195,7 +195,7 @@ export default {
                     this.$store.commit('im/UPDATE_CONTACTS', contacts);
                 });
                 // get_unread_cnt({
-                //   merchantId: this.$store.state.user.userInfo.merchantId,
+                //   merchantId: this.$store.state.user.merchantDetail.merchantId,
                 // }).then((res) => {
                 //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
                 // })
@@ -211,7 +211,7 @@ export default {
                         });
                     } else {
                         get_contact_list({
-                            merchantId: this.$store.state.user.userInfo.merchantId,
+                            merchantId: this.$store.state.user.merchantDetail.merchantId,
                             pageNum: 1,
                             pageSize: 1000,
                             search: ''
@@ -220,14 +220,14 @@ export default {
                             this.$store.commit('im/UPDATE_CONTACTS', contacts);
                         });
                         // get_unread_cnt({
-                        //   merchantId: this.$store.state.user.userInfo.merchantId,
+                        //   merchantId: this.$store.state.user.merchantDetail.merchantId,
                         // }).then((res) => {
                         //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
                         // })
                     }
                 } else {
                     get_contact_list({
-                        merchantId: this.$store.state.user.userInfo.merchantId,
+                        merchantId: this.$store.state.user.merchantDetail.merchantId,
                         pageNum: 1,
                         pageSize: 1000,
                         search: ''
@@ -236,7 +236,7 @@ export default {
                         this.$store.commit('im/UPDATE_CONTACTS', contacts);
                     });
                     // get_unread_cnt({
-                    //   merchantId: this.$store.state.user.userInfo.merchantId,
+                    //   merchantId: this.$store.state.user.merchantDetail.merchantId,
                     // }).then((res) => {
                     //   this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
                     // })
@@ -305,7 +305,7 @@ export default {
             //20220916修复偶发无法发送消息的问题
             // chatInputMessage.value = ''
             get_chat_record({
-                merchantId: store.state.user.userInfo.merchantId,
+                merchantId: store.state.user.merchantDetail.merchantId,
                 pageVO: {
                     pageNum: 1,
                     pageSize: 10000
@@ -319,7 +319,7 @@ export default {
                 set_msg_read({
                     userId: contact.userId,
                     fromMobile: contact.userMobile,
-                    merchantId: store.state.user.userInfo.merchantId
+                    merchantId: store.state.user.merchantDetail.merchantId
                 }).then((_) => {
                     // const nowTags = store.state.menu.meuns[1].tag || 0
                     // const newTag = parseInt(nowTags) - parseInt(contact.unRead)
@@ -351,11 +351,10 @@ export default {
             mqShallShowLeftSidebar.value = false;
         };
         const sendMessage = () => {
-            console.log('======准备发送消息', chatInputMessage.value);
             if (!chatInputMessage.value) return;
             send_im_msg({
                 context: chatInputMessage.value,
-                merchantId: store.state.user.userInfo.merchantId,
+                merchantId: store.state.user.merchantDetail.merchantId,
                 toMobile: activeChat.value.contact.userMobile,
                 toUserId: activeChat.value.contact.userId
             }).then((res) => {
@@ -370,7 +369,6 @@ export default {
                     toMobile: activeChat.value.contact.userMobile,
                     username: activeChat.value.contact.username
                 };
-                console.log('========66666');
                 chatInputMessage.value = '';
 
                 activeChat.value.records.push(msg);

@@ -34,7 +34,7 @@ export default {
     },
     computed: {
         ...mapState('message', ['info']),
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     data() {
         return {
@@ -53,7 +53,7 @@ export default {
                 const param = {
                     content: content,
                     contentHtml: this.remarkHtml(content),
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     sendTime: this.info.sendTime,
                     sendType: this.info.sendType
                 };

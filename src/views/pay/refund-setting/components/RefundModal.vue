@@ -49,7 +49,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     methods: {
         addBtn(rowIndex) {
@@ -73,7 +73,7 @@ export default {
 
                 let delVal = this.deleteSortList.map((v, i) => {
                     let obj = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         name: v.name,
                         sort: v.sort,
                         tabId: v.id,
@@ -87,7 +87,7 @@ export default {
         },
         getRefund() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 type: 2
             };
             quick_online_post(data).then((res) => {

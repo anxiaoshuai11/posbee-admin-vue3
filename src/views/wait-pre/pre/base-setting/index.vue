@@ -28,7 +28,7 @@
             <!-- <div class="d-flex align-items-center mt-20 flex-wrap">
                 <div>{{$t('optionsBookingTimeRemark')}}</div>
                 <v-select class="mr-16 ml-16 ml-xs-0" style="width: 150px" v-model="interval" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title" :options="intervalOption" :clearable="false" />
-                
+
                 <div>{{$t('showOne')}}</div>
             </div> -->
             <!--保存-->
@@ -44,7 +44,6 @@ import DaySet from '@/components/BusinessHours/DaySet';
 import WeekSet from '@/components/BusinessHours/WeekSet';
 import vSelect from 'vue-select';
 import { mapState } from 'vuex';
-import { dateFormate } from '@/utils/time';
 import { merchant_business } from '@/api/modules/wait';
 import { get_base_setting } from '../../../../api/modules/pre';
 import { businessHours } from '@/mixins/businessHours';

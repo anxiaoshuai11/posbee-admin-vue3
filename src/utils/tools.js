@@ -42,8 +42,7 @@ export function stringJoint(text1 = '', text2 = '', text3 = '') {
  */
 var timer;
 
-export function debounceFun(fn, delay) {
-    var delay = delay || 500;
+export function debounceFun(fn, delay = 500) {
     // 闭包
     return function () {
         // 考虑作用域，上下文环境，apply需要用到this对象

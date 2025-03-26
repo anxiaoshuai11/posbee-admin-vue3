@@ -38,12 +38,12 @@ export default {
         this.init();
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     methods: {
         init() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_base_get(params).then((res) => {
                 this.data = res;

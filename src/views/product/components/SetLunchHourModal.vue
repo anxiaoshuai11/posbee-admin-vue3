@@ -182,9 +182,6 @@ export default {
     methods: {
         //保持
         submitFun() {
-            // const unsupportedDate = this.unsupportedDate?.map((item) => {
-            //     return this.dateFormate(item)
-            // })
             const updateBusinessTime = [];
             let hasError = false;
             this.periodList.forEach((item) => {

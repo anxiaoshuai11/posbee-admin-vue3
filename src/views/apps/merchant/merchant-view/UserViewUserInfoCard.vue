@@ -133,7 +133,7 @@ export default {
             type: Object,
             required: true
         },
-        timeZone: {
+        timeZoneName: {
             type: [String, Number],
             default: null
         }
@@ -158,7 +158,7 @@ export default {
         userData: {
             handler(newVal) {
                 if (newVal) {
-                    this.curTimeZone = Number(this.timeZone);
+                    this.curTimeZone = this.timeZoneName;
                     this.businessTimeList = this.showBusinessTextFun(newVal);
                 }
             },

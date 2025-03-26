@@ -74,7 +74,6 @@ import Table from './components/Table';
 import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
 import { get_pre_list } from '@/api/modules/pre';
-import { getDateTimeZone } from '@/utils/time';
 
 export default {
     components: {
@@ -129,7 +128,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         joinType() {
             let obj = this.sourceOption.find((item) => item.label === this.source.label);
             return obj ? obj.value : '';
@@ -144,13 +143,13 @@ export default {
         },
         startTime() {
             if (this.datePicker?.length) {
-                return getDateTimeZone(this.datePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
             }
             return '';
         },
         endTime() {
             if (this.datePicker?.length) {
-                return getDateTimeZone(this.datePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
             }
             return '';
         }
@@ -198,7 +197,7 @@ export default {
 
         getPreList(status) {
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
                 status: status ? status : this.status ? this.status : this.tabsStatus,
                 joinType: this.joinType,

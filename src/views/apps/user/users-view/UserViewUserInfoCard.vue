@@ -97,7 +97,7 @@
 
                     <b-table striped hover :fields="tableColumns" :items="tableData">
                         <template #cell(num)="{ index }">
-                            {{ index + 1 + (queryParams.pageVO.pageNum - 1) * queryParams.pageVO.pageSize }}
+                            {{ index + 1 + (queryParams.pageNum - 1) * queryParams.pageSize }}
                         </template>
                         <template #cell(createTime)="{ item }">
                             {{ utc2currTime(item.createTime) }}
@@ -152,10 +152,8 @@ export default {
             queryParams: {
                 userId: this.$router.currentRoute.params.id,
                 orderType: null,
-                pageVO: {
-                    pageNum: 1,
-                    pageSize: 10
-                }
+                pageNum: 1,
+                pageSize: 10
             },
             tableData: [{ orderNum: 1 }],
             orderTotal: 0
@@ -171,17 +169,19 @@ export default {
         dealPrice,
         //订单列表
         getOrderList() {
-            userId_order_list({
+            let params = {
                 merchantId: this.merchantDetail.merchantId,
                 ...this.queryParams
-            }).then((res) => {
+            };
+            userId_order_list(params).then((res) => {
                 this.orderTotal = res.total;
                 this.tableData = res.list;
             });
         },
         //切页
         paginationFun(val) {
-            this.queryParams.pageVO = val;
+            this.queryParams.pageNum = val.pageNum;
+            this.queryParams.pageSize = val.pageSize;
             this.getOrderList();
         },
         //编辑
@@ -202,7 +202,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime();
-            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY hh:mm a' });
         },
         addressFormat() {
             const address1 = this.userData.streetAddressOne ? `${this.userData.streetAddressOne} ` : '';

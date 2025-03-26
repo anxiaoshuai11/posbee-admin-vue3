@@ -1,13 +1,17 @@
 const path = require('path');
-const webpack = require('webpack');
 const TerserPlugin = require('terser-webpack-plugin');
-const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
+// 导入gzip
+const CompressionWebpackPlugin = require('compression-webpack-plugin');
 const dayjs = require('dayjs');
 const version = dayjs(new Date()).format('YYYYMMDDhhmm');
+// 导入多线程
+const HappyPack = require('happypack');
+const os = require('os');
+// 开辟一个线程池，拿到系统CPU的核数，happypack 将编译工作利用所有线程
+const happyThreadPool = HappyPack.ThreadPool({ size: os.cpus().length });
 
 let ENV = '';
 let devtool = '';
-let webpackPlugins = [];
 let externals = {
     vue: 'Vue',
     'vue-router': 'VueRouter',
@@ -125,7 +129,23 @@ module.exports = {
                 '@pages': path.resolve(__dirname, 'src/views')
             }
         },
-        // plugins: webpackPlugins,
+        plugins: [
+            // gzip，压缩js
+            new CompressionWebpackPlugin({
+                filename: '[path].gz[query]', //压缩文件的输入路径和名称
+                algorithm: 'gzip', //表示使用gzip算法进行压缩
+                test: /\.(js|css|html)?$/i, //正则匹配文件名
+                threshold: 10240, //文件大小阀值，大于或者等于10240字节(10kb)
+                minRatio: 0.8, //最小压缩比例，只有压缩后大小与原始大小的比例大于等于该值时，才会保留压缩后的文件。这里设置为 0.8，表示压缩后的文件大小至少为原始文件大小的 80%。
+                deleteOriginalAssets: false, //保留原始文件
+                cache: false // 不启用文件缓存
+            }),
+            new HappyPack({
+                id: 'happybabel',
+                loaders: ['babel-loader'],
+                threadPool: happyThreadPool
+            })
+        ],
         devServer: {
             // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
             host: '0.0.0.0',

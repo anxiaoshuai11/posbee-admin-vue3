@@ -54,7 +54,6 @@
 </template>
 <script>
 import { get_role_list, get_user_detail, edit_user } from '@/api/modules/employee';
-import { getDateTimeZone } from '@/utils/time.js';
 import { mapState } from 'vuex';
 import Role from './role.vue';
 export default {
@@ -151,8 +150,8 @@ export default {
             this.$refs.form.validate((valid) => {
                 if (valid) {
                     let param = Vue.util.extend({}, this.form);
-                    param.entryTime = this.form.entryTime ? getDateTimeZone(this.form.entryTime) : null;
-                    param.leaveTime = this.form.leaveTime ? getDateTimeZone(this.form.leaveTime) : null;
+                    param.entryTime = this.form.entryTime ? Date.localTimestampToTimezone({ timestamp: this.form.entryTime }) : null;
+                    param.leaveTime = this.form.leaveTime ? Date.localTimestampToTimezone({ timestamp: this.form.leaveTime }) : null;
                     const { email, leaveTime, name, roleName, statusName, ...newParam } = param;
                     edit_user({
                         merchantId: this.userInfo.merchantId,

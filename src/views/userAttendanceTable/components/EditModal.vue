@@ -78,7 +78,7 @@
 </template>
 
 <script>
-import { getDateTimeZone, isToday } from '@/utils/time';
+import { isToday } from '@/utils/time';
 export default {
     props: {
         item: {
@@ -100,11 +100,11 @@ export default {
                 if (newVal) {
                     const copyItem = JSON.parse(JSON.stringify(this.item));
                     copyItem.clockTimeListVOS.map((item) => {
-                        item.clockInTime = Date.intlDateTimeFormat({ timestamp: item.clockInTime, format: 'MM/dd/yyyy hh:mm a' });
+                        item.clockInTime = Date.intlDateTimeFormat({ timestamp: item.clockInTime, format: 'MM/DD/YYYY hh:mm a' });
                         if (!item.clockOutTime || item.clockType === 3) {
                             item.clockOutTime = null;
                         } else {
-                            item.clockOutTime = Date.intlDateTimeFormat({ timestamp: item.clockOutTime, format: 'MM/dd/yyyy hh:mm a' });
+                            item.clockOutTime = Date.intlDateTimeFormat({ timestamp: item.clockOutTime, format: 'MM/DD/YYYY hh:mm a' });
                         }
                     });
                     this.form = copyItem;
@@ -129,8 +129,8 @@ export default {
                         //格式日期转为商家时区的时间戳
                         const form = JSON.parse(JSON.stringify(this.form));
                         form.clockTimeListVOS.map((item) => {
-                            item.clockInTime = item.clockInTime ? getDateTimeZone(new Date(item.clockInTime)) : item.clockInTime;
-                            item.clockOutTime = item.clockOutTime ? getDateTimeZone(new Date(item.clockOutTime)) : item.clockOutTime;
+                            item.clockInTime = item.clockInTime ? Date.localTimestampToTimezone({ timestamp: new Date(item.clockInTime).getTime() }) : item.clockInTime;
+                            item.clockOutTime = item.clockOutTime ? Date.localTimestampToTimezone({ timestamp: new Date(item.clockOutTime).getTime() }) : item.clockOutTime;
                         });
                         this.$emit('confirm', form, showSubmitLoading);
                     })

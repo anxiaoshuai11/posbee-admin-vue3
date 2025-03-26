@@ -70,7 +70,7 @@
                 </template>
                 <template #cell(createTime)="{ item }">
                     <div class="ws-noWrp">
-                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                     </div>
                 </template>
 

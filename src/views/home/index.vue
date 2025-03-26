@@ -15,11 +15,6 @@
                 <PosMerchant></PosMerchant>
             </b-col>
         </b-row>
-        <!--<b-row>
-      <b-col cols="12" lg="12" sm="12">
-        <SeatMeal></SeatMeal>
-      </b-col>
-    </b-row>-->
     </div>
 </template>
 
@@ -27,7 +22,6 @@
 import Merchant from './components/Merchant';
 import PosMerchant from './components/PosMerchant';
 import Time from './components/Time';
-import SeatMeal from './components/SeatMeal';
 import { mapState, mapGetters } from 'vuex';
 
 export default {
@@ -38,8 +32,7 @@ export default {
     components: {
         Merchant,
         PosMerchant,
-        Time,
-        SeatMeal
+        Time
     },
     methods: {}
 };

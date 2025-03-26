@@ -12,7 +12,7 @@
                 </div>
             </b-col>
         </b-row>
-        <PublishDateNow ref="PublishDate" @comfirmUpdateNow="comfirmUpdateNow" @cancelModal="cancelModal"></PublishDateNow>
+        <PublishDateNow ref="PublishDate" @comfirmUpdateNow="confirmUpdateNow" @cancelModal="cancelModal"></PublishDateNow>
     </Modal>
 </template>
 
@@ -30,21 +30,21 @@ export default {
             { label: this.$t('ASAP'), value: 1 },
             { label: this.$t('customDate'), value: 2 }
         ];
-        const today = new TimeZoneDate();
-        const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds());
+        const threeMonthsLater = Date.zoneDate().add(3, 'month').valueOf();
+        const dateNow = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/DD/YYYY hh:mm A' });
         this.pickrOption = {
             enableTime: true,
             dateFormat: 'm/d/Y h:i K',
             allowInput: true,
             defaultDate: '',
-            minDate: Date.timeZoneNow(),
+            minDate: dateNow,
             //最大时间为当前时间 + 3个月
             maxDate: threeMonthsLater
         };
         return {
             visible: false,
             effect: { label: this.$t('ASAP'), value: 1 },
-            effectDate: Date.timeZoneNow(),
+            effectDate: dateNow,
             syncOnlineOrderEnable: true
         };
     },
@@ -66,7 +66,7 @@ export default {
                 return;
             }
             if (this.effect.value === 1 && this.publiceTime === '') {
-                this.effectDate = Date.now();
+                this.effectDate = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/DD/YYYY hh:mm A' });
             }
             if (this.effect.value === 2 && !this.effectDate) {
                 this.$message.error(this.$t('selectTime'));
@@ -74,12 +74,12 @@ export default {
             }
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                publishTime: Date.getDateTimeZone(new Date(this.effectDate).getTime()),
+                publishTime: Date.convertToTimeStringInTimezone({ timeString: this.effectDate, format: 'MM/DD/YYYY hh:mm A' }),
                 //发布类型 1:立即发布 2:定时发布
                 type: this.effect.value
             };
             if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0; //是否发布至OnlineOrder
-            publish_updates(params).then((res) => {
+            publish_updates(params).then(() => {
                 hideModal();
                 showSubmitLoading(false);
                 this.$message.success();
@@ -89,23 +89,22 @@ export default {
         cancelModal() {
             this.$refs.PublishDate.visible = false;
         },
-        comfirmUpdateNow() {
+        confirmUpdateNow() {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                publishTime: new Date(Date.now()).getTime(),
+                publishTime: Date.zoneDate().valueOf(),
                 //发布类型 1:立即发布 2:定时发布
                 type: 1
             };
             if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0; //是否发布至OnlineOrder
             publish_updates(params)
-                .then((res) => {
+                .then(() => {
                     this.$refs.PublishDate.visible = false;
                     this.visible = false;
                     this.$message.success();
                     this.$store.dispatch('menuList/getPubilceTime');
                 })
-                .catch((err) => {
-                    //
+                .catch(() => {
                     this.$message.error(this.$t('publishFailed'));
                 });
         }

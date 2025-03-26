@@ -138,7 +138,7 @@ export default {
                 this.totalRows = res.total;
                 this.tableData =
                     res?.list.map((item) => {
-                        item.createTime = Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' });
+                        item.createTime = Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' });
                         return item;
                     }) || [];
             });

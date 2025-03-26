@@ -106,7 +106,7 @@ export default {
         getPubilceTime() {
             publish_updates_detail(this.merchantDetail.merchantId).then((res) => {
                 if (res.publishTime) {
-                    this.publiceTime = Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/dd hh:mm a' });
+                    this.publiceTime = Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/DD hh:mm a' });
                 }
             });
         }

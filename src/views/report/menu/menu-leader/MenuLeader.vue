@@ -29,7 +29,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { timeCount, getDateTimeZone } from '@/utils/time';
+import { timeCount } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -42,8 +42,18 @@ import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTo
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue';
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
+
 export default {
-    components: { FilterSearch, ShortcutDatePicker, TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
+    components: {
+        FilterSearch,
+        ShortcutDatePicker,
+        TasteDetailPopup,
+        MealDetailPopup,
+        CardType,
+        SaleClassTop,
+        TasteSaleTop,
+        MealSaleTop
+    },
     mixins: [orderAllStatus],
     data() {
         return {
@@ -57,7 +67,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: ['']
@@ -72,7 +82,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: ['']
@@ -105,17 +115,17 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
+        // startTime() {
+        //     if (this.$refs.shortcutDatePicker.dateValue?.length) {
+        //         return Date.localTimestampToTimezone({timestamp: this.$refs.shortcutDatePicker.dateValue[0]?.getTime()});
+        //     }
+        //     return null;
+        // },
         startTime() {
-            if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime());
-            }
-            return null;
-        },
-        startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
         }
     }
 };

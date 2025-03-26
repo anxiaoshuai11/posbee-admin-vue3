@@ -27,7 +27,7 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
-                    <div class="color333">{{ setCreatTime(item.createTime) }}</div>
+                    <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                 </div>
             </template>
             <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
@@ -212,7 +212,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         sortBy(newVal) {
@@ -240,9 +240,6 @@ export default {
     },
     methods: {
         dealPrice,
-        setCreatTime(createTime) {
-            return Date.intlDateTimeFormat({ timestamp: new Date(createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
-        },
         // 详情
         detailBtn(item) {
             if (item.originType == 0) {
@@ -262,7 +259,7 @@ export default {
         receiveOrderBtn(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderId: val,
                 status: 2
             };
@@ -298,7 +295,7 @@ export default {
         refundRetry(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderId: val.orderId
             };
             order_retry_batch(data)
@@ -348,7 +345,7 @@ export default {
             if (!this.save) {
                 this.save = true;
                 const params = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     orderId: this.currentItem.orderId,
                     refundAmount: this.formatBy100(this.refundAmount),
                     refundChannel: this.currentItem.orderChannel,

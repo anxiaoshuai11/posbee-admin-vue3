@@ -108,7 +108,7 @@
 
 <script>
 import { get_wait_detail } from '@/api/modules/wait';
-import { dateFormate, formatSeconds } from '@/utils/time';
+import { formatSeconds } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 export default {
     props: {
@@ -132,7 +132,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'merchantList']),
+        ...mapState('user', ['merchantDetail', 'merchantList']),
         ...mapState('wait', ['sourceOption', 'orderStatusOption']),
         ...mapGetters('user', ['merchantName']),
         orderStatus() {
@@ -157,7 +157,7 @@ export default {
                 return;
             }
             get_wait_detail({
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 waitId: newVal
             }).then((res) => {
                 this.detail = res;
@@ -174,7 +174,7 @@ export default {
             }
             return {
                 hhss: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'hh:mm:ss a' }),
-                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'yyyy-MM-dd' })
+                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'YYYY-MM-DD' })
             };
         },
         startTimeReduceFun(item) {

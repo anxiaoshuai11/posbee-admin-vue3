@@ -137,7 +137,7 @@
 <script>
 import { get_reservation_detail } from '@/api/modules/pre';
 import { mapState, mapGetters } from 'vuex';
-import { dateFormate, formatSeconds } from '@/utils/time';
+import { formatSeconds } from '@/utils/time';
 export default {
     props: {
         rid: {
@@ -212,7 +212,7 @@ export default {
             }
             return {
                 hhss: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'hh:mm:ss a' }),
-                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'yyyy-MM-dd' })
+                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'YYYY-MM-DD' })
             };
         },
         setPreTable(tables) {

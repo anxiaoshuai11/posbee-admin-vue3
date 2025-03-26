@@ -14,7 +14,7 @@
             <!-- First Row -->
             <b-row>
                 <b-col cols="12" xl="9" lg="12">
-                    <user-view-user-info-card :user-data="userData" :timeZone="timeZone" />
+                    <user-view-user-info-card :user-data="userData" :timeZoneName="timeZoneName" />
                 </b-col>
                 <!-- <b-col
           cols="12"
@@ -71,7 +71,7 @@ export default {
     data() {
         return {
             userData: null,
-            timeZone: null
+            timeZoneName: null
         };
     },
     computed: {
@@ -88,44 +88,12 @@ export default {
                 merchantId = this.$route.query.id;
             }
             get_merchant_detail({ merchantId }).then((res) => {
-                this.timeZone = res.timeZone;
+                this.timeZoneName = res.timeZoneName;
                 this.userData = res;
                 // this.$store.commit('user/SET_MERCHANT_DETAIL', res)
             });
         }
     }
-    // setup() {
-    //   const userData = ref(null)
-
-    //   const USER_APP_STORE_MODULE_NAME = 'app-user'
-
-    //   // Register module
-    //   if (!store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-    //     store.registerModule(USER_APP_STORE_MODULE_NAME, userStoreModule)
-    //   }
-
-    //   // UnRegister on leave
-    //   onUnmounted(() => {
-    //     if (store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-    //       store.unregisterModule(USER_APP_STORE_MODULE_NAME)
-    //     }
-    //   })
-
-    //   store
-    //     .dispatch('app-user/fetchUser', { id: router.currentRoute.params.id })
-    //     .then((response) => {
-    //       userData.value = response.data
-    //     })
-    //     .catch((error) => {
-    //       if (error.response.status === 404) {
-    //         userData.value = undefined
-    //       }
-    //     })
-
-    //   return {
-    //     userData,
-    //   }
-    // },
 };
 </script>
 

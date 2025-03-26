@@ -60,12 +60,18 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
-
+                    <!--时区-->
                     <b-col cols="12" md="6" lg="4">
-                        <!--Timezone-->
                         <validation-provider #default="{ errors }" :name="$t('timezone')" vid="timezone" rules="required">
-                            <b-form-group :label="$t('timezone')" label-for="timezone">
-                                <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" aria-required="true" />
+                            <b-form-group label-for="timezone">
+                                <template #label>
+                                    <span>{{ $t('timezone') }}</span>
+                                    <span v-if="form.timeZoneObj.value" class="mr-8">
+                                        <span class="mr-8">(UTC{{ utcShow(form.timeZoneObj.value) }})</span>
+                                        <img v-show="form.timeZoneObj.isDaylightSavingTime" width="14" height="14" src="../../../../assets/image/common/icon_daylight_saving_time.png" alt="" />
+                                    </span>
+                                </template>
+                                <v-select id="timezone" v-model="form.timeZoneObj" label="label" :clearable="false" :options="timezoneOptions" @input="commonDstCheck(form.timeZoneObj.zone)" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -173,20 +179,14 @@ import state_json from '@/utils/states_titlecase.json';
 import AddressSelectModal from './AddressMaps.vue';
 import { BFormSelect } from 'bootstrap-vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
-
 import DaySet from '@/components/BusinessHours/DaySet';
 import WeekSet from '@/components/BusinessHours/WeekSet';
-
-import flatPickr from 'vue-flatpickr-component';
-import { ref } from '@vue/composition-api';
-
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 import { get_merchant_detail } from '@/api/modules/merchant';
-import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
 import { merchant_domain_check } from '@/api/modules/merchant';
 import { mapGetters } from 'vuex';
 import { get_function_switch } from '@/api/modules/permission';
+import { common_dst_check } from '@/api/modules/common';
 
 export default {
     components: {
@@ -211,13 +211,10 @@ export default {
                 merchantName: '',
                 address: '',
                 contactMobile: '',
-                timeZone: '',
-                // tax: '',
+                //当前选择的时区对象
+                timeZoneObj: {},
                 businessTime: [],
                 saleCode: '',
-                // placeId: '',
-                // city: '',
-                // zipCode: '',
                 state: '', // 州
                 floor: '', // 楼层
                 seoDomain: ''
@@ -249,7 +246,14 @@ export default {
             message: `{_field_}${this.$t('typeError')}`
         });
         get_dict({ code: 'TIME_ZONE' }).then((res) => {
-            this.timezoneOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
+            let list = res.codeValue?.filter((item) => !['America/Asuncion', 'Pacific/Fiji'].includes(item.zone));
+            this.timezoneOptions = list?.map((item) => {
+                item.isDaylightSavingTime = false;
+                return item;
+            });
+            //时区默认第一个
+            this.form.timeZoneObj = this.timezoneOptions[0];
+            this.commonDstCheck(this.form.timeZoneObj.zone);
         });
         get_dict({ code: 'BUSINESS_TIME' }).then((res) => {
             this.weekDayOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
@@ -401,9 +405,10 @@ export default {
                         ?.replace(/[^a-z0-9-]/g, '')
                         .replace(/-/g, '');
                 }
+                params.timeZoneName = params.timeZoneObj.zone;
+                params.timeZone = params.timeZoneObj.value;
                 add_merchant(params)
                     .then((res) => {
-                        this.submitLoading = false;
                         const merchantId = res.id;
                         this.$message.success();
                         this.getMerchantDetailAjax(merchantId);
@@ -423,9 +428,29 @@ export default {
                             });
                         });
                     })
-                    .catch((_) => {
+                    .finally(() => {
                         this.submitLoading = false;
                     });
+            });
+        },
+        commonDstCheck(timeZoneName) {
+            if (!timeZoneName) {
+                return;
+            }
+            this.curTimeZone = timeZoneName;
+            let params = {
+                timestamp: Date.now(),
+                timeZoneName
+            };
+            common_dst_check(params).then((res) => {
+                this.timezoneOptions.map((item) => {
+                    if (item.zone === timeZoneName) {
+                        item.isDaylightSavingTime = res;
+                    }
+                });
+                if (this.form.timeZoneObj?.zone === timeZoneName) {
+                    this.form.timeZoneObj.isDaylightSavingTime = res;
+                }
             });
         },
         //获取新的门店详情
@@ -443,6 +468,12 @@ export default {
         handleConfirm(val) {
             this.form = { ...this.form, ...val };
             this.$refs.addressModal.visible = false;
+            if (!val?.timeZoneId) {
+                return;
+            }
+            let obj = this.timezoneOptions.find((item) => item.zone === val.timeZoneId);
+            this.form.timeZoneObj = obj ? obj : this.timezoneOptions[0];
+            this.commonDstCheck(this.form.timeZoneObj.zone);
         },
         //校验域名
         seoDomainBlurFun() {
@@ -479,6 +510,9 @@ export default {
                         reject();
                     });
             });
+        },
+        utcShow(val) {
+            return Number(val) > 0 ? `+${val}` : val;
         }
     }
 };

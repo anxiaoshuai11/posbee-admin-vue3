@@ -134,7 +134,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('system', ['queryParams'])
     },
     mounted() {
@@ -148,7 +148,7 @@ export default {
         },
         getAllMenuOptions() {
             let data = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             menu_parents(data).then((res) => {
                 this.menuOptions = res;

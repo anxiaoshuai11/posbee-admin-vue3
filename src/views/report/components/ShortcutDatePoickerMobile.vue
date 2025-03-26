@@ -7,9 +7,9 @@
             </el-form-item>
         </el-form>
         <div class="flex-box" style="margin: 15px 0">
-            <div class="time-box" @click="startShow = true">{{ noZoneFormatAMPM(startTime) }}</div>
+            <div class="time-box" @click="startShow = true">{{ localTimeFormat(startTime) }}</div>
             <div style="margin: 0 5px">-</div>
-            <div class="time-box" @click="endShow = true">{{ noZoneFormatAMPM(endTime) }}</div>
+            <div class="time-box" @click="endShow = true">{{ localTimeFormat(endTime) }}</div>
         </div>
         <TimePickerMobile :show="startShow" :currentDate="startTime" @confirm="startConfirm" @cancel="startShow = false" />
         <TimePickerMobile :show="endShow" :currentDate="endTime" @confirm="endConfirm" @cancel="endShow = false" />
@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import { noZoneFormatAMPM } from '@/utils/time';
+import { localTimeFormat } from '@/utils/time';
 import TimePickerMobile from '@/components/TimePicker/TimePickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 // import { Toast } from 'vant';
@@ -64,7 +64,7 @@ export default {
         };
     },
     methods: {
-        noZoneFormatAMPM,
+        localTimeFormat,
         startConfirm(val) {
             this.startTime = val;
             this.startShow = false;

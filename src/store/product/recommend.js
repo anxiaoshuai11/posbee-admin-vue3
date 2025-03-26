@@ -56,7 +56,7 @@ export default {
                 const res = await publish_updates_detail($store.state.user.merchantDetail.merchantId);
                 if (res) {
                     if (res.publishTime) {
-                        commit('SET_PUBLISH_TIME', Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/dd hh:mm a' }));
+                        commit('SET_PUBLISH_TIME', Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/DD hh:mm a' }));
                     } else {
                         commit('SET_PUBLISH_TIME', '');
                     }

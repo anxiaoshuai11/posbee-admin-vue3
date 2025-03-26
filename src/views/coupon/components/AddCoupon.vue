@@ -169,9 +169,9 @@
 <script>
 import { coupon_code, coupon_detail } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
-import { timeStamp, getDateTimeZone, setDateTimeZone } from '@/utils/time.js';
+import { timeStamp } from '@/utils/time.js';
 import { priceLimit, codeLimit } from '@/utils/validators';
-import moment from 'moment';
+import dayjs from 'dayjs';
 export default {
     name: 'AddCoupon',
     props: {
@@ -215,14 +215,9 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('coupon', ['timezone']),
         timezone() {
             let obj = this.timezoneOptions.find((it) => it.value == this.merchantDetail.timeZone);
             return obj?.abbreviation;
-        },
-        timezoneNumber() {
-            let obj = this.timezoneOptions.find((it) => it.value == this.merchantDetail.timeZone);
-            return obj?.value;
         },
         title() {
             return this.couponId ? this.$t('editCoupon') : this.$t('addCoupon');
@@ -234,9 +229,9 @@ export default {
             if (!couponId) {
                 this.couponId = null;
                 // 默认商户时区 开始日期
-                this.startDate = Date.timeZoneNow();
+                this.startDate = Date.zoneDate().valueOf();
                 // 默认商户时区 开始时间
-                this.startTime = Date.timeZoneNow();
+                this.startTime = Date.zoneDate().valueOf();
                 this.getCouponCode();
             }
             if (couponId) {
@@ -245,10 +240,10 @@ export default {
                     Object.assign(this.$data, res);
                     this.isForever = res.isForever === 1;
                     this.pointsShareEnable = res.pointsShareEnable === 1;
-                    this.startDate = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/dd/yyyy hh:mm a' });
-                    this.endDate = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/dd/yyyy hh:mm a' });
-                    this.startTime = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/dd/yyyy hh:mm a' });
-                    this.endTime = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/dd/yyyy hh:mm a' });
+                    this.startDate = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/DD/YYYY hh:mm a' });
+                    this.endDate = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/DD/YYYY hh:mm a' });
+                    this.startTime = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/DD/YYYY hh:mm a' });
+                    this.endTime = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/DD/YYYY hh:mm a' });
                     this.discountPercent = this.formatBy100(res.discountPercent);
                     this.discountAmount = this.except100(res.discountAmount);
                     this.minAmount = this.except100(res.minAmount);
@@ -289,13 +284,17 @@ export default {
                 }
 
                 // 转为时间戳
-                const sT = timeStamp([moment(this.startDate).format('YYYY-MM-DD'), moment(this.startTime).format('HH:mm:ss')].join(' '));
-                const eT = this.isForever ? '' : timeStamp([moment(this.endDate).format('YYYY-MM-DD'), moment(this.endTime).format('HH:mm:ss')].join(' '));
-                // 将时间戳转为商户时区的时间
-                let STimeZone = getDateTimeZone(sT, this.timezoneNumber);
-                let ETimeZone = getDateTimeZone(eT, this.timezoneNumber);
+                let startDate = Date.localTimeFormat(this.startDate, 'MM/DD/YYYY');
+                let startTime = Date.localTimeFormat(this.startTime, 'hh:mm A');
+                let STimeZone = Date.convertToTimeStringInTimezone({ timeString: `${startDate} ${startTime}`, format: 'MM/DD/YYYY hh:mm A' });
+                let ETimeZone = null;
+                if (this.endTime) {
+                    let endDate = Date.localTimeFormat(this.endDate, 'MM/DD/YYYY');
+                    let endTime = Date.localTimeFormat(this.endTime, 'hh:mm A');
+                    ETimeZone = Date.convertToTimeStringInTimezone({ timeString: `${endDate} ${endTime}`, format: 'MM/DD/YYYY hh:mm A' });
+                }
 
-                if (!moment(ETimeZone).isAfter(STimeZone) && !this.isForever) {
+                if (!dayjs(ETimeZone).isAfter(STimeZone) && !this.isForever) {
                     this.$message.error(this.$t('startTimeAfterEndTime'));
                     return;
                 }

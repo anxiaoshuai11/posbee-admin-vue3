@@ -30,7 +30,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         baseSetting(newVal) {
@@ -45,7 +45,7 @@ export default {
             }
             set_online_available_limit({
                 availableDay: this.availableDay,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then(() => {
                 this.$message.success();
             });

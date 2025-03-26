@@ -53,7 +53,7 @@
                             <b-link @click="editFun(item)">{{ item.childMenuName }}</b-link>
                         </div>
                     </b-td>
-                    <b-td>{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</b-td>
+                    <b-td>{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</b-td>
                     <b-th>
                         <div class="ws-noWrp">
                             <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>

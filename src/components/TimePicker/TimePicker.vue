@@ -54,8 +54,6 @@
 </template>
 
 <script>
-import { noZoneDateFormate } from '@/utils/time';
-
 export default {
     name: 'timePicker',
     props: {
@@ -160,7 +158,7 @@ export default {
         dateChange() {
             //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
             let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
-            this.$emit('input', noZoneDateFormate(date, 'hh:mm'));
+            this.$emit('input', Date.localTimeFormat(date, 'HH:mm'));
         }
     }
 };

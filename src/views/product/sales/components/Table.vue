@@ -11,7 +11,7 @@
                 <div>
                     <div>{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'hh:mm:ss a' }) }}</div>
                     <div class="color999">
-                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy-MM-dd' }) }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'YYYY-MM-DD' }) }}
                     </div>
                 </div>
             </template>

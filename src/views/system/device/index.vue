@@ -60,7 +60,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         deviceStatus() {
             let obj = this.userStatusOptions.find((item) => item.value === this.form.status.value);
             return obj ? obj.value : '';
@@ -83,7 +83,7 @@ export default {
             device_app_page({
                 condition: {
                     deviceKeyword: this.form.keyword,
-                    merchantId: this.userInfo.merchantId
+                    merchantId: this.merchantDetail.merchantId
                 },
 
                 orders: [

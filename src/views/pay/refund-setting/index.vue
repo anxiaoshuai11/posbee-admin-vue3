@@ -83,7 +83,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     mounted() {
         this.getRefund();
@@ -93,7 +93,7 @@ export default {
         //获取开关
         getRefund() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             payment_refund_get(params).then((res) => {
                 if (res) {
@@ -106,7 +106,7 @@ export default {
         //获取退款原因
         getReason() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 type: 2
             };
             quick_online_post(data).then((res) => {
@@ -121,7 +121,7 @@ export default {
         saveIntervalBtn() {
             let { deliveryEnable, driveThruEnable, pickupEnable } = this.refundSwitchList[0];
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 deliveryEnable: deliveryEnable ? 1 : 0,
                 driveThruEnable: driveThruEnable ? 1 : 0,
                 pickupEnable: pickupEnable ? 1 : 0
@@ -142,7 +142,7 @@ export default {
             showSubmitLoading(true);
             let updateQuickTabsDTOList = val.map((v, i) => {
                 let obj = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     name: v.name,
                     sort: v.sort,
                     tabId: v.id || null,
@@ -152,7 +152,7 @@ export default {
                 return obj;
             });
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 updateQuickTabsDTOList: updateQuickTabsDTOList.concat(deleteVal)
             };
 

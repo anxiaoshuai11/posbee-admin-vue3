@@ -86,7 +86,7 @@ import ArrivalModal from './ArrivalModal';
 // import EstimatedTimeModal from './EstimatedTimeModal'
 import ActionDropdown from './ActionDropdown';
 import { mapState } from 'vuex';
-import { dateFormate, formatSeconds } from '@/utils/time';
+import { formatSeconds } from '@/utils/time';
 import { update_wait_status } from '@/api/modules/wait';
 import { update_reservation_status, send_reservation_sms_remind, reservation_update_remark } from '@/api/modules/pre';
 
@@ -164,7 +164,7 @@ export default {
     },
     computed: {
         ...mapState('pre', ['sourceOption']),
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         orderby() {
             return {
                 sortBy: this.sortBy,
@@ -246,7 +246,7 @@ export default {
                 this.$refs['ActionModel'].visible = true;
             } else if (type === 'remindTime') {
                 let params = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     rid: this.curItem.rid,
                     time: 10
                 };
@@ -287,8 +287,8 @@ export default {
         },
         setTime(time) {
             return {
-                hhss: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'hh:mm:ss a' }),
-                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'yyyy-MM-dd' })
+                hhss: Date.intlDateTimeFormat({ timestamp: time, format: 'hh:mm:ss a' }),
+                year: Date.intlDateTimeFormat({ timestamp: time, format: 'YYYY-MM-DD' })
             };
         },
         setSource(item) {

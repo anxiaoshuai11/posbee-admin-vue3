@@ -68,7 +68,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         baseSetting(newVal) {
@@ -83,8 +83,7 @@ export default {
         // 在线预约功能开关
         onlinePreChange(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { merchantId } = this.userInfo;
-            set_online_enable(merchantId)
+            set_online_enable(this.merchantDetail.merchantId)
                 .then(() => {
                     this.$message.success();
                 })
@@ -94,8 +93,7 @@ export default {
         },
         authenticationChange(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { merchantId } = this.userInfo;
-            set_online_verify_enable(merchantId)
+            set_online_verify_enable(this.merchantDetail.merchantId)
                 .then(() => {
                     this.$message.success();
                 })
@@ -110,7 +108,7 @@ export default {
             }
             set_online_available_limit({
                 availableDay: this.availableDay,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then(() => {
                 this.$message.success();
             });

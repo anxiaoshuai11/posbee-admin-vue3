@@ -61,7 +61,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { timeCount, getDateTimeZone } from '@/utils/time';
+import { timeCount } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -86,7 +86,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -139,7 +139,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -203,10 +203,10 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         keyword() {
             return this.searchParams.normalInputList.filter((item) => item.key == 'keyword')[0]?.value;

@@ -73,8 +73,8 @@
 import AddCoupon from '@/views/coupon/components/AddCoupon.vue';
 import { coupon_list, add_coupon, update_coupon, del_coupon } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
-import moment from 'moment';
 import { get_dict } from '@/api/modules/common';
+import dayjs from 'dayjs';
 
 export default {
     name: 'coupon',
@@ -144,22 +144,21 @@ export default {
         },
         // 检查状态
         checkoutStatus(couponList) {
-            let currentTime = moment().valueOf();
+            let currentTime = dayjs().valueOf();
             couponList.forEach((el) => {
                 let newS = '';
                 if (el.status === 3) {
                     // 已停用状态 如果到了过期时间就变为结束
-                    newS = el.endTime && moment(currentTime).isAfter(el.endTime) ? 4 : el.status;
+                    newS = el.endTime && dayjs(currentTime).isAfter(el.endTime) ? 4 : el.status;
                 } else if (el.endTime && !el.isForever) {
                     // 有结束时间且不是永久生效 且不是已停用状态
-                    newS = moment(currentTime).isBetween(el.startTime, el.endTime) ? 2 : moment(currentTime).isAfter(el.endTime) ? 4 : el.status;
+                    newS = dayjs(currentTime).isBetween(el.startTime, el.endTime) ? 2 : dayjs(currentTime).isAfter(el.endTime) ? 4 : el.status;
                 } else if (el.isForever) {
-                    newS = moment(currentTime).isAfter(el.startTime) ? 2 : el.status;
+                    newS = dayjs(currentTime).isAfter(el.startTime) ? 2 : el.status;
                 }
                 if (el.status !== newS) {
                     this.updateStatus(el.couponId, newS);
                 }
-                // console.log("状态===", el.code, el.status, newS);
             });
         },
         // 更新状态
@@ -227,10 +226,10 @@ export default {
         // 处理生效时间
         handleLifeTime(item) {
             if (item.isForever === 1) {
-                return Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/dd/yyyy hh:mm a' });
+                return Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/DD/YYYY hh:mm a' });
             } else {
-                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/dd/yyyy hh:mm a' });
-                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'MM/dd/yyyy hh:mm a' });
+                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/DD/YYYY hh:mm a' });
+                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'MM/DD/YYYY hh:mm a' });
                 return `${startTime}  ${this.$t('to')}  ${endTime}`;
             }
         },

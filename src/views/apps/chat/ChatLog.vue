@@ -100,7 +100,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? timestr : new Date(timestr.replace(/-/g, '/')).getTime();
-            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm:ss a' });
+            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY hh:mm:ss a' });
             // const { timeZone } = this.$store.state.user
             // return new Intl.DateTimeFormat('en-US', {
             //   dateStyle: 'short',

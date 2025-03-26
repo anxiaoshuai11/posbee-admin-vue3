@@ -74,7 +74,6 @@
 
 <script>
 import TimePicker from '@/components/TimePicker/TimePicker';
-import { dateFormate, getDateTimeZone } from '@/utils/time';
 
 export default {
     components: {
@@ -131,7 +130,7 @@ export default {
                     msg: ''
                 };
                 //当天
-                let today = dateFormate(new Date(), 'yyyy/MM/dd');
+                let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'YYYY/MM/DD' });
                 //保存开始时间和结束时间的时间戳，用于判断时间段重叠
                 let intervalArr = [];
                 //是否都满足条件

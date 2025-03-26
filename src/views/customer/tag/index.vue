@@ -87,7 +87,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     mounted() {
         this.getTagCategoryList();
@@ -104,7 +104,7 @@ export default {
         },
         getTagCategoryList() {
             get_tag_category({
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 this.categoryArr = res.map((item) => {
                     item.tagList = item?.tagList || [];
@@ -148,7 +148,7 @@ export default {
                 content: this.langReplace(this.$t('confirm.deleteTag'), tag.tagName),
                 confirmCallback: ({ hideModal }) => {
                     delete_tag({
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         tagId: tag.tagId
                     }).then(() => {
                         this.getTagCategoryList();

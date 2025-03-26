@@ -13,8 +13,8 @@
             <div class="default-card p-40 w-full mt-16">
                 <div class="flex-row align-items-end">
                     <div class="timeTitle">
-                        {{ this.$t('paySituation') }} ({{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{
-                            searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate')
+                        {{ this.$t('paySituation') }} ({{ searchParams.datePicker[0] ? localTimeFormat(searchParams.datePicker[0], 'YYYY-MM-DD hh:mm A') : $t('startDate') }}-{{
+                            searchParams.datePicker[1] ? localTimeFormat(searchParams.datePicker[1], 'YYYY-MM-DD hh:mm A') : $t('endDate')
                         }})
                     </div>
                     <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
@@ -61,7 +61,7 @@
                         "
                     >
                         <template slot-scope="{ row }">
-                            {{ noZoneFormatAMPM(row.createTime, 'yyyy-MM-dd') }}
+                            {{ localTimeFormat(row.createTime, 'YYYY-MM-DD') }}
                         </template>
                     </el-table-column>
                     <el-table-column v-for="(item, index) in dayTableColumns" :key="index" :label="item.label" sortable min-width="130" :sort-method="(a, b) => dayTableSortMethod(a, b, index)">
@@ -77,7 +77,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
+import { timeCount, localTimeFormat } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -102,7 +102,7 @@ export default {
             shortcuts: shortcuts.map((item) => ({
                 label: `${this.$t(item.text)}`,
                 value: item.value,
-                time: item.getTime()
+                time: item.valueOf()
             })),
             totalText: this.$t('total'),
             storePayText: this.$t('storePay'),
@@ -131,7 +131,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -141,14 +141,14 @@ export default {
         };
     },
     methods: {
-        noZoneFormatAMPM,
+        localTimeFormat,
         resetSearchBtn() {
             this.searchParams = {
                 datePicker: timeCount(0, 1),
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -183,7 +183,7 @@ export default {
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
             report_pay(data).then((res) => {
-                this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
+                this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
                 this.resultData = res.payTypeByDayReport;
                 this.getTableColumn(this.resultData.payMethodByDayReports);
                 this.initTableValue(this.resultData.payTypeInfoReportVOList);
@@ -238,7 +238,7 @@ export default {
             let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
             for (let j = unixDb; j <= unixDe; ) {
                 j = j + 24 * 60 * 60 * 1000;
-                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
+                arr.push(localTimeFormat(new Date(parseInt(j)).getTime(), 'YYYY-MM-DD'));
             }
             this.xAxisData = [...arr];
         },
@@ -262,10 +262,10 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         mealtype() {
             let obj = this.newMealTypeOptions.find((item) => item.label === this.mealType.label);

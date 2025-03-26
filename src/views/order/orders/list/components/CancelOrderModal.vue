@@ -39,7 +39,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         visible(newVal) {
@@ -48,7 +48,7 @@ export default {
                 this.reasonType = null;
                 this.reason = null;
             } else {
-                order_cancel_reason_list(this.userInfo.merchantId).then((data) => {
+                order_cancel_reason_list(this.merchantDetail.merchantId).then((data) => {
                     this.options = [...data, { name: this.$t('other'), id: 0 }];
                 });
             }
@@ -65,7 +65,7 @@ export default {
                 //取消原因类型 1:指定原因 2：自定义原因
                 const data = {
                     cancelReason: this.reasonType === 0 ? this.reason : String(this.reasonType),
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     orderId: this.orderInfo.orderId,
                     cancelType: this.$store.state.user.visitToken ? 2 : 1,
                     cancelReasonType: this.reasonType === 0 ? 2 : 1,
@@ -89,7 +89,7 @@ export default {
             }
         },
         setCreatTime(createTime) {
-            return Date.intlDateTimeFormat({ timestamp: new Date(createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: new Date(createTime).getTime(), format: 'MM/DD/YYYY hh:mm a' });
         }
     }
 };

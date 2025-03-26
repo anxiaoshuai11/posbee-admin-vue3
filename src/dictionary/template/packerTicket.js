@@ -1,5 +1,4 @@
 //前台打印模板
-import { foregroundTicket } from './foregroundTicket';
 
 export function packerTicket() {
     return {

@@ -6,7 +6,7 @@
                     {{ merchantDetail.merchantName }}
                 </div>
                 <div style="display: flex; align-items: center; justify-content: center; font-size: 24px; font-style: normal; font-weight: 400; line-height: normal; padding-top: 12px">
-                    {{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'yyyy-MM-dd hh:mm a' }) }} - {{ Date.intlDateTimeFormat({ timestamp: endTime, format: 'yyyy-MM-dd hh:mm a' }) }}
+                    {{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'YYYY-MM-DD hh:mm a' }) }} - {{ Date.intlDateTimeFormat({ timestamp: endTime, format: 'YYYY-MM-DD hh:mm a' }) }}
                     {{ this.$t('cardReport') }}
                 </div>
                 <div style="display: flex; flex-direction: row; padding: 40px 0 16px 0; font-size: 22px">
@@ -102,8 +102,8 @@
         </div>
         <div class="flex-row align-items-end py-12" style="flex-wrap: wrap">
             <div class="timeTitle">
-                {{ this.$t('cardType') }}{{ this.$t('paySituation') }} ({{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'yyyy-MM-dd hh:mm a' }) }} -{{
-                    Date.intlDateTimeFormat({ timestamp: endTime, format: 'yyyy-MM-dd hh:mm a' })
+                {{ this.$t('cardType') }}{{ this.$t('paySituation') }} ({{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'YYYY-MM-DD hh:mm a' }) }} -{{
+                    Date.intlDateTimeFormat({ timestamp: endTime, format: 'YYYY-MM-DD hh:mm a' })
                 }})
             </div>
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>

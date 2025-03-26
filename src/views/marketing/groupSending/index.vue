@@ -96,7 +96,6 @@
 <script>
 import SendAdd from './components/sendAdd.vue';
 import MessageDetail from './components/messageDetail.vue';
-import { getDateTimeZone } from '@/utils/time';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 export default {
@@ -131,7 +130,7 @@ export default {
     },
     computed: {
         ...mapState('message', ['list']),
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         tableData() {
             return this.list;
         },
@@ -185,7 +184,7 @@ export default {
         async getMemberNum() {
             const type = [1, 2, 3].map((item) => {
                 return this.$store.dispatch('message/getMemberShipScope', {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     type: item
                 });
             });
@@ -202,11 +201,11 @@ export default {
         async search() {
             this.loading = true;
             const param = {
-                startTime: this.searchParam.startTime ? getDateTimeZone(this.searchParam.startTime) : null,
-                endTime: this.searchParam.endTime ? getDateTimeZone(this.searchParam.endTime) : null,
+                startTime: this.searchParam.startTime ? Date.localTimestampToTimezone({ timestamp: this.searchParam.startTime }) : null,
+                endTime: this.searchParam.endTime ? Date.localTimestampToTimezone({ timestamp: this.searchParam.endTime }) : null,
                 pageSize: this.searchParam.pageSize,
                 pageNum: this.searchParam.pageNum,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderBy: this.searchParam.orderBy
             };
             await this.$store.dispatch('message/getList', param);
@@ -236,7 +235,7 @@ export default {
         },
         //格式化时间
         fordata(row) {
-            return Date.intlDateTimeFormat({ timestamp: row.sendTime, format: 'MM/dd/yyyy hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: row.sendTime, format: 'MM/DD/YYYY hh:mm a' });
         },
         sortChange(val) {
             this.searchParam.orderBy = val.order == 'ascending' ? 'send_time asc' : 'send_time desc';

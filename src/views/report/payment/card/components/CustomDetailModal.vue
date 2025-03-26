@@ -13,7 +13,7 @@
             <div class="tableBody">
                 <b-table responsive bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
                     <template #cell(payTime)="{ item }">
-                        {{ Date.intlDateTimeFormat({ timestamp: item.payTime, format: 'yyyy-MM-dd hh:mm:ss' }) }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.payTime, format: 'YYYY-MM-DD hh:mm:ss' }) }}
                     </template>
                     <template #cell(payAmount)="{ item }">${{ Number(item.payAmount / 100).toFixed(2) }}</template>
                     <template v-slot:empty>

@@ -92,7 +92,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         baseSet(newVal) {
@@ -113,9 +113,9 @@ export default {
     methods: {
         tableNumSave() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { waitTableFrom, userInfo } = this;
+            const { waitTableFrom, merchantDetail } = this;
             let params = {
-                merchantId: userInfo.merchantId,
+                merchantId: merchantDetail.merchantId,
                 enable: waitTableFrom.enable ? 1 : 0,
                 num: waitTableFrom.num
             };
@@ -125,9 +125,9 @@ export default {
         },
         noReplySave() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { noReplyFrom, userInfo } = this;
+            const { noReplyFrom, merchantDetail } = this;
             let params = {
-                merchantId: userInfo.merchantId,
+                merchantId: merchantDetail.merchantId,
                 enable: noReplyFrom.enable ? 1 : 0,
                 num: noReplyFrom.num
             };
@@ -138,9 +138,9 @@ export default {
         //自动过号（回复后）
         replySave() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { replyFrom, userInfo } = this;
+            const { replyFrom, merchantDetail } = this;
             let params = {
-                merchantId: userInfo.merchantId,
+                merchantId: merchantDetail.merchantId,
                 enable: replyFrom.enable ? 1 : 0,
                 num: replyFrom.num
             };

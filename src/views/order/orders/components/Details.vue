@@ -49,7 +49,7 @@
                 </b-col>
                 <b-col cols="12" v-if="formData.orderStatus === 9">
                     <b-form-group :label="$t('cancellationTime')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="cancelDetail">{{ Date.intlDateTimeFormat({ timestamp: cancelDetail.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                        <div class="mt-half" v-if="cancelDetail">{{ Date.intlDateTimeFormat({ timestamp: cancelDetail.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -65,7 +65,7 @@
                                 <div id="popover-time" class="popover-icon ml-8"></div>
                             </b-input-group-prepend>
                             <div class="mt-half" v-if="formData.estimatesTime">
-                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}
+                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/DD/YYYY hh:mm a' }) }}
                             </div>
                         </b-input-group>
                     </b-form-group>
@@ -101,7 +101,7 @@
                             <div class="mt-half">{{ formData.thirdOrderCourier.username ? formData.thirdOrderCourier.username : '-' }}</div>
                             <div class="mt-half">{{ formData.thirdOrderCourier.mobile ? formData.thirdOrderCourier.mobile : '-' }}</div>
                             <div class="mt-half">
-                                {{ formData.thirdOrderCourier.arrivedTime ? Date.intlDateTimeFormat({ timestamp: formData.thirdOrderCourier.arrivedTime, format: 'MM/dd/yyyy hh:mm a' }) : '-' }}
+                                {{ formData.thirdOrderCourier.arrivedTime ? Date.intlDateTimeFormat({ timestamp: formData.thirdOrderCourier.arrivedTime, format: 'MM/DD/YYYY hh:mm a' }) : '-' }}
                             </div>
                             <div class="mt-half">{{ formData.thirdOrderCourier.status ? getDeliverlyStatus(formData.thirdOrderCourier.status) : '-' }}</div>
                         </div>
@@ -114,7 +114,7 @@
                                 <div id="popover-time" class="popover-icon ml-8"></div>
                             </b-input-group-prepend>
                             <div class="mt-half" v-if="formData.estimatesTime">
-                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}
+                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/DD/YYYY hh:mm a' }) }}
                             </div>
                         </b-input-group>
                     </b-form-group>
@@ -134,7 +134,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('timeofOrder')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: formData.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                        <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: formData.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderChannel < 0">
@@ -281,7 +281,7 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('creatTime')" :label-cols-md="colsMd">
-                            <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundVo.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                            <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundVo.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -310,7 +310,7 @@
         </div>
 
         <b-popover target="popover-time" triggers="hover" placement="top">
-            <span>{{ $t('originalTime') }}{{ Date.intlDateTimeFormat({ timestamp: formData.oldEstimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}</span>
+            <span>{{ $t('originalTime') }}{{ Date.intlDateTimeFormat({ timestamp: formData.oldEstimatesTime, format: 'MM/DD/YYYY hh:mm a' }) }}</span>
         </b-popover>
     </div>
 </template>

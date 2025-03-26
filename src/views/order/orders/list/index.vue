@@ -2,6 +2,7 @@
     <div class="w-100">
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('onlineOrderList')"></SubTitle>
+            当前所在时区： {{ $store.state.user.merchantDetail.timeZoneName }}
             <div>
                 <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
             </div>
@@ -159,16 +160,16 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
             }
             return null;
         },
         endTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
             }
             return null;
         },
@@ -187,7 +188,7 @@ export default {
     },
     created() {
         get_filte_methods({
-            merchantId: this.userInfo.merchantId,
+            merchantId: this.merchantDetail.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 1
         }).then((data) => {
@@ -234,7 +235,7 @@ export default {
                 keyword: this.keyword,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 payStatus: this.paystatus,
                 payType: this.payType,
                 startTime: this.startTime,
@@ -277,7 +278,7 @@ export default {
                 keyword: this.keyword,
                 minPrice: this.minPrice ? multiply100(Number(this.minPrice)) : this.minPrice,
                 maxPrice: this.maxPrice ? multiply100(Number(this.maxPrice)) : this.maxPrice,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
                 payStatus: this.paystatus,
