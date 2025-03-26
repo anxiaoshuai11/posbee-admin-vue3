@@ -60,8 +60,8 @@
                     <b-form-checkbox v-model="tableChecked" :value="item.mealId"></b-form-checkbox>
                 </template>
                 <template #cell(image)="{ item }">
-                    <div class="pictureMain" :class="{ setBg: item.image }">
-                        <img class="picture" mode="aspectFit" :src="item.image" alt="" />
+                    <div class="pictureMain" v-if="item.image">
+                        <img class="picture" mode="aspectFill" :src="item.image" alt="" />
                     </div>
                 </template>
                 <template #cell(name)="{ item }">
@@ -602,9 +602,14 @@ export default {
 .pictureMain {
     display: flex;
     align-items: center;
+    width: 36px;
+    height: 36px;
     .picture {
         width: 36px;
+        height: 100%;
         border-radius: 2px;
+        object-fit: cover; /* 保持图片比例并覆盖容器 */
+        object-position: center; /* 图片居中显示 */
     }
 }
 

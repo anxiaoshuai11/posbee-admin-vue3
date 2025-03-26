@@ -55,7 +55,7 @@
                 <b-form-checkbox v-model="tableChecked" :value="item.mealId"></b-form-checkbox>
             </template>
             <template #cell(image)="{ item }">
-                <img class="picture" :src="item.image" alt="" />
+                <img v-if="item.image" class="picture" :src="item.image" alt="" />
             </template>
             <!-- <template #cell(specification)="{ item }">
                 <div>{{ setSpecification(item.mealSpecificationList) }}</div>
@@ -422,7 +422,11 @@ export default {
     overflow: hidden;
 }
 .picture {
-    height: 25px;
+    width: 36px;
+    height: 36px;
+    border-radius: 2px;
+    object-fit: cover; /* 保持图片比例并覆盖容器 */
+    object-position: center; /* 图片居中显示 */
 }
 .red-text {
     color: red;
