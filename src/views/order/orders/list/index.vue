@@ -2,7 +2,6 @@
     <div class="w-100">
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('onlineOrderList')"></SubTitle>
-            当前所在时区： {{ $store.state.user.merchantDetail.timeZoneName }}
             <div>
                 <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
             </div>
