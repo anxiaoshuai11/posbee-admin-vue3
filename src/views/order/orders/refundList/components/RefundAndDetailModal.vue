@@ -109,7 +109,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         channel() {
             let obj = this.modeOption.find((item) => item.label === this.refundChannel.label);
             return obj?.value || '';
@@ -140,7 +140,7 @@ export default {
         //获取订单详情
         getForm(val) {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderId: val.orderId
             };
             order_list_detail(data)
@@ -228,7 +228,7 @@ export default {
         //获取 退款原因
         getReason() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 type: 2
             };
             quick_online_post(data).then((res) => {
@@ -253,7 +253,7 @@ export default {
                 let price = String(this.refundAmount).includes(',') ? this.refundAmount.replace(/,/g, '') : this.refundAmount;
                 let price2num = parseFloat(price);
                 let data = {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     orderId: this.formData.orderId,
                     refundAmount: this.formatBy100(price2num),
                     refundChannel: this.channel,

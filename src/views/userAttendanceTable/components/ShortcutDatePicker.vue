@@ -19,7 +19,6 @@
 </template>
 
 <script>
-import { getDateTimeZone } from '@/utils/time';
 import { Handler } from 'leaflet';
 export default {
     props: {
@@ -49,7 +48,6 @@ export default {
             handler(newVal) {
                 if (this.dateWatch) {
                     this.shortcutWatch = false;
-
                     if (newVal && newVal.value === 'diy') {
                         //确保值更新后在聚焦
                         setTimeout(() => {
@@ -73,10 +71,12 @@ export default {
                 let isDiy = true;
                 if (newVal) {
                     this.shortcuts.forEach((item) => {
-                        if (item.time.toString() == newVal.toString()) {
+                        let start = Date.convertToTimeStringInTimezone({ timeString: item.time[0], format: 'YYYY-MM-DD hh:mm:ss A' });
+                        let end = Date.convertToTimeStringInTimezone({ timeString: item.time[1], format: 'YYYY-MM-DD hh:mm:ss A' });
+                        if (item.time.toString() === newVal.toString()) {
                             this.shortcutValue = item;
                             isDiy = false;
-                        } else if (item.time.length > 0 && item.time[0].getTime() - newVal[0].getTime() === 0 && item.time[1].getTime() - newVal[1].getTime() === 999) {
+                        } else if (item.time.length > 0 && start - newVal[0].getTime() === 0 && end - newVal[1].getTime() === 999) {
                             this.shortcutValue = { label: item.label };
                             isDiy = false;
                         }

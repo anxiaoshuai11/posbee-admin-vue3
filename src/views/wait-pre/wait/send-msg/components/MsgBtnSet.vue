@@ -132,7 +132,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         msgBtnSet(newVal) {
@@ -204,7 +204,7 @@ export default {
                     };
                 });
                 set_notice_button({
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     buttonSetting: JSON.stringify(msg)
                 })
                     .then(() => resolve())
@@ -221,7 +221,7 @@ export default {
                     return item;
                 });
                 wait_option_remind({
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     buttonSetting: JSON.stringify(arr)
                 })
                     .then(() => resolve())

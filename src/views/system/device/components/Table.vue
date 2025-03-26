@@ -129,7 +129,7 @@ export default {
             });
         },
         formatTime(time) {
-            return Date.intlDateTimeFormat({ timestamp: time, format: 'MM/dd/yyyy hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: time, format: 'MM/DD/YYYY hh:mm a' });
         },
         isOutTime(item) {
             const now = Date.now(); // 当前时间戳

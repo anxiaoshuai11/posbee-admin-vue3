@@ -43,7 +43,7 @@
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
                                 format="yyyy-MM-dd hh:mm:ss A"
-                                :default-time="['12:00:00', '08:00:00']"
+                                :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
@@ -59,7 +59,7 @@
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
                                 format="yyyy-MM-dd hh:mm:ss A"
-                                :default-time="['12:00:00', '08:00:00']"
+                                :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
@@ -74,7 +74,7 @@
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
                                 format="yyyy-MM-dd hh:mm:ss A"
-                                :default-time="['12:00:00', '08:00:00']"
+                                :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
@@ -197,7 +197,6 @@ import { get_customer_list, user_export } from '@/api/modules/customer';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
-import { getDateTimeZone } from '@/utils/time';
 
 export default {
     name: 'apps-users-list',
@@ -297,37 +296,37 @@ export default {
         },
         firstActStart() {
             if (this.firstdatePicker?.length) {
-                return getDateTimeZone(this.firstdatePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.firstdatePicker[0]?.getTime() });
             }
             return '';
         },
         firstActEnd() {
             if (this.firstdatePicker?.length) {
-                return getDateTimeZone(this.firstdatePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.firstdatePicker[1]?.getTime() });
             }
             return '';
         },
         lastActStart() {
             if (this.lastdatePicker?.length) {
-                return getDateTimeZone(this.lastdatePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.lastdatePicker[0]?.getTime() });
             }
             return '';
         },
         lastActEnd() {
             if (this.lastdatePicker?.length) {
-                return getDateTimeZone(this.lastdatePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.lastdatePicker[1]?.getTime() });
             }
             return '';
         },
         startTime() {
             if (this.createdatePicker?.length) {
-                return getDateTimeZone(this.createdatePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.createdatePicker[0]?.getTime() });
             }
             return '';
         },
         endTime() {
             if (this.createdatePicker?.length) {
-                return getDateTimeZone(this.createdatePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.createdatePicker[1]?.getTime() });
             }
             return '';
         },
@@ -392,7 +391,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? timestr : Date(timestr.replace(/-/g, '/')).getTime();
-            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm a' });
+            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY hh:mm a' });
         },
         getCustomerList() {
             get_customer_list({
@@ -460,7 +459,7 @@ export default {
             return item.sex ? (item.sex == 1 ? this.$t('maleAbbreviation') : item.sex == 2 ? this.$t('femaleAbbreviation') : '') : '';
         },
         birthdayFormat(item) {
-            return Date.intlDateTimeFormat({ timestamp: item.birthday, format: 'MM/dd/yyyy' });
+            return Date.intlDateTimeFormat({ timestamp: item.birthday, format: 'MM/DD/YYYY' });
         },
         toDetail(item) {
             this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');

@@ -19,8 +19,6 @@
 </template>
 
 <script>
-import { getDateTimeZone } from '@/utils/time';
-import { Handler } from 'leaflet';
 export default {
     props: {
         datePicker: Array,
@@ -53,7 +51,7 @@ export default {
         shortcutValue: {
             handler(newVal) {
                 const shortValue = this.shortcuts.findIndex((item) => item.value == newVal.value);
-                this.$emit('shortChange', shortValue);
+                this.$emit('shortChange', shortValue == -1 ? 9 : shortValue);
                 if (this.dateWatch) {
                     this.shortcutWatch = false;
 
@@ -80,10 +78,10 @@ export default {
                 let isDiy = true;
                 if (newVal) {
                     this.shortcuts.forEach((item) => {
-                        if (item.time.toString() == newVal.toString()) {
+                        if (item.time.toString() === newVal.toString()) {
                             this.shortcutValue = item;
                             isDiy = false;
-                        } else if (item.time.length > 0 && item.time[0].getTime() - newVal[0].getTime() === 0 && item.time[1].getTime() - newVal[1].getTime() === 999) {
+                        } else if (item.time.length > 0 && item.time[0].valueOf() - newVal[0].valueOf() === 0 && item.time[1].valueOf() - newVal[1].valueOf() === 999) {
                             this.shortcutValue = { label: item.label };
                             isDiy = false;
                         }

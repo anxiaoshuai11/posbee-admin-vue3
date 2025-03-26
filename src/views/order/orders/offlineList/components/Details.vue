@@ -217,7 +217,6 @@
 </template>
 <script>
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
-import { dateFormate } from '@/utils/time';
 import { mapState } from 'vuex';
 
 export default {
@@ -262,7 +261,7 @@ export default {
         setCreatTime(terminalCreatedAt) {
             if (!terminalCreatedAt) return '-';
             const hhss = Date.intlDateTimeFormat({ timestamp: new Date(terminalCreatedAt).getTime(), format: 'hh:mm:ss a' });
-            const year = Date.intlDateTimeFormat({ timestamp: new Date(terminalCreatedAt).getTime(), format: 'MM/dd/yyyy' });
+            const year = Date.intlDateTimeFormat({ timestamp: new Date(terminalCreatedAt).getTime(), format: 'MM/DD/YYYY' });
             return `${year} ${hhss}`;
         },
         setMealName(meal) {

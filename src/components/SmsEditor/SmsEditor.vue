@@ -38,7 +38,6 @@
 <script>
 //https://blog.csdn.net/qq_43173415/article/details/113772693
 //https://www.codenong.com/s1190000023633980/
-import { dateFormate } from '@/utils/time';
 export default {
     props: {
         //插入变量
@@ -113,7 +112,7 @@ export default {
         variable: {
             handler(newVal) {
                 if (newVal?.length) {
-                    let today = dateFormate(new Date(), 'yyyy-MM-dd');
+                    let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'YYYY-MM-DD' });
                     this.variableText = newVal.map((item) => {
                         if (item.isTime) {
                             item.value = `${today} hh:mm`;

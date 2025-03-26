@@ -67,7 +67,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('system', ['list'])
     },
     watch: {
@@ -87,7 +87,7 @@ export default {
         getList() {
             let data = {
                 condition: {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     parentId: 1
                 },
                 ...this.pageVO

@@ -82,7 +82,7 @@
 <script>
 import { shortcuts, reportOption, tapOptions } from '../../option';
 import MenuTab from './components/MenuTab.vue';
-import { timeCount, getDateTimeZone, noZoneFormatAMPM, timeStamp } from '@/utils/time';
+import { timeCount, localTimeFormat, timeStamp } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import {
@@ -129,7 +129,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -158,7 +158,6 @@ export default {
         this.getExportFilter();
         // 获取报表数据
         this.updateTableData();
-
         window.addEventListener('resize', this.handleResize);
     },
     destroyed() {
@@ -168,17 +167,23 @@ export default {
         ...mapGetters('app', ['currentBreakPoint']),
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
+            if (this.searchParams?.datePicker?.length) {
+                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
+            }
+            return null;
         },
         endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
+            if (this.searchParams?.datePicker?.length) {
+                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
+            }
+            return null;
         },
         showGiftCard() {
             return this.searchParams.orderWay?.some((val) => val === '' || val == 2);
         }
     },
     methods: {
-        noZoneFormatAMPM,
+        localTimeFormat,
         getSelectArr(arr) {
             this.showTableArr = arr;
         },
@@ -256,7 +261,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],

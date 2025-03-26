@@ -71,7 +71,7 @@ import { get_account_clock_list, get_user_list, get_role_list, clock_add, clock_
 import ShortcutDatePicker from './components/ShortcutDatePicker';
 import AllistTable from './components/ListTable.vue';
 import AddModal from './components/AddModal';
-import { timeCount, getDateTimeZone } from '@/utils/time';
+import { timeCount } from '@/utils/time';
 import { shortcuts } from '@/views/userAttendanceTable/option';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -107,14 +107,14 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         startTime() {
             this.pagination.pageNum = 1;
-            return getDateTimeZone(this.datePicker[0]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
             this.pagination.pageNum = 1;
-            return getDateTimeZone(this.datePicker[1]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
         }
     },
     mounted() {
@@ -125,7 +125,7 @@ export default {
     methods: {
         // 打卡设置
         clockOutSet() {
-            get_clockout_setting(this.userInfo.merchantId).then((data) => {
+            get_clockout_setting(this.merchantDetail.merchantId).then((data) => {
                 this.isAllow = data;
                 this.visible = true;
             });
@@ -134,7 +134,7 @@ export default {
         saveClockOutSet() {
             set_clockout_setting({
                 clockSetting: this.isAllow ? 1 : 0,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 this.$message.success(this.$t('saveSuccessful'));
                 this.visible = false;
@@ -143,7 +143,7 @@ export default {
         //获取打卡列表
         getClockList() {
             const params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 accountId: this.accountId,
                 roleId: this.roleId,
                 startTime: this.startTime,
@@ -161,7 +161,7 @@ export default {
         //获取角色列表
         getRoleList() {
             const params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 showOwner: 1
             };
             get_role_list(params).then((res) => {
@@ -171,7 +171,7 @@ export default {
         //获取成员列表
         getUserList() {
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 status: '0,1,3,4'
             };
             if (this.roleId) {
@@ -189,10 +189,10 @@ export default {
         //提交新增打卡记录
         addClock(form, showSubmitLoading) {
             const params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 accountId: form.accountId,
-                clockInTime: getDateTimeZone(form.clockInTime),
-                clockOutTime: form.clockOutTime ? getDateTimeZone(form.clockOutTime) : form.clockOutTime
+                clockInTime: Date.localTimestampToTimezone({ timestamp: form.clockInTime }),
+                clockOutTime: form.clockOutTime ? Date.localTimestampToTimezone({ timestamp: form.clockOutTime }) : form.clockOutTime
             };
             clock_add(params)
                 .then((res) => {
@@ -209,7 +209,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.submitLoading = true;
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 accountId: this.accountId,
                 roleId: this.roleId,
                 startTime: this.startTime,

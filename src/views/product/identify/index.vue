@@ -90,7 +90,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         currentImgUrl() {
             return this.imgUrlList.length > 0 ? this.imgUrlList[this.currentImgIndex].url : '';
         },
@@ -126,7 +126,7 @@ export default {
             currentDate.setMonth(currentDate.getMonth() - 1); // 设置月份为一个月前
             const timestamp = currentDate.getTime(); // 获取时间戳
             const data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 createTime: timestamp
             };
             get_menu_image(data)

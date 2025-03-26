@@ -30,7 +30,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     mounted() {
         this.getWaitNotice();
@@ -38,7 +38,7 @@ export default {
     methods: {
         getWaitNotice() {
             wait_sms_notice({
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 this.SMSsetting = res || {};
             });
@@ -48,7 +48,7 @@ export default {
                 return;
             }
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 text: val.submitText || ''
                 // htmlText: val.editorHTML
             };

@@ -18,6 +18,7 @@
 </template>
 <script>
 import { gmapApi } from 'vue2-google-maps';
+import axios from 'axios';
 
 export default {
     props: {
@@ -47,14 +48,13 @@ export default {
     watch: {
         visible(newVal) {
             if (newVal) {
-                setTimeout(() => {
+                this.$nextTick(() => {
                     this.initMap();
                     if (this.address) {
                         this.getGeocoder();
                     }
-                }, 50);
-            }
-            if (!newVal) {
+                });
+            } else {
                 let pacContainer = document.getElementsByClassName('pac-container');
                 Object.values(pacContainer).forEach((el) => {
                     el.style.zIndex = '-999';
@@ -64,14 +64,8 @@ export default {
             }
         }
     },
-    mounted() {},
     methods: {
         initMap() {
-            const options = {
-                fields: ['formatted_address', 'geometry', 'name', 'address_components'],
-                strictBounds: false,
-                types: ['establisthment', 'geocode', '(cities)']
-            };
             this.$refs.mapRef.$mapPromise.then((map) => {
                 this.map = map;
                 const input = document.getElementById('pac-input');
@@ -141,31 +135,44 @@ export default {
             let obj = {};
             const _this = this;
             // 使用Geocoder进行逆地理编码
-            geocoder.geocode({ location: this.lnglat }, function (results, status) {
-                if (status === 'OK') {
-                    if (results[0]) {
-                        // 输出结果
-                        var address = results[0].formatted_address;
-                        var city, state, zipCode;
-                        // 解析地址组件
-                        for (var i = 0; i < results[0].address_components.length; i++) {
-                            var component = results[0].address_components[i];
-                            // 获取城市
-                            if (component.types.indexOf('locality') !== -1) {
-                                city = component.long_name;
-                            }
-                            // 获取州
-                            if (component.types.indexOf('administrative_area_level_1') !== -1) {
-                                state = component.short_name;
-                            }
-                            // 获取邮政编码
-                            if (component.types.indexOf('postal_code') !== -1) {
-                                zipCode = component.long_name;
-                            }
-                        }
-                        // 打印获取到的信息
-                        obj = { city, state, zipCode };
+            geocoder.geocode({ location: this.lnglat }, async function (results, status) {
+                if (status === 'OK' && results[0]) {
+                    let location = {
+                        lat: results[0].geometry.location.lat(),
+                        lng: results[0].geometry.location.lng()
+                    };
+                    //根据经纬度获取时区信息
+                    const apiKey = 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro';
+                    const timestamp = Math.floor(Date.now() / 1000);
+                    const url = `https://maps.googleapis.com/maps/api/timezone/json?location=${location.lat},${location.lng}&timestamp=${timestamp}&key=${apiKey}`;
+                    const res = await axios.get(url, { timeout: 5000 });
+                    const timeZoneId = res.data?.timeZoneId;
+                    if (timeZoneId) {
+                        obj.timeZoneId = timeZoneId;
                     }
+
+                    // 输出结果
+                    let city, state, zipCode;
+                    // 解析地址组件
+                    for (let i = 0; i < results[0].address_components.length; i++) {
+                        let component = results[0].address_components[i];
+                        // 获取城市
+                        if (component.types.indexOf('locality') !== -1) {
+                            city = component.long_name;
+                        }
+                        // 获取州
+                        if (component.types.indexOf('administrative_area_level_1') !== -1) {
+                            state = component.short_name;
+                        }
+                        // 获取邮政编码
+                        if (component.types.indexOf('postal_code') !== -1) {
+                            zipCode = component.long_name;
+                        }
+                    }
+                    // 打印获取到的信息
+                    obj.city = city;
+                    obj.state = state;
+                    obj.zipCode = zipCode;
                 }
                 _this.$emit('handleConfirm', {
                     ...obj,

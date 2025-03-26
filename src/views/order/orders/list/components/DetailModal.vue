@@ -22,13 +22,13 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('app', ['systemLanguage'])
     },
     methods: {
         getForm(val) {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderId: val.orderId
             };
             let headers = {

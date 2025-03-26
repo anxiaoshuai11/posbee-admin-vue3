@@ -118,10 +118,9 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     mounted() {
-        this.showLoading = true;
         this.getPaymentChannel();
         this.getCustomerPhone();
     },
@@ -129,7 +128,7 @@ export default {
         //获取支付方式
         getPaymentChannel() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             payment_channel(params).then((res) => {
                 this.channelList = res;

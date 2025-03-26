@@ -154,16 +154,16 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
             }
             return null;
         },
         endTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
             }
             return null;
         },
@@ -236,7 +236,7 @@ export default {
         },
         getWaitersList() {
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 status: '1,2,4',
                 leaveMonth: 3
             };
@@ -262,7 +262,7 @@ export default {
                 endTime: this.endTime,
                 orderNo: this.orderNo,
                 keyword: this.keyword,
-                shopId: this.userInfo.merchantId,
+                shopId: this.merchantDetail.merchantId,
                 userName: this.waiter,
                 startTime: this.startTime,
                 minPrice: this.minPrice,
@@ -282,7 +282,7 @@ export default {
         },
         getSplitOrderList(tree, resolve) {
             let params = {
-                shopId: this.userInfo.merchantId,
+                shopId: this.merchantDetail.merchantId,
                 orderId: tree.orderId
             };
             offline_order_split_list(params)
@@ -326,7 +326,7 @@ export default {
                 keyword: this.keyword,
                 minPrice: this.minPrice,
                 maxPrice: this.maxPrice,
-                shopId: this.userInfo.merchantId,
+                shopId: this.merchantDetail.merchantId,
                 userName: this.waiter,
                 startTime: this.startTime
             };

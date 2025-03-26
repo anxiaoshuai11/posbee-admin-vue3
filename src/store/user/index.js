@@ -8,7 +8,6 @@ export default {
         userInfo: {},
         merchantList: [],
         otherMerchantList: [],
-        timeZone: 0,
         // 短信的用量
         sendSmsNum: 0,
         // 静默登录
@@ -75,9 +74,6 @@ export default {
         UPDATE_OHTER_MERCHANT_LIST(state, otherMerchant) {
             state.otherMerchantList = otherMerchant;
         },
-        UPDATE_TIMEZONE(state, timeZone) {
-            state.timeZone = timeZone;
-        },
         UPDATE_VIRTUALMOBILE(state, virtualMobile) {
             state.userInfo.virtualMobile = virtualMobile;
         },
@@ -120,7 +116,6 @@ export default {
             commit('UPDATE_USERINFO', {});
             commit('UPDATE_MERCHANT_LIST', []);
             commit('UPDATE_OTHER_MERCHANT_LIST', []);
-            commit('UPDATE_TIMEZONE', 0);
             commit('UPDATE_SENDSMSNUM', 0);
             commit('UPDATA_VISITTIME_LIST', null);
             commit('SET_MERCHANT_DETAIL', {});
@@ -129,9 +124,6 @@ export default {
         silentLogin({ commit }, info) {
             return new Promise((resolve) => {
                 commit('UPDATE_USERINFO', info);
-                if (info.timeZone !== undefined) {
-                    commit('UPDATE_TIMEZONE', info.timeZone);
-                }
                 // 短信用量
                 commit('UPDATE_SENDSMSNUM', info.sendSmsNum);
                 if (info.merchantId) {

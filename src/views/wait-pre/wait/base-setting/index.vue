@@ -52,7 +52,6 @@ import IntervalSet from './components/IntervalSet';
 import WaitConfig from './components/WaitConfig';
 import PcSet from './components/pcSet';
 import MobileSet from './components/MobileSet';
-import { dateFormate } from '@/utils/time';
 import { mapState } from 'vuex';
 import { get_wait_base_setting, set_wait_online_open, set_wait_timer, merchant_business, get_wait_setting_party } from '@/api/modules/wait';
 import { businessHours } from '@/mixins/businessHours';
@@ -90,7 +89,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     created() {
         this.getWaitSetting();
@@ -101,7 +100,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let baseParams = {
                 availableType: this.limitTmeType,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 // reservationInterval
                 type: 2
             };
@@ -169,7 +168,7 @@ export default {
         //获取页面配置
         async getWaitSetting() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             get_wait_base_setting(params).then((res) => {
                 if (!res) {
@@ -194,7 +193,7 @@ export default {
         waitSwitchChange(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 status: val ? 1 : 0
             };
             set_wait_online_open(params).then(
@@ -209,7 +208,7 @@ export default {
         getPersonSize() {
             this.screenWidth = document.body.clientWidth;
             get_wait_setting_party({
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             }).then((res) => {
                 if (res?.length) {
                     this.peopleSet = res.map((item) => {

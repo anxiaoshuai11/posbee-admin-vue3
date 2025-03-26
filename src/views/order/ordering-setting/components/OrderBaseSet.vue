@@ -64,7 +64,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
 
     mounted() {
@@ -74,7 +74,7 @@ export default {
         //获取基础设置
         getOrderBase() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_base_get({
                 ...params
@@ -89,7 +89,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 startNum: Number(this.propertyPrarms.startNum),
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             this.$bus.$emit('confirmModal', {
                 visible: true,
@@ -114,7 +114,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 estimatesTime: this.propertyPrarms.estimatesTime,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_base_post(data).then((res) => {
                 this.$message.success();
@@ -125,7 +125,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 autoAccept: this.propertyPrarms.autoAccept,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             order_base_post(data).then((res) => {
                 this.$message.success();

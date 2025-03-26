@@ -56,7 +56,6 @@
 </template>
 
 <script>
-import { setDateTimeZone } from '@/utils/time';
 export default {
     props: {
         accountList: {
@@ -71,8 +70,8 @@ export default {
             handler(newVal) {
                 if (newVal) {
                     this.form.accountId = null;
-                    this.form.clockInTime = setDateTimeZone(Date.now());
-                    this.form.clockOutTime = setDateTimeZone(Date.now());
+                    this.form.clockInTime = Date.zoneDate().format('MM/DD/YYYY hh:mm A');
+                    this.form.clockOutTime = Date.zoneDate().format('MM/DD/YYYY hh:mm A');
                 }
             }
         }
@@ -110,8 +109,8 @@ export default {
                     check: true,
                     msg: ''
                 };
-                let startStamp = new Date(this.form.clockInTime).getTime();
-                let endStamp = new Date(this.form.clockOutTime).getTime();
+                let startStamp = Date.convertToTimeStringInTimezone({ timeString: this.form.clockInTime, format: 'MM/DD/YYYY hh:mm A' });
+                let endStamp = Date.convertToTimeStringInTimezone({ timeString: this.form.clockOutTime, format: 'MM/DD/YYYY hh:mm A' });
                 //判断开始时间不能大于结束时间
                 if (startStamp > endStamp && this.form.clockOutTime) {
                     //单条时间段的设置中，结束时间不得早于开始时间，请检查

@@ -22,7 +22,7 @@
                     <template slot="label">
                         {{ $t('creatTime') }}
                     </template>
-                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}
+                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
@@ -34,7 +34,7 @@
                     <template slot="label">
                         {{ $t('sendTime') }}
                     </template>
-                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.sendTime, format: 'MM/dd/yyyy hh:mm a' }) }}
+                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.sendTime, format: 'MM/DD/YYYY hh:mm a' }) }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">

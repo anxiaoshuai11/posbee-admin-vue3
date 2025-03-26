@@ -36,7 +36,7 @@
                 </template>
                 <template #cell(createTime)="{ item }">
                     <div class="ws-noWrp">
-                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                     </div>
                 </template>
                 <!-- Column: Actions -->
@@ -84,7 +84,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'merchantList'])
+        ...mapState('user', ['merchantDetail', 'merchantList'])
     },
     mounted() {
         this.getList();
@@ -94,7 +94,7 @@ export default {
             let data = {
                 condition: {
                     isDelete: 0,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     mobile: this.mobile
                 },
                 // order:{  排序  asc：false 倒序
@@ -137,7 +137,7 @@ export default {
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
                     showSubmitLoading(true);
                     customer_black_delete({
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         ids
                     }).then(() => {
                         this.getList();
@@ -152,7 +152,7 @@ export default {
         confirmBtn({ hideModal, showSubmitLoading }, val) {
             let data = {
                 ...val,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             showSubmitLoading(true);
             if (val.id) {

@@ -24,7 +24,6 @@
 </template>
 
 <script>
-import { getweekday, noZoneDateFormate, getDateTimeZone, setDateTimeZone } from '@/utils/time';
 import { mapState } from 'vuex';
 import Excel2json from '../../excel2json/index.vue';
 
@@ -43,7 +42,7 @@ export default {
             { week: '日', label: this.$t('Sunday') }
         ];
         return {
-            num: 0,
+            clickCount: 0,
             timer: '',
             timer1: '',
             timeObj: {
@@ -61,11 +60,11 @@ export default {
     mounted() {
         clearInterval(this.timeInterval);
         this.timeInterval = setInterval(() => {
-            this.timeObj.day = noZoneDateFormate(TimeZoneDate(), 'yyyy-MM-dd');
-            this.timeObj.hours = noZoneDateFormate(TimeZoneDate(), 'hh');
-            this.timeObj.min = noZoneDateFormate(TimeZoneDate(), 'mm');
-            this.timeObj.seconds = noZoneDateFormate(TimeZoneDate(), 'ss');
-            this.timeObj.week = getweekday(TimeZoneDate());
+            this.timeObj.day = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'YYYY-MM-DD' });
+            this.timeObj.hours = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'HH' });
+            this.timeObj.min = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'mm' });
+            this.timeObj.seconds = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'ss' });
+            this.timeObj.week = Date.weekDay(Date.zoneDate());
         }, 1000);
     },
     methods: {
@@ -75,19 +74,10 @@ export default {
         },
         // 多次点击弹出excel2json
         clickItemFun() {
-            this.num++;
-
-            if (this.num == 1) {
-                this.timer = getDateTimeZone(new Date().getTime() / 1000);
-            }
-            if (this.num == 6) {
-                this.timer1 = getDateTimeZone(new Date().getTime() / 1000);
-                if (this.timer1 - this.timer <= 3) {
-                    this.num = 0;
-                    this.$refs.Excel2json.visible = true;
-                } else {
-                    this.num = 0;
-                }
+            this.clickCount++;
+            if (this.clickCount > 10) {
+                this.$refs.Excel2json.visible = true;
+                this.clickCount = 0;
             }
         }
     }

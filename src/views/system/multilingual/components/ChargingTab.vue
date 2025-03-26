@@ -91,7 +91,7 @@ export default {
         }
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('system', ['list', 'queryParams']),
         defaultTableColumns() {
             return [this.$t('defalutContent'), this.$t('tableKitchenName')];
@@ -109,7 +109,7 @@ export default {
         getList() {
             let data = {
                 condition: {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     name: this.queryParams?.chargename || ''
                 },
                 ...this.pageVO

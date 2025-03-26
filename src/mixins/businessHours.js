@@ -5,8 +5,6 @@
  *@param:
  */
 
-import { getDateTimeZone } from '@/utils/time';
-
 export const businessHours = {
     data() {
         return {
@@ -84,14 +82,14 @@ export const businessHours = {
                 }
             ];
         },
-        //按天
+        //按天回填
         setDayAvailableTimeVO(dayAvailableTimeVO) {
-            if (!dayAvailableTimeVO) {
+            if (!dayAvailableTimeVO?.length) {
                 return;
             }
             this.daySetTimeArr = dayAvailableTimeVO?.map((item) => {
-                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
-                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
+                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'HH:mm', zone: this.curTimeZone });
+                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'HH:mm', zone: this.curTimeZone });
                 return {
                     ...item,
                     startTime,
@@ -99,9 +97,9 @@ export const businessHours = {
                 };
             });
         },
-        //按周
+        //按周回填
         setWeekAvailableTimeVO(weekAvailableTimeVO) {
-            if (!weekAvailableTimeVO) {
+            if (!Object.keys(weekAvailableTimeVO).length) {
                 return;
             }
 
@@ -122,8 +120,8 @@ export const businessHours = {
                 }
                 //时间的数组
                 week.timeArr = weekAvailableTimeVO[week.dayNum]?.map((obj) => {
-                    let startTime = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
-                    let endTime = Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
+                    let startTime = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'HH:mm', zone: this.curTimeZone });
+                    let endTime = Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'HH:mm', zone: this.curTimeZone });
                     return {
                         ...obj,
                         startTime,
@@ -138,11 +136,9 @@ export const businessHours = {
         },
         //按天
         getDayBusiness() {
-            const { daySetTimeArr } = this;
-            let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'yyyy/MM/dd' });
-            return daySetTimeArr.map((item) => {
-                let startTime = getDateTimeZone(new Date(`${today} ${item.startTime}`).getTime(), this.curTimeZone);
-                let endTime = getDateTimeZone(new Date(`${today} ${item.endTime}`).getTime(), this.curTimeZone);
+            return this.daySetTimeArr.map((item) => {
+                let startTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.startTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
+                let endTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.endTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
                 return {
                     ...item,
                     dateOfWeek: 'day',
@@ -155,13 +151,12 @@ export const businessHours = {
         },
         getWeekBusiness() {
             const { weekSetTimeArr } = this;
-            let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'yyyy/MM/dd' });
             let businessTimeList = [];
 
             weekSetTimeArr.map((obj) => {
                 obj.timeArr.map((item) => {
-                    let startTime = getDateTimeZone(new Date(`${today} ${item.startTime}`).getTime(), this.curTimeZone);
-                    let endTime = getDateTimeZone(new Date(`${today} ${item.endTime}`).getTime(), this.curTimeZone);
+                    let startTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.startTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
+                    let endTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.endTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
 
                     businessTimeList.push({
                         ...item,

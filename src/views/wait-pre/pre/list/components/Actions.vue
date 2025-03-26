@@ -4,18 +4,6 @@
         <b-row class="justify-content-center mb-20">
             <b-col lg="6" md="12" sm="12">
                 <b-form>
-                    <!--来源渠道-->
-                    <!-- <b-form-group :label="$t('source')">
-                        <div class="d-flex">
-                            <CheckBtn
-                              :active="item.active"
-                              @click="sourceChange(index)"
-                              v-for="(item, index) in sourceArr" :key="index">
-                              {{item.label}}
-                            </CheckBtn>
-                            {{curSource.label}}
-                        </div>
-                    </b-form-group> -->
                     <!--到店时间-->
                     <b-form-group :label="$t('reserveMealTime')">
                         <flat-pickr v-model="form.reservationTime" :config="pickerConfig" class="form-control" />
@@ -56,7 +44,7 @@ import flatPickr from 'vue-flatpickr-component';
 import CheckBtn from '@/components/CheckBtn/CheckBtn';
 import { mapState } from 'vuex';
 import { add_new_pre, get_reservation_detail, update_reservation } from '@/api/modules/pre';
-import { timeStamp, setDateTimeZone } from '@/utils/time';
+import { timeStamp } from '@/utils/time';
 export default {
     components: {
         flatPickr,
@@ -73,12 +61,13 @@ export default {
         }
     },
     data() {
+        const dateNow = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/DD/YYYY hh:mm A' });
         return {
             visible: false,
             //当前的来源渠道
             curSource: {},
             form: {
-                reservationTime: Date.timeZoneNow(),
+                reservationTime: null,
                 customerName: '',
                 customerNum: '',
                 mobile: '',
@@ -91,7 +80,7 @@ export default {
                 // dateFormat: 'U',//data变成时间戳
                 altFormat: 'Y-m-d h:i K', //选择时显示的时间
                 dateFormat: 'Y-m-d h:i K',
-                defaultDate: setDateTimeZone(Date.now()),
+                defaultDate: '',
                 disable: [{ from: '2020-01-25', to: '2020-01-30' }],
                 static: true
                 // allowInput: true,
@@ -100,7 +89,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('pre', ['sourceOption']),
         modalTitle() {
             return this.actionType === 'add' ? this.$t('newReservation') : this.$t('editReservation');
@@ -114,9 +103,9 @@ export default {
             get_reservation_detail({ rId: newVal }).then((res) => {
                 for (let key in res) {
                     if (key === 'tableName') {
-                        this.form[key] = this.setPreTable(res[key]);
+                        this.form.tableName = this.setPreTable(res.tableName);
                     } else if (key === 'reservationTime') {
-                        this.form[key] = Date.setDateTimeZone(res[key]);
+                        this.form.reservationTime = Date.intlDateTimeFormat({ timestamp: res.reservationTime, format: 'YYYY-MM-DD hh:mm a' });
                     } else {
                         this.form[key] = res[key] || '';
                     }
@@ -126,24 +115,16 @@ export default {
         }
     },
     methods: {
-        // sourceChange(index) {
-        //   this.sourceArr = this.sourceArr.map((item, i) => {
-        //     item.active = false
-        //     if (index === i) {
-        //       item.active = true
-        //     }
-        //     return item
-        //   })
-        // },
         confirmFun() {
             const { form } = this;
             let params = {
                 mobile: form.mobile,
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 customerNum: form.customerNum,
                 remark: form.remark,
-                reservationTime: typeof form.reservationTime === 'number' ? Date.getDateTimeZone(form.reservationTime) : Date.getDateTimeZone(timeStamp(form.reservationTime))
+                reservationTime: Date.convertToTimeStringInTimezone({ timeString: form.reservationTime, format: 'YYYY-MM-DD hh:mm a' })
             };
+
             if (this.actionType === 'add') {
                 params.openSmsPush = 1;
                 params.username = form.customerName;

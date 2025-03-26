@@ -81,7 +81,6 @@
 
 <script>
 import TimePicker from '@/components/TimePicker/TimePicker';
-import { dateFormate, getDateTimeZone } from '@/utils/time';
 
 export default {
     components: {
@@ -131,7 +130,7 @@ export default {
                     msg: ''
                 };
                 //当天
-                let today = dateFormate(new Date(), 'yyyy/MM/dd');
+                let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'YYYY/MM/DD' });
                 //开启的都需要校验
                 let needCheckArr = this.weekTime.filter((item) => item.status);
 

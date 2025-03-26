@@ -127,7 +127,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { timeCount, getDateTimeZone } from '@/utils/time';
+import { timeCount } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -165,7 +165,7 @@ export default {
             shortcuts: shortcuts.map((item) => ({
                 label: `${this.$t(item.text)}`,
                 value: item.value,
-                time: item.getTime()
+                time: item.valueOf()
             })),
             tableData: [],
             tableColumns: [
@@ -219,7 +219,7 @@ export default {
                 shortcuts: shortcuts.map((item) => ({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
-                    time: item.getTime()
+                    time: item.valueOf()
                 })),
                 orderWay: [''],
                 mealType: [''],
@@ -228,6 +228,22 @@ export default {
             searchRandom: 0,
             collapseStatus: true
         };
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
+        },
+        endTime() {
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
+        },
+        mealtype() {
+            let obj = this.newMealTypeOptions.find((item) => item.label === this.mealType.label);
+            return obj?.value || '';
+        },
+        keyword() {
+            return this.searchParams.normalInputList.filter((item) => item.key == 'keyword')[0]?.value;
+        }
     },
     methods: {
         langReplace,
@@ -244,7 +260,7 @@ export default {
                     shortcuts: shortcuts.map((item) => ({
                         label: `${this.$t(item.text)}`,
                         value: item.value,
-                        time: item.getTime()
+                        time: item.valueOf()
                     })),
                     orderWay: [''],
                     mealType: [''],
@@ -321,22 +337,6 @@ export default {
         this.$nextTick(() => {
             this.getSaleMeal();
         });
-    },
-    computed: {
-        ...mapState('user', ['merchantDetail']),
-        startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
-        },
-        endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
-        },
-        mealtype() {
-            let obj = this.newMealTypeOptions.find((item) => item.label === this.mealType.label);
-            return obj?.value || '';
-        },
-        keyword() {
-            return this.searchParams.normalInputList.filter((item) => item.key == 'keyword')[0]?.value;
-        }
     }
 };
 </script>

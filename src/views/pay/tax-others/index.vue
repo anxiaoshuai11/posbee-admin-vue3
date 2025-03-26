@@ -272,7 +272,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'merchantDetail']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('pay', ['list']),
         ...mapState('taxList', ['actionPopup'])
     },
@@ -282,12 +282,12 @@ export default {
         }
     },
     mounted() {
-        this.getList({ merchantId: this.userInfo.merchantId });
-        this.$bus.$on('getList', (params) => {
-            this.getList({ merchantId: this.userInfo.merchantId });
+        this.getList({ merchantId: this.merchantDetail.merchantId });
+        this.$bus.$on('getList', () => {
+            this.getList({ merchantId: this.merchantDetail.merchantId });
         });
         // 获取card Tip和gratuity设置
-        get_gratuity_setting({ merchantId: this.userInfo.merchantId }).then((data) => {
+        get_gratuity_setting({ merchantId: this.merchantDetail.merchantId }).then((data) => {
             this.ruleForm = { ...data, cardTipEnable: Boolean(data.cardTipEnable), gratuityEnable: Boolean(data.gratuityEnable) };
         });
     },
@@ -364,7 +364,7 @@ export default {
         // 税名称 - 保存
         taxNameSave() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 name: this.name
             };
             payment_transaction_name(data).then((res) => {
@@ -413,7 +413,7 @@ export default {
         },
         waitSwitchChange(type, val) {
             let data = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.merchantDetail.merchantId
             };
             switch (type) {
                 case 'tip':
@@ -473,7 +473,7 @@ export default {
                     this.$message.success();
                 })
                 .finally(() => {
-                    this.getList({ merchantId: this.userInfo.merchantId });
+                    this.getList({ merchantId: this.merchantDetail.merchantId });
                     showSubmitLoading(false);
                     hideModal();
                 });
@@ -483,7 +483,7 @@ export default {
             this.$refs['ruleForm'].validateField('cardTipPercent', (valid) => {
                 if (!valid) {
                     save_card_tip({
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         percent: this.ruleForm.cardTipPercent
                     }).then((res) => {
                         this.$message.success();
@@ -500,7 +500,7 @@ export default {
             });
             if (isPass == 0) {
                 save_gratuity({
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     number: this.ruleForm.gratuityNumber,
                     percent: this.ruleForm.gratuityPercent,
                     gratuityAlias: this.ruleForm.gratuityAlias,
@@ -512,7 +512,7 @@ export default {
         },
         saveCalculateType() {
             payment_tip({
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 calculateType: this.calculateType
             })
                 .then((res) => {

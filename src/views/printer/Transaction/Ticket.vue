@@ -249,7 +249,7 @@
                     </div>
                     <div class="printed-text" :style="setFontSize(footer.size_1_0, footer)" v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED:</span>
-                        <span v-if="footer.printerTime">{{ Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/dd/yyyy hh:mm a' }) }}</span>
+                        <span v-if="footer.printerTime">{{ Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/DD/YYYY hh:mm a' }) }}</span>
                         <span v-if="footer.printerName">term</span>
                     </div>
                 </div>

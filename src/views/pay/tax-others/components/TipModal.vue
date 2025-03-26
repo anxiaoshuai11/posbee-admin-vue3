@@ -72,7 +72,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('pay', ['list'])
     },
     watch: {
@@ -119,7 +119,7 @@ export default {
                         }
                     });
                     const obj = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         [this.tipsDatas.key]: JSON.stringify({
                             ...valObj
                         })

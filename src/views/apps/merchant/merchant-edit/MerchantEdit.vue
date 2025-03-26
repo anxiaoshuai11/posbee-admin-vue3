@@ -63,18 +63,24 @@
 
                     <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('timezone')" vid="timezone" rules="required">
-                            <b-form-group :label="$t('timezone')" label-for="timezone">
-                                <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" aria-required="true" />
+                            <b-form-group label-for="timezone">
+                                <template #label>
+                                    <span>{{ $t('timezone') }}</span>
+                                    <span v-if="form.timeZoneObj.value" class="mr-8">
+                                        <span class="mr-8">(UTC{{ utcShow(form.timeZoneObj.value) }})</span>
+                                        <img v-show="form.timeZoneObj.isDaylightSavingTime" width="14" height="14" src="../../../../assets/image/common/icon_daylight_saving_time.png" alt="" />
+                                    </span>
+                                </template>
+                                <v-select id="timezone" v-model="form.timeZoneObj" label="label" :clearable="false" :options="timezoneOptions" @input="commonDstCheck(form.timeZoneObj.zone)" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
                     </b-col>
-
                     <!-- Field: merchantID -->
                     <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('merID')" vid="address" rules="required">
+                        <validation-provider #default="{ errors }" :name="$t('merID')" vid="merchantId" rules="required">
                             <b-form-group :label="$t('merID')" label-for="address">
-                                <b-form-input id="address" v-model="form.mid" readonly :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('merID')" />
+                                <b-form-input id="merchantId" v-model="form.mid" readonly :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('merID')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -193,13 +199,11 @@ import { BFormSelect } from 'bootstrap-vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { merchant_domain_check } from '@/api/modules/merchant';
 
-import flatPickr from 'vue-flatpickr-component';
-import { ref } from '@vue/composition-api';
-import vSelect from 'vue-select';
 import { mapState, mapActions } from 'vuex';
-import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
+import { common_dst_check } from '@/api/modules/common';
 import axios from 'axios';
+
 export default {
     components: {
         BFormSelect,
@@ -225,7 +229,8 @@ export default {
                 logo: '',
                 merchantId: '',
                 merchantName: '',
-                timeZone: '',
+                //当前选择的时区对象
+                timeZoneObj: {},
                 state: '',
                 floor: '',
                 saleCode: '',
@@ -262,12 +267,16 @@ export default {
             },
             message: `{_field_}${this.$t('typeError')}`
         });
-        this.getMerchantDetail();
-        get_dict({ code: 'TIME_ZONE' }).then((res) => {
-            this.timezoneOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
-        });
         get_dict({ code: 'BUSINESS_TIME' }).then((res) => {
             this.weekDayOptions = res.codeValue.map((x) => ({ value: x.value, text: x.label }));
+        });
+        get_dict({ code: 'TIME_ZONE' }).then((res) => {
+            let list = res.codeValue?.filter((item) => !['America/Asuncion', 'Pacific/Fiji'].includes(item.zone));
+            this.timezoneOptions = list?.map((item) => {
+                item.isDaylightSavingTime = false;
+                return item;
+            });
+            this.getMerchantDetail();
         });
         this.stateOptions = state_json.map((x) => ({ value: x.abbreviation, text: x.name }));
     },
@@ -275,6 +284,13 @@ export default {
         ...mapActions('merchant', ['getBirthdayContent', 'updateBirthdayContent']),
         getMerchantDetail() {
             get_merchant_detail({ merchantId: this.$router.currentRoute.params.id }).then((res) => {
+                let obj = this.timezoneOptions.find((item) => item.zone === res.timeZoneName);
+                //如果timeZoneName没有值则默认字典第一个
+                if (!obj) {
+                    obj = this.timezoneOptions[0];
+                }
+                this.curTimeZone = obj.zone;
+                this.commonDstCheck(obj.zone);
                 this.form = {
                     address: res.address,
                     businessTime: this.isJSON(res.businessTime) ? JSON.parse(res.businessTime) : [],
@@ -282,14 +298,14 @@ export default {
                     logo: res.logo || '',
                     merchantId: this.$router.currentRoute.params.id,
                     merchantName: res.merchantName || '',
-                    timeZone: res.timeZone || '',
+                    timeZoneObj: obj,
                     floor: res.floor || '',
                     state: res.state || '',
                     announcement: res.announcement || '',
                     mid: res.mid,
                     seoDomain: res.seoDomain
                 };
-                this.curTimeZone = Number(res.timeZone);
+
                 if (res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find((item) => item.availableType === res.businessTimeType);
                 if (res.businessTimeType == 1 && this.form.businessTime.length) {
                     this.setDayAvailableTimeVO(JSON.parse(res.businessTime));
@@ -299,15 +315,28 @@ export default {
                 }
             });
         },
-        isJSON(str) {
-            if (typeof str == 'string') {
-                try {
-                    var obj = JSON.parse(str);
-                    return true;
-                } catch (e) {
-                    return false;
-                }
+        //判断是否在夏令时
+        commonDstCheck(timeZoneName) {
+            if (!timeZoneName) {
+                return;
             }
+            let params = {
+                timestamp: Date.now(),
+                timeZoneName
+            };
+            common_dst_check(params).then((res) => {
+                this.timezoneOptions.map((item) => {
+                    if (item.zone === timeZoneName) {
+                        item.isDaylightSavingTime = res;
+                    }
+                });
+                if (this.form.timeZoneObj?.zone === timeZoneName) {
+                    this.form.timeZoneObj.isDaylightSavingTime = res;
+                }
+            });
+        },
+        isJSON(str) {
+            return typeof str == 'string';
         },
         removeItem(idx) {
             this.form.businessTime.splice(idx, 1);
@@ -344,29 +373,54 @@ export default {
         handleConfirm(val) {
             this.form = { ...this.form, ...val };
             this.$refs.addressModal.visible = false;
+            if (!val?.timeZoneId) {
+                return;
+            }
+            let obj = this.timezoneOptions.find((item) => item.zone === val.timeZoneId);
+            this.form.timeZoneObj = obj ? obj : this.timezoneOptions[0];
+            this.commonDstCheck(this.form.timeZoneObj.zone);
         },
         submitFun() {
             this.$refs.addForm.validate().then((success) => {
                 if (!success) {
                     return;
                 }
-                this.seoDomainBlurFun().then((data) => {
-                    if (!data) {
-                        return;
-                    }
-                    const { limitTmeType } = this;
-                    this.curTimeZone = Number(this.form.timeZone);
-                    this.loading = true;
-                    if (limitTmeType.type === 'day') {
-                        this.$refs['DaySet'].checkFrom().then((_) => {
-                            this.dayBusiness();
-                        });
-                    } else if (limitTmeType.type === 'week') {
-                        this.$refs['WeekSet'].checkFrom().then((_) => {
-                            this.weekBusiness();
-                        });
-                    }
-                });
+                if (this.loading) {
+                    return;
+                }
+                this.loading = true;
+                this.seoDomainBlurFun()
+                    .then((data) => {
+                        if (!data) {
+                            return;
+                        }
+                        if (this.form.timeZoneObj?.zone) {
+                            this.curTimeZone = this.form.timeZoneObj.zone;
+                        }
+
+                        if (this.limitTmeType.type === 'day') {
+                            this.$refs['DaySet']
+                                .checkFrom()
+                                .then((_) => {
+                                    this.dayBusiness();
+                                })
+                                .catch(() => {
+                                    this.loading = false;
+                                });
+                        } else if (this.limitTmeType.type === 'week') {
+                            this.$refs['WeekSet']
+                                .checkFrom()
+                                .then((_) => {
+                                    this.weekBusiness();
+                                })
+                                .catch(() => {
+                                    this.loading = false;
+                                });
+                        }
+                    })
+                    .catch(() => {
+                        this.loading = false;
+                    });
             });
         },
         //按天设置
@@ -407,6 +461,8 @@ export default {
             this.updateCurMerchant(params);
         },
         async updateCurMerchant(params) {
+            params.timeZone = params.timeZoneObj.value;
+            params.timeZoneName = params.timeZoneObj.zone;
             // 为处理存量数据 没有经纬度 但想要这个数据 又不想打开地图 只能走接口获取了
             if (!params.longitude && !params.latitude && params.address) {
                 // 地址转经纬度
@@ -444,31 +500,22 @@ export default {
                 }
             }
             update_merchant(params)
-                .then(async (res) => {
-                    if (params.updateBusinessInfoDTO.merchantId == this.merchantDetail?.merchantId) {
-                        this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone));
+                .then(async () => {
+                    //静默登录不需要回到列表页面
+                    if (!this.visitToken) {
+                        const list = await get_merchant_list();
+                        this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+                    }
+                    //非静默登录
+                    const detail = await get_merchant_detail({ merchantId: this.merchantDetail.merchantId });
+                    if (detail) {
+                        this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
                     }
                     this.$message.success();
-                    //静默登录不需要回到列表页面
-                    if (this.visitToken) {
-                        this.$router.go(-1);
-                    } else {
-                        //非静默登录
-                        const detail = await get_merchant_detail({ merchantId: this.$router.currentRoute.params.id });
-                        if (detail) {
-                            this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
-                        }
-                        get_merchant_list()
-                            .then((list) => {
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
-                                this.$router.replace({ name: 'apps-merchant-list' });
-                            })
-                            .finally(() => {
-                                this.loading = false;
-                            });
-                    }
+                    this.loading = false;
+                    this.$router.go(-1);
                 })
-                .catch(() => {
+                .finally(() => {
                     this.loading = false;
                 });
         },
@@ -507,6 +554,9 @@ export default {
                         reject();
                     });
             });
+        },
+        utcShow(val) {
+            return Number(val) > 0 ? `+${val}` : val;
         }
     }
 };
@@ -518,17 +568,21 @@ export default {
 .more-settings {
     cursor: pointer;
 }
+
 .popover-icon {
     width: 1.1rem;
     height: 1.1rem;
     background-size: 1rem 1rem;
+
     img {
         width: 1rem;
         height: 1rem;
     }
 }
+
 .domain-group {
     position: relative;
+
     .msg-label {
         color: #0695d4;
     }

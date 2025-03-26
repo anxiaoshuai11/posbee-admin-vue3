@@ -154,13 +154,13 @@ export default {
             // const check = await this.check(this.form.configList);
             form.configList.map((item, index) => {
                 this.$set(item, 'sort', index);
-                this.$set(item, 'merchantId', this.$store.state.user.userInfo.merchantId);
+                this.$set(item, 'merchantId', this.$store.state.user.merchantDetail.merchantId);
                 this.$set(item, 'price', item.price ? item.price * 100 : 0);
             });
             const param = {
                 name: form.name ? form.name.trim() : '',
                 altName: form.altName ? form.altName.trim() : '',
-                merchantId: this.$store.state.user.userInfo.merchantId,
+                merchantId: this.$store.state.user.merchantDetail.merchantId,
                 assMaterialDTO: {
                     optionList: form.configList
                 },
@@ -222,7 +222,7 @@ export default {
         async check(list) {
             this.loading = true;
             const res = await group_check({
-                merchantId: this.$store.state.user.userInfo.merchantId,
+                merchantId: this.$store.state.user.merchantDetail.merchantId,
                 optionList: list,
                 type: 1
             });

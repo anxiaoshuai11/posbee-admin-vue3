@@ -34,7 +34,7 @@
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
                     <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'hh:mm:ss a' }) }}</div>
-                    <div class="color999">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy-MM-dd' }) }}</div>
+                    <div class="color999">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'YYYY-MM-DD' }) }}</div>
                 </div>
             </template>
             <!-- <template #cell(waitTime)="{item}">
@@ -76,7 +76,7 @@ import ArrivalModal from './ArrivalModal';
 import EstimatedTimeModal from './EstimatedTimeModal';
 import ActionDropdown from './ActionDropdown';
 import { mapState } from 'vuex';
-import { dateFormate, formatSeconds } from '@/utils/time';
+import { formatSeconds } from '@/utils/time';
 import { update_wait_status, update_wait_remark } from '@/api/modules/wait';
 
 export default {

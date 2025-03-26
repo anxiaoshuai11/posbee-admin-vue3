@@ -123,7 +123,7 @@ export default {
                 maxScrollbarLength: 150
             },
             queryParams: {
-                merchantId: this.$store.state.user.userInfo.merchantId,
+                merchantId: this.$store.state.user.merchantDetail.merchantId,
                 pageNum: 1,
                 pageSize: 10
             },

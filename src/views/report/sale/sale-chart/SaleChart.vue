@@ -13,9 +13,9 @@
         <div class="default-card min-h-420 mt-16 p-40">
             <div>
                 <span class="table-title">
-                    <span>{{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy/MM/dd') : $t('startDate') }}</span>
+                    <span>{{ searchParams.datePicker[0] ? localTimeFormat(searchParams.datePicker[0], 'YYYY/MM/DD') : $t('startDate') }}</span>
                     <span>-</span>
-                    <span>{{ searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy/MM/dd') : $t('endDate') }}</span>
+                    <span>{{ searchParams.datePicker[1] ? localTimeFormat(searchParams.datePicker[1], 'YYYY/MM/DD') : $t('endDate') }}</span>
                 </span>
                 <span class="table-title px-12">{{ this.$t('orderingSituation') }}</span>
                 <span>({{ this.$t('orderTimeStatistics') }})</span>
@@ -76,7 +76,7 @@ import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { export_report_sale_chart, report_sale_chart } from '@/api/modules/report';
 import { exportFileFun } from '@/utils/export';
-import { timeCount, noZoneFormatAMPM, getDateTimeZone } from '@/utils/time';
+import { timeCount, localTimeFormat } from '@/utils/time';
 import ColumnAndLine from './components/ColumnAndLine.vue';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
@@ -129,7 +129,7 @@ export default {
                     .map((item) => ({
                         label: `${this.$t(item.text)}`,
                         value: item.value,
-                        time: item.getTime()
+                        time: item.valueOf()
                     })),
                 orderWay: [''],
                 mealType: ['']
@@ -138,7 +138,7 @@ export default {
         };
     },
     methods: {
-        noZoneFormatAMPM,
+        localTimeFormat,
         getNowMouth() {
             const nowMonth = new Date().getMonth(); // 当前月
             const nowYear = new Date().getFullYear(); // 当前年
@@ -175,10 +175,10 @@ export default {
             report_sale_chart(data).then((res) => {
                 this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
                     ...item,
-                    time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'yyyy-MM-dd' }),
+                    time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }),
                     totalAmount: (item.totalAmount / 100).toFixed(2)
                 }));
-                this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
+                this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
                 this.random = Math.random();
             });
             report_sale_chart({ ...data, pageVO: this.pagination }).then((res) => {
@@ -199,7 +199,7 @@ export default {
                     .map((item) => ({
                         label: `${this.$t(item.text)}`,
                         value: item.value,
-                        time: item.getTime()
+                        time: item.valueOf()
                     })),
                 orderWay: [''],
                 mealType: ['']
@@ -215,7 +215,7 @@ export default {
         getTableData() {
             this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
                 ...item,
-                time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'yyyy-MM-dd' }),
+                time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }),
                 totalAmount: (item.totalAmount / 100).toFixed(2)
             }));
         },
@@ -232,7 +232,7 @@ export default {
             let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
             for (let j = unixDb; j <= unixDe; ) {
                 j = j + 24 * 60 * 60 * 1000;
-                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
+                arr.push(localTimeFormat(new Date(parseInt(j)).getTime(), 'YYYY-MM-DD'));
             }
             this.xAxisData = [...arr];
         }
@@ -240,10 +240,10 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            return getDateTimeZone(this.searchParams.datePicker[0]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
-            return getDateTimeZone(this.searchParams.datePicker[1]);
+            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         mealtype() {
             let obj = this.newMealTypeOptions.find((item) => item.label === this.mealType.label);

@@ -122,7 +122,6 @@
     </div>
 </template>
 <script>
-import { getDateTimeZone } from '@/utils/time';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 import { organization_merchant_list } from '@/api/modules/organization';
@@ -173,10 +172,8 @@ export default {
                 return [this.form.cardCreateBeginTime, this.form.cardCreateEndTime];
             },
             set(val) {
-                const startTime = val && val.length ? val[0].getTime() : '';
-                const endTime = val && val.length ? val[1].getTime() : '';
-                this.form.cardCreateBeginTime = startTime;
-                this.form.cardCreateEndTime = endTime;
+                this.form.cardCreateBeginTime = val && val.length ? val[0].getTime() : '';
+                this.form.cardCreateEndTime = val && val.length ? val[1].getTime() : '';
                 // [this.searchParam.startTime, this.searchParam.endTime] = val
             }
         }
@@ -221,16 +218,21 @@ export default {
         },
         search() {
             const param = this.deepClone(this.form);
+            param.cardCreateBeginTime = Date.localTimestampToTimezone({ timestamp: param.cardCreateBeginTime });
+            param.cardCreateEndTime = Date.localTimestampToTimezone({ timestamp: param.cardCreateEndTime });
             param.remainAmountMin = this.form.remainAmountMin * 100;
             param.remainAmountMax = this.form.remainAmountMax ? this.form.remainAmountMax * 100 : null;
             this.loading = true;
-            get_gift_card_list(param).then((res) => {
-                this.loading = false;
-                this.listDetail = res;
-            });
+            get_gift_card_list(param)
+                .then((res) => {
+                    this.listDetail = res;
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
         },
         formatTime(time) {
-            return Date.intlDateTimeFormat({ timestamp: time, format: 'hh:mm a MM/dd/yyyy' });
+            return Date.intlDateTimeFormat({ timestamp: time, format: 'hh:mm a MM/DD/YYYY' });
         },
         sortChange(val) {
             this.form.orders[0].asc = val.order == 'ascending';

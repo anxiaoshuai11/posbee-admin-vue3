@@ -1,199 +1,135 @@
 import $store from '@/store/index';
-import { intlTimeZonesOptions } from '../dictionary/timeZone';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import isBetween from 'dayjs/plugin/isBetween';
 
 // 加载插件
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.extend(isBetween);
+
+// 设置输入时间为 America/Denver 时区
+// const inputTime = "2026-03-08 02:25 AM";
+
+// 将12小时制时间字符串转为dayjs对象
+// const time24Hour = dayjs(inputTime, "MM/DD/YYYY hh:mm A").format("YYYY-MM-DD HH:mm:ss")
+// 在 America/Denver 时区生成时间戳
+// const timestamp = dayjs.tz(time24Hour, "America/New_York").valueOf();
+
+// 将时间戳转换为格式化时间
+// const formattedTime = dayjs(timestamp).tz("America/New_York").format("YYYY-MM-DD hh:mm A");
+
+// console.log("Generated Timestamp:", timestamp,time24Hour); // 时间戳
+// console.log("Formatted Time in America/Denver:", formattedTime); // 格式化时间
+
 /**
  *@author: Jarvan
  *@date: 2025-01-07 13:55:51
- *@description: 时间戳按店铺时区显示（默认是12小时制）开发中统一使用该方法，其他方法即将废弃
+ *@description: 时间戳按店铺时区显示（默认是12小时制）开发中统一使用该方法
  *@param:
+ * format格式化的文档：https://dayjs.fenxianglu.cn/category/parse.html#%E5%AD%97%E7%AC%A6%E4%B8%B2-%E6%A0%BC%E5%BC%8F
  */
-export function intlDateTimeFormat({ timestamp, format = 'MM/dd/yyyy hh:mm:ss a', hour12 = true, zone }) {
-    if (!timestamp) {
+export function intlDateTimeFormat({ timestamp, format = 'MM/DD/YYYY hh:mm:ss A', zone }) {
+    let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
+    if (!timestamp || !timeZoneName) {
         return;
     }
-    zone = zone || Number($store.state.user.timeZone);
-    let timeZone = intlTimeZonesOptions.find((item) => item.offset === zone)?.label;
-    const options = {
-        timeZone: timeZone,
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: hour12
-    };
-    const formatter = new Intl.DateTimeFormat('en-US', options);
-    const formattedDate = formatter.format(new Date(timestamp));
-    if (hour12) {
-        // 使用正则表达式提取格式化日期中的各个部分
-        const [month, day, year, hour, minute, second, ampm] = formattedDate.match(/(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (\w{2})/).slice(1); // 提取出的部分
-        // 组合成格式映射
-        const formatMap = {
-            yyyy: year,
-            MM: month,
-            dd: day,
-            hh: hour,
-            mm: minute,
-            ss: second,
-            a: ampm
-        };
-        // 用传入的 format 字符串进行替换
-        return format.replace(/yyyy|MM|dd|hh|mm|ss|a/g, (match) => formatMap[match]);
-    } else {
-        // 24小时制的处理，不需要AM/PM部分
-        const [month, day, year, hour, minute, second] = formattedDate.match(/(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2})/).slice(1);
-        // 组合成格式映射（24小时制，不需要AM/PM）
-        const formatMap = {
-            yyyy: year,
-            MM: month,
-            dd: day,
-            hh: hour,
-            mm: minute,
-            ss: second
-        };
-        // 用传入的 format 字符串进行替换
-        return format.replace(/yyyy|MM|dd|hh|mm|ss/g, (match) => formatMap[match]);
-    }
+    return dayjs(timestamp).tz(timeZoneName).format(format);
 }
 window.Date.intlDateTimeFormat = intlDateTimeFormat;
 
 /**
+ * @author: Jarvan
+ * @date: 2023-03-16 11:08:59
+ * @description: 根据时间得出星期几
+ * @param {string|Date} date - 日期字符串或日期对象
+ * @returns {string} 星期几（中文）
+ */
+export function weekDay(date) {
+    const list = ['日', '一', '二', '三', '四', '五', '六'];
+    const weekIndex = dayjs(date).day();
+    return list[weekIndex];
+}
+window.Date.weekDay = weekDay;
+
+/**
  *@author: Jarvan
  *@date: 2025-01-21 14:29:50
- *@description: 获取当前店铺时区的当前时间
+ *@description: 获取当前店铺时区的当前时间,输出的不是时间戳
  *@param:
  */
 export function zoneDate(zone) {
-    zone = zone || Number($store.state.user.timeZone);
-    let timeZone = intlTimeZonesOptions.find((item) => item.offset === zone)?.label;
-    return dayjs().tz(timeZone);
+    let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
+    if (!timeZoneName) return;
+    return dayjs().tz(timeZoneName);
 }
 window.Date.zoneDate = zoneDate;
 
 /**
- *@author: Jarvan
- *@date: 2023-03-16 11:08:49
- *@description:（废弃请勿使用） 时间格式化：12h制,会将设备时区转为商户时区，该方法已经被intlDateTimeFormat取代，已经废弃
- *@param:
+ * @description: 将指定日期时间转换为某个时区的时间戳
+ * @param {string} date - 日期时间字符串（格式为 'YYYY/MM/DD HH:mm'）或时间戳（毫秒）
+ * @param {string} format - 指定dayjs对字符串的解析格式，这个最好填写一下
+ * @param {string} zone - 目标时区，例如 'America/New_York'
+ * @returns {Object} 时间戳（毫秒）
  */
-export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
-    if (!timestamp) {
+export function convertToTimeStringInTimezone({ timeString, format = 'MM/DD/YYYY hh:mm:ss A', zone }) {
+    let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
+    if (!timeString || !timeZoneName) {
         return;
     }
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
-    let date = new Date(setDateTimeZone(stamp, zone));
-    let year = date.getFullYear();
-    let month = (date.getMonth() + 1).toString().padStart(2, '0');
-    let day = date.getDate().toString().padStart(2, '0');
-    let hours = date.getHours();
-    let ampm = hours >= 12 ? 'pm' : 'am';
-    hours = hours % 12;
-    hours = hours ? hours : '12';
-    let minutes = date.getMinutes().toString().padStart(2, '0');
-    let seconds = date.getSeconds().toString().padStart(2, '0');
-
-    let formattedDate = format
-        .replace('yyyy', year)
-        .replace('yy', year.toString().substring(2))
-        .replace('MM', month)
-        .replace('dd', day)
-        .replace('hh', hours.toString().padStart(2, '0'))
-        .replace('mm', minutes)
-        .replace('ss', seconds)
-        .replace('am/pm', ampm)
-        .replace('AM/PM', String(ampm).toLocaleUpperCase());
-
-    return formattedDate;
+    let time24Hour = dayjs(timeString, format).format('YYYY-MM-DD HH:mm:ss');
+    return dayjs.tz(time24Hour, timeZoneName).valueOf();
+    // return dayjs(timeString, format).tz(timeZoneName, true).valueOf();
 }
+window.Date.convertToTimeStringInTimezone = convertToTimeStringInTimezone;
+
 /**
- *@author: Jarvan
- *@date: 2024-02-05 14:41:41
- *@description: 时间格式化：12h制,不会将设备时区转为商户时区,只对当前的电脑设备时间进行格式化(开发中统一使用该方法，其他方法即将废弃)
- *@param:
+ * @description: 将时间戳格式化为指定格式的字符串（不带时区，可以用来对本地时间 new Date 进行格式化）
+ * @param {number} timestamp - 时间戳（毫秒）
+ * @param {string} [format='MM/dd/yyyy hh:mm A'] - 格式化字符串
+ * @returns {string} 格式化后的时间字符串
  */
-export function noZoneFormatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
-    if (!timestamp) {
-        return;
+export function localTimeFormat(timestamp, format = 'MM/DD/YYYY hh:mm A') {
+    if (timestamp) {
+        return dayjs(timestamp).format(format);
     }
-    let date = new Date(timestamp);
-    let year = date.getFullYear();
-    let month = (date.getMonth() + 1).toString().padStart(2, '0');
-    let day = date.getDate().toString().padStart(2, '0');
-    let hours = date.getHours();
-    let ampm = hours >= 12 ? 'pm' : 'am';
-    hours = hours % 12;
-    hours = hours ? hours : '12';
-    let minutes = date.getMinutes().toString().padStart(2, '0');
-    let seconds = date.getSeconds().toString().padStart(2, '0');
-
-    let formattedDate = format
-        .replace('yyyy', year)
-        .replace('yy', year.toString().substring(2))
-        .replace('MM', month)
-        .replace('dd', day)
-        .replace('hh', hours.toString().padStart(2, '0'))
-        .replace('mm', minutes)
-        .replace('ss', seconds)
-        .replace('am/pm', ampm)
-        .replace('AM/PM', String(ampm).toLocaleUpperCase());
-
-    return formattedDate;
 }
+window.Date.localTimeFormat = localTimeFormat;
 
 /**
- *@author:
- *@date: 2023-6-15
- *@description: 时间格式化：24h制(积分规则设置)
- *@param:
+ * @description: 将时间戳格式化为指定格式的字符串，并转换为目标时区的时间戳, 一般用于时间选择器
+ * @param {number} timestamp - 时间戳（毫秒）
+ * @param {string} [format='MM/DD/YYYY hh:mm:ss A'] - 格式化字符串
+ * @param {string} [zone=$store.state.user.timeZoneName] - 目标时区
+ * @returns {Object} 目标时区的时间戳
  */
-export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
-    if (!timestamp) {
-        return;
-    }
-    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp);
-    const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    let hours = date.getHours();
-    const ampm = hours >= 12 ? 'pm' : 'am';
-    hours = hours || '00';
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    const seconds = date.getSeconds().toString().padStart(2, '0');
-
-    const formattedDate = format
-        .replace('yyyy', year)
-        .replace('MM', month)
-        .replace('dd', day)
-        .replace('hh', hours.toString().padStart(2, '0'))
-        .replace('mm', minutes)
-        .replace('ss', seconds)
-        .replace('am/pm', ampm)
-        .replace('AM/PM', String(ampm).toLocaleUpperCase());
-
-    return formattedDate;
+export function localTimestampToTimezone({ timestamp, zone }) {
+    let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
+    if (!timestamp) return;
+    //多一个format是为了保证能转成24h制的
+    const time24Hour = dayjs(timestamp).format('YYYY-MM-DD HH:mm:ss');
+    return dayjs.tz(time24Hour, timeZoneName).valueOf();
+    // return dayjs(localTimeString, format).tz(timeZoneName).valueOf();
 }
+window.Date.localTimestampToTimezone = localTimestampToTimezone;
 
 /**
- *@author:
- *@date: 2023-07-24
- *@description: 计算时间范围,参照今天
- *@param:
+ * @author:
+ * @date: 2023-07-24
+ * @description: 计算时间范围，参照今天
+ * @param {number} beforeDay - 往前推的天数
+ * @param {number} afterDay - 往后推的天数
+ * @returns {Date[]} 返回时间范围数组 [start, end]
  */
-export function timeCount(beforeDay, afterDay) {
-    const end = new Date(Date.timeZoneNow());
-    const start = new Date(Date.timeZoneNow());
-    start.setTime(start.getTime() - 3600 * 1000 * 24 * (afterDay - 1));
-    end.setTime(end.getTime() - 3600 * 1000 * 24 * beforeDay);
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-
+export function timeCount(beforeDay, afterDay, type = 'day') {
+    const nowDate = zoneDate();
+    // 计算开始时间：往前推 (afterDay - 1) 天，并设置为当天的开始时间 (00:00:00)
+    let start = nowDate.subtract(afterDay - 1, type).startOf(type);
+    // 计算结束时间：往前推 beforeDay 天，并设置为当天的结束时间 (23:59:59.999)
+    let end = nowDate.subtract(beforeDay, type).endOf(type);
+    start = intlDateTimeFormat({ timestamp: start.valueOf(), format: 'YYYY-MM-DD hh:mm:ss A' });
+    end = intlDateTimeFormat({ timestamp: end.valueOf(), format: 'YYYY-MM-DD hh:mm:ss A' });
     return [start, end];
 }
 
@@ -203,73 +139,9 @@ export function timeCount(beforeDay, afterDay) {
  *@description: 将字符串时间2022-11-28 08:59:23转为时间戳
  *@param:
  */
+
 export function timeStamp(val) {
     return new Date(String(val).replace(/-/g, '/')).getTime();
-}
-
-/**
- *@author: Jarvan
- *@date: 2023-03-16 11:09:06
- *@description: 格式化时间戳 yyyy-MM-dd hh:mm:ss
- *@param:
- */
-export function dateFormate(timestamp, formate, zone) {
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
-    let date = new Date(setDateTimeZone(stamp, zone));
-    const dic = {
-        'M+': date.getMonth() + 1, // 月份
-        'd+': date.getDate(), // 日
-        'h+': date.getHours(), // 小时
-        'm+': date.getMinutes(), // 分
-        's+': date.getSeconds(), // 秒
-        'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
-        S: date.getMilliseconds() // 毫秒
-    };
-    if (/(y+)/.test(formate)) {
-        formate = formate.replace(RegExp.$1, `${date.getFullYear()}`.substr(4 - RegExp.$1.length));
-    }
-    for (const k in dic) {
-        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, RegExp.$1.length == 1 ? dic[k] : `00${dic[k]}`.substr(`${dic[k]}`.length));
-    }
-    return formate;
-}
-/**
- *@author: Jarvan
- *@date: 2023-03-16 11:09:06
- *@description: 格式化时间戳 yyyy-MM-dd hh:mm:ss
- *@param:
- */
-export function noZoneDateFormate(timestamp, formate) {
-    let date = new Date(timestamp);
-    const dic = {
-        'M+': date.getMonth() + 1, // 月份
-        'd+': date.getDate(), // 日
-        'h+': date.getHours(), // 小时
-        'm+': date.getMinutes(), // 分
-        's+': date.getSeconds(), // 秒
-        'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
-        S: date.getMilliseconds() // 毫秒
-    };
-    if (/(y+)/.test(formate)) {
-        formate = formate.replace(RegExp.$1, `${date.getFullYear()}`.substr(4 - RegExp.$1.length));
-    }
-    for (const k in dic) {
-        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, RegExp.$1.length == 1 ? dic[k] : `00${dic[k]}`.substr(`${dic[k]}`.length));
-    }
-    return formate;
-}
-
-/**
- *@author: Jarvan
- *@date: 2023-03-16 11:08:59
- *@description: 根据时间得出星期几
- *@param:
- */
-export function getweekday(date) {
-    const weekArray = new Array('日', '一', '二', '三', '四', '五', '六');
-    // 注意此处必须是先new一个Date
-    const week = weekArray[new Date(date).getDay()];
-    return week;
 }
 
 /**
@@ -318,86 +190,10 @@ export function formatSeconds(value) {
  *@param:
  */
 export function isToday(timestamp) {
-    const today = new Date();
-    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp);
-    return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
-}
-
-/**
- *@author: Jarvan
- *@date: 2024-02-04 17:32:19
- *@description: 将时间戳转为商户时区的时间提交给服务端
- *@param:
- */
-export function getDateTimeZone(stamp, zone) {
-    let timeZone = zone ? zone : Number($store.state.user.timeZone);
-    let nowDate = new Date();
-    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - timeZone) * 60 * 60 * 1000;
-
-    return Number(stamp) + Number(timezoneOffset);
-}
-window.Date.getDateTimeZone = getDateTimeZone;
-/**
- *@author: Jarvan
- *@date: 2024-02-04 17:32:44
- *@description: 将服务端的时间/当前时间戳转为商户所在时区
- *@param:有个场景可能存在问题，在夏令时的时候设置了一个营业时间，
- * 等到冬令时的时候，同样的时间戳在不同的时区显示的结果不一样，
- * 比如时间戳1730131200000，建议解析服务端时间戳的时候使用 最新的 intlDateTimeFormat 方法
- */
-export function setDateTimeZone(stamp, zone) {
-    let timeZone = zone ? zone : Number($store.state.user.timeZone);
-    let nowDate = new Date();
-    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - timeZone) * 60 * 60 * 1000;
-    return Number(stamp) - Number(timezoneOffset);
-}
-window.Date.setDateTimeZone = setDateTimeZone;
-/**
- *@author: Jarvan
- *@date: 2024-02-05 14:08:59
- *@description: 获取商户当前时区的时间（该方法已经废弃，已被 zoneDate 方法替代）
- *@param:
- */
-window.Date.timeZoneNow = function () {
-    return setDateTimeZone(Date.now());
-};
-/**
- *@author: Jarvan
- *@date: 2024-02-05 14:20:08
- *@description: 获取商户当前时区的时间
- *@param:
- */
-window.TimeZoneDate = function (val, zone) {
-    if ($store.state.user.timeZone) {
-        if (typeof val === 'object') {
-            return new Date(setDateTimeZone(val.getTime(), zone));
-        }
-        return new Date(setDateTimeZone(Date.now(), zone));
-    } else {
-        return new Date();
-    }
-};
-/**
- *@author: Jarvan
- *@date: 2023-03-16 11:08:49
- *@description: 时间格式化：12h制
- *@param:
- */
-export function formatAMPM2(timestamp, format = 'hh:mm AM/PM', zone) {
-    if (!timestamp) {
-        return;
-    }
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
-    let date = new Date(setDateTimeZone(stamp, zone));
-
-    let hours = date.getHours();
-    let ampm = hours >= 12 ? 'pm' : 'am';
-    hours = hours % 12;
-    hours = hours ? hours : '12';
-    let minutes = date.getMinutes().toString().padStart(2, '0');
-    let seconds = date.getSeconds().toString().padStart(2, '0');
-
-    let formattedDate = format.replace('hh', hours.toString().padStart(2, '0')).replace('mm', minutes).replace('ss', seconds).replace('am/pm', ampm).replace('AM/PM', String(ampm).toLocaleUpperCase());
-
-    return formattedDate;
+    let timeZoneName = $store.state.user.merchantDetail?.timeZoneName;
+    if (!timestamp || !timeZoneName) return;
+    const date = dayjs(timestamp).tz(timeZoneName);
+    const today = dayjs().tz(timeZoneName);
+    // 判断是否是同一天
+    return date.isSame(today, 'day');
 }

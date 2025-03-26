@@ -40,7 +40,7 @@
 import { mapState } from 'vuex';
 import { get_short_url } from '@/api/modules/message.js';
 import { domainNameList } from '@/dictionary/domain';
-import { getDateTimeZone, timeStamp, dateFormate, noZoneDateFormate } from '@/utils/time';
+import { timeStamp } from '@/utils/time';
 export default {
     computed: {
         ...mapState('message', ['info']),
@@ -62,9 +62,10 @@ export default {
     },
     data() {
         var validatorTime = (rule, value, callback) => {
+            let startTime = timeStamp(Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') + ' ' + Date.localTimeFormat(this.form.startTime, 'HH:mm:ss'));
             if (!value) {
                 callback(new Error(this.$t('selectTime')));
-            } else if (this.form.startDate && timeStamp(noZoneDateFormate(this.form.startDate, 'yyyy-MM-dd') + ' ' + noZoneDateFormate(this.form.startTime, 'hh:mm')) < Date.timeZoneNow()) {
+            } else if (this.form.startDate && startTime < Date.zoneDate().valueOf()) {
                 callback(new Error(this.$t('sendTimeError')));
             } else {
                 callback();
@@ -92,7 +93,7 @@ export default {
             },
             pickerOption: {
                 disabledDate: function (val) {
-                    return val.getTime() < Date.timeZoneNow() - 8.64e7;
+                    return val.getTime() < Date.zoneDate().valueOf() - 8.64e7;
                 }
             },
             timePickerOption: {
@@ -150,8 +151,8 @@ export default {
         createForm() {
             let result = false;
             this.$refs.form.validate((valid) => {
-                const time = timeStamp(noZoneDateFormate(this.form.startDate, 'yyyy-MM-dd') + ' ' + noZoneDateFormate(this.form.startTime, 'hh:mm'));
-                this.form.sendTime = this.sendState == 1 ? new Date().getTime() : getDateTimeZone(time);
+                const time = timeStamp(Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') + ' ' + Date.localTimeFormat(this.form.startTime, 'HH:mm:ss'));
+                this.form.sendTime = this.sendState == 1 ? new Date().getTime() : Date.localTimestampToTimezone({ timestamp: time });
                 if (valid) {
                     result = true;
                 } else {
@@ -164,9 +165,9 @@ export default {
         },
         //日期改变时判断时间范围
         changeDate() {
-            const nowTime = noZoneDateFormate(Date.timeZoneNow(), 'hh:mm:ss');
+            const nowTime = Date.localTimeFormat(Date.zoneDate().valueOf(), 'HH:mm:ss');
             this.timePickerOption.selectableRange =
-                noZoneDateFormate(this.form.startDate, 'yyyy-MM-dd') == noZoneDateFormate(Date.timeZoneNow(), 'yyyy-MM-dd') ? `${nowTime}-23:59:59` : '00:00:00-23:59:59';
+                Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') === Date.localTimeFormat(Date.zoneDate().valueOf(), 'YYYY-MM-DD') ? `${nowTime}-23:59:59` : '00:00:00-23:59:59';
         }
     }
 };

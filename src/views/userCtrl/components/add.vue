@@ -116,7 +116,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'roleList', 'permissionList']),
+        ...mapState('user', ['merchantDetail', 'roleList', 'permissionList']),
         noOwerRoleList() {
             return this.roleList.filter((item) => item.level != 1);
         }
@@ -143,7 +143,7 @@ export default {
                     param.roleId = [param.roleId];
                     this.loading = true;
                     add_user({
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         ...param
                     })
                         .then((res) => {

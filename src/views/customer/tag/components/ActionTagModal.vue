@@ -70,7 +70,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['colorList']),
         appendVal() {
             return `${this.name.length}/40`;
@@ -110,7 +110,7 @@ export default {
                 let params = {
                     categoryName: this.categoryName,
                     color: this.tagColor,
-                    merchantId: this.userInfo.merchantId
+                    merchantId: this.merchantDetail.merchantId
                 };
                 //编辑
                 if (this.curCategory.categoryName) {

@@ -118,7 +118,7 @@ import SetLunchHourModal from '@/views/product/components/SetLunchHourModal.vue'
 import MenuPreviewModal from '@/views/product/components/MenuPreviewModal.vue';
 
 import { langReplace } from '@/utils/tools';
-import { noZoneFormatAMPM } from '@/utils/time';
+import { localTimeFormat } from '@/utils/time';
 import { mapState } from 'vuex';
 
 export default {
@@ -314,8 +314,8 @@ export default {
                     .join('、');
                 const daysCount = dates.length;
                 if (daysCount) {
-                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mmAM/PM');
-                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mmAM/PM');
+                    const startTimeText = localTimeFormat(dates[0].startTime, 'hh:mm A');
+                    const endTimeText = localTimeFormat(dates[0].endTime, 'hh:mm A');
                     if (daysCount === 7) {
                         arr.push(`${this.$t('everyDay')} ${startTimeText} ~ ${endTimeText}`);
                     } else {

@@ -7,7 +7,7 @@ import ECharts from 'vue-echarts';
 import 'echarts/lib/component/tooltip';
 import 'echarts/lib/component/legend';
 import 'echarts/lib/chart/line';
-import { noZoneFormatAMPM } from '@/utils/time';
+import { localTimeFormat } from '@/utils/time';
 
 export default {
     components: {
@@ -85,7 +85,7 @@ export default {
             }));
             arr.map((item) => {
                 this.data.payTypeInfoReportVOList.forEach((item2) => {
-                    if (noZoneFormatAMPM(item2.createTime, 'yyyy-MM-dd') === item.time) {
+                    if (localTimeFormat(item2.createTime, 'YYYY-MM-DD') === item.time) {
                         item2.posPayTypeInfoReportListVO.map((item3) => {
                             if (item3.payMethodName === name) {
                                 (item.value = item3.amount ? (item3.amount / 100).toFixed(2) : 0), (item.num = item3.num);

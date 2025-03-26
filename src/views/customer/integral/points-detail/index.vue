@@ -73,7 +73,7 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
-                    <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                    <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                 </div>
             </template>
             <template #cell(earnType)="{ item }">
@@ -162,20 +162,20 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         earntype() {
             let obj = this.earnTypeOPtions.find((item) => item.label === this.earnType.label);
             return obj?.value || '';
         },
         startTime() {
-            if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[0]?.getTime());
+            if (this.datePicker?.length && this.datePicker[0]) {
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0].getTime() });
             }
             return null;
         },
         endTime() {
-            if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[1]?.getTime());
+            if (this.datePicker?.length && this.datePicker[1]) {
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1].getTime() });
             }
             return null;
         }
@@ -186,7 +186,7 @@ export default {
     methods: {
         getPointList() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
                 orderSn: this.orderSn,
                 startTime: this.startTime,
@@ -202,7 +202,6 @@ export default {
                 });
             });
         },
-        checkboxChangeFun() {},
         queryList() {
             this.getPointList();
         },

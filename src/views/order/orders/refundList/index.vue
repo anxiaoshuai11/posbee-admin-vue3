@@ -116,7 +116,7 @@
                     </template>
                     <template #cell(createTime)="{ item }">
                         <div class="ws-noWrp">
-                            <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                            <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                         </div>
                     </template>
                     <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
@@ -171,7 +171,7 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('creatTime')" label-cols-md="2">
-                                <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundInfo.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
+                                <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundInfo.createTime, format: 'MM/DD/YYYY hh:mm a' }) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -263,7 +263,7 @@
     </div>
 </template>
 <script>
-import { refund_list, refund_retry, order_refund_info, refund_points, get_filte_methods, edit_or_cancle_refund } from '@/api/modules/order';
+import { refund_list, refund_retry, order_refund_info, refund_points, get_filte_methods, edit_or_cancle_refund, order_list_detail } from '@/api/modules/order';
 import { mapState } from 'vuex';
 import vSelect from 'vue-select';
 import showTipCallBack from './components/RefundToolTip.vue';
@@ -334,7 +334,7 @@ export default {
     },
     created() {
         get_filte_methods({
-            merchantId: this.userInfo.merchantId,
+            merchantId: this.merchantDetail.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 1
         }).then((data) => {
@@ -342,29 +342,29 @@ export default {
         });
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
             }
             return null;
         },
         endTime() {
             if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
             }
             return null;
         },
         //-- 退款时间
         refundstartTime() {
             if (this.refunDatePicker?.length) {
-                return Date.getDateTimeZone(this.refunDatePicker[0]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.refunDatePicker[0]?.getTime() });
             }
             return null;
         },
         refundendTime() {
             if (this.refunDatePicker?.length) {
-                return Date.getDateTimeZone(this.refunDatePicker[1]?.getTime());
+                return Date.localTimestampToTimezone({ timestamp: this.refunDatePicker[1]?.getTime() });
             }
             return null;
         },
@@ -399,7 +399,7 @@ export default {
         tableHeaderChange() {},
         getList() {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
                 refundSn: this.refundSn,
                 refundStatus: this.refundstatus,
@@ -459,7 +459,7 @@ export default {
         refundRetry(val) {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 refundId: val.refundId
             };
             refund_retry(data)
@@ -474,7 +474,7 @@ export default {
         },
         getDetail(val) {
             let data = {
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 orderId: val.orderId
             };
 

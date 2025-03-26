@@ -24,14 +24,14 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     methods: {
         getForm(item) {
             let data = {
                 customerId: item.customerId || '',
                 orderId: item.orderId,
-                shopId: this.userInfo.merchantId
+                shopId: this.merchantDetail.merchantId
             };
             offline_order_detail(data)
                 .then((res) => {

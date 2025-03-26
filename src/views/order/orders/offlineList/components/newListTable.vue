@@ -67,7 +67,6 @@
 import DetailModal from './DetailModal.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
-import { dateFormate } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { deepClone } from '@/utils/tools';
 import { get_table_header } from '@/api/modules/tableSet';
@@ -203,7 +202,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {},
     mounted() {
@@ -212,10 +211,8 @@ export default {
     },
     methods: {
         async getColumnList() {
-            const vm = this;
-
             await get_table_header({
-                merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantDetail.merchantId,
                 type: 12
             }).then((res) => {
                 if (res) {
@@ -319,7 +316,7 @@ export default {
         setCreatTime(item) {
             return {
                 hhss: Date.intlDateTimeFormat({ timestamp: new Date(item.terminalCreatedAt).getTime(), format: 'hh:mm:ss a' }),
-                year: Date.intlDateTimeFormat({ timestamp: new Date(item.terminalCreatedAt).getTime(), format: 'MM/dd/yyyy' })
+                year: Date.intlDateTimeFormat({ timestamp: new Date(item.terminalCreatedAt).getTime(), format: 'MM/DD/YYYY' })
             };
         },
         // 详情

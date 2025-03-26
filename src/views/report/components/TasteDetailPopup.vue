@@ -8,8 +8,8 @@
                         <div class="mealName">{{ resultData.optionName }} ({{ resultData.groupName }})</div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
-                            {{ Date.intlDateTimeFormat({ timestamp: tasteDetail.startTime, format: 'yyyy/MM/dd hh:mm a' }) }}-{{
-                                Date.intlDateTimeFormat({ timestamp: tasteDetail.endTime, format: 'yyyy/MM/dd hh:mm a' })
+                            {{ Date.intlDateTimeFormat({ timestamp: tasteDetail.startTime, format: 'YYYY/MM/DD hh:mm a' }) }}-{{
+                                Date.intlDateTimeFormat({ timestamp: tasteDetail.endTime, format: 'YYYY/MM/DD hh:mm a' })
                             }}
                         </div>
                         <div class="price">
@@ -33,7 +33,7 @@
                         {{ data.index + 1 }}
                     </template>
                     <template #cell(createTime)="{ item }">
-                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy/MM/dd hh:mm a' }) }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'YYYY/MM/DD hh:mm a' }) }}
                     </template>
                     <template v-slot:head(unitPrice)="data">
                         <TextPopoverTips :label="data.label" value="tasteUnitPriceTips" text-tips="tasteUnitPriceTips" />
