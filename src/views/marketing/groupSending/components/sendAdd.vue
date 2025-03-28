@@ -4,7 +4,7 @@
             <h2>{{ $t('groupSending') }}</h2>
             <div>
                 <el-button type="default" @click="closeDrawer">{{ $t('cancel') }}</el-button>
-                <el-button type="primary" :loading="loading" @click="submits">{{ $t('submit') }}</el-button>
+                <el-button type="primary" :loading="loading" @click="openSubmits">{{ $t('submit') }}</el-button>
             </div>
         </div>
         <div class="sendAdd-body">
@@ -15,16 +15,19 @@
                 <Message />
             </div>
         </div>
+        <SendLimitRemind ref="sendLimitRemind" :sendNum="info.sendNum" @submit="submits" />
     </div>
 </template>
 <script>
 import Message from './message';
 import Forms from './form';
+import SendLimitRemind from './sendLimitRemind';
 import { mapState } from 'vuex';
 export default {
     components: {
         Message,
-        Forms
+        Forms,
+        SendLimitRemind
     },
     props: {
         drawer: {
@@ -33,8 +36,24 @@ export default {
         }
     },
     computed: {
-        ...mapState('message', ['info']),
+        ...mapState('message', ['info', 'monthSendNum']),
         ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+        drawer: {
+            handler(newVal) {
+                if (!newVal) {
+                    this.$store.commit('message/SET_MESSAGE_INFO', {
+                        content: '', //短信内容
+                        sendTime: new Date(), //发送时间
+                        sendType: 1, //会员范围
+                        sendNum: 0, //本次发送条数
+                        startDate: null, //定时日期
+                        startTime: null //定时时间
+                    });
+                }
+            }
+        }
     },
     data() {
         return {
@@ -46,22 +65,33 @@ export default {
         closeDrawer() {
             this.$emit('update:drawer', false);
         },
-        async submits() {
+        openSubmits() {
             if (this.$refs.forms.createForm()) {
-                this.loading = true;
-                const content = this.info.content + " Reply 'STOP' to opt-out.";
-                const param = {
-                    content: content,
-                    contentHtml: this.remarkHtml(content),
-                    merchantId: this.merchantDetail.merchantId,
-                    sendTime: this.info.sendTime,
-                    sendType: this.info.sendType
-                };
-                await this.$store.dispatch('message/addMsg', param);
-                this.loading = false;
-                this.$message.success();
-                this.$emit('update:drawer', false);
+                const monthSmsTotal = this.monthSendNum + this.info.sendNum;
+                if (monthSmsTotal > 1000) {
+                    this.$refs.sendLimitRemind.visible = true;
+                } else {
+                    this.submits();
+                }
             }
+        },
+        async submits() {
+            this.loading = true;
+            this.$refs.sendLimitRemind.submitLoading = true;
+            const content = this.info.content + " Reply 'STOP' to opt-out.";
+            const param = {
+                content: content,
+                contentHtml: this.remarkHtml(content),
+                merchantId: this.merchantDetail.merchantId,
+                sendTime: this.info.sendTime,
+                sendType: this.info.sendType
+            };
+            await this.$store.dispatch('message/addMsg', param);
+            this.loading = false;
+            this.$refs.sendLimitRemind.submitLoading = false;
+            this.$refs.sendLimitRemind.visible = false;
+            this.$message.success();
+            this.$emit('update:drawer', false);
         },
         remarkHtml(value) {
             if (value) {

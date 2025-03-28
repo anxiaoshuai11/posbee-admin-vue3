@@ -44,7 +44,7 @@ import { timeStamp } from '@/utils/time';
 export default {
     computed: {
         ...mapState('message', ['info']),
-        ...mapState('user', ['userInfo', 'merchantDetail']),
+        ...mapState('user', ['merchantDetail']),
         form: {
             get() {
                 return this.info;
@@ -131,7 +131,7 @@ export default {
         async getMemberNum() {
             const type = [1, 2, 3].map((item) => {
                 return this.$store.dispatch('message/getMemberShipScope', {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     type: item
                 });
             });
@@ -153,6 +153,7 @@ export default {
             this.$refs.form.validate((valid) => {
                 const time = timeStamp(Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') + ' ' + Date.localTimeFormat(this.form.startTime, 'HH:mm:ss'));
                 this.form.sendTime = this.sendState == 1 ? new Date().getTime() : Date.localTimestampToTimezone({ timestamp: time });
+                this.form.sendNum = this.sendTypeList.find((item) => item.id == this.form.sendType).memberNum;
                 if (valid) {
                     result = true;
                 } else {

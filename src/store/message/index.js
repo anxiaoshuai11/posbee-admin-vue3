@@ -1,4 +1,4 @@
-import { get_msg_list, get_msg_detail, add_msg, get_member_ship_Scope, send_again, fail_send } from '@/api/modules/message';
+import { get_msg_list, get_msg_detail, add_msg, get_member_ship_Scope, send_again, fail_send, get_month_send_num } from '@/api/modules/message';
 export default {
     namespaced: true,
     state: {
@@ -6,11 +6,13 @@ export default {
             content: '', //短信内容
             sendTime: new Date(), //发送时间
             sendType: 1, //会员范围
+            sendNum: 0, //本次发送条数
             startDate: null, //定时日期
             startTime: null //定时时间
         },
         list: [],
-        msgDetail: {}
+        msgDetail: {},
+        monthSendNum: 0
     },
     getters: {},
     mutations: {
@@ -22,6 +24,9 @@ export default {
         },
         SET_MESSAGE_DETAIL(state, detail) {
             state.msgDetail = detail;
+        },
+        SET_MONTH_SEND_NUM(state, monthSendNum) {
+            state.monthSendNum = monthSendNum;
         }
     },
     actions: {
@@ -55,6 +60,14 @@ export default {
                 resolve();
             });
         },
+        //获取当月群发短信数
+        getMonthSendNum({ commit }, param) {
+            return new Promise(async (resolve, reject) => {
+                const data = await get_month_send_num(param);
+                commit('SET_MONTH_SEND_NUM', data);
+                resolve();
+            });
+        },
         //新增群发
         addMsg({ commit, dispatch }, param) {
             return new Promise(async (resolve, reject) => {
@@ -65,7 +78,6 @@ export default {
         getMemberShipScope({ commit }, param) {
             return new Promise(async (resolve, reject) => {
                 const data = await get_member_ship_Scope(param);
-                console.log('ces', data);
                 resolve(data);
             });
         }

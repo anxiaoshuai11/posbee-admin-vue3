@@ -1823,6 +1823,8 @@
     "reportAmount": "Amount",
     "totalAccount": "Discounts",
     "netSales": "Net Sales",
+    "taxNetSales": "Grand Total",
+    "taxNetSalesTips": "Grand Total：Net Sales + Total Tax",
     "netSalesTips": "Net Sales: The total actual sales amount of items during the reporting period, after deducting discounts and refunds, excluding tips, taxes, and other additional fees.",
     "cardTip": "Card Tips",
     "onlineTip": "Online Tips",
@@ -2116,6 +2118,12 @@
     "changeOrganizationTo": "",
     "clockInSet": "Clock-Out Rules",
     "noCompleteTip": "Allow Clock-Out with Pending Orders",
+    "agreeSend": "I Agree, Continue Sending",
+    "sendSMSReminder": "SMS Sending Reminder",
+    "SMSChargingRules": "First 1000 SMS messages free every month! $0.06 per extra message",
+    "SentThisMonth": "This month sent",
+    "thisSending": "Current sending",
+    "agreeCharged": "I agree this payment will be charged by Front system",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2296,7 +2304,7 @@
         "reportPreference": "Custom report time settings, etc.",
         "createChainStore": "",
         "changeOrganization": "",
-        "printerScheme": ""
+        "printerScheme": "Display the kitchen and label printing scheme for item"
     },
     "position": {
         "takeNum": "Quene number message",
@@ -2332,16 +2340,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2351,15 +2352,7 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    }
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." }
 }
