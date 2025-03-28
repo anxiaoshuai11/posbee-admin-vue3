@@ -58,17 +58,14 @@
                 ></el-pagination>
             </div>
         </div>
-        <el-dialog :title="$t('SMSdetail')" :visible.sync="dialogVisible" width="40%">
+        <Modal :title="$t('SMSdetail')" v-model="dialogVisible" size="md">
             <MessageDetail :key="dialogKey" />
             <span slot="footer" class="dialog-footer">
-                <el-button @click="confirmSend">{{ $t('sendAgain') }}</el-button>
+                <el-button @click="openSend">{{ $t('sendAgain') }}</el-button>
                 <el-button type="primary" @click="dialogVisible = false">{{ $t('confirmBtn') }}</el-button>
             </span>
-        </el-dialog>
-        <el-drawer title="sendAdd" size="100%" :with-header="false" :visible.sync="drawer" direction="btt" @close="closeDrawer">
-            <SendAdd :drawer.sync="drawer" :key="sendKey" />
-        </el-drawer>
-        <el-dialog :title="$t('sendAgain')" :visible.sync="sendAgainDialog" width="40%">
+        </Modal>
+        <Modal :title="$t('sendAgain')" v-model="sendAgainDialog" size="md">
             <div class="sendAgainContent">
                 <div class="sendAgainContent-header">
                     {{
@@ -88,23 +85,30 @@
             </div>
             <span slot="footer" class="dialog-footer">
                 <b-button class="resetBtn ws-noWrp cancel-btn" variant="outline-primary" @click="sendAgainDialog = false">{{ $t('cancel') }}</b-button>
-                <SubmitButton class="ml-12" :loading="submitLoading" :text="$t('confirmBtn')" @click="confirmSend" />
+                <SubmitButton class="ml-12" :loading="submitLoading" :text="$t('confirmBtn')" @click="openSend" />
             </span>
-        </el-dialog>
+        </Modal>
+        <div class="sendAddBox" :class="toggleClass">
+            <SendAdd :drawer.sync="drawer" :key="sendKey" />
+        </div>
+        <SendLimitRemind ref="sendLimitRemind" :sendNum="itemObj.sendNum" @submit="confirmSend" />
     </div>
 </template>
 <script>
 import SendAdd from './components/sendAdd.vue';
 import MessageDetail from './components/messageDetail.vue';
+import SendLimitRemind from './components/sendLimitRemind.vue';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 export default {
     components: {
         SendAdd,
-        MessageDetail
+        MessageDetail,
+        SendLimitRemind
     },
     data() {
         return {
+            toggleClass: '',
             drawer: false,
             dialogVisible: false,
             sendAgainDialog: false,
@@ -129,7 +133,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('message', ['list']),
+        ...mapState('message', ['list', 'monthSendNum']),
         ...mapState('user', ['merchantDetail']),
         tableData() {
             return this.list;
@@ -150,6 +154,7 @@ export default {
     watch: {
         drawer: {
             handler(val) {
+                this.toggleClass = val ? 'showPopup' : '';
                 if (!val) {
                     this.search();
                 }
@@ -209,15 +214,27 @@ export default {
                 orderBy: this.searchParam.orderBy
             };
             await this.$store.dispatch('message/getList', param);
+            this.$store.dispatch('message/getMonthSendNum', { merchantId: this.merchantDetail.merchantId });
             this.loading = false;
+        },
+        openSend() {
+            const monthSmsTotal = this.monthSendNum + this.itemObj.sendNum;
+            if (monthSmsTotal > 1000) {
+                this.$refs.sendLimitRemind.visible = true;
+            } else {
+                this.confirmSend();
+            }
         },
         async confirmSend() {
             if (this.submitLoading) {
                 return;
             }
             this.submitLoading = true;
+            this.$refs.sendLimitRemind.submitLoading = true;
             await this.$store.dispatch('message/sendAgain', this.itemObj.taskId);
             this.submitLoading = false;
+            this.$refs.sendLimitRemind.submitLoading = false;
+            this.$refs.sendLimitRemind.visible = false;
             this.$message.success();
             this.sendAgainDialog = false;
             this.dialogVisible = false;
@@ -314,5 +331,17 @@ export default {
 
 ::v-deep .el-dialog {
     min-width: 500px;
+}
+.sendAddBox {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 100vh;
+    left: 0;
+    z-index: 1040;
+    transition: all 500ms;
+}
+.showPopup {
+    top: 0;
 }
 </style>

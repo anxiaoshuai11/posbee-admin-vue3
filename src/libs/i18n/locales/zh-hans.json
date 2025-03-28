@@ -1823,6 +1823,8 @@
     "reportAmount": "金额",
     "totalAccount": "总折扣",
     "netSales": "净销售额",
+    "taxNetSales": "含税销售额",
+    "taxNetSalesTips": "统计时间内，净销售额+税的金额统计",
     "netSalesTips": "统计时间内，订单中餐品的实际销售总金额（扣除折扣、退款），不包含小费、税等其他费用。",
     "cardTip": "刷卡小费",
     "onlineTip": "线上小费",
@@ -2116,6 +2118,12 @@
     "changeOrganizationTo": "将门店【{xxx}】的所属组织变更至：",
     "clockInSet": "打卡设置",
     "noCompleteTip": "有未完成订单时允许员工打卡下班",
+    "agreeSend": "我同意，继续发送",
+    "sendSMSReminder": "短信发送提醒",
+    "SMSChargingRules": "每月可免费发送1000条短信，超出按$0.06/条收费",
+    "SentThisMonth": "本月已发送",
+    "thisSending": "本次发送",
+    "agreeCharged": "我同意该付款将通过Front系统扣除",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2332,16 +2340,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2351,15 +2352,7 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    }
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
 }

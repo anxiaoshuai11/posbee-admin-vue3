@@ -59,3 +59,12 @@ export function fail_send(data) {
         data
     });
 }
+
+//获取当月群发短信数
+export function get_month_send_num(params) {
+    return request({
+        url: 'sms/batch/month/send/num',
+        method: 'get',
+        params
+    });
+}
