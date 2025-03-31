@@ -94,7 +94,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantDetail']),
         ...mapState('system', ['list'])
     },
     watch: {
@@ -114,7 +114,7 @@ export default {
 
         // 表头
         getTableColumn() {
-            this.getLanguageList(this.userInfo.merchantId).then((res) => {
+            this.getLanguageList(this.merchantDetail.merchantId).then((res) => {
                 this.getList();
             });
         },
@@ -122,7 +122,7 @@ export default {
         getList() {
             let data = {
                 condition: {
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     name: this.name,
                     type: 1
                 },
@@ -169,7 +169,7 @@ export default {
                     keyId: rowId,
                     keyType: 9, // 退款原因和快速备注都是9
                     languageId: colId,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     value: val
                 };
                 langue_cell_update(data).then((res) => {
@@ -180,7 +180,7 @@ export default {
                     keyId: rowId,
                     keyType: 9, // 退款原因和快速备注都是9
                     languageId: colId,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     value: val ?? ''
                 };
                 langue_cell_create(data).then((res) => {
@@ -204,7 +204,7 @@ export default {
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false });
                     let data = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         keyType: 9,
                         languageId: val.id,
                         type: 1
@@ -223,7 +223,7 @@ export default {
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false });
                     let data = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         keyType: 9,
                         languageId: val.id,
                         type: 1
