@@ -114,9 +114,9 @@ export default {
                 nextBusinessTime = nextBusinessTime.isoWeekday(first.dayNum);
             }
             // 如果count大于0代表需要增加周的时间
-            if (count > 0) {
-                nextBusinessTime = nextBusinessTime.add(count, 'week');
-            }
+            // if (count > 0) {
+            //     nextBusinessTime = nextBusinessTime.add(count, 'week');
+            // }
             return nextBusinessTime.set('minute', minute).set('hour', hour);
         },
         // 获取下一个每周营业时间
@@ -132,7 +132,7 @@ export default {
                 // 重置为1，避免循环之后week超过最大上线
                 week = 1;
                 // 周数加1
-                count++;
+                // count++;
             }
             // 获取指定星期的营业时间列表
             const weekList = businessTime[currentWeek];
