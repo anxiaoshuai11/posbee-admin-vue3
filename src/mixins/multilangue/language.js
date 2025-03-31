@@ -11,17 +11,20 @@ import {
     language_colcell_remove, // 清空
     language_colcell_reset // 重置
 } from '@/api/modules/language';
-import { mapActions } from 'vuex';
+import { mapState, mapActions } from 'vuex';
 
 export const languageFun = {
     data() {
         return {};
     },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
     methods: {
         ...mapActions('system', ['getLanguageList']),
         // 表头
         getTableColumn() {
-            this.getLanguageList(this.userInfo.merchantId).then((res) => {
+            this.getLanguageList(this.merchantDetail.merchantId).then((res) => {
                 this.getList();
             });
         },
@@ -40,7 +43,7 @@ export const languageFun = {
                     keyId: item.keyId,
                     keyType: keyType,
                     languageId: header.id,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     value: val.trim()
                 };
                 langue_cell_update(data).then((res) => {
@@ -52,7 +55,7 @@ export const languageFun = {
                     keyId: item.keyId,
                     keyType: keyType,
                     languageId: header.id,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.merchantDetail.merchantId,
                     value: val ?? ''
                 };
                 langue_cell_create(data).then((res) => {
@@ -83,7 +86,7 @@ export const languageFun = {
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false });
                     let data = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         keyType: type,
                         languageId: val.id
                     };
@@ -101,7 +104,7 @@ export const languageFun = {
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false });
                     let data = {
-                        merchantId: this.userInfo.merchantId,
+                        merchantId: this.merchantDetail.merchantId,
                         keyType: type,
                         languageId: val.id
                     };
