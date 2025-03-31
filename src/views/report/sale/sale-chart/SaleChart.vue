@@ -175,7 +175,7 @@ export default {
             report_sale_chart(data).then((res) => {
                 this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
                     ...item,
-                    time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }),
+                    time: Date.localTimeFormat(item.orderDay, 'YYYY-MM-DD'),
                     totalAmount: (item.totalAmount / 100).toFixed(2)
                 }));
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
@@ -215,7 +215,7 @@ export default {
         getTableData() {
             this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
                 ...item,
-                time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }),
+                time: Date.localTimeFormat(item.orderDay, 'YYYY-MM-DD'),
                 totalAmount: (item.totalAmount / 100).toFixed(2)
             }));
         },
