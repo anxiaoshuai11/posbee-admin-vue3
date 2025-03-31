@@ -7,7 +7,7 @@
 import { order_test_print_receipt } from '@/api/modules/printer';
 import { mapState } from 'vuex';
 
-export const tagTest = {
+export const LabelTest = {
     data() {
         return {
             testLoading: false
@@ -243,6 +243,19 @@ export const tagTest = {
                             content: [orderChannelSampleText],
                             fontSize: this.fontSizeFun(config.orderChannel.size_1_0),
                             bold: config.orderChannel.bold,
+                            child: []
+                        }
+                    ]
+                },
+                tableNoInfo: {
+                    block: {
+                        lineSpace: config.tableNo.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [config.tableNo.sampleText],
+                            fontSize: this.fontSizeFun(config.tableNo.size_1_0),
+                            bold: config.tableNo.bold,
                             child: []
                         }
                     ]

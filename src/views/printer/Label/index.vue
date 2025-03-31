@@ -23,7 +23,7 @@ import BaseSetting from './BaseSetting';
 import StyleConfig from './StyleConfig';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
-import { tagTest } from '@/mixins/printer/tagTest';
+import { LabelTest } from '@/mixins/printer/LabelTest';
 import { mapState } from 'vuex';
 
 export default {
@@ -32,7 +32,7 @@ export default {
         StyleConfig,
         Ticket
     },
-    mixins: [tagTest],
+    mixins: [LabelTest],
     data() {
         return {
             visible: false,

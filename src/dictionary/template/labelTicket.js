@@ -80,6 +80,16 @@ export function labelTicket() {
             sampleText: 'DoorDash',
             bold: 700
         },
+        tableNo: {
+            type: 'tableNo',
+            showPart: false,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 1,
+            sampleText: 'Table1',
+            bold: 700
+        },
         mealName: {
             type: 'mealName',
             showPart: true,
