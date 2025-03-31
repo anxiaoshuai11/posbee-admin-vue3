@@ -34,26 +34,38 @@
             >
                 备注: {{ ticketConfig.orderNote.sampleText }}
             </div>
-            <div class="d-flex align-items-center">
-                <div
-                    :style="setFontSize(ticketConfig.orderSort.size_1_0, ticketConfig.orderSort)"
-                    v-if="ticketConfig.orderSort.showPart"
-                    class="mr-10 border-line d-inline-block"
-                    :class="activeFun(ticketConfig.orderSort)"
-                    @click="selectPartFun(ticketConfig.orderSort)"
-                >
-                    #8
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center" style="max-width: 74%">
+                    <div
+                        :style="setFontSize(ticketConfig.orderSort.size_1_0, ticketConfig.orderSort)"
+                        v-if="ticketConfig.orderSort.showPart"
+                        class="mr-10 border-line d-inline-block"
+                        :class="activeFun(ticketConfig.orderSort)"
+                        @click="selectPartFun(ticketConfig.orderSort)"
+                    >
+                        #8
+                    </div>
+                    <div
+                        v-if="ticketConfig.orderType.showPart"
+                        :class="activeFun(ticketConfig.orderType)"
+                        class="border-line d-inline-block one-line align-content-center font-weight-bolder"
+                        style="white-space: pre-wrap"
+                        @click="selectPartFun(ticketConfig.orderType)"
+                    >
+                        <span v-for="item in ticketConfig.orderType.languageIds" :key="item.id" :style="setFontSize(ticketConfig.orderType[`size_1_${item.id}`], ticketConfig.orderType)">
+                            {{ item.sampleText || '' }}
+                        </span>
+                    </div>
                 </div>
                 <div
-                    v-if="ticketConfig.orderType.showPart"
-                    :class="activeFun(ticketConfig.orderType)"
-                    class="border-line d-inline-block one-line align-content-center"
-                    style="font-weight: bolder; height: 40px"
-                    @click="selectPartFun(ticketConfig.orderType)"
+                    v-if="ticketConfig.tableNo.showPart"
+                    class="font-weight-bolder"
+                    style="max-width: 26%; overflow: hidden; white-space: nowrap"
+                    :style="setFontSize(ticketConfig.tableNo.size_1_0, ticketConfig.tableNo)"
+                    :class="activeFun(ticketConfig.tableNo)"
+                    @click="selectPartFun(ticketConfig.tableNo)"
                 >
-                    <span v-for="item in ticketConfig.orderType.languageIds" :key="item.id" :style="setFontSize(ticketConfig.orderType[`size_1_${item.id}`], ticketConfig.orderType)">
-                        {{ item.sampleText || '' }}
-                    </span>
+                    {{ ticketConfig.tableNo.sampleText }}
                 </div>
             </div>
             <div class="d-flex justify-content-between">

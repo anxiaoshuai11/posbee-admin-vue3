@@ -79,9 +79,17 @@
                                 <b-form-checkbox class="w-184" value="orderChannel" v-model="orderChannel.checked">{{ $t('orderChannel') }}</b-form-checkbox>
                             </div>
                             <div class="w-100 d-flex align-items-center">
-                                <!--示例文字-->
                                 <div class="ws-noWrp mr-10">{{ $t('exampleText') }}:</div>
                                 <b-form-input class="w-310" maxlength="100" v-model="orderChannel.sampleText" :placeholder="$t('exampleText')" />
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mt-24">
+                            <div>
+                                <b-form-checkbox class="w-184" value="tableNo" v-model="tableNo.checked">{{ $t('tableName') }}</b-form-checkbox>
+                            </div>
+                            <div class="w-100 d-flex align-items-center">
+                                <div class="ws-noWrp mr-10">{{ $t('exampleText') }}:</div>
+                                <b-form-input class="w-310" maxlength="100" v-model="tableNo.sampleText" :placeholder="$t('exampleText')" />
                             </div>
                         </div>
                     </div>
@@ -198,6 +206,10 @@ export default {
             //订单渠道
             orderChannel: {
                 checked: ['orderChannel'],
+                sampleText: null
+            },
+            tableNo: {
+                checked: ['tableNo'],
                 sampleText: null
             },
             //餐品名称
@@ -342,6 +354,16 @@ export default {
             handler(newVal) {
                 this.$bus.$emit('labelTicketConfigUpdate', {
                     type: 'orderChannel',
+                    showPart: newVal.checked.length === 1,
+                    sampleText: newVal.sampleText
+                });
+            },
+            deep: true
+        },
+        tableNo: {
+            handler(newVal) {
+                this.$bus.$emit('labelTicketConfigUpdate', {
+                    type: 'tableNo',
                     showPart: newVal.checked.length === 1,
                     sampleText: newVal.sampleText
                 });
