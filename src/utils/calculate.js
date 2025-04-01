@@ -22,8 +22,12 @@ export function divide100(num) {
 
 // 显示金额处理
 export function dealPrice(price) {
-    if (typeof price !== 'number') {
+    try {
+        if (typeof price !== 'number') {
+            return '$0';
+        }
+        return (price < 0 ? '-$' : '$') + divide100(Math.abs(price));
+    } catch {
         return '$0';
     }
-    return (price < 0 ? '-$' : '$') + divide100(Math.abs(price));
 }

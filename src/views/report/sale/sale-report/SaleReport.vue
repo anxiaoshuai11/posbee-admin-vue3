@@ -50,8 +50,8 @@
                         <OverView
                             ref="overViewComponents"
                             :params="{
-                                startTime: replaceTimes[startTime],
-                                endTime: replaceTimes[endTime],
+                                startTime: startTime,
+                                endTime: endTime,
                                 ...searchParams
                             }"
                             @nextGo="getOtherDatas"
@@ -87,7 +87,6 @@ import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import {
     get_sale_counts,
-    replaceAboutLocalZone,
     get_order_report,
     report_sale_order_type,
     report_sale_pay,
@@ -133,6 +132,7 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
                 shortValue: 0
             },
             filterModules: false,
@@ -148,7 +148,6 @@ export default {
             CashReport: [], // 现金报表
             UnpaidList: [], // 未付报表
             popData: {},
-            replaceTimes: [],
             giftCardList: [], // 礼品卡列表
             fromRouter: ''
         };
@@ -156,8 +155,6 @@ export default {
     created() {
         // 获取导出筛选
         this.getExportFilter();
-        // 获取报表数据
-        this.updateTableData();
         window.addEventListener('resize', this.handleResize);
     },
     destroyed() {
@@ -210,16 +207,13 @@ export default {
         },
         // 报表数据
         async updateTableData() {
-            this.replaceTimes = await replaceAboutLocalZone({
-                timeZone: -(new Date().getTimezoneOffset() / 60),
-                timestamps: [this.startTime, this.endTime]
-            });
             const params = {
-                startTime: this.replaceTimes[this.startTime],
-                endTime: this.replaceTimes[this.endTime],
+                startTime: this.startTime,
+                endTime: this.endTime,
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
+                operatorId: this.searchParams.operatorId
             };
             // 报表实收金额&&有效订单&&配送费用
             get_sale_counts(params)
@@ -237,23 +231,38 @@ export default {
         },
         async getOtherDatas(params) {
             // 非pos kiosk隐藏现金、刷卡设备报表
-            const orderReport = await get_order_report(params); // 订单报表
-            this.orderReport = orderReport ?? [];
-            const dineWay = await report_sale_order_type(params); // 就餐方式
-            this.dineWay = dineWay ?? [];
-            const payMethods = await report_sale_pay(params); // 支付方式
-            this.payMethods = payMethods ?? [];
-            const cardType = await report_sale_card(params); // 信用卡类型
-            this.cardType = cardType ?? [];
+            get_order_report(params).then((orderReport) => {
+                this.orderReport = orderReport ?? [];
+            }); // 订单报表
+
+            report_sale_order_type(params).then((dineWay) => {
+                this.dineWay = dineWay ?? [];
+            }); // 就餐方式
+
+            report_sale_pay(params).then((payMethods) => {
+                this.payMethods = payMethods ?? [];
+            }); // 支付方式
+
+            report_sale_card(params).then((cardType) => {
+                this.cardType = cardType ?? [];
+            }); // 信用卡类型
+
             // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
-            const CardEquipMsg = await get_card_equip_msg(params); // 刷卡设备信息
-            this.CardEquipMsg = CardEquipMsg ?? [];
-            const CashReport = await get_revenue_cash(params); // 现金金额报表
-            this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
-            const giftCard = await report_sale_giftcard(params);
-            this.giftCardList = giftCard ?? [];
-            const UnpaidList = await get_unpaid_list(params); // 获取未付报表
-            this.UnpaidList = UnpaidList ?? [];
+            get_card_equip_msg(params).then((CardEquipMsg) => {
+                this.CardEquipMsg = CardEquipMsg ?? [];
+            }); // 刷卡设备信息
+
+            get_revenue_cash(params).then((CashReport) => {
+                this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
+            }); // 现金金额报表
+
+            report_sale_giftcard(params).then((giftCard) => {
+                this.giftCardList = giftCard ?? [];
+            }); // 礼品卡
+
+            get_unpaid_list(params).then((UnpaidList) => {
+                this.UnpaidList = UnpaidList ?? [];
+            }); // 获取未付报表
         },
         resetSearchBtn() {
             this.searchParams = {
@@ -265,6 +274,7 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
                 shortValue: 0
             };
             this.random = Math.random();
@@ -289,12 +299,14 @@ export default {
                 this.getExportFilter();
             });
             const params = {
-                startTime: this.replaceTimes[this.startTime],
-                endTime: this.replaceTimes[this.endTime],
+                startTime: this.startTime,
+                endTime: this.endTime,
                 exportIndexs: filterData,
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
+                operatorId: this.searchParams.operatorId,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
             export_report_overview(params).then((response) => {
                 exportFileFun(response, `${this.$t('salesReport')}_${this.merchantDetail.merchantName}.xlsx`);

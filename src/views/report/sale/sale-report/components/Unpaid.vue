@@ -6,6 +6,7 @@
                 <b-tr>
                     <b-th class="col-two th-font w-33">{{ $t('project') }}</b-th>
                     <b-th class="alignCenter th-font w-33">{{ $t('orderQuantity') }}</b-th>
+                    <b-th class="alignCenter th-font w-33">{{ $t('paidAmount') }}</b-th>
                     <b-th class="alignRight th-font w-33">{{ $t('unPaidAmount') }}</b-th>
                 </b-tr>
             </b-thead>
@@ -21,9 +22,12 @@
                         </span>
                     </b-td>
                     <b-td class="alignCenter w-33">
-                        {{ item.orderNum }}
+                        {{ item.orderNum == 0 ? '-' : item.orderNum }}
                     </b-td>
-                    <b-td class="alignRight w-33">${{ divide100(item.unPaidAmount) }}</b-td>
+                    <b-td class="alignCenter w-33">
+                        {{ item.paidAmount == 0 ? '-' : dealPrice(item.paidAmount) }}
+                    </b-td>
+                    <b-td class="alignRight w-33">{{ item.unPaidAmount == 0 ? '-' : dealPrice(item.unPaidAmount) }}</b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
@@ -36,7 +40,7 @@
 
 <script>
 import Title from './common/Title.vue';
-import { divide100 } from '@/utils/calculate.js';
+import { dealPrice } from '@/utils/calculate.js';
 import TextPopper from './common/textPopper.vue';
 
 export default {
@@ -48,7 +52,7 @@ export default {
     },
     components: { Title, TextPopper },
     methods: {
-        divide100,
+        dealPrice,
         contentNeedTip(text) {
             if (['Online未完成', 'OO(OnlineOrder)Unfinished'].includes(String(text).replaceAll(' ', ''))) {
                 return this.$t('onlineUnComplete');

@@ -21,6 +21,11 @@
                     <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
             </el-form-item>
+            <el-form-item :label="$t('waiter')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
+                <el-select class="mb-16 w-full" v-model="searchParams.operatorId">
+                    <el-option v-for="item in waiterList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
+                </el-select>
+            </el-form-item>
             <template v-for="(item, idx) in searchParams.normalInputList">
                 <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
                     <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
@@ -83,6 +88,9 @@
                         <el-form-item :label="$t('eatWay')" class="mt-12">
                             <SelectMobile v-model="searchParams.mealType" multiple :list="mealTypeOPtions" valueKey="value" />
                         </el-form-item>
+                        <el-form-item :label="$t('waiter')" class="mt-12" v-if="searchParams.hasOwnProperty('operatorId')">
+                            <SelectMobile v-model="searchParams.operatorId" :list="waiterList" valueKey="accountId" labelKey="nickName" />
+                        </el-form-item>
                     </el-form>
                 </div>
                 <!-- 显示内容 -->
@@ -116,6 +124,7 @@ import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 import { mapState } from 'vuex';
 import { get_filte_methods } from '@/api/modules/order';
+import { account_employee_list } from '@/api/modules/order';
 export default {
     /*
         searchParams : {
@@ -149,6 +158,16 @@ export default {
         }).then((data) => {
             this.orderWayList = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
         });
+
+        if (this.searchParams.hasOwnProperty('operatorId')) {
+            account_employee_list({
+                merchantId: this.userInfo.merchantId,
+                status: '1,2,4',
+                leaveMonth: 3
+            }).then((res) => {
+                this.waiterList = [...this.waiterList, ...res];
+            });
+        }
     },
     data() {
         return {
@@ -163,6 +182,8 @@ export default {
             ],
             // 点餐渠道
             orderWayList: [{ id: '', label: this.$t('all') }],
+            // 服务生
+            waiterList: [{ nickName: this.$t('all'), accountId: '' }],
             selectionShow: false,
             showContent: false
         };
