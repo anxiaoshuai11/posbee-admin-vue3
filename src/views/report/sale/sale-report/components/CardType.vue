@@ -2,7 +2,7 @@
     <div class="mobile-box">
         <div class="flex-row align-items-center justify-content-between header">
             <Title :title="$t('cardType')" />
-            <el-button class="btn-mobile" v-if="!searchParams.operatorId" @click="goRouter">{{ this.$t('seeMore') }}</el-button>
+            <b-button variant="outline-primary" class="btn-mobile" v-if="!searchParams.operatorId" @click="goRouter">{{ this.$t('seeMore') }}</b-button>
         </div>
         <div class="pc-show">
             <b-table-simple responsive outlined borderless :style="tableData.length <= 0 ? 'margin: 0' : ''">

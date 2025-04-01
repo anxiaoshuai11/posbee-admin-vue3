@@ -5,7 +5,7 @@
             <div class="default-card w-full flex-row align-content-center justify-content-between export-header" @touchmove.prevent>
                 <SubTitle :title="$t('salesReport')" back-router="report"></SubTitle>
                 <div class="export-box">
-                    <el-button type="success" @click="exportOverview">{{ $t('export') }}</el-button>
+                    <b-button variant="success" @click="exportOverview">{{ $t('export') }}</b-button>
                     <div class="export-menu pc-show" v-show="menuShow">
                         <MenuTab :defaultChoose="exportFilterList" @change="getSelectArr" />
                         <div class="flex-row justify-content-around mt-20">
@@ -264,7 +264,7 @@ export default {
                 this.UnpaidList = UnpaidList ?? [];
             }); // 获取未付报表
         },
-        resetSearchBtn() {
+        resetSearchBtn(from) {
             this.searchParams = {
                 datePicker: timeCount(0, 1),
                 shortcuts: shortcuts.map((item) => ({
@@ -277,7 +277,9 @@ export default {
                 operatorId: '',
                 shortValue: 0
             };
-            this.random = Math.random();
+            if (from) {
+                this.random = Math.random();
+            }
         },
         exportOverview() {
             if (window.innerWidth > 750) {
@@ -327,8 +329,8 @@ export default {
     },
     beforeRouteEnter(to, from, next) {
         next((vm) => {
-            if (from.name == 'report') {
-                vm.resetSearchBtn();
+            if (from.name == 'report' || !from.name) {
+                vm.resetSearchBtn(from.name);
                 vm.updateTableData();
             }
         });
