@@ -91,53 +91,50 @@
                     </b-td>
                     <b-td class="alignRight">{{ dealPrice(saleDatas.netSalesFee) }}</b-td>
                 </b-tr>
-                <!--礼品卡-->
-                <b-tr class="tr-style" v-show="showGiftCard">
-                    <b-td class="col-two">
-                        <TextPopper :title="$t('giftCard')">
-                            <div class="w-400">{{ $t('giftCardTips') }}</div>
-                        </TextPopper>
-                    </b-td>
-                    <b-td class="alignRight">{{ dealPrice(saleDatas.giftCardAmount) }}</b-td>
-                </b-tr>
                 <!-- 税 -->
-                <b-tr class="tr-style">
+                <b-tr class="tr-style" v-for="(item, index) in taxDetail" :key="index">
                     <b-td class="col-two">
-                        <span v-if="taxDetail.length == 0">{{ $t('reportTax') }}</span>
-                        <TextPopper v-else :title="$t('tax')">
-                            <div class="w-500">
-                                <div v-for="(item, index) in taxDetail" :key="index">
-                                    <Liner v-if="['合计', 'Total'].includes(item.taxName)" />
-                                    <div class="flex-bt tip-box mb-20" :class="['合计', 'Total'].includes(item.taxName) ? 'f-20' : ''">
-                                        <div>{{ item.taxName }}</div>
-                                        <div>{{ dealPrice(item.taxFeeAmount) }}</div>
-                                    </div>
-                                </div>
-                            </div>
+                        <span>{{ item.taxName }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(item.taxFeeAmount) }}</span>
+                    </b-td>
+                </b-tr>
+                <!-- 含税销售额 -->
+                <b-tr class="tr-style bold-tr">
+                    <b-td class="col-two">
+                        <TextPopper :title="$t('taxNetSales')">
+                            <div>{{ $t('taxNetSalesTips') }}</div>
                         </TextPopper>
                     </b-td>
                     <b-td class="alignRight">
-                        <span>{{ dealPrice(saleDatas.taxAmount) }}</span>
+                        <span>{{ dealPrice(saleDatas.netSalesFee + saleDatas.taxAmount) }}</span>
                     </b-td>
                 </b-tr>
                 <!--刷卡费-->
-                <b-tr class="tr-style">
+                <b-tr class="tr-style" v-if="saleDatas.transactionFee > 0">
                     <b-td class="col-two">
-                        <span v-if="cardDetail.length == 0">{{ $t('cardFee') }}</span>
-                        <TextPopper v-else :title="$t('cardFee')">
+                        <TextPopper :title="$t('cardFee')">
                             <div class="w-500">
                                 <div class="flex-bt tip-box">
-                                    <div>{{ $t('reportCardType') }}</div>
-                                    <div>{{ $t('strokeCount') }}</div>
-                                    <div>{{ $t('reportAmount') }}</div>
+                                    <div style="width: 30%">{{ $t('reportCardType') }}</div>
+                                    <div style="width: 20%">{{ $t('strokeCount') }}</div>
+                                    <div style="width: 50%">{{ $t('reportAmount') }}</div>
                                 </div>
                                 <Liner />
                                 <div v-for="(item, index) in cardDetail" :key="index">
                                     <Liner v-if="['合计', 'Total'].includes(item.cardType)" />
                                     <div class="flex-bt tip-box mb-20" :class="['合计', 'Total'].includes(item.cardType) ? 'f-20' : ''">
-                                        <div>{{ item.cardType }}</div>
-                                        <div>{{ item.orderNum }}</div>
-                                        <div>{{ dealPrice(item.totalAmount) }}</div>
+                                        <div style="width: 30%">{{ item.cardType }}</div>
+                                        <div style="width: 20%">{{ item.orderNum ? item.orderNum : '-' }}</div>
+                                        <div style="width: 50%; display: flex; flex-direction: column; align-items: flex-end">
+                                            <span>
+                                                {{ dealPrice(item.totalAmount) }}
+                                            </span>
+                                            <span style="color: red; font-size: 13px" v-show="item.sortOrder == 1 && item.refundAmount > 0">
+                                                {{ dealPrice(item.actualAmount) }}({{ $t('reportRefund') }} {{ dealPrice(item.refundAmount) }})
+                                            </span>
+                                        </div>
                                     </div>
                                     <Liner v-if="['合计', 'Total'].includes(item.cardType)" />
                                 </div>
@@ -180,7 +177,7 @@
                     </b-td>
                 </b-tr>
                 <!--Grantuity-->
-                <b-tr class="tr-style">
+                <b-tr class="tr-style" v-if="saleDatas.tipGPrice > 0">
                     <b-td class="col-two">
                         <TextPopper :title="gratuityAlias">
                             <div class="w-600">{{ $t('GrantuityTips') }}</div>
@@ -189,7 +186,7 @@
                     <b-td class="alignRight">{{ dealPrice(saleDatas.tipGPrice) }}</b-td>
                 </b-tr>
                 <!--其他费用-->
-                <b-tr class="tr-style">
+                <b-tr class="tr-style" v-if="saleDatas.feeAmount > 0">
                     <b-td class="col-two">
                         <TextPopper :title="$t('otherFee')">
                             <div class="w-500">
@@ -232,6 +229,37 @@
                         <span>{{ dealPrice(saleDatas.feeAmount) }}</span>
                     </b-td>
                 </b-tr>
+                <!--礼品卡-->
+                <b-tr class="tr-style" v-show="showGiftCard" v-if="saleDatas.giftCardAmount > 0">
+                    <b-td class="col-two">
+                        <TextPopper :title="$t('giftCard')">
+                            <div class="w-400">{{ $t('giftCardTips') }}</div>
+                        </TextPopper>
+                    </b-td>
+                    <b-td class="alignRight">{{ dealPrice(saleDatas.giftCardAmount) }}</b-td>
+                </b-tr>
+                <!-- 历史订单 -->
+                <b-tr class="tr-style" v-if="historyDetail">
+                    <b-td class="col-two">
+                        <!-- 历史订单详情 -->
+                        <TextPopper :title="$t('historyOrder')">
+                            <div class="flex-bt mb-20">
+                                <div>{{ $t('oldTicketPayment') }}</div>
+                                <div>{{ dealPrice(historyDetail.hisOrderAmount) }}</div>
+                            </div>
+                            <div class="flex-bt">
+                                <div>{{ $t('oldTicketRefund') }}</div>
+                                <div>{{ dealPrice(historyDetail.hisOrderRefundAmount) }}</div>
+                            </div>
+                            <Liner />
+                            <div class="flex-bt">
+                                <div class="flex-full">{{ $t('free') }}</div>
+                                <div>{{ dealPrice(historyDetail.hisOrderFreeAmount) }}</div>
+                            </div>
+                        </TextPopper>
+                    </b-td>
+                    <b-td class="alignRight">{{ dealPrice(saleDatas.hisOrderAmount) }}</b-td>
+                </b-tr>
                 <!-- 实收金额 -->
                 <b-tr class="tr-style bold-tr">
                     <b-td class="col-two">
@@ -241,6 +269,17 @@
                     </b-td>
                     <b-td class="alignRight">
                         <span>{{ dealPrice(saleDatas.amountCollected) }}</span>
+                    </b-td>
+                </b-tr>
+                <!-- 钱箱金额 -->
+                <b-tr class="tr-style bold-tr">
+                    <b-td class="col-two">
+                        <TextPopper :title="$t('cashBoxAmount')">
+                            <div class="w-600">{{ $t('cashBoxAmountTips') }}</div>
+                        </TextPopper>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.cashAmount) }}</span>
                     </b-td>
                 </b-tr>
             </b-tbody>
@@ -254,7 +293,7 @@ import TextPopper from './common/textPopper.vue';
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate';
 import { get_gratuity_setting } from '@/api/modules/pay';
-import { get_over_view, replaceAboutLocalZone, report_sale_tax, get_card_detail, get_tip_detail, get_discount_detail, get_other_detail, get_refund_detail } from '@/api/modules/report';
+import { get_over_view, report_hisorder_detail, report_sale_tax, get_card_detail, get_tip_detail, get_discount_detail, get_other_detail, get_refund_detail } from '@/api/modules/report';
 import { mapState } from 'vuex';
 export default {
     components: { Title, TextPopper, Liner },
@@ -294,6 +333,7 @@ export default {
             },
             taxDetail: [],
             tipDetail: {},
+            historyDetail: null,
             gratuityAlias: 'Gratuity'
         };
     },
@@ -317,22 +357,41 @@ export default {
                 endTime: this.params.endTime,
                 orderType: this.params.mealType.join(','),
                 merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.params.orderWay.join(',')
+                orderChannel: this.params.orderWay.join(','),
+                operatorId: this.params.operatorId
             };
-            const saleDatas = await get_over_view(params); // 销售概览
-            this.saleDatas = saleDatas ?? {};
-            const taxDetail = await report_sale_tax(params); // 税详情
-            this.taxDetail = taxDetail ?? [];
-            const cardDetail = await get_card_detail(params); // 刷卡费详情
-            this.cardDetail = cardDetail ?? [];
-            const tipDetail = await get_tip_detail(params); // 小费详情
-            this.tipDetail = tipDetail ?? {};
-            const discountDetail = await get_discount_detail(params); // 折扣详情
-            this.discountDetail = discountDetail ?? [];
-            const otherFeeDetail = await get_other_detail(params); // 其他费用详情
-            if (otherFeeDetail) this.otherFeeDetail = otherFeeDetail;
-            const refundDetail = await get_refund_detail(params); // 退款信息详情
-            this.refundDetail = refundDetail ?? {};
+            get_over_view(params).then((saleDatas) => {
+                this.saleDatas = saleDatas ?? {};
+            }); // 销售概览
+
+            report_sale_tax(params).then((taxDetail) => {
+                this.taxDetail = taxDetail ?? [];
+            }); // 税详情
+
+            get_card_detail(params).then((cardDetail) => {
+                this.cardDetail = cardDetail ?? [];
+            }); // 刷卡费详情
+
+            get_tip_detail(params).then((tipDetail) => {
+                this.tipDetail = tipDetail ?? {};
+            }); // 小费详情
+
+            get_discount_detail(params).then((discountDetail) => {
+                this.discountDetail = discountDetail ?? [];
+            }); // 折扣详情
+
+            get_other_detail(params).then((otherFeeDetail) => {
+                if (otherFeeDetail) this.otherFeeDetail = otherFeeDetail;
+            }); // 其他费用详情
+
+            get_refund_detail(params).then((refundDetail) => {
+                this.refundDetail = refundDetail ?? {};
+            }); // 退款信息详情
+
+            await report_hisorder_detail(params).then((historyDetail) => {
+                this.historyDetail = historyDetail; // 这个就是要null
+            }); // 历史订单详情
+
             this.$emit('nextGo', params); // 继续走外面下面的接口
         }
     }
@@ -383,6 +442,10 @@ export default {
     div:last-child {
         justify-content: flex-end;
     }
+}
+
+.redClass {
+    color: red;
 }
 
 .w-500 {

@@ -3,7 +3,7 @@
         <!--开始日期 / 结束日期-->
         <el-form label-position="left" label-width="140px">
             <el-form-item :label="$t('dayTime')">
-                <SelectMobile v-model="shortcutValue" :list="shortcuts" />
+                <SelectMobile v-model="shortcutValue" :list="shortcuts" valueKey="value" />
             </el-form-item>
         </el-form>
         <div class="flex-box" style="margin: 15px 0">

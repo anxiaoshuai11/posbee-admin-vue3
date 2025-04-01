@@ -159,6 +159,11 @@ module.exports = {
                     changeOrigin: true,
                     secure: false,
                     pathRewrite: { '^/api/': '/' }
+                },
+                '/aaa': {
+                    target: 'http://192.168.0.169:7188/',
+                    changeOrigin: true,
+                    pathRewrite: { '^/aaa': '' }
                 }
             }
         },

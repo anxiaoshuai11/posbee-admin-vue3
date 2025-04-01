@@ -9,7 +9,7 @@
         </div>
         <div class="input-select" v-else @click="dialogShow = true">
             <div>
-                {{ $t(value) }}
+                {{ getSimpleLabel }}
             </div>
             <van-icon name="arrow-down" color="#B9B9C3"></van-icon>
         </div>
@@ -25,15 +25,15 @@
                             <template #icon="props">
                                 <img class="img-icon" :src="props.checked ? require('@/assets/image/common/icon-check.png') : require('@/assets/image/common/icon-default.png')" />
                             </template>
-                            <span :class="value.includes(item[valueKey]) ? 'check-color' : ''">{{ item.label }}</span>
+                            <span :class="value.includes(item[valueKey]) ? 'check-color' : ''">{{ item[labelKey] }}</span>
                         </van-checkbox>
                     </div>
                 </van-checkbox-group>
                 <div v-else>
                     <div v-for="(item, i) in list" :key="i">
-                        <div class="single-box" @click="chooseItem(item.value)">
-                            <div :class="value == item.value ? 'check-color' : ''">{{ $t(item.value) }}</div>
-                            <van-icon v-show="value == item.value" size="1.5rem" color="#695AFF" name="success" />
+                        <div class="single-box" @click="chooseItem(item[valueKey])">
+                            <div :class="value == item[valueKey] ? 'check-color' : ''">{{ item[labelKey] }}</div>
+                            <van-icon v-show="value == item[valueKey]" size="1.5rem" color="#695AFF" name="success" />
                         </div>
                     </div>
                 </div>
@@ -63,6 +63,10 @@ export default {
         valueKey: {
             type: String,
             default: 'id'
+        },
+        labelKey: {
+            type: String,
+            default: 'label'
         }
     },
     watch: {
@@ -80,7 +84,12 @@ export default {
     },
     computed: {
         getTagName() {
-            return this.list.find((item) => item[this.valueKey] === this.value[0])?.label ?? '全部';
+            let data = this.list.find((item) => item[this.valueKey] === this.value[0]);
+            return data ? data[this.labelKey] : this.$t('all');
+        },
+        getSimpleLabel() {
+            let data = this.list.find((item) => item[this.valueKey] === this.value);
+            return data ? data[this.labelKey] : this.$t('all');
         }
     },
     methods: {

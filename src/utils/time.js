@@ -78,7 +78,9 @@ export function convertToTimeStringInTimezone({ timeString, format = 'MM/DD/YYYY
     if (!timeString || !timeZoneName) {
         return;
     }
-    let time24Hour = dayjs(timeString, format).format('YYYY-MM-DD HH:mm:ss');
+    let newFormat = format.replace(/-/g, '/');
+    let newTimeString = timeString.replace(/-/g, '/');
+    let time24Hour = dayjs(newTimeString, newFormat).format('YYYY-MM-DD HH:mm:ss');
     return dayjs.tz(time24Hour, timeZoneName).valueOf();
     // return dayjs(timeString, format).tz(timeZoneName, true).valueOf();
 }

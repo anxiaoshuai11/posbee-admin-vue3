@@ -423,3 +423,12 @@ export function report_sale_giftcard(data) {
         data
     });
 }
+
+// 历史订单 /report/his/order/detail
+export function report_hisorder_detail(data) {
+    return request({
+        url: 'report/his/order/detail',
+        method: 'post',
+        data
+    });
+}
