@@ -1773,8 +1773,8 @@
     "cashReport": "现金报表",
     "cashTip": "小费合计",
     "cashTipTips": "统计时间内，实际收取的小费总额。 小费合计 = 现金小费 + 刷卡小费 + Gratuity",
-    "cashBoxAmount": "钱箱余额",
-    "cashBoxAmountTips": "统计时间内，钱箱的剩余金额。 钱箱余额 = 现金销售额 - 现金退款 - 小费合计",
+    "cashBoxAmount": "现金余额",
+    "cashBoxAmountTips": "统计时间内，钱箱的剩余金额。 现金余额 = 现金销售额 - 现金退款 - 小费合计",
     "unPaidReport": "未完成订单",
     "onlineUnComplete": "OO顾客已完成支付，但是还未处理完成的订单",
     "thirdUnComplete": "三方外卖已完成支付，但是还未处理完成的订单",
@@ -1953,6 +1953,8 @@
     "modifierPrice": "Modifier单价",
     "totalItems": "数量合计",
     "mealMoidifierSearch": "餐品/口味加料搜索",
+    "pinterMealSearch": "餐品搜索",
+    "moidifierSearch": "口味加料搜索",
     "selectSpecifications": "已选{xx}个规格",
     "selectModifierGroups": "已选{xx}个口味加料组",
     "printRangePageTip1": "有{xx}个餐品未配置打印方案，点击查看",
@@ -2124,12 +2126,7 @@
     "SentThisMonth": "本月已发送",
     "thisSending": "本次发送",
     "agreeCharged": "我同意该付款将通过Front系统扣除",
-    "agreeSend": "我同意，继续发送",
-    "sendSMSReminder": "短信发送提醒",
-    "SMSChargingRules": "每月可免费发送1000条短信，超出按$0.06/条收费",
-    "SentThisMonth": "本月已发送",
-    "thisSending": "本次发送",
-    "agreeCharged": "我同意该付款将通过Front系统扣除",
+    "inMax": "最高",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2310,7 +2307,7 @@
         "reportPreference": "自定义报表统计的时间等",
         "createChainStore": "连锁门店的礼品卡、会员、积分都通用",
         "changeOrganization": "变更门店所属的组织后，所有礼品卡、顾客会员信息、积分规则将以新组织为准。原组织的数据将不会带入到新组织，请确认是否变更",
-        "printerScheme": "当前餐品出单的厨房打印方案、Label打印方案"
+        "printerScheme": "当前餐品出单的厨房打印方案、Label打印方案、Packer打印方案"
     },
     "position": {
         "takeNum": "排队取号消息",
@@ -2346,9 +2343,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2358,7 +2362,15 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    }
 }

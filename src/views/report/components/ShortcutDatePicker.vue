@@ -50,7 +50,10 @@ export default {
         },
         shortcutValue: {
             handler(newVal) {
-                const shortValue = this.shortcuts.findIndex((item) => item.value == newVal.value);
+                if (!newVal) {
+                    this.shortcutValue = { label: this.$t('diy') };
+                }
+                const shortValue = this.shortcuts?.findIndex((item) => item?.value == newVal?.value);
                 this.$emit('shortChange', shortValue == -1 ? 9 : shortValue);
                 if (this.dateWatch) {
                     this.shortcutWatch = false;
