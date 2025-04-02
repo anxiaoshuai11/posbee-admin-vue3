@@ -1,6 +1,6 @@
 <template>
     <el-dialog :visible.sync="visible" append-to-body>
-        <Details v-if="Object.keys(orderInfo).length" :itemInfos="itemInfos" :orderInfo="orderInfo" :subTotalInfo="subTotalInfo" :paymentInfos="paymentInfos" :colsMd="4"></Details>
+        <Details v-if="Object.keys(orderInfo).length" :itemInfos="itemInfos" :orderInfo="orderInfo" :subTotalInfo="subTotalInfo" :taxList="taxList" :paymentInfos="paymentInfos" :colsMd="4"></Details>
     </el-dialog>
 </template>
 <script>
@@ -20,6 +20,7 @@ export default {
             itemInfos: {},
             orderInfo: {},
             subTotalInfo: {},
+            taxList: [],
             paymentInfos: {}
         };
     },
@@ -40,6 +41,7 @@ export default {
                         this.itemInfos = res.itemInfos;
                         this.orderInfo = res.orderInfo;
                         this.subTotalInfo = res.subTotalInfo;
+                        this.taxList = res.taxList;
                         this.paymentInfos = res.paymentInfos;
                     }
                 })
@@ -49,6 +51,7 @@ export default {
             this.itemInfos = {};
             this.orderInfo = {};
             this.subTotalInfo = {};
+            this.taxList = [];
             this.paymentInfos = {};
             this.visible = false;
         }

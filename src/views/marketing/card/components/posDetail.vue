@@ -101,7 +101,13 @@
                                     <b-td class="text-right">{{ this.$t('discountMoney') }}</b-td>
                                     <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
                                 </b-tr>
-                                <b-tr>
+                                <div v-if="taxList.length">
+                                    <b-tr v-for="(tax, index) in taxList" :key="index">
+                                        <b-td class="text-right">{{ setTax(tax) }}({{ formatBy100(tax.taxRate) }}%)</b-td>
+                                        <b-td class="text-right">${{ except100(tax.taxAmount) }}</b-td>
+                                    </b-tr>
+                                </div>
+                                <b-tr v-else>
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
                                 </b-tr>
@@ -232,6 +238,10 @@ export default {
             type: Object,
             dafault: () => {}
         },
+        taxList: {
+            type: Array,
+            dafault: () => []
+        },
         paymentInfos: {
             type: Object,
             dafault: () => {}
@@ -283,6 +293,9 @@ export default {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeListOption, item.payMethodTitle);
             }
+        },
+        setTax(tax) {
+            return tax.displayName ? tax.displayName : this.$t(tax.nameKey);
         }
     }
 };

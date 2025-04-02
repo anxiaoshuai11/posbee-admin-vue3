@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel" @cancel="onCancel">
-        <Details v-if="Object.keys(orderInfo).length" :itemInfos="itemInfos" :orderInfo="orderInfo" :subTotalInfo="subTotalInfo" :paymentInfos="paymentInfos" :colsMd="4"></Details>
+        <Details v-if="Object.keys(orderInfo).length" :itemInfos="itemInfos" :orderInfo="orderInfo" :subTotalInfo="subTotalInfo" :taxList="taxList" :paymentInfos="paymentInfos" :colsMd="4"></Details>
     </Modal>
 </template>
 <script>
@@ -20,6 +20,7 @@ export default {
             itemInfos: {},
             orderInfo: {},
             subTotalInfo: {},
+            taxList: [],
             paymentInfos: {}
         };
     },
@@ -39,6 +40,7 @@ export default {
                         this.itemInfos = res.itemInfos;
                         this.orderInfo = res.orderInfo;
                         this.subTotalInfo = res.subTotalInfo;
+                        this.taxList = res.taxList;
                         this.paymentInfos = res.paymentInfos;
                     }
                 })
@@ -48,6 +50,7 @@ export default {
             this.itemInfos = {};
             this.orderInfo = {};
             this.subTotalInfo = {};
+            this.taxList = [];
             this.paymentInfos = {};
             this.visible = false;
         }
