@@ -91,18 +91,24 @@
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <div>
                                 <b-tr>
-                                    <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
+                                    <b-td class="text-right">{{ $t('subtotal') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.subTotal }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.pointDeductPrice">
-                                    <b-td class="text-right">{{ this.$t('equalPoints') }}</b-td>
+                                    <b-td class="text-right">{{ $t('equalPoints') }}</b-td>
                                     <b-td class="text-right">-${{ subTotalInfo.pointDeductPrice }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.discountPrice">
-                                    <b-td class="text-right">{{ this.$t('discountMoney') }}</b-td>
+                                    <b-td class="text-right">{{ $t('discountMoney') }}</b-td>
                                     <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
                                 </b-tr>
-                                <b-tr>
+                                <div v-if="taxList.length">
+                                    <b-tr v-for="(tax, index) in taxList" :key="index">
+                                        <b-td class="text-right">{{ setTax(tax) }}({{ formatBy100(tax.taxRate) }}%)</b-td>
+                                        <b-td class="text-right">${{ except100(tax.taxAmount) }}</b-td>
+                                    </b-tr>
+                                </div>
+                                <b-tr v-else>
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
                                 </b-tr>
@@ -111,23 +117,23 @@
                                     <b-td class="text-right">${{ subTotalInfo.tipGPrice }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="hasCheckout">
-                                    <b-td class="text-right">{{ this.$t('tip') }}</b-td>
+                                    <b-td class="text-right">{{ $t('tip') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.tipPrice }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.convFee">
-                                    <b-td class="text-right">{{ this.$t('platformFee') }}</b-td>
+                                    <b-td class="text-right">{{ $t('platformFee') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.convFee }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.packagePrice">
-                                    <b-td class="text-right">{{ this.$t('package') }}</b-td>
+                                    <b-td class="text-right">{{ $t('package') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.packagePrice }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.deliveryPrice">
-                                    <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
+                                    <b-td class="text-right">{{ $t('deliveryFee') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.deliveryPrice }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="subTotalInfo.totalCardFee">
-                                    <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
+                                    <b-td class="text-right">{{ $t('displayNamePopover') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.totalCardFee }}</b-td>
                                 </b-tr>
                                 <b-tr v-if="orderInfo.status === 2 || orderInfo.status === 10">
@@ -135,7 +141,7 @@
                                     <b-td class="text-right">${{ subTotalInfo.price }}</b-td>
                                 </b-tr>
                                 <b-tr v-else>
-                                    <b-td class="text-right">{{ this.$t('total') }}</b-td>
+                                    <b-td class="text-right">{{ $t('total') }}</b-td>
                                     <b-td class="text-right">${{ hasCheckout ? subTotalInfo.actualPrice : subTotalInfo.price }}</b-td>
                                 </b-tr>
                             </div>
@@ -233,6 +239,10 @@ export default {
             type: Object,
             dafault: () => {}
         },
+        taxList: {
+            type: Array,
+            dafault: () => []
+        },
         paymentInfos: {
             type: Object,
             dafault: () => {}
@@ -284,6 +294,9 @@ export default {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeListOption, item.payMethodTitle);
             }
+        },
+        setTax(tax) {
+            return tax.displayName ? tax.displayName : this.$t(tax.nameKey);
         }
     }
 };

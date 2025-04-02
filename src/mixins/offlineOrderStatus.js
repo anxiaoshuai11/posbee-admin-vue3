@@ -65,6 +65,13 @@ export const orderAllStatus = {
             orderChanelOptions: [
                 { label: 'POS', value: 1 }, // POS
                 { label: 'Kiosk', value: 2 } // Kiosk
+            ],
+            //pos订单税
+            posOrderTaxOption: [
+                { label: this.$t('salesTax'), value: 6170 },
+                { label: this.$t('wineTax'), value: 6171 },
+                { label: this.$t('alcoholTax'), value: 6172 },
+                { label: this.$t('environmentalTax'), value: 6173 }
             ]
         };
     }
