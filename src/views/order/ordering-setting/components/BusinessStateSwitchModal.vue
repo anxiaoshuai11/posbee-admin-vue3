@@ -92,6 +92,8 @@ export default {
                 // 获取明天的日期
                 return this.getNextBusinessTime(this.businessTime);
             } else {
+                // console.log("=businessTime===", this.businessTime)
+
                 // 获取星期的日期
                 return this.getNextWeekBusinessTime(this.businessTime, (list, count) => {
                     return this.getNextBusinessTime(list, count);
@@ -109,6 +111,7 @@ export default {
 
             // 获取明天的营业时间, + 24 小时
             let nextBusinessTime = Date.zoneDate().add(24, 'hour');
+            // console.log("nextBusinessTime=====", nextBusinessTime.format('YYYY-MM-DD hh:mm:ss A'))
             // 如果传入的是星期数组，设置时间为目标星期
             if (first.dayNum) {
                 nextBusinessTime = nextBusinessTime.isoWeekday(first.dayNum);
@@ -122,10 +125,9 @@ export default {
         // 获取下一个每周营业时间
         getNextWeekBusinessTime(businessTime, getBusinessTime, week = 1, maxWeeks = 7) {
             // 当前星期数，不能超过7
-            let currentWeek = week === 1 ? Date.zoneDate().isoWeekday() + week : week;
+            let currentWeek = Date.zoneDate().isoWeekday() + week;
             // 记录超过多少周了
             let count = 0;
-
             // 如果当前星期数大于7，重置为1
             if (currentWeek > maxWeeks) {
                 currentWeek -= maxWeeks;
@@ -136,7 +138,6 @@ export default {
             }
             // 获取指定星期的营业时间列表
             const weekList = businessTime[currentWeek];
-
             // 如果当前星期数营业，返回对应时间日期
             if (weekList.some((item) => item.status)) {
                 return getBusinessTime(weekList, count);

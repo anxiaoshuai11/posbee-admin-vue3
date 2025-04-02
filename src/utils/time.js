@@ -61,7 +61,7 @@ window.Date.weekDay = weekDay;
  */
 export function zoneDate(zone) {
     let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
-    if (!timeZoneName) return;
+    if (!timeZoneName) return dayjs();
     return dayjs().tz(timeZoneName);
 }
 window.Date.zoneDate = zoneDate;
