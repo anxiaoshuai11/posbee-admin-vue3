@@ -738,7 +738,7 @@ export const foregroundTest = {
             let returnList = [];
             mealList.map((obj) => {
                 let mealName = languageList[0].code === 'zh_hans' ? `${languageList[0].mealName}(大份)` : `${languageList[0].mealName}(Large)`;
-                let content = [`<span style="font-size: ${this.fontSizeFun(meal.size_2_0)}px;">2</span>`, mealName, obj.price];
+                let content = [`2`, mealName, obj.price];
                 let child = [];
 
                 languageList.map((lang, index) => {
