@@ -757,7 +757,7 @@ export const kitchenTest = {
                 let content = [];
                 let child = [];
                 if (meal.quantity) {
-                    content.push(`<span style="font-size: ${this.fontSizeFun(meal.size_2_0)}px;">2</span>`);
+                    content.push(obj.quantity);
                 }
                 if (meal.mealName) {
                     content.push(mealName);
