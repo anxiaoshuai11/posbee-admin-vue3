@@ -97,14 +97,7 @@ export default {
             this.detail = item;
             let array = [];
             try {
-                let rule = JSON.parse(item.rule);
-                Object.keys(rule).forEach((key) => {
-                    if (rule[key]) {
-                        let value = this.permissionList.filter((item) => item.value == key)[0];
-                        value && array.push(value.label);
-                    }
-                });
-                this.roleList = array;
+                this.roleList = JSON.parse(item.rule);
             } catch (e) {
                 this.roleList = [];
             }

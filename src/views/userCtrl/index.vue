@@ -187,15 +187,7 @@ export default {
                 return item.roleId == row.roleId;
             })[0];
             try {
-                let array = [];
-                let rule = JSON.parse(target.rule);
-                Object.keys(rule).forEach((key, value) => {
-                    if (rule[key]) {
-                        let value = this.permissionList.filter((item) => item.value == key)[0];
-                        array.push(value.label);
-                    }
-                });
-                this.selectedList = array;
+                this.selectedList = JSON.parse(target.rule);
             } catch (e) {
                 this.selectedList = [];
             }

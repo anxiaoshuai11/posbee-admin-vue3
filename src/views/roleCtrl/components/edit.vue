@@ -89,15 +89,7 @@ export default {
         if (data) {
             this.name = data.name;
             this.form = data;
-            let rule = JSON.parse(data.rule);
-            let array = [];
-            Object.keys(rule).forEach((key) => {
-                if (rule[key]) {
-                    let value = this.permissionList.filter((item) => item.value == key)[0];
-                    value && array.push(value.label);
-                }
-            });
-            this.selectedList = array;
+            this.selectedList = JSON.parse(data.rule);
         }
     },
     methods: {
@@ -105,22 +97,15 @@ export default {
             this.$router.go(-1);
         },
         onSubmit() {
-            this.loading = true;
+            // this.loading = true;
             this.$refs.form.validate((valid) => {
                 if (valid) {
-                    let array = {};
-                    this.permissionList.map((item) => {
-                        let show = false;
-                        this.$refs.roles.checkedValues.map((target) => {
-                            if (target == item.label) show = true;
-                        });
-                        array[item.value] = show;
-                    });
+                    if (this.$refs.roles.checkedValues.includes('MAXIMUM_DISCOUNT') && this.$refs.roles.checkValue()) return;
                     let param = {
                         note: this.form.note,
                         merchantId: this.userInfo.merchantId,
                         name: this.form.name,
-                        rule: JSON.stringify(array),
+                        rule: JSON.stringify(this.$refs.roles.permissArray),
                         id: this.form.roleId ? this.form.roleId : null
                     };
                     add_role(param)
