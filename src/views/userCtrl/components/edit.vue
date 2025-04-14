@@ -24,7 +24,7 @@
                     <el-select v-else v-model="form.roleId" style="width: 30%" @change="getPermission">
                         <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId" :key="item.roleId"></el-option>
                     </el-select>
-                    <Role disabled :roleList="selectedList" :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }" />
+                    <Role disabled :key="roleKey" :roleList="selectedList" :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }" />
                 </el-form-item>
                 <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
                     <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
@@ -112,7 +112,8 @@ export default {
             pinValue: '',
             pinKey: 'pinKey',
             pinCodeDefault: [],
-            selectedList: []
+            selectedList: [],
+            roleKey: 'roleKey'
         };
     },
     components: {
@@ -199,20 +200,12 @@ export default {
             const target = this.roleList.filter((item) => {
                 return item.roleId == this.form.roleId;
             })[0];
-
             try {
-                let array = [];
-                let rule = JSON.parse(target.rule);
-                Object.keys(rule).forEach((key, value) => {
-                    if (rule[key]) {
-                        let value = this.permissionList.filter((item) => item.value == key)[0];
-                        array.push(value.label);
-                    }
-                });
-                this.selectedList = array;
+                this.selectedList = JSON.parse(target.rule);
             } catch (e) {
                 this.selectedList = [];
             }
+            this.roleKey = 'roleKey' + Math.random();
         }
     }
 };
