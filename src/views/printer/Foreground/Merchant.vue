@@ -40,18 +40,30 @@
 <script>
 import { mapState } from 'vuex';
 import CollapseHeader from '../components/CollapseHeader';
-import { storeInfoOptions, orderInfoOptions, blankOptions } from '@/dictionary/printer';
+import { storeInfoOptions, blankOptions } from '@/dictionary/printer';
+import i18n from '@/libs/i18n';
 export default {
     components: {
         CollapseHeader
     },
     data() {
         this.storeInfoOptions = storeInfoOptions;
-        this.orderInfoOptions = orderInfoOptions;
+        this.orderInfoOptions = [
+            { label: i18n.t('number'), value: 'orderSort' },
+            { label: i18n.t('orderType'), value: 'orderType' },
+            { label: i18n.t('orderChannel_2'), value: 'channel' },
+            { label: i18n.t('foodCode'), value: 'ticketNum' },
+            { label: i18n.t('timeofOrder'), value: 'createTime' },
+            { label: i18n.t('server'), value: 'server' },
+            { label: i18n.t('diningTable'), value: 'table' },
+            { label: i18n.t('customersNumber'), value: 'customers' },
+            { label: i18n.t('kioskDeviceName'), value: 'deviceName' },
+            { label: i18n.t('orderLocator'), value: 'orderLocator' }
+        ];
         this.blankOptions = blankOptions;
         //全部
         this.merchantChecked = storeInfoOptions.map((item) => item.value);
-        this.orderInfoChecked = orderInfoOptions.map((item) => item.value);
+        this.orderInfoChecked = this.orderInfoOptions.map((item) => item.value);
         return {
             //门店信息
             storeInfo: [],
@@ -83,8 +95,6 @@ export default {
         orderInfoCheckAll: {
             get() {
                 const { otherChecked, orderInfoOptions } = this;
-                console.log('otherChecked.length', otherChecked.length);
-                console.log('otherChecked.length66666', orderInfoOptions.length);
                 return otherChecked.length === orderInfoOptions.length;
             },
             set(val) {
@@ -107,6 +117,10 @@ export default {
             //去掉deviceName
             if (obj.hasOwnProperty('deviceName')) {
                 delete obj.deviceName;
+            }
+            //去掉号码牌
+            if (obj.hasOwnProperty('orderLocator')) {
+                delete obj.orderLocator;
             }
             //旧版本使用的是order模块，现在可以废弃
             this.$bus.$emit('updateTicketConfig', 'order', {
@@ -145,6 +159,10 @@ export default {
             //设备名称
             this.$bus.$emit('updateTicketConfig', 'deviceName', {
                 showPart: newVal.includes('deviceName')
+            });
+            //号码牌
+            this.$bus.$emit('updateTicketConfig', 'orderLocator', {
+                showPart: newVal.includes('orderLocator')
             });
         },
         schemeDetail: {
@@ -186,6 +204,9 @@ export default {
                 }
                 if (ticketConfig.deviceName?.showPart && !this.otherChecked.includes('deviceName')) {
                     this.otherChecked.push('deviceName');
+                }
+                if (ticketConfig.orderLocator.showPart && !this.otherChecked.includes('orderLocator')) {
+                    this.otherChecked.push('orderLocator');
                 }
                 //全部不勾选默认折叠
                 if (!this.storeInfo.length && !this.otherChecked?.length) {

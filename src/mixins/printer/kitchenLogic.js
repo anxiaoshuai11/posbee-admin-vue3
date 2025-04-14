@@ -49,6 +49,9 @@ export const kitchenLogic = {
         deviceName() {
             return this.ticketConfig.deviceName;
         },
+        orderLocator() {
+            return this.ticketConfig.orderLocator;
+        },
         user() {
             return this.ticketConfig.user;
         },

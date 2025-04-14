@@ -56,6 +56,9 @@ export const packerLogic = {
         deviceName() {
             return this.ticketConfig.deviceName;
         },
+        orderLocator() {
+            return this.ticketConfig.orderLocator;
+        },
         totalItems() {
             return this.ticketConfig.totalItems;
         },

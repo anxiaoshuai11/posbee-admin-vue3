@@ -76,6 +76,18 @@
                                 <span v-else>Guests:1</span>
                             </span>
                         </div>
+                        <div v-if="orderLocator.showPart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                                <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                            </svg>
+                            <div class="d-flex justify-content-center align-items-center" :class="activeFun(orderLocator)" @click="selectPartFun('orderLocator')">
+                                <span :style="setFontSize(orderLocator.size_1_0, orderLocator)">
+                                    <span v-if="defaultLangId === zh_hans_id">号码牌</span>
+                                    <span v-else>Order Locator</span>
+                                </span>
+                                <span class="font-weight-bolder ml-8" :style="setFontSize(orderLocator.size_2_0, orderLocator)">48</span>
+                            </div>
+                        </div>
                         <div v-if="deviceName.showPart" class="font-weight-bolder">
                             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                                 <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />

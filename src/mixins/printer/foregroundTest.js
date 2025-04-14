@@ -530,6 +530,23 @@ export const foregroundTest = {
                         bold: 700
                     }
                 },
+                orderLocatorInfo: {
+                    block: {
+                        lineSpace: config.orderLocator.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            bold: 400,
+                            content: [selectLanguageList[0].code === 'zh_hans' ? '号码牌' : 'Order Locator'],
+                            fontSize: this.fontSizeFun(config.orderLocator.size_1_0)
+                        },
+                        {
+                            bold: 700,
+                            content: ['48'],
+                            fontSize: this.fontSizeFun(config.orderLocator.size_2_0)
+                        }
+                    ]
+                },
                 deviceNameInfo: {
                     block: {
                         lineSpace: config.deviceName.lineSpacing
