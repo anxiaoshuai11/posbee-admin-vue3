@@ -51,6 +51,7 @@
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
                                 format="yyyy-MM-dd hh:mm:ss A"
+                                :picker-options="pickerOptions"
                                 :default-time="['12:00:00', '08:00:00']"
                             ></el-date-picker>
                         </b-form-group>
@@ -66,6 +67,7 @@
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
                                 format="yyyy-MM-dd hh:mm:ss A"
+                                :picker-options="pickerOptions"
                                 :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
                         </b-form-group>
@@ -270,6 +272,7 @@ import showTipCallBack from './components/RefundToolTip.vue';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { tableCheck } from '@/mixins/tableCheck';
 import { priceLimit } from '@/utils/validators';
+import { timeCount } from '@/utils/time';
 export default {
     components: {
         vSelect,
@@ -279,7 +282,7 @@ export default {
     data() {
         return {
             visible: false,
-            datePicker: [],
+            datePicker: timeCount(0, 1),
             refunDatePicker: [],
             totalData: [],
             // roots: '', 搜索条件 操作人 本期不需要
@@ -329,7 +332,25 @@ export default {
             orderBy: 'createTime desc',
             refundCheck: false,
             refundAmount: '',
-            canRefundAmount: ''
+            canRefundAmount: '',
+            selectDate: '',
+            pickerOptions: {
+                disabledDate: (time) => {
+                    if (this.selectDate !== '') {
+                        const oneDay = 24 * 3600 * 1000;
+                        const disabledDays = 179 * oneDay;
+                        const minTime = this.selectDate - disabledDays;
+                        const maxTime = this.selectDate + disabledDays;
+                        return time.getTime() < minTime || time.getTime() > maxTime;
+                    }
+                },
+                onPick: ({ maxDate, minDate }) => {
+                    this.selectDate = minDate ? minDate.getTime() : '';
+                    if (maxDate) {
+                        this.selectDate = '';
+                    }
+                }
+            }
         };
     },
     created() {
@@ -345,26 +366,26 @@ export default {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
         endTime() {
             if (this.datePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
         //-- 退款时间
         refundstartTime() {
             if (this.refunDatePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.refunDatePicker[0]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.refunDatePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
         refundendTime() {
             if (this.refunDatePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.refunDatePicker[1]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.refunDatePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
@@ -374,6 +395,24 @@ export default {
         }
     },
     watch: {
+        datePicker: {
+            handler(newVal, oldVal) {
+                // 大于 180 天 报错 恢复上一次值
+                if (new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
+                    this.datePicker = oldVal;
+                    this.$message.error(this.$t('exceed180daysTip'));
+                }
+            }
+        },
+        refunDatePicker: {
+            handler(newVal, oldVal) {
+                // 大于 180 天 报错 恢复上一次值
+                if (new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
+                    this.refunDatePicker = oldVal;
+                    this.$message.error(this.$t('exceed180daysTip'));
+                }
+            }
+        },
         sortBy(newVal) {
             // 处理不同排序名称 同升序或降序时不触发调用
             if (this.preDesc == this.sortDesc) {
@@ -431,7 +470,7 @@ export default {
             this.refundType = '';
             this.refundReason = '';
             this.refundSn = '';
-            this.datePicker = [];
+            this.datePicker = timeCount(0, 1);
             this.refunDatePicker = [];
             this.pagination = {
                 pageSize: 10,
@@ -515,6 +554,11 @@ export default {
     }
 };
 </script>
+<style lang="scss">
+.el-picker-panel .el-picker-panel__footer .el-picker-panel__link-btn.el-button--text {
+    display: none;
+}
+</style>
 <style lang="scss" scoped>
 @import '@core/scss/vue/libs/vue-select.scss';
 

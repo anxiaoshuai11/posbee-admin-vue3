@@ -11,6 +11,7 @@
             class="flex-fill"
             :start-placeholder="$t('startDate')"
             :end-placeholder="$t('endDate')"
+            :picker-options="pickerOptions"
             format="yyyy-MM-dd hh:mm:ss A"
             :default-time="['00:00:00', '23:59:59']"
             :clearable="false"
@@ -34,7 +35,25 @@ export default {
             shortcutWatch: true,
             dateValue: this.datePicker,
             options: this.shortcuts,
-            shortcutValue: this.shortcuts[this.shortValue]
+            shortcutValue: this.shortcuts[this.shortValue],
+            selectDate: '',
+            pickerOptions: {
+                disabledDate: (time) => {
+                    if (this.selectDate !== '') {
+                        const oneDay = 24 * 3600 * 1000;
+                        const disabledDays = 179 * oneDay;
+                        const minTime = this.selectDate - disabledDays;
+                        const maxTime = this.selectDate + disabledDays;
+                        return time.getTime() < minTime || time.getTime() > maxTime;
+                    }
+                },
+                onPick: ({ maxDate, minDate }) => {
+                    this.selectDate = minDate ? minDate.getTime() : '';
+                    if (maxDate) {
+                        this.selectDate = '';
+                    }
+                }
+            }
         };
     },
     watch: {
@@ -44,8 +63,14 @@ export default {
             }
         },
         datePicker: {
-            handler(newVal) {
-                this.dateValue = newVal;
+            handler(newVal, oldVal) {
+                // 大于 180 天 报错 恢复上一次值 只针对自定义
+                if (!this.shortcutValue?.time && new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
+                    this.dateValue = oldVal;
+                    this.$message.error(this.$t('exceed180daysTip'));
+                } else {
+                    this.dateValue = newVal;
+                }
             }
         },
         shortcutValue: {

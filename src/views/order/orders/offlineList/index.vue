@@ -9,7 +9,7 @@
         <div class="default-card mt-1">
             <b-form class="px-40 px-xs-20 pt-20">
                 <b-row>
-                    <b-col cols="12" md="2" sm="12" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" md="4" sm="12" class="d-flex align-items-center flex-wrap">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--提交时间-->
                         <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none w-100">
@@ -21,8 +21,10 @@
                                 class="w-100"
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
+                                :picker-options="pickerOptions"
                                 format="yyyy-MM-dd hh:mm:ss A"
                                 :default-time="['00:00:00', '23:59:59']"
+                                :clearable="false"
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
@@ -116,6 +118,7 @@ import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { timeCount } from '@/utils/time';
 export default {
     components: {
         AllistTable,
@@ -133,7 +136,7 @@ export default {
             payMethod: [],
             // 就餐方式
             mealType: [],
-            datePicker: [],
+            datePicker: timeCount(0, 1),
             pagination: {
                 pageSize: 10,
                 pageNum: 1
@@ -150,20 +153,49 @@ export default {
             minPrice: null,
             // 最大金额
             maxPrice: null,
-            paymentStatuses: []
+            paymentStatuses: [],
+            selectDate: '',
+            pickerOptions: {
+                disabledDate: (time) => {
+                    if (this.selectDate !== '') {
+                        const oneDay = 24 * 3600 * 1000;
+                        const disabledDays = 179 * oneDay;
+                        const minTime = this.selectDate - disabledDays;
+                        const maxTime = this.selectDate + disabledDays;
+                        return time.getTime() < minTime || time.getTime() > maxTime;
+                    }
+                },
+                onPick: ({ maxDate, minDate }) => {
+                    this.selectDate = minDate ? minDate.getTime() : '';
+                    if (maxDate) {
+                        this.selectDate = '';
+                    }
+                }
+            }
         };
+    },
+    watch: {
+        datePicker: {
+            handler(newVal, oldVal) {
+                // 大于 180 天 报错 恢复上一次值
+                if (new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
+                    this.datePicker = oldVal;
+                    this.$message.error(this.$t('exceed180daysTip'));
+                }
+            }
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.datePicker[0]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
         endTime() {
             if (this.datePicker?.length) {
-                return Date.localTimestampToTimezone({ timestamp: this.datePicker[1]?.getTime() });
+                return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
             }
             return null;
         },
@@ -310,7 +342,7 @@ export default {
             this.keyword = '';
             this.minPrice = null;
             this.maxPrice = null;
-            this.datePicker = [];
+            this.datePicker = timeCount(0, 1);
         },
         handleExport() {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -346,11 +378,15 @@ export default {
     }
 };
 </script>
+<style lang="scss">
+.el-picker-panel .el-picker-panel__footer .el-picker-panel__link-btn.el-button--text {
+    display: none;
+}
+</style>
 <style lang="scss" scoped>
 .resetBtn {
     margin-left: 20px;
 }
-
 .orderList {
     padding-left: 40px;
     width: 100%;
