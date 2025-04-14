@@ -129,6 +129,17 @@ export function kitchenTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
+        //Kiosk号码牌
+        orderLocator: {
+            type: 'orderLocator',
+            showPart: false,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
         user: {
             type: 'user',
             showPart: false,
