@@ -130,8 +130,8 @@ export function timeCount(beforeDay, afterDay, type = 'day') {
     let start = nowDate.subtract(afterDay - 1, type).startOf(type);
     // 计算结束时间：往前推 beforeDay 天，并设置为当天的结束时间 (23:59:59.999)
     let end = nowDate.subtract(beforeDay, type).endOf(type);
-    start = intlDateTimeFormat({ timestamp: start.valueOf(), format: 'YYYY-MM-DD hh:mm:ss A' });
-    end = intlDateTimeFormat({ timestamp: end.valueOf(), format: 'YYYY-MM-DD hh:mm:ss A' });
+    start = intlDateTimeFormat({ timestamp: start.valueOf(), format: 'YYYY/MM/DD hh:mm:ss A' });
+    end = intlDateTimeFormat({ timestamp: end.valueOf(), format: 'YYYY/MM/DD hh:mm:ss A' });
     return [start, end];
 }
 
