@@ -2110,6 +2110,8 @@
     "changeSimpleModal": "切换为简洁模式",
     "confirmChangeComplexModal": "当前操作未保存，是否继续切换为高级模式？",
     "confirmChangePrintScheme": "当前操作未保存，是否继续切换打印方案？",
+    "printerCancelText": "我再想想",
+    "printerConfirmText": "不保存，立即切换",
     "mealList": "餐品列表",
     "reportRefund": "已退",
     "add_2": "新增",
@@ -2134,6 +2136,8 @@
     "nextDay": "次日",
     "unrelatedPrintingScheme": "未关联打印方案",
     "exceed180daysTip": "请输入不超过180天的日期范围",
+    "addStore": "添加门店",
+    "joinOurOrganization": "加入本组织",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
