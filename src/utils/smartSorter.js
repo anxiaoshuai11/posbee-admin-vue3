@@ -1,27 +1,28 @@
 // utils/smartSorter.js
 import { pinyin } from 'pinyin-pro';
 
+function splitChunks(str) {
+    const re = /(\d+|[a-zA-Z]+|[\u4e00-\u9fa5]|.)/g;
+    return str.match(re) || [];
+}
+
 function getSortKey(str) {
     if (!str) return [];
 
-    return str
-        .toString()
-        .split('')
-        .map((char) => {
-            if (/[0-9]/.test(char)) {
-                return { type: 0, label: char, value: char.charCodeAt(0) }; // 数字
-            } else if (/[a-zA-Z]/.test(char)) {
-                return { type: 1, label: char, value: char.toLowerCase().charCodeAt(0) }; // 英文
-            } else if (/[\u4e00-\u9fa5]/.test(char)) {
-                const py = pinyin(char, { toneType: 'none', removeTone: true }).toLowerCase();
-                return { type: 2, label: char, value: py.charCodeAt(0) }; // 汉字拼音
-            } else {
-                return { type: 3, label: char, value: char.charCodeAt(0) }; // 其他
-            }
-        });
+    return splitChunks(str).map((chunk) => {
+        if (/^\d+$/.test(chunk)) {
+            return { type: 0, label: chunk, value: parseInt(chunk, 10) }; // 整体数字
+        } else if (/^[a-zA-Z]+$/.test(chunk)) {
+            return { type: 1, label: chunk, value: chunk.toLowerCase().charCodeAt(0) }; // 英文
+        } else if (/^[\u4e00-\u9fa5]$/.test(chunk)) {
+            const py = pinyin(chunk, { toneType: 'none', removeTone: true }).toLowerCase();
+            return { type: 2, label: chunk, value: py.charCodeAt(0) }; // 汉字拼音
+        } else {
+            return { type: 3, label: chunk, value: chunk.charCodeAt(0) }; // 其他字符
+        }
+    });
 }
 
-// 核心排序函数
 function smartCompare(a, b) {
     const ak = getSortKey(a);
     const bk = getSortKey(b);
