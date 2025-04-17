@@ -2110,6 +2110,8 @@
     "changeSimpleModal": "Confirm",
     "confirmChangeComplexModal": "You have unsaved changes. Do you want to continue switching to Advanced Mode?",
     "confirmChangePrintScheme": "You have unsaved changes. Do you want to continue switching printing schemes?",
+    "printerCancelText": "Cancel",
+    "printerConfirmText": "Discard and Switch",
     "mealList": "Menu",
     "reportRefund": "Refund",
     "add_2": "Add",
@@ -2134,6 +2136,8 @@
     "nextDay": "Next Day",
     "unrelatedPrintingScheme": "No print scheme",
     "exceed180daysTip": "Please enter a date range no greater than 180 days.",
+    "addStore": "Add Locations",
+    "joinOurOrganization": "Join Organization",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
