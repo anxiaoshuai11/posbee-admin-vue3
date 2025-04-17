@@ -31,19 +31,33 @@
                         <td v-else>
                             <div class="d-flex widthandBreak">
                                 <div>{{ item.description }}</div>
-                                <el-popover
-                                    width="200"
-                                    :title="$t('relatedMeal')"
-                                    v-if="spancellNum(tableData)[item.description] && spancellNum(tableData)[item.description] > 1"
-                                    placement="top"
-                                    trigger="hover"
-                                >
-                                    <div v-for="(el, index) in spanCellPath(item.paths)" :key="index" :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
-                                    <div slot="reference" class="popover-icon ml-8"></div>
-                                </el-popover>
+                                <div v-if="item.paths && item.paths.length" style="width: 2.4rem" :id="`meal-${item.keyId}`" class="popover-icon ml-8"></div>
                             </div>
                         </td>
                     </template>
+                    <b-popover v-if="item.paths && item.paths.length" :target="`meal-${item.keyId}`" triggers="hover" placement="right">
+                        <div class="tip-title">{{ $t('relatedMenuGroupMeal') }}</div>
+                        <div class="tip-content">
+                            <div class="d-flex liner" v-if="item.paths[0][0]">
+                                <span>{{ $t('menu') }}:</span>
+                                <div class="light">
+                                    <div>{{ item.paths[0][0] }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex liner" v-if="item.paths[0][1]">
+                                <span>{{ $t('group') }}:</span>
+                                <div class="light" v-for="path in item.paths" :key="path">
+                                    <div>{{ item.paths[0][1] }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex liner" v-if="item.paths[0][2]">
+                                <span>{{ $t('meal') }}:</span>
+                                <div class="light" v-for="path in item.paths" :key="path">
+                                    <div>{{ item.paths[0][2] }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </b-popover>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
@@ -101,6 +115,7 @@ export default {
                 condition: {
                     merchantId: this.userInfo.merchantId,
                     name: this.queryParams?.mealname || '',
+                    menuId: this.queryParams?.menuId?.id || '',
                     description: this.queryParams?.mealdes || ''
                 },
                 ...this.pageVO
@@ -174,5 +189,16 @@ export default {
 ::v-deep .el-table td.el-table_cell div {
     display: flex !important;
     align-items: center !important;
+}
+.tip-title {
+    color: gray;
+}
+.tip-content {
+    .liner {
+        padding-top: 10px;
+    }
+    .light {
+        color: #7367f0;
+    }
 }
 </style>
