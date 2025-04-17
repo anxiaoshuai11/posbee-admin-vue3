@@ -8582,6 +8582,11 @@
   "resolved" "https://registry.npmmirror.com/pinkie/-/pinkie-2.0.4.tgz"
   "version" "2.0.4"
 
+"pinyin-pro@^3.26.0":
+  "integrity" "sha512-HcBZZb0pvm0/JkPhZHWA5Hqp2cWHXrrW/WrV+OtaYYM+kf35ffvZppIUuGmyuQ7gDr1JDJKMkbEE+GN0wfMoGg=="
+  "resolved" "https://registry.npmmirror.com/pinyin-pro/-/pinyin-pro-3.26.0.tgz"
+  "version" "3.26.0"
+
 "pkg-dir@^1.0.0":
   "integrity" "sha512-c6pv3OE78mcZ92ckebVDqg0aWSoKhOTbwCV6qbCWMk546mAL9pZln0+QsN/yQ7fkucd4+yJPLrCBXNt8Ruk+Eg=="
   "resolved" "https://registry.npmmirror.com/pkg-dir/-/pkg-dir-1.0.0.tgz"

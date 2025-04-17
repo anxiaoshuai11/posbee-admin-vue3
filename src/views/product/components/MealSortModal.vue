@@ -13,11 +13,17 @@
                         show-empty
                         primary-key="id"
                         no-sort-reset
+                        no-local-sorting
+                        :sort-by.sync="sortBy"
                         hover
                         :empty-text="$t('tableNoData')"
+                        @sort-changed="onSortChanged"
                     >
                         <template #cell(sort)="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
+                        </template>
+                        <template #cell(name)="{ item }">
+                            {{ item.name }}
                         </template>
                         <template #cell(specification)="{ item }">
                             {{ setSpecification(item.mealSpecificationList) }}
@@ -47,6 +53,7 @@ import { meal_others_page, meal_others_sort } from '@/api/modules/product';
 import draggable from 'vuedraggable';
 import Sortable from 'sortablejs';
 import { positiveInteger } from '@/utils/validators';
+import { createSmartSorter } from '@/utils/smartSorter';
 import Pagination from '@/views/product/components/Pagination/index.vue';
 import { mapState } from 'vuex';
 
@@ -61,6 +68,7 @@ export default {
             sortList: [],
             oldList: [],
             mealTotal: 0,
+            sortBy: '',
             tableColumns: [
                 {
                     key: 'sort',
@@ -69,7 +77,8 @@ export default {
                 },
                 {
                     key: 'name',
-                    label: this.$t('mealName')
+                    label: this.$t('mealName'),
+                    sortable: true
                 },
                 {
                     key: 'specification',
@@ -111,6 +120,7 @@ export default {
                     this.initSort(this.$refs.dragTable);
                 });
             } else {
+                this.sortBy = '';
                 this.pagination = {
                     pageSize: 25,
                     pageNum: 1
@@ -119,7 +129,7 @@ export default {
         },
         sortList: {
             handler(newVal) {
-                this.showList = this.sortList.slice(this.startIndex, this.endIndex);
+                this.showList = newVal.slice(this.startIndex, this.endIndex);
             },
             deep: true
         },
@@ -238,6 +248,24 @@ export default {
                     item.index = sorts[sort];
                     return item;
                 });
+            });
+        },
+        onSortChanged({ sortBy, sortDesc }) {
+            // 恢复刚刚打开弹窗时候的排序（取消餐品名称排序）
+            if (this.sortBy && !sortDesc) {
+                this.sortBy = '';
+                this.sortList = JSON.parse(JSON.stringify(this.oldList));
+                return;
+            }
+            const sorter = createSmartSorter(sortBy, sortDesc);
+            const newSortList = this.sortList.sort(sorter);
+
+            let sorts = newSortList.map((item, index) => index + 1);
+            sorts.sort((a, b) => a - b);
+            this.sortList = newSortList.map((item, sort) => {
+                item.sort = sorts[sort];
+                item.index = sorts[sort];
+                return item;
             });
         },
         //翻页
