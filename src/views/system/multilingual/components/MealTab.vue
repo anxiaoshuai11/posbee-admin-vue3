@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
+        <b-table-simple hover v-if="showTable" :responsive="tableData.length >= 1">
             <b-thead>
                 <th v-for="(header, index) in tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
@@ -28,28 +28,41 @@
                  -->
                 <b-tr v-for="(item, tIndex) in tableData" :key="item.keyId + tIndex">
                     <template v-for="header in tableColumns">
-                        <td v-if="!defaultTableColumns.includes(header.name)">
+                        <td v-if="!defaultTableColumns.includes(header.name)" class="widthandBreak">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:100">
-                                <b-form-input v-trim v-model="item[header.id]" class="widthandBreak" @blur="onKeyup(item, header, invalid, item.type)"></b-form-input>
+                                <b-form-input v-trim v-model="item[header.id]" @blur="onKeyup(item, header, invalid, item.type)"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
-                        <td v-else-if="header.key === 'kitchenName'">
-                            <div class="d-flex widthandBreak" v-if="item.type === 10">
+                        <td v-else-if="header.key === 'kitchenName'" class="widthandBreak">
+                            <div class="d-flex" v-if="item.type === 10">
                                 <div>{{ item.kitchenName }}</div>
                             </div>
                         </td>
-                        <td v-else>
-                            <div class="d-flex widthandBreak" v-if="item.type === 3">
+                        <td v-else class="widthandBreak">
+                            <div class="d-flex" v-if="item.type === 3">
                                 <div>{{ item.name }}</div>
-                                <el-popover width="250" v-if="spancellNum(tableData)[item.name] && spancellNum(tableData)[item.name] > 1" placement="top" trigger="hover">
-                                    <h6>{{ langReplace($t('showRelated'), String(spanCellPath(item.paths).length)) }}</h6>
-                                    <div v-for="(el, index) in spanCellPath(item.paths)" :key="index" :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
-                                    <div slot="reference" class="popover-icon ml-8"></div>
-                                </el-popover>
+                                <div v-if="item.paths && item.paths.length" style="width: 2.4rem" :id="`meal-${item.keyId}`" class="popover-icon ml-8"></div>
                             </div>
                         </td>
                     </template>
+                    <b-popover v-if="item.paths && item.paths.length" :target="`meal-${item.keyId}`" triggers="hover" placement="right">
+                        <div class="tip-title">{{ $t('relateMenuAndGroup') }}</div>
+                        <div class="tip-content">
+                            <div class="d-flex liner" v-if="item.paths[0][0]">
+                                <span>{{ $t('menu') }}:</span>
+                                <div class="light">
+                                    <div>{{ item.paths[0][0] }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex liner" v-if="item.paths[0][1]">
+                                <span>{{ $t('group') }}:</span>
+                                <div class="light" v-for="path in item.paths" :key="path">
+                                    <div>{{ item.paths[0][1] }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </b-popover>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
@@ -167,19 +180,6 @@ export default {
                 return obj;
             });
             return obj;
-        },
-        spanCellPath(val) {
-            if (!val) {
-                val = [];
-            }
-            let arr = val.map((item) => {
-                let str = '';
-                item.map((el) => {
-                    return (str += el + '/');
-                });
-                return str.substring(0, str.length - 1);
-            });
-            return arr;
         }
     }
 };
@@ -189,6 +189,18 @@ export default {
 ::v-deep .el-table td.el-table_cell div {
     display: flex !important;
     align-items: center !important;
+}
+
+.tip-title {
+    color: gray;
+}
+.tip-content {
+    .liner {
+        padding-top: 10px;
+    }
+    .light {
+        color: #7367f0;
+    }
 }
 
 .tableBox {

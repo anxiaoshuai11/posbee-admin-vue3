@@ -27,19 +27,6 @@
                         <b-form-input v-model="form.kitchenName" :placeholder="$t('inputKitchenName')" />
                     </b-form-group>
                 </b-col>
-                <!--菜单名称 下拉框-->
-                <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
-                    <b-form-group :label="$t('menu')">
-                        <v-select
-                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                            v-model="form.menuId"
-                            label="name"
-                            :options="menuOptions"
-                            class="w-100"
-                            :placeholder="$t('placeholder.selectmenu')"
-                        />
-                    </b-form-group>
-                </b-col>
                 <!--餐品描述-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 3">
                     <b-form-group :label="$t('mealDes')">
@@ -50,6 +37,19 @@
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 4">
                     <b-form-group :label="$t('strateName')">
                         <b-form-input v-model="form.stratename" :placeholder="$t('placeholder.inputmealStrate')" />
+                    </b-form-group>
+                </b-col>
+                <!--菜单名称 下拉框-->
+                <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
+                    <b-form-group :label="$t('menu')">
+                        <v-select
+                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                            v-model="form.menuId"
+                            label="name"
+                            :options="menuOptions"
+                            class="w-100"
+                            :placeholder="$t('placeholder.selectmenu')"
+                        />
                     </b-form-group>
                 </b-col>
                 <!--口味加料库-->
