@@ -75,52 +75,32 @@ export default {
     },
     mounted() {},
     watch: {
+        permissionList() {
+            if (!this.roleList?.length) {
+                this.setPermission();
+            }
+        },
         roleList: {
             handler(newVal) {
                 this.permissArray = [];
-                const permissionList = this.deepClone(this.permissionList);
                 if (newVal && newVal.length) {
-                    newVal.map((item) => {
-                        if (item.show) {
-                            this.checkedValues.push(item.value);
-                        }
-
-                        if (item.discountCeiling) {
-                            this.discountCeiling = item.discountCeiling;
-                        }
-                        const name = permissionList.filter((tar) => tar.value == item.value);
-                        if (name.length) {
-                            this.$set(item, 'label', name[0].label);
-                        }
-                    });
-                    permissionList.map((item) => {
-                        const target = newVal.filter((tar) => tar.value == item.value);
-                        if (target.length) {
-                            if (target[0].discountCeiling) {
-                                this.$set(item, 'discountCeiling', target[0].discountCeiling);
-                            }
-                            this.$set(item, 'show', target[0].show);
-                        } else {
-                            this.$set(item, 'show', false);
-                        }
-                    });
-                    this.permissArray = permissionList;
-                    // this.checkedValues = newVal;
-                    this.isIndeterminate = true;
-                } else {
-                    setInterval(() => {
-                        this.permissArray = this.permissionList;
-                    }, 500);
+                    this.setPermission(newVal);
                 }
             },
             immediate: true
         },
         checkedValues: {
             handler(val) {
+                //如果取消勾选折扣上限，对应的输入框的值要清空
                 if (!val.includes('MAXIMUM_DISCOUNT')) {
                     this.discountCeiling = null;
+                    this.permissArray?.map((item) => {
+                        if (item.value === 'MAXIMUM_DISCOUNT') {
+                            item.discountCeiling = null;
+                        }
+                    });
                 }
-                if (val.length == this.permissArray.length) {
+                if (val.length === this.permissArray.length) {
                     this.isIndeterminate = false;
                     this.checkAll = true;
                 } else if (val.length > 0) {
@@ -134,12 +114,43 @@ export default {
         }
     },
     methods: {
+        //显示权限
+        setPermission(newVal) {
+            newVal = newVal || this.roleList;
+            const permissionList = this.deepClone(this.permissionList);
+            newVal?.map((item) => {
+                if (item.show) {
+                    this.checkedValues.push(item.value);
+                }
+
+                if (item.discountCeiling) {
+                    this.discountCeiling = item.discountCeiling;
+                }
+                const name = permissionList.filter((tar) => tar.value == item.value);
+                if (name.length) {
+                    this.$set(item, 'label', name[0].label);
+                }
+            });
+            permissionList?.map((item) => {
+                const target = newVal.filter((tar) => tar.value == item.value);
+                if (target.length) {
+                    if (target[0].discountCeiling) {
+                        this.$set(item, 'discountCeiling', target[0].discountCeiling);
+                    }
+                    this.$set(item, 'show', target[0].show);
+                } else {
+                    this.$set(item, 'show', false);
+                }
+            });
+            this.permissArray = permissionList;
+            // this.checkedValues = newVal;
+            this.isIndeterminate = true;
+        },
         handleCheckAllChange(val) {
             this.checkedValues = val ? this.permissArray.map((item) => item.value) : [];
-            val &&
-                this.permissArray.map((item) => {
-                    this.$set(item, 'show', true);
-                });
+            this.permissArray.map((item) => {
+                this.$set(item, 'show', val);
+            });
         },
         handleCheckedChange(array) {
             this.permissArray.map((item) => {
