@@ -95,7 +95,6 @@ export default {
         },
         viewsRole(item) {
             this.detail = item;
-            let array = [];
             try {
                 this.roleList = JSON.parse(item.rule);
             } catch (e) {
