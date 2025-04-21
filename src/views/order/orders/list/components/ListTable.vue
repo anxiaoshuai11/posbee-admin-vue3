@@ -31,6 +31,7 @@
                 </div>
             </template>
             <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
+            <template #cell(server)="{ item }">{{ setServerName(item.serverName) }}</template>
             <template #cell(totalAmount)="{ item }">{{ item.payStatus == 5 || !item.paymentAmount || item.paymentAmount <= 0 ? '-' : dealPrice(item.paymentAmount) }}</template>
             <template #cell(userInfo)="data">
                 <div>
@@ -154,10 +155,6 @@ export default {
         CancelOrderModal
     },
     props: {
-        // tableColumns: {
-        //   type: Array,
-        //   dafault: () => [],
-        // },
         tableData: {
             type: Array,
             default: () => []
@@ -175,7 +172,10 @@ export default {
                 { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
                 { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
                 { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
-                { key: 'channelOrderId', label: this.$t('channelNumber'), i18Label: 'channelNumber', active: true },
+                //渠道单号
+                { key: 'channelOrderId', label: this.$t('channelNumber'), i18Label: 'channelNumber', active: false },
+                //服务生
+                { key: 'server', label: this.$t('waiter'), i18Label: 'waiter', active: true },
                 { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: false },
                 { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
@@ -353,7 +353,7 @@ export default {
                     refundText: localStorage.getItem('posbee_lang') == 'en' ? 'Mark Refund' : '手动标记退款'
                 };
                 mark_refund(params)
-                    .then((res) => {
+                    .then(() => {
                         this.$message.success(this.$t('refundSuccess'));
                         this.markRefundShow = false;
                         this.$bus.$emit('updateOrderList');
@@ -398,6 +398,12 @@ export default {
                 return this.selectDictLabel(options, orderInfo.multiplePayType);
             }
             return this.selectDictLabel(options, orderInfo.payType);
+        },
+        setServerName(serverName) {
+            if (!serverName) {
+                return '----';
+            }
+            return serverName === 'sys_online' ? 'Online' : serverName;
         }
     }
 };

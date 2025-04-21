@@ -38,6 +38,7 @@
 import { mapState } from 'vuex';
 import { positiveIntegerFractionalPart } from '@/utils/validators';
 import { meal_others_batch_update_price } from '@/api/modules/product';
+import { divide100, multiply100 } from '@/utils/calculate';
 
 export default {
     props: {
@@ -94,17 +95,17 @@ export default {
                 if (!unifyPrice) {
                     error = true;
                 }
-                price = Number(unifyPrice) * 100;
+                price = multiply100(Number(unifyPrice));
             } else if (priceType === 2) {
                 if (!fixedPrice) {
                     error = true;
                 }
-                price = Number(fixedPrice) * 100;
+                price = multiply100(Number(fixedPrice));
             } else if (priceType === 3) {
                 if (!percentage) {
                     error = true;
                 }
-                price = Number(percentage) / 100;
+                price = divide100(Number(percentage));
             }
             if (error) {
                 this.$message.show({

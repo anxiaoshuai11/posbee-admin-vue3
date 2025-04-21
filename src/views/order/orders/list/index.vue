@@ -92,14 +92,18 @@
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2" sm="12">
-                        <div class="d-flex pt-24">
-                            <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
-                                {{ $t('query') }}
-                            </b-button>
-                            <!--重置-->
-                            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}</b-button>
-                        </div>
+                        <!--服务生-->
+                        <b-form-group :label="$t('waiter')" label-for="input-default">
+                            <el-select class="mb-16 w-full" v-model="serverId" :placeholder="$t('selectPlease')">
+                                <el-option v-for="item in waitersList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col class="d-flex">
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="getOrderList">{{ $t('query') }}</b-button>
+                        <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}</b-button>
                     </b-col>
                 </b-row>
             </b-form>
@@ -112,7 +116,7 @@
 </template>
 
 <script>
-import { order_list, export_order_list, get_filte_methods } from '@/api/modules/order';
+import { order_list, export_order_list, get_filte_methods, account_employee_list } from '@/api/modules/order';
 import { validatorNum } from '@/utils/validators';
 import { multiply100 } from '@/utils/calculate.js';
 import AllistTable from './components/ListTable.vue';
@@ -176,7 +180,10 @@ export default {
                         this.selectDate = '';
                     }
                 }
-            }
+            },
+            //服务生列表
+            waitersList: [],
+            serverId: ''
         };
     },
     watch: {
@@ -228,8 +235,7 @@ export default {
         });
     },
     mounted() {
-        let routerMobile = this.$route.params?.mobile;
-        this.keyword = routerMobile;
+        this.keyword = this.$route.params?.mobile;
         this.$bus.$on('updateOrderList', (pagination, orderby) => {
             if (pagination) {
                 this.pagination = pagination;
@@ -239,12 +245,32 @@ export default {
             }
             this.getOrderList();
         });
+        this.accountEmployeeList();
         this.getOrderList();
     },
     beforeDestroy() {
         this.$bus.$off('updateOrderList');
     },
     methods: {
+        //获取服务生列表
+        accountEmployeeList() {
+            account_employee_list({
+                merchantId: this.merchantDetail.merchantId,
+                status: '1,2,4',
+                leaveMonth: 3
+            }).then((res) => {
+                this.waitersList = [
+                    { label: this.$t('all'), value: '' },
+                    { label: 'Online', value: 'sys_online' },
+                    ...res.map((item) => {
+                        return {
+                            label: item.nickName,
+                            value: item.accountId.toString()
+                        };
+                    })
+                ];
+            });
+        },
         changePayWay(val) {
             this.payWay = val[val.length - 1] ? this.payWay.filter((item) => item) : [''];
         },
@@ -252,10 +278,6 @@ export default {
             if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
                 this.datePicker = [val.beginDate, val.endDate];
             }
-        },
-        //查询
-        queryList() {
-            this.getOrderList();
         },
         //获取列表
         getOrderList() {
@@ -274,6 +296,8 @@ export default {
                 orderChannel: this.payWay.join(','),
                 minPrice: this.minPrice ? multiply100(Number(this.minPrice)) : this.minPrice,
                 maxPrice: this.maxPrice ? multiply100(Number(this.maxPrice)) : this.maxPrice,
+                //服务生id
+                serverId: this.serverId,
                 pageVO: {
                     ...this.pagination
                 }
@@ -299,6 +323,7 @@ export default {
             this.maxPrice = null;
             this.payWay = [''];
             this.address = '';
+            this.serverId = '';
             this.datePicker = timeCount(0, 1);
         },
         handleExport() {
@@ -315,6 +340,8 @@ export default {
                 payStatus: this.paystatus,
                 payType: this.payType,
                 startTime: this.startTime,
+                //服务生id
+                serverId: this.serverId,
                 pageVO: {
                     ...this.pagination
                 }

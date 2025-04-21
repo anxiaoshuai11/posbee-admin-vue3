@@ -106,10 +106,12 @@ export default {
                 let isDiy = true;
                 if (newVal) {
                     this.shortcuts.forEach((item) => {
+                        let startTime = Date.convertToTimeStringInTimezone({ timeString: item.time[0], format: 'YYYY-MM-DD hh:mm:ss A' });
+                        let endTime = Date.convertToTimeStringInTimezone({ timeString: item.time[1], format: 'YYYY-MM-DD hh:mm:ss A' });
                         if (item.time.toString() === newVal.toString()) {
                             this.shortcutValue = item;
                             isDiy = false;
-                        } else if (item.time.length > 0 && item.time[0].valueOf() - newVal[0].valueOf() === 0 && item.time[1].valueOf() - newVal[1].valueOf() === 999) {
+                        } else if (item.time.length > 0 && startTime - newVal[0].valueOf() === 0 && endTime - newVal[1].valueOf() === 999) {
                             this.shortcutValue = { label: item.label };
                             isDiy = false;
                         }

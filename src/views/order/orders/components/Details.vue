@@ -19,6 +19,11 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
+                    <b-form-group :label="$t('waiter')" :label-cols-md="colsMd">
+                        <div class="mt-half">{{ setServerName(formData.serverName) }}</div>
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12">
                     <b-form-group :label="$t('customerInfo')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.userId">
                             {{ formData.accountUsername }}
@@ -405,6 +410,12 @@ export default {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeOption, item.payType);
             }
+        },
+        setServerName(serverName) {
+            if (!serverName) {
+                return '----';
+            }
+            return serverName === 'sys_online' ? 'Online' : serverName;
         }
     }
 };
