@@ -1608,7 +1608,7 @@
     "exceedWarning": "请输入不超过两位小数点的正数",
     "gratuitySetting": "Gratuity设置",
     "posSettingCloseTips": "关闭后不再生效，是否确认?",
-    "gratuityInputBefore": "POS端堂食用餐人数超过",
+    "gratuityInputBefore": "POS端堂食用餐人数达到或超过",
     "gratuityInputAfter": "人时，收取",
     "gratuity": "Gratuity",
     "gratuityTips": "在统计时间范围内，由餐厅确定并加到账单上的固定服务费。",
