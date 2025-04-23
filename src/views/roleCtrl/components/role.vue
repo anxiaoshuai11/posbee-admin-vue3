@@ -93,10 +93,10 @@ export default {
             handler(val) {
                 //如果取消勾选折扣上限，对应的输入框的值要清空
                 if (!val.includes('MAXIMUM_DISCOUNT')) {
-                    this.discountCeiling = null;
+                    this.discountCeiling = '';
                     this.permissArray?.map((item) => {
                         if (item.value === 'MAXIMUM_DISCOUNT') {
-                            item.discountCeiling = null;
+                            item.discountCeiling = '';
                         }
                     });
                 }
