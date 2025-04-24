@@ -82,7 +82,6 @@ export default {
         },
         roleList: {
             handler(newVal) {
-                this.permissArray = [];
                 if (newVal && newVal.length) {
                     this.setPermission(newVal);
                 }
