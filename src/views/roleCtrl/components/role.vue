@@ -64,7 +64,7 @@ export default {
             roles: [],
             checkAll: false,
             isIndeterminate: false,
-            discountCeiling: null,
+            discountCeiling: '',
             permissArray: [],
             isError: false,
             checkboxKey: 'checkboxKey'
@@ -160,7 +160,7 @@ export default {
         setValue(val) {
             if (!/^(100|([1-9]\d{0,1}))$/.test(this.discountCeiling)) {
                 // 如果输入的值不是非负整数，清空输入框
-                this.discountCeiling = null;
+                this.discountCeiling = '';
             } else {
                 this.$set(val, 'discountCeiling', this.discountCeiling);
             }

@@ -101,11 +101,20 @@ export default {
             this.$refs.form.validate((valid) => {
                 if (valid) {
                     if (this.$refs.roles.checkedValues.includes('MAXIMUM_DISCOUNT') && this.$refs.roles.checkValue()) return;
+                    //保底策略，防止提交的时候discountCeiling字段为null
+                    let rule = JSON.parse(JSON.stringify(this.$refs.roles.permissArray));
+                    rule.map((item) => {
+                        if (item.hasOwnProperty('discountCeiling') && item.discountCeiling === null) {
+                            item.discountCeiling = '';
+                        }
+                        return item;
+                    });
+
                     let param = {
                         note: this.form.note,
                         merchantId: this.userInfo.merchantId,
                         name: this.form.name,
-                        rule: JSON.stringify(this.$refs.roles.permissArray),
+                        rule: JSON.stringify(rule),
                         id: this.form.roleId ? this.form.roleId : null
                     };
                     add_role(param)
