@@ -123,9 +123,6 @@ export default {
     },
     computed: {
         ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex', 'ticketLanguage', 'language', 'sliderValue', 'lineSpacing']),
-        sliderTitle() {
-            return this.schemeDetail?.name || '';
-        },
         ticketConfig() {
             const { extendJson } = this.schemeDetail;
             if (extendJson) {
