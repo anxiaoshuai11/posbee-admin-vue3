@@ -422,7 +422,7 @@ export default {
         display: -webkit-box;
         word-break: break-all;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 10;
         overflow: hidden;
         text-overflow: ellipsis;
     }

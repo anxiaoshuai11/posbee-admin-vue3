@@ -273,6 +273,9 @@ export default {
                 //数据回填
                 for (let key in ticketConfig) {
                     if (key === 'other') {
+                        //全局的字号大小的滑块,回other的字体大小调整
+                        this.sliderValue = ticketConfig[key][`slider_${this.language.id}`];
+                        this.oldSliderVal = ticketConfig[key][`slider_${this.language.id}`];
                         continue;
                     }
                     if (ticketConfig[key].sampleText) {
@@ -410,6 +413,7 @@ export default {
     created() {
         //对应的参数进行赋值，在Ticket中进行使用
         this.$bus.$on('setCurPart', (config) => {
+            console.log('=config=====', config);
             if (config.type === 'other') {
                 this.curPart = null;
                 this.sliderValue = config[`slider_${this.language.id}`];
