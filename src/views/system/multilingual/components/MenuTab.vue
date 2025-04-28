@@ -40,7 +40,7 @@
                     </b-form-group>
                 </b-col>
                 <!--菜单名称 下拉框-->
-                <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
+                <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 1 || meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
                     <b-form-group :label="$t('menu')">
                         <v-select
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
