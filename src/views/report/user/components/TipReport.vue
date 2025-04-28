@@ -119,10 +119,12 @@ export default {
         sortFun(sortBy, sortDesc) {
             this.activeColumn = sortBy;
             this.tableData = this.tableData.sort((a, b) => {
+                const numA = typeof a[sortBy] === 'string' ? parseFloat(a[sortBy]) : a[sortBy];
+                const numB = typeof b[sortBy] === 'string' ? parseFloat(b[sortBy]) : b[sortBy];
                 if (sortDesc === 'asc') {
-                    return a[sortBy] - b[sortBy];
+                    return numA - numB;
                 } else {
-                    return b[sortBy] - a[sortBy];
+                    return numB - numA;
                 }
             });
         }
