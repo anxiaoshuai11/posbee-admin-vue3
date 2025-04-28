@@ -37,6 +37,13 @@
                         <el-button type="text" class="btn" @click="randomPin">{{ $t('randomAppead') }}</el-button>
                     </div>
                 </el-form-item>
+                <el-form-item :label="$t('hourlyWage')" prop="hourlyWage">
+                    <b-input-group style="width: 30%">
+                        <b-input-group-prepend is-text>$</b-input-group-prepend>
+                        <b-form-input v-model="form.hourlyWage" @input="handleInput(form, 'hourlyWage')" placeholder="0.00"></b-form-input>
+                        <b-input-group-append is-text>/{{ $t('hours') }}</b-input-group-append>
+                    </b-input-group>
+                </el-form-item>
                 <el-form-item :label="$t('dateOfEntry')" v-if="form.status != 0">
                     <el-date-picker type="date" v-model="form.entryTime" style="width: 30%" value-format="timestamp" format="MM/dd/yyyy" :disabled="form.status == 2"></el-date-picker>
                 </el-form-item>
@@ -54,6 +61,8 @@
 </template>
 <script>
 import { get_role_list, get_user_detail, edit_user } from '@/api/modules/employee';
+import { divide100, multiply100 } from '@/utils/calculate.js';
+import { validatorNum } from '@/utils/validators';
 import { mapState } from 'vuex';
 import Role from './role.vue';
 export default {
@@ -143,6 +152,7 @@ export default {
                 accountId: id
             }).then((res) => {
                 this.form = res;
+                this.form.hourlyWage = divide100(this.form.hourlyWage);
                 this.pinCodeDefault = Array.from(res.pinCode);
                 this.getPermission();
             });
@@ -153,6 +163,7 @@ export default {
                     let param = Vue.util.extend({}, this.form);
                     param.entryTime = this.form.entryTime ? Date.localTimestampToTimezone({ timestamp: this.form.entryTime }) : null;
                     param.leaveTime = this.form.leaveTime ? Date.localTimestampToTimezone({ timestamp: this.form.leaveTime }) : null;
+                    param.hourlyWage = this.form.hourlyWage ? multiply100(Number(this.form.hourlyWage)) : null;
                     const { email, leaveTime, name, roleName, statusName, ...newParam } = param;
                     edit_user({
                         merchantId: this.userInfo.merchantId,
@@ -206,6 +217,15 @@ export default {
                 this.selectedList = [];
             }
             this.roleKey = 'roleKey' + Math.random();
+        },
+        handleInput(item, key) {
+            if (item[key] > 999999.99) {
+                setTimeout(() => {
+                    item[key] = 999999.99;
+                }, 0);
+                return;
+            }
+            validatorNum(item, key);
         }
     }
 };

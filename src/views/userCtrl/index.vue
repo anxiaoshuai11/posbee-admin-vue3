@@ -24,6 +24,11 @@
                 </el-table-column>
                 <el-table-column :label="$t('mobile')" prop="mobile" align="center"></el-table-column>
                 <el-table-column :label="$t('email')" prop="email" align="center"></el-table-column>
+                <el-table-column :label="$t('hourlyWage')" prop="hourlyWage" align="center">
+                    <template slot-scope="{ row }">
+                        <div>${{ divide100(row.hourlyWage) }}/h</div>
+                    </template>
+                </el-table-column>
                 <el-table-column :label="$t('sendState')" align="center">
                     <template slot-scope="scope">
                         <div>{{ scope.row.status == 1 || scope.row.status == 4 ? $t('normal') : scope.row.status == 2 ? $t('leaveManage') : $t('notIn') }}</div>
@@ -64,6 +69,7 @@
 
 <script>
 import { get_user_list, send_msg, edit_user, delete_user } from '@/api/modules/employee';
+import { divide100 } from '@/utils/calculate.js';
 import { mapState } from 'vuex';
 import Role from './components/role.vue';
 export default {
@@ -97,6 +103,7 @@ export default {
         this.$store.dispatch('user/getRoleList');
     },
     methods: {
+        divide100,
         goBackFun() {
             this.$router.go(-1);
         },

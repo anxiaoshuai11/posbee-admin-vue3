@@ -166,6 +166,21 @@
                     <b-button class="ml-0" :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
                 </div>
             </div>
+            <!-- 小费分配 -->
+            <div class="default-card p-40 p-xs-28 mt-1">
+                <LineTitle :title="$t('tipAllocation')"></LineTitle>
+                <div class="d-flex align-items-center mt-20">
+                    <span class="mr-12">{{ $t('distributedTip') }}</span>
+                    <b-input-group style="width: 200px">
+                        <b-form-input v-model="tipRatio" type="text" @input="handleInput(tipRatio, 'tipRatio')" />
+                        <b-input-group-append is-text>%</b-input-group-append>
+                    </b-input-group>
+                </div>
+                <div class="tip-ratio-tips mb-28">
+                    {{ $t('tipRatioTips') }}
+                </div>
+                <b-button class="ml-0" variant="primary" @click="validTipRatio">{{ $t('save') }}</b-button>
+            </div>
         </el-form>
 
         <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
@@ -189,6 +204,8 @@
 </template>
 <script>
 import { payment_transaction_name, payment_packfee, payment_tip, payment_tax, card_tip_setting, gratuity_setting, get_gratuity_setting, save_card_tip, save_gratuity } from '@/api/modules/pay';
+import { validatorNum } from '@/utils/validators';
+import { divide100, multiply100 } from '@/utils/calculate.js';
 import { mapState, mapActions } from 'vuex';
 import TaxPopup from './components/TaxPopup.vue';
 import TipModal from './components/TipModal.vue';
@@ -240,6 +257,7 @@ export default {
                 gratuityAlias: '',
                 gratuityType: 1
             },
+            tipRatio: 0,
             rules: {
                 cardTipPercent: [
                     { required: true, message: this.$t('required'), trigger: 'blur' },
@@ -340,7 +358,8 @@ export default {
 
             if (tipVO) {
                 this.tipEnable = tipVO.tipEnable === 1;
-                let { dineInOption, pickupOption, deliveryOption, calculateType } = tipVO;
+
+                let { dineInOption, pickupOption, deliveryOption, calculateType, tipRatio } = tipVO;
                 this.tipTable = [
                     {
                         key: 'dineInTip',
@@ -359,6 +378,7 @@ export default {
                     }
                 ];
                 this.calculateType = calculateType;
+                this.tipRatio = divide100(tipRatio);
             }
         },
         // 税名称 - 保存
@@ -510,6 +530,15 @@ export default {
                 });
             }
         },
+        // 小费分配
+        validTipRatio() {
+            payment_tip({
+                merchantId: this.merchantDetail.merchantId,
+                tipRatio: multiply100(Number(this.tipRatio)) || 0
+            }).then(() => {
+                this.$message.success();
+            });
+        },
         saveCalculateType() {
             payment_tip({
                 merchantId: this.merchantDetail.merchantId,
@@ -521,6 +550,15 @@ export default {
                 .catch((err) => {
                     this.calculateType = this.calculateType == 1 ? 2 : 1;
                 });
+        },
+        handleInput(value, key) {
+            if (value > 100) {
+                setTimeout(() => {
+                    this[key] = 100;
+                }, 0);
+                return;
+            }
+            validatorNum(this, key);
         }
     }
 };
@@ -555,5 +593,11 @@ export default {
     button {
         margin-left: 50px;
     }
+}
+.tip-ratio-tips {
+    margin-top: 10px;
+    padding: 10px;
+    background: #ebedf0;
+    color: #999999;
 }
 </style>

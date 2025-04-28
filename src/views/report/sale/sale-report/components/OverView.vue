@@ -1,6 +1,6 @@
 <template>
     <div class="mobile-box">
-        <Title :title="$t('saleOverview')" />
+        <Title :title="title" />
         <b-table-simple outlined borderless>
             <b-thead>
                 <b-tr>
@@ -294,6 +294,7 @@ import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate';
 import { get_gratuity_setting } from '@/api/modules/pay';
 import { get_over_view, report_hisorder_detail, report_sale_tax, get_card_detail, get_tip_detail, get_discount_detail, get_other_detail, get_refund_detail } from '@/api/modules/report';
+import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
 export default {
     components: { Title, TextPopper, Liner },
@@ -301,6 +302,10 @@ export default {
         params: {
             type: Object,
             default: {}
+        },
+        title: {
+            type: String,
+            default: i18n.t('saleOverview')
         }
     },
     data() {

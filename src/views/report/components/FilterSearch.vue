@@ -21,7 +21,7 @@
                     <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
             </el-form-item>
-            <el-form-item :label="$t('waiter')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
+            <el-form-item :label="$t('waiter_2')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
                 <el-select class="mb-16 w-full" v-model="searchParams.operatorId">
                     <el-option v-for="item in waiterList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
                 </el-select>

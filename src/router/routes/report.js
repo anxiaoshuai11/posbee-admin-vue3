@@ -80,5 +80,14 @@ export default [
             resource: 'product-recommend',
             contentClass: 'bg-FAFAFA'
         }
+    },
+    {
+        path: '/report/user-analysis',
+        name: 'user-analysis',
+        component: () => import('@/views/report/user/userAnalysis.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA'
+        }
     }
 ];
