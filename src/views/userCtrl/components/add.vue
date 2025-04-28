@@ -34,6 +34,13 @@
                         <el-button type="text" class="btn" @click="randomPin">{{ $t('randomAppead') }}</el-button>
                     </div>
                 </el-form-item>
+                <el-form-item :label="$t('hourlyWage')" prop="hourlyWage">
+                    <b-input-group style="width: 30%">
+                        <b-input-group-prepend is-text>$</b-input-group-prepend>
+                        <b-form-input v-model="form.hourlyWage" @input="handleInput(form, 'hourlyWage')" placeholder="0.00"></b-form-input>
+                        <b-input-group-append is-text>/{{ $t('hours') }}</b-input-group-append>
+                    </b-input-group>
+                </el-form-item>
 
                 <el-form-item>
                     <el-button type="primary" @click="onSubmit" :loading="loading">{{ $t('saveChanges') }}</el-button>
@@ -45,6 +52,8 @@
 </template>
 <script>
 import { get_role_list, add_user } from '@/api/modules/employee';
+import { multiply100 } from '@/utils/calculate.js';
+import { validatorNum } from '@/utils/validators';
 import { mapState } from 'vuex';
 import Role from './role.vue';
 export default {
@@ -142,6 +151,7 @@ export default {
                 if (valid) {
                     let param = Vue.util.extend({}, this.form);
                     param.roleId = [param.roleId];
+                    param.hourlyWage = param.hourlyWage ? multiply100(Number(param.hourlyWage)) : null;
                     this.loading = true;
                     add_user({
                         merchantId: this.merchantDetail.merchantId,
@@ -202,6 +212,15 @@ export default {
                 this.selectedList = [];
             }
             this.roleKey = 'roleKey' + Math.random();
+        },
+        handleInput(item, key) {
+            if (item[key] > 999999.99) {
+                setTimeout(() => {
+                    item[key] = 999999.99;
+                }, 0);
+                return;
+            }
+            validatorNum(item, key);
         }
     }
 };

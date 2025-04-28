@@ -3,10 +3,10 @@
         <div v-for="(item, index) in options" :key="index">
             <div class="flex-box">
                 <div class="title">
-                    <div>{{ $t(item.name) }}</div>
                     <div v-if="item.name === 'all'">
                         <b-form-checkbox id="allCheck" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck" />
                     </div>
+                    <div>{{ $t(item.name) }}</div>
                 </div>
                 <div class="item-box">
                     <div class="item" @change="changeCheckBox(it)" v-for="(it, i) in item.list" :key="i">
@@ -32,8 +32,6 @@ export default {
             show: false,
             checkAll: false,
             selectArr: [],
-            isIndeterminate: false,
-            isClick: false,
             options: [
                 {
                     name: 'all',
@@ -90,62 +88,9 @@ export default {
                         }
                     ]
                 }
-                // {
-                //     name: 'paymentRelated',
-                //     list: [
-                //         {
-                //             id: 5,
-                //             type: 'item',
-                //             label: 'paymentMethods'
-                //         },
-                //         {
-                //             id: 6,
-                //             type: 'item',
-                //             label: 'cardType'
-                //         },
-                //         {
-                //             id: 7,
-                //             type: 'item',
-                //             label: 'integral'
-                //         },
-                //         {
-                //             id: 13,
-                //             type: 'item',
-                //             label: 'couponD',
-                //             tip: 'orderTimeStatistics'
-                //         },
-                //         {
-                //             id: 8,
-                //             type: 'item',
-                //             label: 'tax',
-                //             tip: 'orderTimeStatistics'
-                //         }
-                //     ]
-                // },
-                // {
-                //     name: 'menuAbout',
-                //     list: [
-                //         {
-                //             id: 10,
-                //             type: 'item',
-                //             label: 'meal',
-                //             tip: 'orderTimeStatistics'
-                //         },
-                //         {
-                //             id: 11,
-                //             type: 'item',
-                //             label: 'charge',
-                //             tip: 'orderTimeStatistics'
-                //         },
-                //         {
-                //             id: 12,
-                //             type: 'item',
-                //             label: 'saleClass',
-                //             tip: 'orderTimeStatistics'
-                //         }
-                //     ]
-                // }
-            ]
+            ],
+            isIndeterminate: false,
+            isClick: false
         };
     },
     watch: {
@@ -219,14 +164,16 @@ export default {
             background: #f5f5f5;
             padding: 0.7083rem 1.25rem;
         }
-        .item-box {
+        .item {
             display: flex;
-            flex-wrap: wrap;
-            .item {
-                display: flex;
-                padding: 1.25rem;
-            }
+            padding: 1.25rem;
         }
+    }
+}
+@media screen and (max-width: 750px) {
+    .item-box {
+        display: flex;
+        flex-wrap: wrap;
     }
 }
 </style>

@@ -75,6 +75,21 @@ export const reportOption = [
                 icon: 'report'
             }
         ]
+    },
+    {
+        menus: {
+            id: 4,
+            type: 'user',
+            label: 'userAnalysis'
+        },
+        list: [
+            {
+                label: 'userAnalysis',
+                remark: 'template.userAnalysis',
+                name: 'user-analysis',
+                icon: 'user'
+            }
+        ]
     }
 ];
 

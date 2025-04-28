@@ -1,0 +1,331 @@
+<template>
+    <div>
+        <MaskMenu :options="menuOptions" />
+        <div class="w-full">
+            <div class="default-card w-full flex-row align-content-center justify-content-between export-header" @touchmove.prevent>
+                <SubTitle :title="$t('userAnalysis')" back-router="report"></SubTitle>
+                <div class="export-box">
+                    <b-button variant="success" @click="exportOverview">
+                        {{ $t('export') }}
+                        <feather-icon icon="MoreVerticalIcon" />
+                    </b-button>
+                    <div class="export-menu pc-show" v-show="menuShow">
+                        <MenuTab :defaultChoose="exportFilterList" @change="getSelectArr" />
+                        <div class="flex-row justify-content-around mt-20">
+                            <b-button
+                                style="width: 130px"
+                                variant="outline-primary"
+                                @click="
+                                    menuShow = false;
+                                    getExportFilter();
+                                "
+                            >
+                                {{ $t('cancel') }}
+                            </b-button>
+                            <b-button style="width: 130px" variant="primary" @click="exportData">{{ $t('sure') }}</b-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="default-card">
+                <FilterSearch
+                    ref="filterSearch"
+                    :key="'filterSearch' + random"
+                    typeName="SaleReport"
+                    :searchParams="searchParams"
+                    @search="updateTableData"
+                    @export="exportData"
+                    @reset="resetSearchBtn"
+                    @default="getExportFilter"
+                    @shortChange="shortChange"
+                >
+                    <template slot="selection">
+                        <MenuTab :defaultChoose="exportFilterList" @change="getSelectArr" />
+                    </template>
+                </FilterSearch>
+            </div>
+            <div class="w-full flex-row">
+                <div class="w-full bg-ffffff pb-20 w-100 pl-24 pr-24">
+                    <div class="d-flex flex-column">
+                        <!-- 收入报表 -->
+                        <OverView
+                            ref="overViewComponents"
+                            :title="$t('salesSummary')"
+                            :params="{
+                                startTime: startTime,
+                                endTime: endTime,
+                                ...searchParams
+                            }"
+                            @nextGo="getOtherDatas"
+                        />
+                        <!-- 每日报表 -->
+                        <DayReport ref="dayReport" :resData="dayReport" />
+                        <!-- 小费报表 -->
+                        <TipReport ref="tipReport" :resData="tipReport" />
+                        <!-- 考勤薪资 -->
+                        <AttendanceSalary ref="attendanceSalary" :resData="attendanceReport" />
+                        <!-- 信用卡类型 -->
+                        <SaleDetail ref="saleDetail" :resData="saleReport" :pageSize="pageVO.pageSize" @paginationFun="paginationFun" @sortRequest="sortRequest" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import { shortcuts, reportOption, tapOptions } from '../option';
+import MenuTab from './components/MenuTab.vue';
+import { timeCount, timeStamp } from '@/utils/time';
+import { mapState, mapGetters } from 'vuex';
+import { exportFileFun } from '@/utils/export';
+import { report_user_day, report_user_tip, report_user_attendance, report_user_sale, report_export_user } from '@/api/modules/report';
+import OverView from '@/views/report/sale/sale-report/components/OverView.vue';
+import DayReport from './components/DayReport.vue';
+import AttendanceSalary from './components/AttendanceSalary.vue';
+import TipReport from './components/TipReport.vue';
+import SaleDetail from './components/SaleDetail.vue';
+import FilterSearch from '@/views/report/components/FilterSearch';
+import { get_table_header, update_table_header } from '@/api/modules/tableSet';
+export default {
+    name: 'user-analysis',
+    components: { FilterSearch, MenuTab, OverView, AttendanceSalary, DayReport, TipReport, SaleDetail },
+    data() {
+        return {
+            menuOptions: [...reportOption],
+            tapOptions: [...tapOptions],
+            showTableArr: [],
+            scrollContainerId: 'overviewContainer',
+            random: 0,
+            // 就餐方式
+            searchParams: {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.valueOf()
+                })),
+                orderWay: [''],
+                mealType: [''],
+                operatorId: '',
+                shortValue: 0
+            },
+            pageVO: {
+                pageNum: 1,
+                pageSize: 25
+            },
+            orderBy: '',
+            menuShow: false, // 是否展示导出筛选项
+            exportFilterList: [], // 筛选项列表回显
+            saleDatas: {}, // 销售概览
+            dayReport: {}, // 每日报表
+            tipReport: [], // 小费报表
+            attendanceReport: [], // 考勤薪资
+            saleReport: [] // 销售明细
+        };
+    },
+    created() {
+        // 获取导出筛选
+        this.getExportFilter();
+        this.updateTableData();
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            if (this.searchParams?.datePicker?.length) {
+                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
+            }
+            return null;
+        },
+        endTime() {
+            if (this.searchParams?.datePicker?.length) {
+                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
+            }
+            return null;
+        }
+    },
+    methods: {
+        getSelectArr(arr) {
+            this.showTableArr = arr;
+        },
+        // 获取导出筛选项
+        getExportFilter() {
+            get_table_header({
+                merchantId: this.merchantDetail.merchantId,
+                type: 13
+            }).then((res) => {
+                if (res) {
+                    this.exportFilterList = JSON.parse(res);
+                }
+            });
+        },
+        // 报表数据
+        async updateTableData() {
+            // 销售概览 ---这个页面接口太多了 我挪进去
+            this.$nextTick(() => {
+                this.$refs.overViewComponents.getPagesData();
+                // 表格排序恢复默认
+                this.$refs.dayReport.activeColumn = '';
+                this.$refs.tipReport.activeColumn = '';
+                this.$refs.attendanceSalary.activeColumn = '';
+                this.$refs.saleDetail.activeColumn = '';
+            });
+        },
+        async getOtherDatas(params) {
+            report_user_day(params).then((dayReport) => {
+                this.dayReport = dayReport;
+            }); // 员工每日报表
+
+            report_user_tip(params).then((tipReport) => {
+                this.tipReport = tipReport;
+            }); // 小费报表
+
+            report_user_attendance(params).then((attendanceReport) => {
+                this.attendanceReport = attendanceReport;
+            }); // 考勤薪资
+            this.pageVO.pageNum = 1;
+            this.getSaleDetails(params); // 销售明细
+        },
+        getSaleDetails(params) {
+            report_user_sale({ ...params, pageVO: this.pageVO }).then((saleReport) => {
+                this.saleReport = saleReport;
+            }); // 销售明细
+        },
+        paginationFun(pagination) {
+            this.pageVO = pagination;
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType.join(','),
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay.join(','),
+                operatorId: this.searchParams.operatorId,
+                orderBy: this.orderBy
+            };
+            this.getSaleDetails(params);
+        },
+        sortRequest(sortBy, sortDesc) {
+            this.orderBy = `${sortBy} ${sortDesc}`;
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType.join(','),
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay.join(','),
+                operatorId: this.searchParams.operatorId,
+                orderBy: this.orderBy
+            };
+            this.getSaleDetails(params);
+        },
+        resetSearchBtn() {
+            this.searchParams = {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.valueOf()
+                })),
+                orderWay: [''],
+                mealType: [''],
+                operatorId: '',
+                shortValue: 0
+            };
+            this.pageVO = {
+                pageNum: 1,
+                pageSize: 25
+            };
+        },
+        exportOverview() {
+            if (window.innerWidth > 750) {
+                this.menuShow = !this.menuShow;
+            } else {
+                // mobile 端
+                this.$refs.filterSearch.showContent = !this.$refs.filterSearch.showContent;
+                this.$refs.filterSearch.selectionShow = false;
+            }
+        },
+        exportData() {
+            const filterData = this.showTableArr.map((item) => item.id);
+            // 保存上次导出筛选
+            update_table_header({
+                htmlJson: JSON.stringify(filterData),
+                merchantId: this.merchantDetail.merchantId,
+                type: 13
+            }).then(() => {
+                this.getExportFilter();
+            });
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                exportIndexs: filterData,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
+                operatorId: this.searchParams.operatorId,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
+            };
+            report_export_user(params).then((response) => {
+                exportFileFun(response, `${this.$t('userAnalysis')}_${this.merchantDetail.merchantName}.xlsx`);
+                this.$message.success();
+                this.menuShow = false;
+            });
+        },
+        shortChange(val) {
+            this.searchParams.shortValue = val;
+        }
+    }
+};
+</script>
+<style lang="scss">
+.popperClass {
+    width: 300px;
+}
+</style>
+<style scoped lang="scss">
+.table-tip {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
+}
+
+.table-content-scroll {
+    height: 708px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.export-box {
+    position: relative;
+    .export-menu {
+        position: absolute;
+        width: 300px;
+        right: 0;
+        z-index: 2001;
+        background: #fff;
+        border-radius: 10px;
+        padding: 10px;
+        box-sizing: border-box;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    }
+}
+
+@media screen and (max-width: 750px) {
+    .bg-ffffff {
+        background: #f5f5f5;
+    }
+    .pr-24 {
+        padding-right: 0 !important;
+    }
+    .pl-24 {
+        padding-left: 0 !important;
+    }
+}
+</style>

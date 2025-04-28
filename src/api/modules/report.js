@@ -432,3 +432,49 @@ export function report_hisorder_detail(data) {
         data
     });
 }
+
+// 员工每日报表
+export function report_user_day(data) {
+    return request({
+        url: 'report/user/day',
+        method: 'post',
+        data
+    });
+}
+
+// 小费报表
+export function report_user_tip(data) {
+    return request({
+        url: 'report/report/user/tip',
+        method: 'post',
+        data
+    });
+}
+
+// 员工考勤薪资报表
+export function report_user_attendance(data) {
+    return request({
+        url: 'report/report/user/attendance',
+        method: 'post',
+        data
+    });
+}
+
+// 销售明细报表
+export function report_user_sale(data) {
+    return request({
+        url: 'report/report/user/sale',
+        method: 'post',
+        data
+    });
+}
+
+// 导出员工报表
+export function report_export_user(data) {
+    return request({
+        url: 'report/export/user',
+        method: 'post',
+        data,
+        responseType: 'blob'
+    });
+}

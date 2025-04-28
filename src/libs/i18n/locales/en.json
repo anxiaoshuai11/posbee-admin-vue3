@@ -549,7 +549,7 @@
     "onlineOrderSet": "Online Ordering Settings",
     "takeWaySetting": "Delivery(Self-Operated) Settings",
     "thirdTakeAwaySetting": "Third Party Delivery Platform Settings",
-    "undefined": "Tax Type",
+    "undefined": "Order details",
     "pointDes": "Loyalty Points description",
     "estimatedPickupTime": "Estimated Pickup Time (pickup/curbside)",
     "merchantsTakeOrdersMethods": "Merchant Order Acceptance Method",
@@ -1387,7 +1387,7 @@
     "isRequired": "Required",
     "maxSelect": "Maximum selectable",
     "specificationAndPrice": "Price",
-    "modifier": "Modifier Group",
+    "modifier": "Modifier",
     "onlineStatus": "Online status",
     "otherSettings": "Other Settings",
     "rename": "Rename",
@@ -1961,6 +1961,9 @@
     "printRangePageTip1": "{xx} items missing print settings. Tap to view.",
     "printRangePageTip2": "{xx} modifiers missing print settings. Tap to view.",
     "printRangePageTip": "{xx} items and {xx} modifiers missing print settings. Tap to view.",
+    "printRangePageUnLightTip1": "{xx} items missing print settings. Tap to unhighlight.",
+    "printRangePageUnLightTip2": "{xx} modifiers missing print settings. Tap to unhighlight.",
+    "printRangePageUnLightTip": "{xx} items and {xx} modifiers missing print settings. Tap to unhighlight.",
     "closeUnsetPrintSchemeTip": "Unhighlighted items and modifiers without print settings.",
     "openUnsetPrintSchemeTip": "Highlighted items and modifiers without print settings.",
     "merchantNameAndSn": "Device Name(SN)",
@@ -2100,7 +2103,7 @@
     "printerManageTip": "Manage all location printers, including receipt, kitchen, packer, label, and report printers.",
     "printerRangeTip": "Configure the printer to print specific items, modifiers, groups, etc.",
     "printerScheme": "Printing Schemes",
-    "noSetMeal": "View unassigned items",
+    "noSetMeal": "Unassigned items",
     "simpleModal": "Simple Mode",
     "complexModal": "Advanced Mode",
     "simpleModalTips": "Suitable for setups where modifiers print along with menu items.",
@@ -2138,6 +2141,34 @@
     "exceed180daysTip": "Please enter a date range no greater than 180 days.",
     "addStore": "Add Locations",
     "joinOurOrganization": "Join Organization",
+    "hourlyWage": "Rate",
+    "tipTotal": "Total Tip",
+    "earnedTip": "Take Home Tips",
+    "tipRate": "Tips %",
+    "tipRateTips": "Tip amount as a percentage of amount collected",
+    "dayReport": "Daily Report",
+    "tipReport": "Tip Report",
+    "attendanceSalary": "Attendance & Payroll",
+    "saleDetail": "Detail Sales",
+    "date": "Date",
+    "waiter_2": "Employee",
+    "tipAllocation": "Tip Out",
+    "tipRatioTips": "Tips are based on the grand total. After tip out, the rest goes to the employee.",
+    "distributedTip": "Tip Out Percentage",
+    "userAnalysis": "Employee Analytics",
+    "salesSummary": "Sales Overview",
+    "tableNameOrderLocator": "Table Name / Order Locator",
+    "saleClassStatistics": "Sales Category Analysis",
+    "classStatistics": "Group Analysis",
+    "menuStatistics": "Menu Analysis",
+    "class": "Group",
+    "paymentReceipt": "Payment",
+    "refundReceipt": "Refund",
+    "voidReceipt": "Void",
+    "onlinePaymentPrint": "Print receipt after online payment",
+    "businessConfirmTip": "After closing, the business hours will be updated. Please confirm the changes.",
+    "newBusinessHour": "New Business Hours:",
+    "BusinessHourChange": "Business Hour Change",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2318,7 +2349,8 @@
         "reportPreference": "Custom report time settings, etc.",
         "createChainStore": "",
         "changeOrganization": "",
-        "printerScheme": "Current print scheme for items: Kitchen / Label / Packer"
+        "printerScheme": "Current print scheme for items: Kitchen / Label / Packer",
+        "userAnalysis": "View and export employee sales, tips, and performance insights."
     },
     "position": {
         "takeNum": "Quene number message",
@@ -2354,16 +2386,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2373,15 +2398,20 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
+    "mealSaleReport": {
+        "saledMeal": "Item with Sales",
+        "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
+        "quantity": "Quantity",
+        "quantityTips": "Total item count (e.g., 3 Burgers + 2 Fries = 5).",
+        "totalAmount": "Amount",
+        "totalAmountTips": "Total sales amount (excluding tax)",
+        "unsale": "No Sales",
+        "unsaleTips": "Number of unsold menu items",
+        "amount": "Amount",
+        "count": "Count",
+        "groupName": "Group"
     }
 }
