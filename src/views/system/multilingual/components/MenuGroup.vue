@@ -105,6 +105,7 @@ export default {
             let data = {
                 condition: {
                     merchantId: this.userInfo.merchantId,
+                    menuId: this.queryParams?.menuId?.id || '',
                     name: this.queryParams?.menugroup || ''
                 },
                 ...this.pageVO
