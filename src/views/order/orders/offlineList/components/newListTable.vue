@@ -35,7 +35,7 @@
                 <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
             </el-table-column>
             <el-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
-                <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipPrice}` : '-' }}</template>
+                <template slot-scope="{ row }">{{ showTip(row) }}</template>
             </el-table-column>
             <el-table-column :label="$t('total')" width="140" align="center">
                 <template slot-scope="{ row }">{{ showTotal(row) }}</template>
@@ -274,7 +274,7 @@ export default {
                 {
                     key: 'tip',
                     keyHtml: function (row) {
-                        return `<div>${vm.isClosedOrder(row) ? row.tipPrice : '-'}</div>`;
+                        return `<div>${vm.showTip(row)}</div>`;
                     }
                 },
                 {
@@ -333,16 +333,20 @@ export default {
         load(tree, treeNode, resolve) {
             this.$emit('addChildren', tree, resolve);
         },
-        isClosedOrder(row) {
-            return row.status === 1 || row.status === 2;
+        showTip(row) {
+            if (row.status === 1 || row.status === 2) {
+                return `$${row.tipPrice != 0 ? row.tipPrice : Number(row.tipPrice).toFixed(2)}`;
+            } else {
+                return '-';
+            }
         },
         showTotal(row) {
             if (row.status === 1) {
-                return `$${row.actualPrice}`;
+                return `$${row.actualPrice != 0 ? row.actualPrice : Number(row.actualPrice).toFixed(2)}`;
             } else if (row.status === 2) {
                 return '-';
             } else {
-                return `$${row.price}`;
+                return `$${row.price != 0 ? row.price : Number(row.price).toFixed(2)}`;
             }
         },
         changeHeader(val) {
