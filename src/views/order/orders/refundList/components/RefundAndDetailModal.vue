@@ -153,10 +153,7 @@ export default {
                             this.modeOption = [JSON.parse(JSON.stringify(obj))];
                         } else if (res.payType == 2) {
                             this.refundChannel = { label: this.$t('CardPoint'), value: 2 };
-                            this.modeOption = [
-                                { label: this.$t('money'), value: 1 },
-                                { label: this.$t('CardPoint'), value: 2 }
-                            ];
+                            this.modeOption = [{ label: this.$t('CardPoint'), value: 2 }];
                         } else if (res.payType == 6) {
                             let obj = { label: 'Apple Pay', value: 6 };
                             this.refundChannel = JSON.parse(JSON.stringify(obj));
