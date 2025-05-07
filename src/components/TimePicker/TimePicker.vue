@@ -125,7 +125,7 @@ export default {
                 this.minute = '00';
                 return;
             }
-            let minute = String(Number(this.minute) + this.minuteStep);
+            let minute = String(Number(this.minute) + this.minuteStep > 59 ? (Number(this.minute) + this.minuteStep) % 60 : Number(this.minute) + this.minuteStep);
             this.minute = minute.length === 2 ? minute : `0${minute}`;
             this.dateChange();
         },
@@ -134,7 +134,7 @@ export default {
                 this.minute = '55';
                 return;
             }
-            let minute = String(Number(this.minute) - this.minuteStep);
+            let minute = String(Number(this.minute) - this.minuteStep < 0 ? Number(this.minute) + 60 - this.minuteStep : Number(this.minute) - this.minuteStep);
             this.minute = minute.length === 2 ? minute : `0${minute}`;
             this.dateChange();
         },
