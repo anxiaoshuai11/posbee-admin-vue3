@@ -31,3 +31,14 @@ export function dealPrice(price) {
         return '$0';
     }
 }
+
+// 显示小数点后n位
+export function decimalDisplay(num, n) {
+    const prevRM = Big.RM; // 备份当前舍入模式
+    Big.RM = 0; // 临时设置为 RoundDown（截断）
+
+    const price = new Big(num); //（截断而不是四舍五入）
+    const result = price.toFixed(n);
+    Big.RM = prevRM; // 恢复原来的舍入模式
+    return result;
+}
