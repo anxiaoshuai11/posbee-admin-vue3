@@ -111,8 +111,8 @@
                     <div @click="$copyFun(item.pluId)">{{ item.pluId }}</div>
                 </template>
                 <template #cell(inventory)="{ item }">
-                    <div :class="setInventory(item.mealSpecificationList) === $t('outOfStock') && 'red-text'">
-                        {{ setInventory(item.mealSpecificationList) }}
+                    <div :class="setInventory(item.mealSpecificationList, item.weightEnable) === $t('outOfStock') && 'red-text'">
+                        {{ setInventory(item.mealSpecificationList, item.weightEnable) }}
                     </div>
                 </template>
                 <template #cell(tax)="{ item }">
@@ -165,6 +165,7 @@ import UpdateDesModal from '@/views/product/components/UpdateDesModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
 import ModifyChannels from '@/views/product/components/ModifyChannels.vue';
 import { mapState } from 'vuex';
+import { divide100 } from '@/utils/calculate';
 
 export default {
     components: {
@@ -452,10 +453,11 @@ export default {
             return price;
         },
         //库存
-        setInventory(list) {
+        setInventory(list, weightEnable) {
             if (list.length === 1) {
                 if (list[0].repertoryType === 2) {
-                    return list[0].repertoryNum;
+                    //weightEnable 为1表示称重菜, 称重要除以100
+                    return weightEnable === 1 ? divide100(list[0].repertoryNum) : list[0].repertoryNum;
                 } else {
                     switch (list[0].repertoryType) {
                         case 1:
