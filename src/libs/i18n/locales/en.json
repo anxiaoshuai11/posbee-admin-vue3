@@ -999,7 +999,7 @@
     "taxOrderQuantityTips": "The number of orders subject to corresponding tax within the specified time range.",
     "priceTaxTips": "The total amount of corresponding tax within the specified time range.",
     "integralOrderQuantityTips": "The number of orders involving point accumulation and point redemption within the specified time range.",
-    "totalAmountTips": "Gross Sales: The total sum of item sales during the reporting period, excluding tips, gratuities, service charges, packaging fees, delivery fees, taxes, and other additional fees.",
+    "totalAmountTips": "The total sum of item sales during the reporting period, excluding tips, gratuities, service charges, packaging fees, delivery fees, taxes, and other additional fees.",
     "mealOrderQuantityTips": "The quantity of food items sold in orders within the specified time range.",
     "mealSaleAmountTips": "The amount of food items sold in orders within the specified time range, including modifiers. This includes discounts and refunds, but excludes tips, gratuity, packaging fees, delivery fees, and taxes that are not considered revenue items.",
     "tasteOrderQuantityTips": "The total number of modifiers sold within the selected time range.",
@@ -1804,6 +1804,7 @@
     "thirdPaymentAmount": "Third-Party Collected",
     "otherPaymentAmount": "Other Collected",
     "validOrder": "Valid Orders",
+    "validOrderTips": "Closed orders excluding refunded or voided",
     "completeNum": "Count",
     "cancelNum": "Voided/Cancelled Orders",
     "refundNum": "Refunded Orders",
@@ -2158,9 +2159,9 @@
     "userAnalysis": "Employee Analytics",
     "salesSummary": "Sales Overview",
     "tableNameOrderLocator": "Table Name / Order Locator",
-    "saleClassStatistics": "Sales Category Analysis",
-    "classStatistics": "Group Analysis",
-    "menuStatistics": "Menu Analysis",
+    "saleClassStatistics": "Sales Category Sales",
+    "classStatistics": "Group Sales",
+    "menuStatistics": "Menu Sales",
     "class": "Group",
     "paymentReceipt": "Payment",
     "refundReceipt": "Refund",
@@ -2386,9 +2387,16 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-    "recoverbusiness": { "tipText": "Need to resume business manually" },
-    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+    "onlineorder": {
+        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+    },
+    "recoverbusiness": {
+        "tipText": "Need to resume business manually"
+    },
+    "stopbusines": {
+        "halfHour": "Suspended, resumed in half an hour",
+        "nextDay": "Suspended, resumed the next day"
+    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2398,9 +2406,17 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": { "title": "New order notification" },
-    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
-    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
+    "newOrderNotification": {
+        "title": "New order notification"
+    },
+    "input": {
+        "voicePhoneNumber": "Phone Number",
+        "phoneNumber": "Phone Number"
+    },
+    "noticeCancelOrder": {
+        "title": "Order Cancellation Notice",
+        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
+    },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2408,10 +2424,13 @@
         "quantityTips": "Total item count (e.g., 3 Burgers + 2 Fries = 5).",
         "totalAmount": "Amount",
         "totalAmountTips": "Total sales amount (excluding tax)",
+        "mealName": "Item",
         "unsale": "No Sales",
         "unsaleTips": "Number of unsold menu items",
-        "amount": "Amount",
         "count": "Count",
-        "groupName": "Group"
+        "groupName": "Group",
+        "menuSaleTitle": "Menu Sales Overview",
+        "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
+        "modifier": "Modifier Option"
     }
 }

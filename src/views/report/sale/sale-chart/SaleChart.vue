@@ -24,29 +24,53 @@
             <div class="table-title">{{ this.$t('saleList') }}</div>
             <div class="flex-row py-12">
                 <div>
-                    <span>{{ this.$t('sumOrderAmount') }}</span>
-                    <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount / 100).toFixed(2) }}</span>
+                    <span>{{ this.$t('sumSales') }}</span>
+                    <span class="color695AFF pl-8">{{ dealPrice(this.resultData.totalAmount) }}</span>
                 </div>
                 <div class="px-20">
-                    <span>{{ this.$t('sumOrderQuantity') }}</span>
+                    <span>{{ this.$t('taxNetSales') }}</span>
+                    <span class="color695AFF pl-8">{{ dealPrice(this.resultData.totalSalesIncludingTax) }}</span>
+                </div>
+                <div class="px-20">
+                    <span>{{ this.$t('validOrder') }}</span>
                     <span class="color695AFF pl-8">{{ this.resultData.totalOrderNum }}</span>
                 </div>
                 <div>
-                    <span>{{ this.$t('sumSaleQuantity') }}</span>
-                    <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
+                    <span>{{ this.$t('reallyAmount') }}</span>
+                    <span class="color695AFF pl-8">{{ dealPrice(this.resultData.amountCollected) }}</span>
                 </div>
             </div>
-            <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
+            <b-table responsive :no-border-collapse="false" :items="tableData" :fields="tableColumns" show-empty>
+                <template #cell(time)="{ item }">
+                    <div style="width: 90px">
+                        {{ Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }) }}
+                    </div>
+                </template>
                 <template v-slot:head(orderNum)="data">
-                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderAmountTips" />
+                    <TextPopoverTips :label="data.label" value="validOrderTips" text-tips="validOrderTips" />
                 </template>
-                <template v-slot:head(saleNum)="data">
+                <!-- <template v-slot:head(saleNum)="data">
                     <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips" />
-                </template>
+                </template> -->
                 <template v-slot:head(totalAmount)="data">
-                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="orderAmountTips" />
+                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="totalAmountTips" />
                 </template>
-                <template #cell(totalAmount)="{ item }">${{ item.totalAmount }}</template>
+                <template #cell(totalAmount)="{ item }">{{ dealPrice(item.totalAmount) }}</template>
+                <template #cell(discountAmount)="{ item }">{{ dealPrice(item.discountAmount) }}</template>
+                <template #cell(refundAmount)="{ item }">{{ dealPrice(item.refundAmount) }}</template>
+                <template #cell(netSalesFee)="{ item }">{{ dealPrice(item.netSalesFee) }}</template>
+                <template #cell(taxAmount)="{ item }">{{ dealPrice(item.taxAmount) }}</template>
+                <template #cell(salesIncludingTax)="{ item }">{{ dealPrice(item.salesIncludingTax) }}</template>
+                <template #cell(transactionFee)="{ item }">{{ dealPrice(item.transactionFee) }}</template>
+                <template #cell(tipFee)="{ item }">{{ dealPrice(item.tipFee) }}</template>
+                <template #cell(tipGPrice)="{ item }">{{ dealPrice(item.tipGPrice) }}</template>
+                <template #cell(boxFee)="{ item }">{{ dealPrice(item.boxFee) }}</template>
+                <template #cell(deliveryFee)="{ item }">{{ dealPrice(item.deliveryFee) }}</template>
+                <template #cell(serviceFee)="{ item }">{{ dealPrice(item.serviceFee) }}</template>
+                <template #cell(conFee)="{ item }">{{ dealPrice(item.conFee) }}</template>
+                <template #cell(giftCardPaymentTotal)="{ item }">{{ dealPrice(item.giftCardPaymentTotal) }}</template>
+                <template #cell(hisOrderAmount)="{ item }">{{ dealPrice(item.hisOrderAmount) }}</template>
+                <template #cell(amountCollected)="{ item }">{{ dealPrice(item.amountCollected) }}</template>
                 <template v-slot:empty>
                     <div class="empty-table">{{ $t('noMoreData') }}</div>
                 </template>
@@ -80,6 +104,7 @@ import { timeCount, localTimeFormat } from '@/utils/time';
 import ColumnAndLine from './components/ColumnAndLine.vue';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
+import { dealPrice } from '@/utils/calculate.js';
 export default {
     components: {
         TextPopoverTips,
@@ -95,19 +120,81 @@ export default {
             tableColumns: [
                 {
                     key: 'time',
-                    label: this.$t('dayTime')
+                    label: this.$t('dayTime'),
+                    stickyColumn: true,
+                    variant: 'info'
                 },
                 {
                     key: 'orderNum',
-                    label: this.$t('orderQuantity')
+                    label: this.$t('validOrder')
                 },
-                {
-                    key: 'saleNum',
-                    label: this.$t('saleQuantity')
-                },
+                // {
+                //     key: 'saleNum',
+                //     label: this.$t('saleQuantity')
+                // },
                 {
                     key: 'totalAmount',
-                    label: this.$t('orderAmount')
+                    label: this.$t('sumSales')
+                },
+                {
+                    key: 'discountAmount',
+                    label: this.$t('totalAccount')
+                },
+                {
+                    key: 'refundAmount',
+                    label: this.$t('refundTotal')
+                },
+                {
+                    key: 'netSalesFee',
+                    label: this.$t('netSales')
+                },
+                {
+                    key: 'taxAmount',
+                    label: this.$t('tax')
+                },
+                {
+                    key: 'salesIncludingTax',
+                    label: this.$t('taxNetSales')
+                },
+                {
+                    key: 'transactionFee',
+                    label: this.$t('cardFee')
+                },
+                {
+                    key: 'tipFee',
+                    label: this.$t('tip')
+                },
+                {
+                    key: 'tipGPrice',
+                    label: this.$t('gratuity')
+                },
+                {
+                    key: 'boxFee',
+                    label: this.$t('package')
+                },
+                {
+                    key: 'deliveryFee',
+                    label: this.$t('deliveryFee')
+                },
+                {
+                    key: 'serviceFee',
+                    label: this.$t('serviceCharge')
+                },
+                {
+                    key: 'conFee',
+                    label: this.$t('platformFee')
+                },
+                {
+                    key: 'giftCardPaymentTotal',
+                    label: this.$t('giftCard')
+                },
+                {
+                    key: 'hisOrderAmount',
+                    label: this.$t('historyOrder')
+                },
+                {
+                    key: 'amountCollected',
+                    label: this.$t('reallyAmount')
                 }
             ],
             // 就餐方式
@@ -132,12 +219,14 @@ export default {
                         time: item.valueOf()
                     })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                shortValue: 0
             },
             searchRandom: 0
         };
     },
     methods: {
+        dealPrice,
         localTimeFormat,
         getNowMouth() {
             const nowMonth = new Date().getMonth(); // 当前月
@@ -176,7 +265,9 @@ export default {
                 this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
                     ...item,
                     time: Date.localTimeFormat(item.orderDay, 'YYYY-MM-DD'),
-                    totalAmount: (item.totalAmount / 100).toFixed(2)
+                    totalAmount: (item.totalAmount / 100).toFixed(2),
+                    amountCollected: (item.amountCollected / 100).toFixed(2),
+                    salesIncludingTax: (item.salesIncludingTax / 100).toFixed(2)
                 }));
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
                 this.random = Math.random();
@@ -188,6 +279,7 @@ export default {
             });
         },
         searchBtnFun() {
+            this.pagination.pageNum = 1;
             //当清空时间选择框后，点击搜索赋予选择框初始时间
             this.getSaleChart();
         },
@@ -202,7 +294,8 @@ export default {
                         time: item.valueOf()
                     })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                shortValue: 0
             };
             this.searchRandom = Math.random();
             this.mealType = { label: this.$t('all') };
@@ -213,11 +306,7 @@ export default {
             this.getSaleChart();
         },
         getTableData() {
-            this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
-                ...item,
-                time: Date.localTimeFormat(item.orderDay, 'YYYY-MM-DD'),
-                totalAmount: (item.totalAmount / 100).toFixed(2)
-            }));
+            this.tableData = this.resultData.saleChartInfoVOList?.list;
         },
         // value为日期数组，例 ["2022-12-13","2022-12-20"]
         getBeforeTime(value) {
@@ -259,6 +348,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
+::v-deep .b-table-sticky-column {
+    z-index: 999 !important;
+}
 .flex-box {
     display: flex;
     flex-wrap: wrap;
