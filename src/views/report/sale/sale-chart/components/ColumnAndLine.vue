@@ -23,6 +23,16 @@ export default {
             option: {
                 tooltip: {
                     trigger: 'axis',
+                    formatter: (params) => {
+                        const data = params[0].data;
+                        return `
+                        <div>${data.time}</div>
+                        <div>${this.$t('sumSales')}: $${data.totalAmount}</div>
+                        <div>${this.$t('reallyAmount')}: $${data.amountCollected}</div>
+                        <div>${this.$t('validOrder')}: ${data.orderNum}</div>
+                        <div>${this.$t('taxNetSales')}: $${data.salesIncludingTax}</div>
+                        `;
+                    },
                     axisPointer: {
                         type: 'cross',
                         crossStyle: {
@@ -31,7 +41,7 @@ export default {
                     }
                 },
                 legend: {
-                    data: [this.$t('orderAmount'), this.$t('saleQuantity')]
+                    data: [this.$t('sumSales'), this.$t('reallyAmount')]
                 },
                 xAxis: [
                     {
@@ -45,7 +55,7 @@ export default {
                 yAxis: [
                     {
                         type: 'value',
-                        name: this.$t('orderAmount'),
+                        name: this.$t('sumSales'),
                         min: 0,
                         max: this.arrangeData().totalAmountMax,
                         interval: this.arrangeData().totalAmountMax / 5,
@@ -61,10 +71,10 @@ export default {
                     },
                     {
                         type: 'value',
-                        name: this.$t('saleQuantity'),
+                        name: this.$t('reallyAmount'),
                         min: 0,
-                        max: this.arrangeData().saleNumMax,
-                        interval: this.arrangeData().saleNumMax / 5,
+                        max: this.arrangeData().amountCollectedMax,
+                        interval: this.arrangeData().amountCollectedMax / 5,
                         axisLabel: {
                             formatter: '{value}'
                         }
@@ -72,7 +82,7 @@ export default {
                 ],
                 series: [
                     {
-                        name: this.$t('orderAmount'),
+                        name: this.$t('sumSales'),
                         type: 'bar',
                         data: this.arrangeData().resultData.map((item) => ({
                             ...item,
@@ -80,21 +90,30 @@ export default {
                         }))
                     },
                     {
-                        name: this.$t('saleQuantity'),
+                        name: this.$t('reallyAmount'),
                         type: 'line',
                         yAxisIndex: 1,
                         data: this.arrangeData().resultData.map((item) => ({
                             ...item,
-                            value: item.saleNum
+                            value: item.amountCollected
                         }))
                     },
                     {
-                        name: this.$t('orderQuantity'),
+                        name: this.$t('validOrder'),
                         type: 'custom',
                         yAxisIndex: 1,
                         data: this.arrangeData().resultData.map((item) => ({
                             ...item,
                             value: item.orderNum
+                        }))
+                    },
+                    {
+                        name: this.$t('taxNetSales'),
+                        type: 'custom',
+                        yAxisIndex: 1,
+                        data: this.arrangeData().resultData.map((item) => ({
+                            ...item,
+                            value: item.salesIncludingTax
                         }))
                     }
                 ]
@@ -106,26 +125,28 @@ export default {
             const arr = this.xAxisData.map((day) => ({
                 time: day,
                 orderNum: 0,
-                saleNum: 0,
-                totalAmount: 0
+                amountCollected: 0,
+                totalAmount: 0,
+                salesIncludingTax: 0
             }));
             arr.map((item) => {
                 this.data.forEach((item2) => {
                     if (item2.time === item.time) {
                         item.orderNum = item2.orderNum;
-                        item.saleNum = item2.saleNum;
+                        item.amountCollected = item2.amountCollected;
                         item.totalAmount = item2.totalAmount;
+                        item.salesIncludingTax = item2.salesIncludingTax ?? 0;
                     }
                 });
             });
             const totalAmountArr = arr.map((item) => item.totalAmount);
-            const saleNumArr = arr.map((item) => item.saleNum);
+            const amountCollectedArr = arr.map((item) => item.amountCollected);
             let totalAmountMax = this.setMax(Math.max(...totalAmountArr));
-            let saleNumMax = this.setMax(Math.max(...saleNumArr));
+            let amountCollectedMax = this.setMax(Math.max(...amountCollectedArr));
             return {
                 resultData: arr,
                 totalAmountMax,
-                saleNumMax
+                amountCollectedMax
             };
         },
         setMax(num) {
