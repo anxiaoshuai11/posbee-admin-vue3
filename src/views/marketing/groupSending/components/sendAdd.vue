@@ -68,7 +68,7 @@ export default {
         openSubmits() {
             if (this.$refs.forms.createForm()) {
                 const monthSmsTotal = this.monthSendNum + this.info.sendNum;
-                if (monthSmsTotal > 1000) {
+                if (monthSmsTotal > 100) {
                     this.$refs.sendLimitRemind.visible = true;
                 } else {
                     this.submits();
