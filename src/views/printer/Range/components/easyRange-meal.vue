@@ -34,7 +34,14 @@
                                     :class="currentMenu == `menu${index}${i}` ? 'active' : ''"
                                     v-show="menu.isShow"
                                 >
-                                    <el-checkbox style="margin-right: 5px" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu)"></el-checkbox>
+                                    <el-checkbox
+                                        v-show="currentScheme.id"
+                                        style="margin-right: 5px"
+                                        v-model="menu.isCheck"
+                                        :true-label="1"
+                                        :false-label="0"
+                                        @change="(val) => menuChange(val, menu)"
+                                    ></el-checkbox>
                                     {{ menu.groupName }}
                                     <span class="gray-count">({{ menu.mealList.length }})</span>
                                 </div>
