@@ -26,7 +26,8 @@ function errorHandler(error) {
             }
         },
         {
-            position: 'top-center'
+            position: 'top-center',
+            timeout: 5000
         }
     );
     // 弹窗提示错误信息

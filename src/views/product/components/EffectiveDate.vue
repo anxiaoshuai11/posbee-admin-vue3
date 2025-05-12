@@ -18,7 +18,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import { publish_updates } from '@/api/modules/product';
+import { publish_updates, get_publish_status } from '@/api/modules/product';
 import PublishDateNow from './ConfirmEffectiveDateNow.vue';
 
 export default {
@@ -79,17 +79,29 @@ export default {
                 type: this.effect.value
             };
             if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0; //是否发布至OnlineOrder
-            publish_updates(params).then(() => {
-                hideModal();
-                showSubmitLoading(false);
-                this.$message.success();
-                this.$store.dispatch('menuList/getPubilceTime');
-            });
+            showSubmitLoading(true);
+            publish_updates(params)
+                .then(() => {
+                    this.getResult(
+                        () => {
+                            hideModal();
+                            showSubmitLoading(false);
+                            this.$message.success();
+                            this.$store.dispatch('menuList/getPubilceTime');
+                        },
+                        () => {
+                            showSubmitLoading(false);
+                        }
+                    );
+                })
+                .catch(() => {
+                    showSubmitLoading(false);
+                });
         },
         cancelModal() {
             this.$refs.PublishDate.visible = false;
         },
-        confirmUpdateNow() {
+        confirmUpdateNow({ hideModal, showSubmitLoading }) {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
                 publishTime: Date.zoneDate().valueOf(),
@@ -97,15 +109,38 @@ export default {
                 type: 1
             };
             if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0; //是否发布至OnlineOrder
+            showSubmitLoading(true);
             publish_updates(params)
                 .then(() => {
-                    this.$refs.PublishDate.visible = false;
-                    this.visible = false;
-                    this.$message.success();
-                    this.$store.dispatch('menuList/getPubilceTime');
+                    this.getResult(
+                        () => {
+                            this.$refs.PublishDate.visible = false;
+                            this.visible = false;
+                            showSubmitLoading(false);
+                            this.$message.success();
+                            this.$store.dispatch('menuList/getPubilceTime');
+                        },
+                        () => {
+                            showSubmitLoading(false);
+                        }
+                    );
                 })
                 .catch(() => {
+                    showSubmitLoading(false);
                     this.$message.error(this.$t('publishFailed'));
+                });
+        },
+        getResult(Function, failFun) {
+            get_publish_status(this.merchantDetail.merchantId)
+                .then((data) => {
+                    if (data) {
+                        Function();
+                    } else {
+                        this.getResult(Function, failFun);
+                    }
+                })
+                .catch((err) => {
+                    failFun();
                 });
         }
     }

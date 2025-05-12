@@ -7,7 +7,7 @@
             <div class="d-flex justify-content-between">
                 <div class="font-medium-4 font-weight-bolder">{{ $t('labelReceipt') }}</div>
                 <div>
-                    <b-button class="cancel-btn mr-20" variant="outline-primary" @click="$emit('rangeModalBtn')">{{ $t('printRange') }}</b-button>
+                    <!-- <b-button class="cancel-btn mr-20" variant="outline-primary" @click="$emit('rangeModalBtn')">{{ $t('printRange') }}</b-button> -->
                     <SubmitButton v-if="schemeDetail.id" class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
                 </div>
             </div>

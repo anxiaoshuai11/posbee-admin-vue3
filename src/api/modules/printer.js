@@ -139,6 +139,13 @@ export function printing_printer_page(data) {
         data
     });
 }
+// 获取未配置打印范围
+export function printer_range_unsetting(merchantId) {
+    return request({
+        url: `printing/printing/remind/${merchantId}`,
+        method: 'get'
+    });
+}
 //获取商家绑定的设备列表
 export function device_app_names_by_types(data) {
     return request({
@@ -184,5 +191,113 @@ export function printing_printer_check_device_ass(data) {
         url: `printing/printer/check/device/ass`,
         method: 'post',
         data
+    });
+}
+
+// 获取打印模板的打印范围
+export function print_range_search(data) {
+    return request({
+        url: `printing/range/search`,
+        method: 'post',
+        data,
+        responseType: 'arraybuffer', // 设置响应的数据类型为arraybuffer
+        headers: {
+            Accept: 'application/msgpack' // 设置请求头中的Accept属性为MessagePack格式
+        }
+    });
+}
+
+// 保存编辑打印模板的打印范围
+export function save_print_range(data) {
+    return request({
+        url: `printing/range`,
+        method: 'post',
+        data,
+        headers: {
+            'Content-Type': 'application/msgpack'
+        }
+    });
+}
+
+// 保存编辑复杂模式打印模板进度【打印范围】
+export function get_complex_printer_status(merchantId) {
+    return request({
+        url: `printing/range/status/${merchantId}`,
+        method: 'get'
+    });
+}
+
+// 简洁模式保存菜品打印范围【打印范围】
+export function get_meal_printer_status(merchantId) {
+    return request({
+        url: `printing/printing/simple/meal/range/status/${merchantId}`,
+        method: 'get'
+    });
+}
+
+// 简洁模式保存加料打印范围进度【打印范围】
+export function get_modifier_printer_status(merchantId) {
+    return request({
+        url: `printing/printing/simple/material/range/status/${merchantId}`,
+        method: 'get'
+    });
+}
+
+// 打印范围获取相关打印方案列表【打印范围】
+export function get_printer_scheme_list(merchantId) {
+    return request({
+        url: `printing/printing/scheme/list`,
+        method: 'post',
+        params: { merchantId }
+    });
+}
+
+// 简洁模式获取菜品打印范围【打印范围】
+export function get_simple_meal_printer_range(data) {
+    return request({
+        url: `printing/printing/simple/meal/range/search`,
+        method: 'post',
+        data,
+        responseType: 'arraybuffer', // 设置响应的数据类型为arraybuffer
+        headers: {
+            Accept: 'application/msgpack' // 设置请求头中的Accept属性为MessagePack格式
+        }
+    });
+}
+
+// 简洁模式获取加料打印范围【打印范围】
+export function get_simple_modifier_printer_range(data) {
+    return request({
+        url: `printing/printing/simple/material/range/search`,
+        method: 'post',
+        data,
+        responseType: 'arraybuffer', // 设置响应的数据类型为arraybuffer
+        headers: {
+            Accept: 'application/msgpack' // 设置请求头中的Accept属性为MessagePack格式
+        }
+    });
+}
+
+// 简洁模式保存加料打印范围【打印范围】
+export function save_simple_modifier_printer_range(data) {
+    return request({
+        url: `printing/printing/simple/material/range`,
+        method: 'post',
+        data,
+        headers: {
+            'Content-Type': 'application/msgpack'
+        }
+    });
+}
+
+// 保存编辑打印模板的打印范围
+export function save_simple_meal_printer_range(data) {
+    return request({
+        url: `printing/printing/simple/meal/range`,
+        method: 'post',
+        data,
+        headers: {
+            'Content-Type': 'application/msgpack'
+        }
     });
 }
