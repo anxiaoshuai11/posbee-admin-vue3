@@ -118,7 +118,9 @@
                 <template #cell(tax)="{ item }">
                     <div :class="!item.taxNames && 'red-text'">{{ setTax(item.taxNames) }}</div>
                 </template>
-
+                <template #cell(printingSchemeNameList)="{ item }">
+                    <div :class="!item.printingSchemeNameList.length && 'red-text'" style="width: 130px">{{ setPrinterScheme(item) }}</div>
+                </template>
                 <template #cell(actions)="{ item }">
                     <div style="width: 230px">
                         <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
@@ -203,6 +205,7 @@ export default {
                 { key: 'price', label: this.$t('cost'), i18Label: 'cost', active: true },
                 { key: 'pluId', label: 'PLU', i18Label: 'PLU', active: true },
                 { key: 'tax', label: this.$t('tax'), i18Label: 'tax', active: true },
+                { key: 'printingSchemeNameList', label: this.$t('printerScheme'), i18Label: 'printerScheme', active: true },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
             ],
             //点餐渠道
@@ -495,6 +498,18 @@ export default {
         setTax(taxNames) {
             const names = taxNames.map((item) => this.$t(item.nameKey));
             return names.join(',') || this.$t('notSet');
+        },
+        //打印方案
+        setPrinterScheme(item) {
+            if (item.printingSchemeNameList.length) {
+                if (item.mealSpecificationList.length === 1) {
+                    return item.printingSchemeNameList.map((item) => item.name).join(', ');
+                } else {
+                    return '-';
+                }
+            } else {
+                return this.$t('notSet');
+            }
         },
         //表头改变了
         tableHeaderChange(val) {

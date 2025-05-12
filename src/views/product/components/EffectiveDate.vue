@@ -119,6 +119,7 @@ export default {
                             showSubmitLoading(false);
                             this.$message.success();
                             this.$store.dispatch('menuList/getPubilceTime');
+                            this.$store.dispatch('mealList/getMealList');
                         },
                         () => {
                             showSubmitLoading(false);
