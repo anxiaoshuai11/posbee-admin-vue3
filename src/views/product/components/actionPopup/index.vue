@@ -9,11 +9,12 @@
                         <BaseSetting :class="posClass" ref="BaseSetting" :initData="detailData"></BaseSetting>
                         <!--规格售价-->
                         <SpecificationPrice :class="posClass" ref="SpecificationPrice" :initData="detailData" @getWeightEnable="getWeightEnable"></SpecificationPrice>
-
                         <!--线上状态-->
                         <OrderWay :class="posClass" ref="OrderWay" :initData="detailData" :channelList="channelList"></OrderWay>
                         <!--其他设置-->
                         <OtherSettings ref="OtherSettings" :initData="detailData"></OtherSettings>
+                        <!--打印方案-->
+                        <PrinterScheme v-if="actionPopup.id" ref="PrinterScheme" :initData="detailData"></PrinterScheme>
                     </validation-observer>
                 </div>
             </div>
@@ -27,6 +28,7 @@ import BaseSetting from './components/BaseSetting';
 import SpecificationPrice from './components/SpecificationPrice.vue';
 import OrderWay from './components/OrderWay.vue';
 import OtherSettings from './components/OtherSettings.vue';
+import PrinterScheme from './components/PrinterScheme.vue';
 import { pagePosition } from '@/mixins/pagePosition';
 import { positiveInteger } from '@/utils/validators';
 import { meal_create, menu_detail, meal_detail, meal_update } from '@/api/modules/product';
@@ -37,12 +39,13 @@ export default {
         BaseSetting,
         SpecificationPrice,
         OrderWay,
-        OtherSettings
+        OtherSettings,
+        PrinterScheme
     },
     mixins: [pagePosition],
     data() {
-        this.menusNav = [...navOptions];
         return {
+            menusNav: [],
             // visible: false,
             scrollContainerId: 'mealAddContainer',
             posClass: 'mealAddPos',
@@ -74,6 +77,16 @@ export default {
     },
     watch: {
         async actionPopup(newVal) {
+            this.menusNav = this.actionPopup.id
+                ? [
+                      ...navOptions,
+                      {
+                          id: 6,
+                          type: 'PrinterScheme',
+                          label: 'printerScheme'
+                      }
+                  ]
+                : [...navOptions];
             if (newVal.visible) {
                 let arr = ['BaseSetting', 'SpecificationPrice', 'OrderWay', 'OtherSettings'];
 
