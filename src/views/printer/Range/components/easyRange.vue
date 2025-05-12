@@ -1,9 +1,9 @@
 <template>
     <div class="easy-range">
         <div class="header-box">
-            <b-tabs v-model="tabIndex">
+            <b-tabs v-model="tabIndex" @input="onTabChange">
                 <b-tab style="font-weight: bold" :title="$t('meal')"></b-tab>
-                <b-tab :title="$t('modifier')" v-if="currentScheme.type == 2 || !currentScheme.type"></b-tab>
+                <b-tab :title="$t('modifier')" v-show="currentScheme.type == 2 || !currentScheme.type"></b-tab>
             </b-tabs>
             <div class="d-flex align-items-center" style="margin-bottom: 7px">
                 <b-form-input v-model.lazy="inputValue" class="search" :placeholder="tabIndex ? $t('flavorAdditionOptions') : $t('mealName')" @keyup.enter.native="searchIt" />
@@ -36,18 +36,6 @@ export default {
         easyRangeModifier,
         modalSelect
     },
-    watch: {
-        tabIndex(newVal, oldVal) {
-            this.inputValue = '';
-            this.$store.commit('printer/SET_KEYWORD', this.inputValue);
-            // 只重置搜索 不影响
-            if (newVal == 1) {
-                this.$refs.easyRangeModifier.getList('search');
-            } else {
-                this.$refs.easyRangeMeal.getList('search');
-            }
-        }
-    },
     data() {
         return {
             tabIndex: 0,
@@ -74,26 +62,22 @@ export default {
             this.submitLoading = true;
             const buffer1 = this.$refs.easyRangeMeal.submitFun();
             const buffer2 = this.$refs.easyRangeModifier.submitFun();
-            save_simple_meal_printer_range(buffer1)
+            const p1 = save_simple_meal_printer_range(buffer1);
+            const p2 = save_simple_modifier_printer_range(buffer2);
+            Promise.all([p1, p2])
                 .then(() => {
-                    save_simple_modifier_printer_range(buffer2)
-                        .then(() => {
-                            this.getResult(() => {
-                                this.$store.commit('printer/SET_OPERATE', false);
-                                this.$store
-                                    .dispatch('printer/getPrinterSchemeList')
-                                    .finally(() => {
-                                        this.$message.success('successful');
-                                        this.reset();
-                                    })
-                                    .catch(() => {
-                                        this.submitLoading = false;
-                                    });
+                    this.getResult(() => {
+                        this.$store.commit('printer/SET_OPERATE', false);
+                        this.$store
+                            .dispatch('printer/getPrinterSchemeList')
+                            .finally(() => {
+                                this.$message.success('successful');
+                                this.reset();
+                            })
+                            .catch(() => {
+                                this.submitLoading = false;
                             });
-                        })
-                        .catch(() => {
-                            this.submitLoading = false;
-                        });
+                    });
                 })
                 .catch(() => {
                     this.submitLoading = false;
@@ -101,19 +85,15 @@ export default {
         },
         // 获取状态
         getResult(Function) {
-            get_meal_printer_status(this.userInfo.merchantId)
+            const p1 = get_meal_printer_status(this.userInfo.merchantId);
+            const p2 = get_modifier_printer_status(this.userInfo.merchantId);
+            Promise.all([p1, p2])
                 .then((data) => {
-                    get_modifier_printer_status(this.userInfo.merchantId)
-                        .then((status) => {
-                            if (data && status) {
-                                Function();
-                            } else {
-                                this.getResult(Function);
-                            }
-                        })
-                        .catch(() => {
-                            this.submitLoading = false;
-                        });
+                    if (data[0] && data[1]) {
+                        Function();
+                    } else {
+                        this.getResult(Function);
+                    }
                 })
                 .catch(() => {
                     this.submitLoading = false;
@@ -121,6 +101,16 @@ export default {
         },
         resetLoading() {
             this.submitLoading = false;
+        },
+        onTabChange(type) {
+            this.inputValue = '';
+            this.$store.commit('printer/SET_KEYWORD', this.inputValue);
+            // 只重置搜索 不影响
+            if (type == 1) {
+                this.$refs.easyRangeModifier.getList('search');
+            } else {
+                this.$refs.easyRangeMeal.getList('search');
+            }
         }
     }
 };
