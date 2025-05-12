@@ -5086,6 +5086,11 @@
   "resolved" "https://registry.npmmirror.com/etag/-/etag-1.8.1.tgz"
   "version" "1.8.1"
 
+"event-lite@^0.1.1":
+  "integrity" "sha512-8qz9nOz5VeD2z96elrEKD2U433+L3DWdUdDkOINLGOJvx1GsMBbMn0aCeu28y8/e85A6mCigBiFlYMnTBEGlSw=="
+  "resolved" "https://registry.npmjs.org/event-lite/-/event-lite-0.1.3.tgz"
+  "version" "0.1.3"
+
 "event-pubsub@4.3.0":
   "integrity" "sha512-z7IyloorXvKbFx9Bpie2+vMJKKx1fH1EN5yiTfp8CiLOTptSYy1g8H4yDpGlEdshL1PBiFtBHepF2cNsqeEeFQ=="
   "resolved" "https://registry.npmmirror.com/event-pubsub/-/event-pubsub-4.3.0.tgz"
@@ -6228,7 +6233,7 @@
   dependencies:
     "postcss" "^7.0.14"
 
-"ieee754@^1.1.13", "ieee754@^1.1.4":
+"ieee754@^1.1.13", "ieee754@^1.1.4", "ieee754@^1.1.8":
   "integrity" "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA=="
   "resolved" "https://registry.npmmirror.com/ieee754/-/ieee754-1.2.1.tgz"
   "version" "1.2.1"
@@ -6357,6 +6362,11 @@
     "string-width" "^4.1.0"
     "strip-ansi" "^6.0.0"
     "through" "^2.3.6"
+
+"int64-buffer@^0.1.9":
+  "integrity" "sha512-v7cSY1J8ydZ0GyjUHqF+1bshJ6cnEVLo9EnjB8p+4HDRPZc9N5jjmvUV7NvEsqQOKyH0pmIBFWXVQbiS0+OBbA=="
+  "resolved" "https://registry.npmjs.org/int64-buffer/-/int64-buffer-0.1.10.tgz"
+  "version" "0.1.10"
 
 "internal-ip@^4.3.0":
   "integrity" "sha512-S1zBo1D6zcsyuC6PMmY5+55YMILQ9av8lotMx447Bq6SAgo/sDK6y6uUKmuYhW7eacnIhFfsPmCNYdDzsnnDCg=="
@@ -7821,6 +7831,16 @@
   "integrity" "sha512-sGkPx+VjMtmA6MX27oA4FBFELFCZZ4S4XqeGOXCv68tT+jb3vk/RyaKWP0PTKyWtmLSM0b+adUTEvbs1PEaH2w=="
   "resolved" "https://registry.npmmirror.com/ms/-/ms-2.1.2.tgz"
   "version" "2.1.2"
+
+"msgpack-lite@^0.1.26":
+  "integrity" "sha512-SZ2IxeqZ1oRFGo0xFGbvBJWMp3yLIY9rlIJyxy8CGrwZn1f0ZK4r6jV/AM1r0FZMDUkWkglOk/eeKIL9g77Nxw=="
+  "resolved" "https://registry.npmjs.org/msgpack-lite/-/msgpack-lite-0.1.26.tgz"
+  "version" "0.1.26"
+  dependencies:
+    "event-lite" "^0.1.1"
+    "ieee754" "^1.1.8"
+    "int64-buffer" "^0.1.9"
+    "isarray" "^1.0.0"
 
 "multicast-dns-service-types@^1.1.0":
   "integrity" "sha512-cnAsSVxIDsYt0v7HmC0hWZFwwXSh+E6PgCrREDuN/EsjgLwA5XRmlMHhSiDPrt6HxY1gTivEa/Zh7GtODoLevQ=="
@@ -10031,6 +10051,11 @@
   dependencies:
     "raw-loader" "~0.5.1"
 
+"scrollparent@^2.0.1":
+  "integrity" "sha512-bnnvJL28/Rtz/kz2+4wpBjHzWoEzXhVg/TE8BeVGJHUqE8THNIRnDxDWMktwM+qahvlRdvlLdsQfYe+cuqfZeA=="
+  "resolved" "https://registry.npmjs.org/scrollparent/-/scrollparent-2.1.0.tgz"
+  "version" "2.1.0"
+
 "select-hose@^2.0.0":
   "integrity" "sha512-mEugaLK+YfkijB4fx0e6kImuJdCIt2LxCRcbEYPqRGCs4F2ogyfZU5IAZRdjCP8JPq2AtdNoC/Dux63d9Kiryg=="
   "resolved" "https://registry.npmmirror.com/select-hose/-/select-hose-2.0.0.tgz"
@@ -11726,6 +11751,11 @@
     "vue-hot-reload-api" "^2.3.0"
     "vue-style-loader" "^4.1.0"
 
+"vue-observe-visibility@^0.4.4":
+  "integrity" "sha512-xo0CEVdkjSjhJoDdLSvoZoQrw/H2BlzB5jrCBKGZNXN2zdZgMuZ9BKrxXDjNP2AxlcCoKc8OahI3F3r3JGLv2Q=="
+  "resolved" "https://registry.npmjs.org/vue-observe-visibility/-/vue-observe-visibility-0.4.6.tgz"
+  "version" "0.4.6"
+
 "vue-perfect-scrollbar@0.2.1":
   "integrity" "sha512-45rOonNrZaKX0mu0N9v422+c3Ngm8iTnVAP0N2iUwPfWZJds4S6eRGdmiNbrVFqmUc8IfRNI0Dpa3Zk8ntjaZQ=="
   "resolved" "https://registry.npmmirror.com/vue-perfect-scrollbar/-/vue-perfect-scrollbar-0.2.1.tgz"
@@ -11767,6 +11797,11 @@
   dependencies:
     "object-assign" "^4.1.1"
     "quill" "^1.3.4"
+
+"vue-resize@^0.4.5":
+  "integrity" "sha512-bhP7MlgJQ8TIkZJXAfDf78uJO+mEI3CaLABLjv0WNzr4CcGRGPIAItyWYnP6LsPA4Oq0WE+suidNs6dgpO4RHg=="
+  "resolved" "https://registry.npmjs.org/vue-resize/-/vue-resize-0.4.5.tgz"
+  "version" "0.4.5"
 
 "vue-ripple-directive@2.0.1":
   "integrity" "sha512-jXZEX6uZpo89wxmdcw02uFpsMBpm1pxjQ60uqghNLQ8H8ju9eon2vE0+vvSWJ1WGCOTEfxGDR4InabJJu5f1GA=="
@@ -11843,7 +11878,16 @@
   dependencies:
     "vue" "^2.4.4"
 
-"vue@*", "vue@^2 || ^3.0.0-0", "vue@^2.0.0", "vue@^2.2.1", "vue@^2.4.0", "vue@^2.4.4", "vue@^2.5.17", "vue@^2.5.18", "vue@^2.6.10", "vue@^2.6.11", "vue@^2.6.12", "vue@^3.0.0-0 || ^2.6.0", "vue@>= 2.5 < 3", "vue@>= 2.5.0", "vue@>= 2.6.0", "vue@2.6.12", "vue@2.x":
+"vue-virtual-scroller@^1.1.2":
+  "integrity" "sha512-SkUyc7QHCJFB5h1Fya7LxVizlVzOZZuFVipBGHYoTK8dwLs08bIz/tclvRApYhksaJIm/nn51inzO2UjpGJPMQ=="
+  "resolved" "https://registry.npmjs.org/vue-virtual-scroller/-/vue-virtual-scroller-1.1.2.tgz"
+  "version" "1.1.2"
+  dependencies:
+    "scrollparent" "^2.0.1"
+    "vue-observe-visibility" "^0.4.4"
+    "vue-resize" "^0.4.5"
+
+"vue@*", "vue@^2 || ^3.0.0-0", "vue@^2.0.0", "vue@^2.2.1", "vue@^2.3.0", "vue@^2.4.0", "vue@^2.4.4", "vue@^2.5.17", "vue@^2.5.18", "vue@^2.6.10", "vue@^2.6.11", "vue@^2.6.12", "vue@^3.0.0-0 || ^2.6.0", "vue@>= 2.5 < 3", "vue@>= 2.5.0", "vue@>= 2.6.0", "vue@2.6.12", "vue@2.x":
   "integrity" "sha512-uhmLFETqPPNyuLLbsKz6ioJ4q7AZHzD8ZVFNATNyICSZouqP2Sz0rotWQC8UNBF6VGSCs5abnKJoStA6JbCbfg=="
   "resolved" "https://registry.npmjs.org/vue/-/vue-2.6.12.tgz"
   "version" "2.6.12"

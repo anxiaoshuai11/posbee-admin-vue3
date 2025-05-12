@@ -1,7 +1,19 @@
 <template>
     <div class="flex-grow-1 d-flex flex-column">
         <div class="d-flex align-items-center justify-content-between">
-            <h2 class="title">{{ $t('printerSetting') }}</h2>
+            <div
+                class="d-flex align-items-center"
+                @click="
+                    () => {
+                        this.$router.go(-1);
+                    }
+                "
+            >
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 10L15 20L25 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h2 class="title mr-20">{{ $t('printerSetting') }}</h2>
+            </div>
             <div class="d-flex">
                 <b-form @submit="searchPrinterFun">
                     <div class="d-flex">
@@ -207,6 +219,36 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+.tax-tips {
+    height: 48px;
+    border-radius: 6px;
+    background-color: #fff1e2;
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    padding: 14px;
+}
+.alert-icon {
+    margin-right: 10px;
+    circle {
+        stroke: none;
+    }
+}
+
+/* 过渡效果的 CSS */
+.tax-fade-enter-active,
+.tax-fade-leave-active {
+    transition: 0.4s;
+}
+.tax-fade-enter,
+.tax-fade-leave-to {
+    transform: scale(0);
+}
+.tax-fade-enter-to,
+.tax-fade-leave {
+    transform: scale(100%);
+}
+
 .add-printer-btn {
     min-width: fit-content;
 }

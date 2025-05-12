@@ -33,10 +33,13 @@
                 </div>
             </div>
             <Foreground ref="Foreground" v-if="currentScheme && currentScheme.type === 1"></Foreground>
-            <Kitchen ref="Kitchen" v-if="currentScheme && currentScheme.type === 2" @rangeModalBtn="showRangeModal"></Kitchen>
-            <Label ref="Label" v-if="currentScheme && currentScheme.type === 3" @rangeModalBtn="showRangeModal"></Label>
+            <!--  @rangeModalBtn="showNewRangeModal" -->
+            <Kitchen ref="Kitchen" v-if="currentScheme && currentScheme.type === 2"></Kitchen>
+            <!--  @rangeModalBtn="showNewRangeModal" -->
+            <Label ref="Label" v-if="currentScheme && currentScheme.type === 3"></Label>
             <Transaction ref="Transaction" v-if="currentScheme && currentScheme.type === 4"></Transaction>
-            <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5" @rangeModalBtn="showRangeModal"></Packer>
+            <!-- @rangeModalBtn="showNewRangeModal" -->
+            <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5"></Packer>
             <Report ref="Report" v-if="currentScheme && currentScheme.type === 6"></Report>
         </div>
         <!--保存方案的弹窗-->
@@ -50,7 +53,7 @@
             @retry="retrySubmitFun()"
         ></SaveModal>
         <!--打印范围-->
-        <SelectUseScopeModal ref="SelectUseScopeModal" @confirm="rangeConfirm"></SelectUseScopeModal>
+        <!-- <SelectUseScopeModal ref="SelectUseScopeModal" @confirm="rangeConfirm"></SelectUseScopeModal> -->
         <!--新建方案弹窗-->
         <CreateSchemeModal :modalType="modalType" ref="CreateSchemeModal" @confirm="createSchemeModalConfirmFun"></CreateSchemeModal>
         <EditModal ref="EditModal" :printerId="detail.id" @dataChange="printerDetailChangeFun"></EditModal>
@@ -75,7 +78,7 @@ import { transactionSettingInit } from '@/dictionary/template/transactionTicket'
 import { reportSettingInit } from '@/dictionary/template/reportTicket';
 import { printing_create, printing_remove, printing_update, printing_printer_detail, device_app_names_by_types } from '@/api/modules/printer';
 import EditModal from '../EditModal';
-import SelectUseScopeModal from '../components/SelectUseScopeModal.vue';
+// import SelectUseScopeModal from '../components/SelectUseScopeModal.vue';
 import SaveModal from '../components/SaveModal';
 
 export default {
@@ -94,7 +97,7 @@ export default {
         Report,
         EditModal,
         Label,
-        SelectUseScopeModal,
+        // SelectUseScopeModal,
         SaveModal
     },
     data() {
@@ -716,20 +719,20 @@ export default {
             }
             this.$store.commit('printer/SCHEME_DETAIL', this.currentScheme);
             this.$store.commit('printer/SUBMIT_PARAMS', this.currentScheme);
-        },
-        showRangeModal() {
-            this.$refs['SelectUseScopeModal'].openModal(this.currentScheme);
-        },
-        //打印范围设置
-        rangeConfirm(val) {
-            this.schemeList = this.schemeList?.map((item) => {
-                if (this.currentScheme?.localId === item.localId) {
-                    item.printerRange = val;
-                    this.currentScheme = JSON.parse(JSON.stringify(item));
-                }
-                return item;
-            });
         }
+        // showRangeModal() {
+        //     this.$refs['SelectUseScopeModal'].openModal(this.currentScheme);
+        // },
+        //打印范围设置
+        // rangeConfirm(val) {
+        //     this.schemeList = this.schemeList?.map((item) => {
+        //         if (this.currentScheme?.localId === item.localId) {
+        //             item.printerRange = val;
+        //             this.currentScheme = JSON.parse(JSON.stringify(item));
+        //         }
+        //         return item;
+        //     });
+        // }
     }
 };
 </script>

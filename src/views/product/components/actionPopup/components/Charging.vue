@@ -3,7 +3,7 @@
     <div class="default-card p-40 mt-12" :id="id">
         <div class="d-flex align-items-center justify-content-between mb-24" style="gap: 36px">
             <div class="color333 font-weight-bolder font-medium-4">
-                {{ $t('modifier') }}
+                {{ $t('chargeName') }}
             </div>
             <div class="color333 font-weight-bolder font-medium-1" v-show="useMaterialAssList.length > 1">
                 {{ $t('chargingContactSpecification') }}

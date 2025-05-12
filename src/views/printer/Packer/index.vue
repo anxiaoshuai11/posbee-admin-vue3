@@ -6,7 +6,7 @@
         <b-col lg="6" md="12" sm="12" class="bg-ffffff pt-12">
             <div class="d-flex justify-content-between">
                 <div class="font-medium-4 font-weight-bolder">{{ $t('packagePrinter') }}</div>
-                <b-button class="cancel-btn" variant="outline-primary" @click="$emit('rangeModalBtn')">{{ $t('printRange') }}</b-button>
+                <!-- <b-button class="cancel-btn" variant="outline-primary" @click="$emit('rangeModalBtn')">{{ $t('printRange') }}</b-button> -->
             </div>
             <Tab :tabArr.sync="tabArr" removePaddingX :activeIndex.sync="activeIndex" class="mb-12"></Tab>
             <vue-perfect-scrollbar class="packer-style-scroll" v-show="activeIndex === 0" :settings="{ maxScrollbarLength: 150 }">

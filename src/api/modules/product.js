@@ -553,6 +553,14 @@ export function publish_updates(data) {
     });
 }
 
+// 查看发布进度
+export function get_publish_status(merchantId) {
+    return request({
+        url: `printing/printing/range/reset/status/${merchantId}`,
+        method: 'get'
+    });
+}
+
 //获取商家发布详情
 export function publish_updates_detail(merchantId) {
     return request({

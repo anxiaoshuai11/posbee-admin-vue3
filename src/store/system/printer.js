@@ -1,11 +1,12 @@
 import { language_list } from '@/api/modules/language';
-import { printing_detail, language_detail_map_key, order_test_print } from '@/api/modules/printer';
+import { printing_detail, language_detail_map_key, order_test_print, get_printer_scheme_list } from '@/api/modules/printer';
 import $store from '@/store/index';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
 import { labelTicket } from '@/dictionary/template/labelTicket';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import { packerTicket } from '@/dictionary/template/packerTicket';
+import i18n from '@/libs/i18n';
 
 export default {
     namespaced: true,
@@ -29,7 +30,19 @@ export default {
         //小票字号的滑块
         sliderValue: 50,
         //行间距
-        lineSpacing: 3
+        lineSpacing: 3,
+        // 打印范围类型
+        rangeModalType: 1,
+        // 当前打印方案
+        currentScheme: {
+            type: 3
+        },
+        // 当前打印方案的范围是否操作过
+        isOperate: false,
+        // 打印方案列表
+        schemeList: [],
+        // 搜索字段
+        keyword: ''
     },
     getters: {},
     mutations: {
@@ -71,6 +84,21 @@ export default {
         },
         SET_LINE_SPACING(state, lineSpacing) {
             state.lineSpacing = lineSpacing;
+        },
+        SET_RANGE_TYPE(state, rangeModalType) {
+            state.rangeModalType = rangeModalType;
+        },
+        SET_CURRENT_SCHEME(state, currentScheme) {
+            state.currentScheme = currentScheme;
+        },
+        SET_OPERATE(state, isOperate) {
+            state.isOperate = isOperate;
+        },
+        SET_SCHEMELIST(state, schemeList) {
+            state.schemeList = schemeList;
+        },
+        SET_KEYWORD(state, keyword) {
+            state.keyword = keyword;
         }
     },
     actions: {
@@ -163,6 +191,39 @@ export default {
                     .catch((err) => {
                         reject(err);
                     });
+            });
+        },
+        // 获取打印方案列表
+        getPrinterSchemeList({ state, commit }, start) {
+            return new Promise((resolve, reject) => {
+                get_printer_scheme_list($store.state.user.merchantDetail.merchantId).then((datas) => {
+                    let schemeList = [...datas.printingSchemeForRangeVOList];
+                    // 动态插入未配置
+                    // if (datas.mealRangeList.length > 0 || datas.materialRangeList.length > 0) {
+                    schemeList.push({
+                        name: i18n.t('noSetMeal'),
+                        id: null,
+                        printerIp: null,
+                        rangeMode: 1,
+                        type: null
+                    });
+                    // }
+                    commit('SET_SCHEMELIST', schemeList);
+                    // 刚进来 或者 当前在未配置时刷新没有未配置配置项了 需要重置到第一个
+                    // || (!state.currentScheme.id && datas.mealRangeList.length == 0 && datas.materialRangeList.length == 0)
+                    if (start) {
+                        commit('SET_RANGE_TYPE', schemeList[0].rangeMode);
+                        commit('SET_CURRENT_SCHEME', schemeList[0]);
+                    }
+                    // 更新当前打印方案 一般保存后调用
+                    // if (state.currentScheme.id && !start) {
+                    //     // 找到这一条
+                    //     const currentScheme = schemeList.find((item) => item.id == state.currentScheme.id);
+                    //     commit('SET_RANGE_TYPE', currentScheme.rangeMode);
+                    //     commit('SET_CURRENT_SCHEME', currentScheme);
+                    // }
+                    resolve();
+                });
             });
         }
     }

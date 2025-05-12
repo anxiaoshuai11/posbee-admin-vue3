@@ -15,7 +15,7 @@
                 </transition>
             </div>
         </div>
-        <footer class="footer footer-light" :class="[footerTypeClass]">
+        <footer class="footer footer-light" :class="[footerTypeClass]" v-if="showFooter">
             <slot name="footer">
                 <app-footer />
             </slot>
@@ -33,6 +33,21 @@ export default {
     components: {
         AppBreadcrumb,
         AppFooter
+    },
+    data() {
+        return {
+            // 打印范围页面不要底部footer
+            routeList: ['printerRange'],
+            showFooter: true
+        };
+    },
+    watch: {
+        $route: {
+            handler(newVal) {
+                this.showFooter = !this.routeList.includes(newVal.name);
+            },
+            immediate: true
+        }
     },
     setup() {
         const { routerTransition, contentWidth, navbarType, footerType } = useAppConfig();
