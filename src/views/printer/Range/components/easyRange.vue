@@ -3,7 +3,7 @@
         <div class="header-box">
             <b-tabs v-model="tabIndex" @input="onTabChange">
                 <b-tab style="font-weight: bold" :title="$t('meal')"></b-tab>
-                <b-tab :title="$t('modifier')" v-show="currentScheme.type == 2 || !currentScheme.type"></b-tab>
+                <b-tab :title="$t('modifier')" :title-item-class="!hasModifier ? 'd-none' : ''"></b-tab>
             </b-tabs>
             <div class="d-flex align-items-center" style="margin-bottom: 7px">
                 <b-form-input v-model.lazy="inputValue" class="search" :placeholder="tabIndex ? $t('flavorAdditionOptions') : $t('mealName')" @keyup.enter.native="searchIt" />
@@ -11,8 +11,8 @@
             </div>
         </div>
         <div class="content-box">
-            <easyRangeMeal ref="easyRangeMeal" :keyword="keyword" @resetLoading="resetLoading" v-show="tabIndex == 0" />
-            <easyRangeModifier ref="easyRangeModifier" :keyword="keyword" @resetLoading="resetLoading" v-show="tabIndex == 1" />
+            <easyRangeMeal ref="easyRangeMeal" @resetLoading="resetLoading" v-show="tabIndex == 0" />
+            <easyRangeModifier ref="easyRangeModifier" @resetLoading="resetLoading" v-show="tabIndex == 1" />
         </div>
         <div class="footer-box" v-if="currentScheme.id">
             <b-button variant="outline-primary" @click="reset">{{ $t('reset') }}</b-button>
@@ -29,7 +29,10 @@ import { mapState } from 'vuex';
 export default {
     computed: {
         ...mapState('printer', ['currentScheme']),
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['userInfo']),
+        hasModifier() {
+            return this.currentScheme.type == 2 || !this.currentScheme.type;
+        }
     },
     components: {
         easyRangeMeal,
@@ -62,22 +65,26 @@ export default {
             this.submitLoading = true;
             const buffer1 = this.$refs.easyRangeMeal.submitFun();
             const buffer2 = this.$refs.easyRangeModifier.submitFun();
-            const p1 = save_simple_meal_printer_range(buffer1);
-            const p2 = save_simple_modifier_printer_range(buffer2);
-            Promise.all([p1, p2])
+            save_simple_meal_printer_range(buffer1)
                 .then(() => {
-                    this.getResult(() => {
-                        this.$store.commit('printer/SET_OPERATE', false);
-                        this.$store
-                            .dispatch('printer/getPrinterSchemeList')
-                            .finally(() => {
-                                this.$message.success('successful');
-                                this.reset();
-                            })
-                            .catch(() => {
-                                this.submitLoading = false;
+                    save_simple_modifier_printer_range(buffer2)
+                        .then(() => {
+                            this.getResult(() => {
+                                this.$store.commit('printer/SET_OPERATE', false);
+                                this.$store
+                                    .dispatch('printer/getPrinterSchemeList')
+                                    .finally(() => {
+                                        this.$message.success('successful');
+                                        this.reset();
+                                    })
+                                    .catch(() => {
+                                        this.submitLoading = false;
+                                    });
                             });
-                    });
+                        })
+                        .catch(() => {
+                            this.submitLoading = false;
+                        });
                 })
                 .catch(() => {
                     this.submitLoading = false;
