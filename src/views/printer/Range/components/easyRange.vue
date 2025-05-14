@@ -63,28 +63,44 @@ export default {
         },
         submitFun() {
             this.submitLoading = true;
-            const buffer1 = this.$refs.easyRangeMeal.submitFun();
-            const buffer2 = this.$refs.easyRangeModifier.submitFun();
-            save_simple_meal_printer_range(buffer1)
+            const buffer = this.$refs.easyRangeMeal.submitFun();
+            save_simple_meal_printer_range(buffer)
                 .then(() => {
-                    save_simple_modifier_printer_range(buffer2)
-                        .then(() => {
-                            this.getResult(() => {
-                                this.$store.commit('printer/SET_OPERATE', false);
-                                this.$store
-                                    .dispatch('printer/getPrinterSchemeList')
-                                    .finally(() => {
-                                        this.$message.success('successful');
-                                        this.reset();
-                                    })
-                                    .catch(() => {
-                                        this.submitLoading = false;
-                                    });
+                    this.getMealStatus();
+                })
+                .catch(() => {
+                    this.submitLoading = false;
+                });
+        },
+        saveModifierRange() {
+            const buffer = this.$refs.easyRangeModifier.submitFun();
+            save_simple_modifier_printer_range(buffer)
+                .then(() => {
+                    this.getResult(() => {
+                        this.$store.commit('printer/SET_OPERATE', false);
+                        this.$store
+                            .dispatch('printer/getPrinterSchemeList')
+                            .finally(() => {
+                                this.$message.success('successful');
+                                this.reset();
+                            })
+                            .catch(() => {
+                                this.submitLoading = false;
                             });
-                        })
-                        .catch(() => {
-                            this.submitLoading = false;
-                        });
+                    });
+                })
+                .catch(() => {
+                    this.submitLoading = false;
+                });
+        },
+        getMealStatus() {
+            get_meal_printer_status(this.userInfo.merchantId)
+                .then((data) => {
+                    if (data) {
+                        this.saveModifierRange();
+                    } else {
+                        this.getMealStatus();
+                    }
                 })
                 .catch(() => {
                     this.submitLoading = false;
@@ -92,11 +108,9 @@ export default {
         },
         // 获取状态
         getResult(Function) {
-            const p1 = get_meal_printer_status(this.userInfo.merchantId);
-            const p2 = get_modifier_printer_status(this.userInfo.merchantId);
-            Promise.all([p1, p2])
+            get_modifier_printer_status(this.userInfo.merchantId)
                 .then((data) => {
-                    if (data[0] && data[1]) {
+                    if (data) {
                         Function();
                     } else {
                         this.getResult(Function);
