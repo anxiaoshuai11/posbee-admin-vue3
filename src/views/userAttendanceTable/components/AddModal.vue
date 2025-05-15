@@ -29,7 +29,7 @@
                                 <span class="text-danger">*</span>
                                 <span>{{ $t('clockIn') }}</span>
                             </div>
-                            <validation-provider #default="{ errors }" :name="$t('clockInTime')" :vid="`clockIn${index}`" rules="required">
+                            <validation-provider #default="{ errors }" :name="$t('clockInTime')" vid="clockIn" rules="required">
                                 <el-date-picker v-model="form.clockInTime" type="datetime" format="MM/dd/yyyy hh:mm A" :placeholder="$t('clockInTime')"></el-date-picker>
                                 <div class="danger-box">
                                     <small class="text-danger">{{ errors[0] }}</small>
@@ -41,7 +41,7 @@
                             <div class="mb-8">
                                 <span>{{ $t('clockOut') }}</span>
                             </div>
-                            <validation-provider #default="{ errors }" :name="$t('clockOutTime')" :vid="`clockOut${index}`">
+                            <validation-provider #default="{ errors }" :name="$t('clockOutTime')" vid="clockOut">
                                 <el-date-picker v-model="form.clockOutTime" type="datetime" format="MM/dd/yyyy hh:mm A" :placeholder="$t('clockOutTime')"></el-date-picker>
                                 <div class="danger-box">
                                     <small class="text-danger">{{ errors[0] }}</small>

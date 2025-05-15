@@ -4,7 +4,7 @@
             <feather-icon icon="SearchIcon" size="20" style="color: #9a9a9a" />
         </b-input-group-prepend>
         <b-form-input :value="value" :placeholder="placeholder" @input="$emit('input', $event)" @keydown.enter="onEnterKeydown" class="custom-input" />
-        <b-input-group-append v-if="showClearIcon && searchText" is-text>
+        <b-input-group-append v-if="showClearIcon && internalSearchText" is-text>
             <feather-icon icon="XCircleIcon" size="20" class="cursor-pointer" @click="clearSearchText" style="color: #9a9a9a" />
         </b-input-group-append>
     </b-input-group>
@@ -27,7 +27,7 @@ export default {
         };
     },
     watch: {
-        internalSearchText(newVal, oldVal) {
+        internalSearchText(newVal) {
             this.$emit('input', newVal);
         }
     },

@@ -71,7 +71,7 @@
                     <b-col cols="12" md="2" sm="12">
                         <b-form-group :label="$t('orderWay')" label-for="input-default">
                             <el-select class="mb-16 w-full" v-model="payWay" multiple collapse-tags :placeholder="$t('selectPlease')" @change="changePayWay">
-                                <el-option v-for="item in payWayOptions" :key="item.value" :label="item.label" :value="item.value" @change="changeMealType"></el-option>
+                                <el-option v-for="item in payWayOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                             </el-select>
                         </b-form-group>
                     </b-col>

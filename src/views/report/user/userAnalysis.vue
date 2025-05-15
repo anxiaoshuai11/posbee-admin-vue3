@@ -119,9 +119,9 @@ export default {
             exportFilterList: [], // 筛选项列表回显
             saleDatas: {}, // 销售概览
             dayReport: {}, // 每日报表
-            tipReport: [], // 小费报表
-            attendanceReport: [], // 考勤薪资
-            saleReport: [] // 销售明细
+            tipReport: {}, // 小费报表
+            attendanceReport: {}, // 考勤薪资
+            saleReport: {} // 销售明细
         };
     },
     created() {

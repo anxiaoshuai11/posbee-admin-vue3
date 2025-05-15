@@ -97,9 +97,9 @@ export default {
         },
         tabChange(val) {
             if (val === 0) {
-                this.$refs.menutab.$refs.menutab.getList();
+                this.$refs.menutab.$refs.menutab?.getList();
             } else if (val === 1) {
-                this.$refs.dingStyle.getList();
+                this.$refs.dingStyle?.getList();
             }
             this.$store.commit('system/SET_QUERYPARAMS', {});
         },

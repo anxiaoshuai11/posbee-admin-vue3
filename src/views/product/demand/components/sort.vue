@@ -68,6 +68,9 @@ export default {
         positiveInteger,
         //初始化排序方法
         initSort(element) {
+            if (!element) {
+                return;
+            }
             this.$nextTick(() => {
                 const el = element.$el.querySelectorAll('.table > tbody')[0];
                 this.sortable = Sortable.create(el, {

@@ -21,7 +21,7 @@ export default {
             default: false
         },
         currentDate: {
-            type: Function,
+            type: [String, Date],
             default: new Date()
         }
     },

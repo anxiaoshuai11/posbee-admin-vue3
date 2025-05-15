@@ -14,7 +14,6 @@
                     <span>{{ $t('part') }}</span>
                 </div>
             </div>
-            <small class="text-danger">{{ minError }}</small>
             <div class="d-flex align-items-center checked_box">
                 <b-form-checkbox v-model="maxCheck" @change="maxCheckChange">{{ $t('mostOptional') }}</b-form-checkbox>
                 <div v-if="maxCheck" class="d-flex align-items-center">

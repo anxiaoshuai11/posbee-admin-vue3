@@ -46,13 +46,13 @@
                             </div>
                             <div class="d-flex liner" v-if="item.paths[0][1]">
                                 <span>{{ $t('group') }}:</span>
-                                <div class="light" v-for="path in item.paths" :key="path">
+                                <div class="light" v-for="(path, pIndex) in item.paths" :key="pIndex">
                                     <div>{{ item.paths[0][1] }}</div>
                                 </div>
                             </div>
                             <div class="d-flex liner" v-if="item.paths[0][2]">
                                 <span>{{ $t('meal') }}:</span>
-                                <div class="light" v-for="path in item.paths" :key="path">
+                                <div class="light" v-for="(path, pIndex) in item.paths" :key="pIndex">
                                     <div>{{ item.paths[0][2] }}</div>
                                 </div>
                             </div>

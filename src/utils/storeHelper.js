@@ -43,8 +43,11 @@ export function $createStoreWithResetHandler(configData, excludeNames = [], pare
  * @returns Promise
  */
 export function $resetStoreState() {
+    let resetKeyList = TO_RESET_STORE_STATE_KEYS.filter((key) => !!$store._actions[key]);
     // 需要重置的key已经存下来，循环key触发重置
-    const resetResults = TO_RESET_STORE_STATE_KEYS.map((resetKey) => $store.dispatch(resetKey));
+    const resetResults = resetKeyList.map((resetKey) => {
+        return $store.dispatch(resetKey);
+    });
     return Promise.allSettled(resetResults);
 }
 /**

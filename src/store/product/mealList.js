@@ -38,7 +38,7 @@ export default {
         //选中的菜单名称
         selectedMenuName: '',
         //店内表头设置
-        tableColumns: [],
+        // tableColumns: [],
         //线上表头
         onlineTableColumns: [],
         //是否显示lunchHour
@@ -119,9 +119,9 @@ export default {
         SET_SELECTED_MENU_NAME(state, selectedMenuName) {
             state.selectedMenuName = selectedMenuName;
         },
-        SET_TABLE_COLUMNS(state, tableColumns) {
-            state.tableColumns = tableColumns;
-        },
+        // SET_TABLE_COLUMNS(state, tableColumns) {
+        //     state.tableColumns = tableColumns;
+        // },
         SET_ONLINE_TABLE_COLUMNS(state, onlineTableColumns) {
             state.onlineTableColumns = onlineTableColumns;
         },

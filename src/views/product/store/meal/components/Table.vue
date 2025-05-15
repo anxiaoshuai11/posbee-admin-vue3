@@ -157,7 +157,6 @@
 
 <script>
 import { menu_detail, meal_others_remove, meal_channel_update_batch, meal_update_name_alt } from '@/api/modules/product';
-import { tableCheck } from '@/mixins/tableCheck';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveMealModal from '@/views/product/components/MoveMealModal';
 import MealSortModal from '@/views/product/components/MealSortModal.vue';
@@ -185,7 +184,6 @@ export default {
         ...mapState('menuList', ['groupsList', 'menuType', 'activeGroupId']),
         ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
     },
-    mixins: [tableCheck],
     data() {
         return {
             showTooltip: false,
@@ -558,16 +556,16 @@ export default {
             const div = this.$refs.tableContainer.getBoundingClientRect();
 
             let index = this.mealList.findIndex((item) => item.mealId == this.editTarge.mealId);
+            if (index > -1) {
+                // 使用 getBoundingClientRect 获取行的位置
+                const rect = rows[index].getBoundingClientRect();
+                // 判断行是否在可视范围内
+                const isInViewport = rect.top >= div.top && rect.bottom <= div.bottom;
 
-            // 使用 getBoundingClientRect 获取行的位置
-            const rect = rows[index].getBoundingClientRect();
-
-            // 判断行是否在可视范围内
-            const isInViewport = rect.top >= div.top && rect.bottom <= div.bottom;
-
-            if (!isInViewport) {
-                this.$set(this.mealList[index], `namePopupVisible`, false);
-                this.$set(this.mealList[index], `altNamePopupVisible`, false);
+                if (!isInViewport) {
+                    this.$set(this.mealList[index], `namePopupVisible`, false);
+                    this.$set(this.mealList[index], `altNamePopupVisible`, false);
+                }
             }
         },
         //去掉前后空格

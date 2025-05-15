@@ -152,7 +152,7 @@ export default {
                 accountId: id
             }).then((res) => {
                 this.form = res;
-                this.form.hourlyWage = divide100(this.form.hourlyWage);
+                this.form.hourlyWage = divide100(this.form.hourlyWage).toString();
                 this.pinCodeDefault = Array.from(res.pinCode);
                 this.getPermission();
             });

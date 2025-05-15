@@ -31,7 +31,7 @@
                     <Overview v-if="isMounted" :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData" />
                 </template>
                 <template v-if="activeIndex === 1">
-                    <Customer ref="customer" :data="customData" :update-table="sortingChanged" :start-time="startTime" :end-time="endTime" :order-type="mealtype" />
+                    <Customer ref="customer" :data="customData" :update-table="sortingChanged" :start-time="startTime" :end-time="endTime" :order-type="searchParams.mealtype" />
                 </template>
             </div>
         </div>

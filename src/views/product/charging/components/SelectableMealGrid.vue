@@ -25,17 +25,17 @@
         <template #cell(check)="{ item }">
             <b-form-checkbox v-model="item.check" @change="updateChecked(item)"></b-form-checkbox>
         </template>
-        <template #cell(name)="{ item }">
+        <template #cell(name)="{ item, index }">
             <el-tooltip class="item" effect="light" :content="item.name" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showNametip">
                 <div class="text-omit" @mouseenter="showTooltip(item, index, 'showNametip')" @mouseleave="hideTooltip(item, index, 'showNametip')">{{ item.name }}</div>
             </el-tooltip>
         </template>
-        <template #cell(materialName)="{ item }">
+        <template #cell(materialName)="{ item, index }">
             <el-tooltip class="item" effect="light" :content="item.materialName" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showMaterialNametip">
                 <div class="text-omit" @mouseenter="showTooltip(item, index, 'showMaterialNametip')" @mouseleave="hideTooltip(item, index, 'showMaterialNametip')">{{ item.materialName }}</div>
             </el-tooltip>
         </template>
-        <template #cell(paths)="{ item }">
+        <template #cell(paths)="{ item, index }">
             <el-tooltip class="item" effect="light" :content="item.paths" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showPathstip">
                 <div class="text-omit" @mouseenter="showTooltip(item, index, 'showPathstip')" @mouseleave="hideTooltip(item, index, 'showPathstip')">{{ item.paths }}</div>
             </el-tooltip>

@@ -115,7 +115,6 @@ export default {
         __resetStoreState({ commit }) {
             commit('UPDATE_USERINFO', {});
             commit('UPDATE_MERCHANT_LIST', []);
-            commit('UPDATE_OTHER_MERCHANT_LIST', []);
             commit('UPDATE_SENDSMSNUM', 0);
             commit('UPDATA_VISITTIME_LIST', null);
             commit('SET_MERCHANT_DETAIL', {});

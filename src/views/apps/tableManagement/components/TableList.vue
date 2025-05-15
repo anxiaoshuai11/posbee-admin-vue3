@@ -78,7 +78,7 @@
 
 <script>
 import { table_delete_batch, table_update_batch } from '@/api/modules/tableManage';
-import { tableCheck } from '@/mixins/tableCheck';
+// import { tableCheck } from '@/mixins/tableCheck';
 import TableMoveModal from './TableMoveModal.vue';
 import TableSortModal from './TableSortModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
@@ -119,7 +119,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
-    mixins: [tableCheck],
+    // mixins: [tableCheck],
     data() {
         return {
             showTooltip: false,

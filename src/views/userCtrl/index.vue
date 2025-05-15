@@ -14,7 +14,7 @@
             <div :class="{ activeTab: tab == 2 }" @click="switchTab(2)">{{ $t('leaveManage') }}</div>
         </div>
         <div v-loading="loading">
-            <el-table ref="filterTable" :data="list" style="width: 100%" max-height="650" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
+            <el-table ref="filterTable" :data="list" style="width: 100%" max-height="650" :header-cell-style="{ background: '#f3f2f7' }">
                 <el-table-column :label="$t('nickName')" prop="nickName" align="center"></el-table-column>
                 <el-table-column :label="$t('employeeRole')" align="center">
                     <template slot-scope="scope">
@@ -43,7 +43,7 @@
                     </template>
                 </el-table-column>
             </el-table>
-            <el-dialog :title="dialog.title" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
+            <el-dialog :title="dialog.title" :visible.sync="dialogVisible" width="30%">
                 <span>{{ dialog.content }}</span>
                 <span slot="footer" class="dialog-footer">
                     <el-button @click="dialogVisible = false">{{ $t('cancel') }}</el-button>

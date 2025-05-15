@@ -12,7 +12,6 @@
                 :showSwitch="false"
                 smsId="posOrderSms"
                 class="smsPosition"
-                defaultSwitch="orderSuccessSwitch"
                 :defaultHTML="contents"
                 :title="$t('posOrderCallWarn')"
                 :defaultVariable="['restaurant_name', 'customer_name', 'merchant_table_number']"

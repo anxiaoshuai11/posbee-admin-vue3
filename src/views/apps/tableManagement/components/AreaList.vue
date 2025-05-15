@@ -52,7 +52,7 @@ export default {
             }
         },
         activeAreaId: {
-            type: [Number, null],
+            type: [Number, String],
             default: null
         }
     },
