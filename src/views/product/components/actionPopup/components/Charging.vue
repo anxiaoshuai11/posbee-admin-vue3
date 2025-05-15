@@ -50,7 +50,7 @@ export default {
             default: () => {}
         },
         specificationList: {
-            type: Object,
+            type: Array,
             default: () => []
         },
         id: {

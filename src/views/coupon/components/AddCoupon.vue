@@ -176,8 +176,8 @@ export default {
     name: 'AddCoupon',
     props: {
         timezoneOptions: {
-            type: Object,
-            default: () => {}
+            type: Array,
+            default: () => []
         }
     },
     data() {

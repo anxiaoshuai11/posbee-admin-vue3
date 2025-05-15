@@ -32,7 +32,7 @@ export default {
     },
     data() {
         return {
-            offsetX: [], //位置偏移量
+            offsetX: 0, //位置偏移量
             title: ''
         };
     },

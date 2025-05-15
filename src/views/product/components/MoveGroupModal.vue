@@ -28,8 +28,8 @@ import { mapState } from 'vuex';
 export default {
     props: {
         group: {
-            type: Array,
-            default: () => []
+            type: Object,
+            default: () => {}
         }
     },
     data() {

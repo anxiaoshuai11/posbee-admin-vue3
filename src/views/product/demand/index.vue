@@ -58,7 +58,8 @@ export default {
             tableData: {
                 list: [],
                 total: 0
-            }
+            },
+            salesId: ''
         };
     },
     computed: {},

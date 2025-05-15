@@ -61,7 +61,7 @@
                                 <v-select
                                     v-model="printerType"
                                     label="label"
-                                    :disabled="printerDetail"
+                                    :disabled="!!printerDetail"
                                     :options="typeOptionList"
                                     :placeholder="$t('printerType')"
                                     :clearable="false"

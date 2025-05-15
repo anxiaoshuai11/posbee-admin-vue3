@@ -48,7 +48,7 @@
                         />
                     </svg>
                     <div>{{ $t('menuEmpty') }}</div>
-                    <b-button variant="primary" class="w-100 mt-16" @click="openSetLunchHour">
+                    <b-button variant="primary" class="w-100 mt-16" @click="openAddGroup">
                         <feather-icon icon="PlusIcon" size="16" />
                         {{ $t('createdCategory') }}
                     </b-button>
@@ -144,7 +144,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['groupsList', 'tabList', 'menuType', 'menuSetDetail', 'publiceTime', 'showSearch', 'activeGroupId', 'activeMenuId']),
-        ...mapState('mealList', ['mealKeyword', 'mealList', 'searchParams', 'mealKeyword']),
+        ...mapState('mealList', ['mealList', 'searchParams']),
         noGroups() {
             return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch;
         }

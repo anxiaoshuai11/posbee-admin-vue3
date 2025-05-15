@@ -46,7 +46,7 @@ export default {
         this.$bus.$on('transferOptions', (res) => {
             if (res.operate === 'add') {
                 const arr = [];
-                if (this.kitchenCheckBox[0].id !== 0) {
+                if (this.kitchenCheckBox[0] && this.kitchenCheckBox[0].id !== 0) {
                     arr.push(this.kitchenCheckBox[0].id);
                 }
                 this.optionArr.push({

@@ -6,8 +6,6 @@
                 :items="tableList"
                 responsive="lg"
                 :fields="tableColumns"
-                :sort-by.sync="sortBy"
-                :sort-desc.sync="sortDesc"
                 show-empty
                 primary-key="id"
                 no-sort-reset
@@ -47,7 +45,7 @@ import { disorganization_merchant_list, organization_merchant_add } from '@/api/
 export default {
     props: {
         organizationId: {
-            type: Number,
+            type: [Number, String],
             default: null
         }
     },

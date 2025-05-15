@@ -55,7 +55,7 @@
             </b-col>
             <b-col lg="6" md="12" sm="12">
                 <b-form-group class="d-flex" :label="$t('mealImg')">
-                    <PUpload class="meal-img d-flex" :limit="1" :fileList.sync="fileList" cropper showMeal :cropperOptions="cropperOptions" @onSuccess="imgSuccess">
+                    <PUpload class="meal-img d-flex" :limit="1" :fileList.sync="fileList" cropper showMeal :cropperOptions="cropperOptions">
                         <div slot="description" class="color999 ml-20 d-flex align-items-center w-200">
                             {{ $t('mealImgFormat') }}
                         </div>

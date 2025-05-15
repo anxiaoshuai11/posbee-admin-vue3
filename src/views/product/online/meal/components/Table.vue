@@ -103,7 +103,6 @@
 </template>
 
 <script>
-import { tableCheck } from '@/mixins/tableCheck';
 import { menu_detail, meal_channel_enable } from '@/api/modules/product.js';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveOnlineMealModal from '@/views/product/components/MoveOnlineMealModal';
@@ -129,11 +128,10 @@ export default {
         ...mapState('menuList', ['activeGroupId', 'groupChannels']),
         ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'searchParams', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
     },
-    mixins: [tableCheck],
     data() {
         return {
             upDownType: null,
-            meals: {},
+            meals: [],
             //默认降序
             sortBy: 'createTime',
             sortDesc: true,

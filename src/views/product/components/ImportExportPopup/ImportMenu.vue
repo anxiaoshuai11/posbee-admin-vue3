@@ -113,7 +113,8 @@ export default {
             //一个失败还是成功的标识
             importFailedNums: false,
             //重置文件
-            resetFile: false
+            resetFile: false,
+            specialRequestConflictList: []
         };
     },
     computed: {

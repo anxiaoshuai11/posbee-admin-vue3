@@ -19,7 +19,14 @@
                             <b-col cols="12" md="6" lg="6">
                                 <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
                                     <b-form-group class="form-group-required" :label="$t('mobile')">
-                                        <b-form-input id="mobile" v-model="form.mobile" :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('mobile')" type="number" :disabled="userId" />
+                                        <b-form-input
+                                            id="mobile"
+                                            v-model="form.mobile"
+                                            :class="errors.length > 0 ? 'is-invalid' : null"
+                                            :placeholder="$t('mobile')"
+                                            type="number"
+                                            :disabled="!!userId"
+                                        />
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </b-form-group>
                                 </validation-provider>

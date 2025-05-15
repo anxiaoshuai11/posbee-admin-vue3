@@ -44,7 +44,7 @@ export default {
         },
         //当前区域
         activeArea: {
-            type: Number,
+            type: Object,
             default: null
         }
     },

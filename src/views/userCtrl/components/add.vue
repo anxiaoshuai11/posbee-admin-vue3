@@ -102,7 +102,6 @@ export default {
                         required: true
                     }
                 ],
-                pinValue: 0,
                 pinCode: [
                     {
                         validator: (rule, value, callback) => {
@@ -119,6 +118,7 @@ export default {
                     }
                 ]
             },
+            pinValue: 0,
             loading: false,
             pinCodeDefault: [],
             selectedList: [],

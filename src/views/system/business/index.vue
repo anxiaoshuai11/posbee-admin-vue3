@@ -103,7 +103,6 @@ export default {
                     }
                 }
                 //订单
-                console.log('orderEnterSetting====', orderEnterSetting);
                 for (let key in orderEnterSetting) {
                     if (orderEnterSetting[key]) {
                         this.orderChecked.push(key);

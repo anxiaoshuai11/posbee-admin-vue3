@@ -18,9 +18,6 @@ let externals = {
     vuex: 'Vuex',
     'vue-i18n': 'VueI18n',
     axios: 'axios',
-    // "jquery": "jQuery",
-    // "bootstrap": "Bootstrap",
-    // "bootstrap-vue": "BootstrapVue",
     'element-ui': 'ELEMENT',
     'aws-sdk': 'AWS'
 };
@@ -111,7 +108,7 @@ module.exports = {
     configureWebpack: {
         mode: ENV === 'production' ? 'production' : 'development',
         devtool,
-        externals,
+        externals: ENV === 'production' ? externals : {},
         // module: {
         //   noParse: /jquery|lodash/
         // },
@@ -224,7 +221,15 @@ module.exports = {
                 return options;
             });
         config.plugin('html').tap((args) => {
-            args[0].cdn = cdn;
+            if (ENV === 'production') {
+                args[0].cdn = cdn;
+            } else {
+                args[0].cdn = {
+                    js: [],
+                    css: [],
+                    prefetch: []
+                };
+            }
             return args;
         });
         config.module

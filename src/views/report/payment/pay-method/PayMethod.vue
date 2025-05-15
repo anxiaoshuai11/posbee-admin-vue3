@@ -184,7 +184,9 @@ export default {
             };
             report_pay(data).then((res) => {
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
-                this.resultData = res.payTypeByDayReport;
+                if (res.payTypeByDayReport) {
+                    this.resultData = res.payTypeByDayReport;
+                }
                 this.getTableColumn(this.resultData.payMethodByDayReports);
                 this.initTableValue(this.resultData.payTypeInfoReportVOList);
                 this.chartData = res.reportPayTypeChartVOList.map((item) => ({
@@ -200,6 +202,9 @@ export default {
         },
         //获取table_column
         getTableColumn(datas) {
+            if (!datas) {
+                return;
+            }
             let array = [];
             datas.map((item) => {
                 array.push({

@@ -378,7 +378,7 @@ export default {
                     }
                 ];
                 this.calculateType = calculateType;
-                this.tipRatio = divide100(tipRatio);
+                this.tipRatio = divide100(tipRatio).toString();
             }
         },
         // 税名称 - 保存

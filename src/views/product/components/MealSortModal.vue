@@ -103,7 +103,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('mealList', ['mealIds', 'deleteType', 'mealKeyword', 'tableColumns']),
+        ...mapState('mealList', ['mealIds', 'deleteType', 'mealKeyword']),
         ...mapState('menuList', ['activeGroupId', 'menuType', 'activeGroupName']),
         startIndex() {
             return (this.pagination.pageNum - 1) * this.pagination.pageSize;
