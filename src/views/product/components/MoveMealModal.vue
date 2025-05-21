@@ -67,7 +67,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['tabList', 'activeMenuId', 'activeGroupId', 'menuType']),
-        ...mapState('mealList', ['selectedMeals'])
+        ...mapState('mealList', ['selectedMeals', 'mealIds'])
     },
     watch: {
         async visible(newVal) {
@@ -109,9 +109,8 @@ export default {
                 this.$message.error(this.$t('placeholder.selectGroup'));
                 return;
             }
-            const mealIds = this.meals.map((meal) => meal.mealId);
             meal_others_move({
-                mealIds,
+                mealIds: this.mealIds,
                 menuType: this.menuType,
                 menuId: this.group.menuId,
                 oldMenuId: this.activeGroupId,

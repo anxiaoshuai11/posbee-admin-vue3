@@ -205,6 +205,15 @@ export function menu_update(data) {
     });
 }
 
+//批量修改销售分类
+export function sales_class_update(data) {
+    return request({
+        url: `salesclass/batch/update`,
+        method: 'put',
+        data
+    });
+}
+
 //导出菜单[批量处理-导出导入]/menu/product/menu/export/{merchantId}
 export function menu_product_export(merchantId) {
     return request({
