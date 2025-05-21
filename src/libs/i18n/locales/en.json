@@ -2170,6 +2170,22 @@
     "businessConfirmTip": "After closing, the business hours will be updated. Please confirm the changes.",
     "newBusinessHour": "New Business Hours:",
     "BusinessHourChange": "Business Hour Change",
+    "messageNotice": "Notifications",
+    "editSort": "Edit Sales Category",
+    "receivePerson": "Recipients",
+    "addOneOrMoreEmailAddress": "Add one or more email addresses (separated by commas)",
+    "receivingFrequency": "Set frequency",
+    "editRateAndRecipient": "Edit frequency & recipients",
+    "everyWeek": "Weekly",
+    "everyMonth": "Monthly",
+    "performReport": "Performance Report",
+    "aboutMerchantEfficiency": "Track your store’s performance and operational efficiency.",
+    "reminder": "Reminder",
+    "closeReceiveSaleReport": "Recipients will no longer receive store performance summary reports",
+    "confirmReceiveReport": "Are you sure you want to stop receiving this report?",
+    "mechantSaleReport": "Store performance summary",
+    "interdevice": "",
+    "interdeviceList": "",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2351,7 +2367,8 @@
         "createChainStore": "",
         "changeOrganization": "",
         "printerScheme": "Current print scheme for items: Kitchen / Label / Packer",
-        "userAnalysis": "View and export employee sales, tips, and performance insights."
+        "userAnalysis": "View and export employee sales, tips, and performance insights.",
+        "messageNotice": "Receive the latest store performance reports delivered automatically to your email."
     },
     "position": {
         "takeNum": "Quene number message",
@@ -2387,16 +2404,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2406,17 +2416,9 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    },
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",

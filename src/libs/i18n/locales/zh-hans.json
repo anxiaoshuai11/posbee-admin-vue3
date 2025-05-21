@@ -2170,6 +2170,22 @@
     "businessConfirmTip": "关闭后，营业时间将会调整，请确认是否修改？",
     "newBusinessHour": "调整后的营业时间:",
     "BusinessHourChange": "营业时间调整",
+    "messageNotice": "消息通知",
+    "editSort": "修改销售分类",
+    "receivePerson": "接收人",
+    "addOneOrMoreEmailAddress": "添加一个或多个电子邮件地址（以逗号分隔）",
+    "receivingFrequency": "接收频率",
+    "editRateAndRecipient": "编辑频率和收件人",
+    "everyWeek": "每周",
+    "everyMonth": "每月",
+    "performReport": "业绩报告",
+    "aboutMerchantEfficiency": "了解您店铺的业绩和运营效率",
+    "reminder": "提醒",
+    "closeReceiveSaleReport": "关闭后，收件人将不再收到“门店销售报表”报告",
+    "confirmReceiveReport": "确定要停止接受此报告",
+    "mechantSaleReport": "门店销售报表",
+    "interdevice": "智能设备",
+    "interdeviceList": "智能设备集成",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2351,7 +2367,8 @@
         "createChainStore": "连锁门店的礼品卡、会员、积分都通用",
         "changeOrganization": "变更门店所属的组织后，所有礼品卡、顾客会员信息、积分规则将以新组织为准。原组织的数据将不会带入到新组织，请确认是否变更",
         "printerScheme": "当前餐品出单的厨房打印方案、Label打印方案、Packer打印方案",
-        "userAnalysis": "支持查看员工的销售情况、小费收入等，支持导出"
+        "userAnalysis": "支持查看员工的销售情况、小费收入等，支持导出",
+        "messageNotice": "接收门店业绩报表的最新消息，自动发送到您的邮箱"
     },
     "position": {
         "takeNum": "排队取号消息",
@@ -2387,16 +2404,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2406,17 +2416,9 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    },
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",

@@ -18,6 +18,7 @@
                         <el-dropdown-item @click.native="clickUpdateDes">{{ $t('updateDes') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="closePopup(), ($refs.addChargingModal.visible = true)">{{ $t('setModifier') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickModifyChan">{{ $t('modifyChannel') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="clickEditSort">{{ $t('editSort') }}</el-dropdown-item>
                     </el-dropdown-menu>
                 </el-dropdown>
                 <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
@@ -152,11 +153,13 @@
         <MealSortModal ref="mealSortModal" />
         <!--选择餐品-->
         <SelectMealModal ref="selectMealModal" :propsMenuType="1" />
+        <!--渠道分类-->
+        <EditSortModal ref="editSortModal" :tableChecked="tableChecked" :tabList="sortTableList" />
     </section>
 </template>
 
 <script>
-import { menu_detail, meal_others_remove, meal_channel_update_batch, meal_update_name_alt } from '@/api/modules/product';
+import { menu_detail, meal_others_remove, meal_channel_update_batch, meal_update_name_alt, salesclass_list } from '@/api/modules/product';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveMealModal from '@/views/product/components/MoveMealModal';
 import MealSortModal from '@/views/product/components/MealSortModal.vue';
@@ -165,6 +168,7 @@ import ChangePriceModal from '@/views/product/components/ChangePriceModal.vue';
 import UpdateDesModal from '@/views/product/components/UpdateDesModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
 import ModifyChannels from '@/views/product/components/ModifyChannels.vue';
+import EditSortModal from '@/views/product/components/editSortModal.vue';
 import { mapState } from 'vuex';
 import { divide100 } from '@/utils/calculate';
 
@@ -177,7 +181,8 @@ export default {
         AddChargingModal,
         MealSortModal,
         ModifyChannels,
-        Pagination
+        Pagination,
+        EditSortModal
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -209,7 +214,8 @@ export default {
             //点餐渠道
             channelList: [],
             //当个名称编辑对象
-            editTarge: {}
+            editTarge: {},
+            sortTableList: []
         };
     },
     watch: {
@@ -237,16 +243,6 @@ export default {
         },
         // 监听 tableChecked 的变化
         tableChecked(newVal) {
-            if (newVal.length) {
-                this.showTooltip = true;
-                this.debounceFun(() => {
-                    this.showTooltip = false;
-                }, 2000)();
-                this.$store.commit('mealList/SET_DELETE_TYPE', 2);
-            } else {
-                this.showTooltip = false;
-                this.$store.commit('mealList/SET_DELETE_TYPE', 1);
-            }
             this.allTableChceked = this.allTableChceked.filter((mealId) => !this.currentListId.includes(mealId)); //从所有页面选中餐品中删除当前页加载的餐品id
             this.allTableChceked = this.allTableChceked.concat(newVal); //把当前页选中的餐品加入所有页面选中餐品
             this.isCheckAll = this.mealList.length && this.mealList.every((item) => this.allTableChceked.includes(item.mealId)); // 如果所有行都选中了，则全选复选框也选中
@@ -261,6 +257,16 @@ export default {
                 }
             });
             this.$store.commit('mealList/SET_SELECTED_MEALS', selectedMeals);
+            if (newVal.length) {
+                this.showTooltip = true;
+                this.debounceFun(() => {
+                    this.showTooltip = false;
+                }, 2000)();
+                this.$store.commit('mealList/SET_DELETE_TYPE', 2);
+            } else {
+                this.showTooltip = false;
+                this.$store.commit('mealList/SET_DELETE_TYPE', 1);
+            }
         },
         sortDesc(newVal) {
             this.$store.commit('mealList/SET_SEARCH_PARAMS', {
@@ -284,7 +290,7 @@ export default {
         },
         handleVisibleChange(visible) {
             // 检查条件是否满足，不满足则阻止弹出菜单
-            if (this.deleteType === 1 && visible) {
+            if (this.deleteType === 1 && visible && !this.mealIds.length) {
                 this.$refs.dropdown.hide();
                 this.$message.error(this.$t('selectMealFirst'));
             }
@@ -368,6 +374,7 @@ export default {
             this.closePopup();
             this.$refs.changePriceModal.visible = true;
         },
+
         //点击修改描述按钮
         clickUpdateDes() {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -413,6 +420,11 @@ export default {
                 this.channelList = res.channelList;
                 this.$refs.modifyChannelsModal.visible = true;
             });
+        },
+        //批量修改销售分类
+        clickEditSort() {
+            this.closePopup();
+            this.$refs.editSortModal.visible = true;
         },
         //保存批量修改渠道
         batchUpDown(orderingChannelIds, type) {
