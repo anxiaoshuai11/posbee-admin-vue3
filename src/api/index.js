@@ -99,7 +99,9 @@ request.interceptors.request.use(async (config) => {
         // 如果本地有TOEKN则携带
         config.headers.token = store.state.user.userInfo.token;
     }
-
+    if (store.state.user && store.state.user.token) {
+        config.headers.Authorization = `Bearer ${store.state.user.token}`;
+    }
     const result = await getVerifySignature();
     // 设置验签
     config.headers.devicetype = result.DeviceType;
@@ -160,11 +162,11 @@ request.interceptors.response.use((response) => {
 }, errorHandler);
 
 // 请求拦截器
-request.interceptors.request.use((config) => {
-    if (store.state.user && store.state.user.token) {
-        config.headers.Authorization = `Bearer ${store.state.user.token}`;
-    }
-    return config;
-});
+// request.interceptors.request.use((config) => {
+//     if (store.state.user && store.state.user.token) {
+//         config.headers.Authorization = `Bearer ${store.state.user.token}`;
+//     }
+//     return config;
+// });
 
 export default request;
