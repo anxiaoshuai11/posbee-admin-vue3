@@ -47,13 +47,27 @@ function getVerifySignature() {
         const packageJson = require('../../package.json');
         const Version = packageJson.version;
         const Timestamp = new Date().getTime();
-        // 生成雪花ID
-        const Nonce = snowflake.generate();
+        // 生成两个雪花ID
+        const snowId1 = snowflake.generate();
+        const snowId2 = snowflake.generate();
 
+        // 随机位置插入第二个ID
+        const randomPos = Math.floor(Math.random() * snowId1.length);
+        const combinedId = snowId1.slice(0, randomPos) + snowId2 + snowId1.slice(randomPos);
+        // 对时间戳进行md5加密
+        const timestampMd5 = md5(Timestamp.toString());
+
+        // 将md5加密后的时间戳随机插入第一个改变的雪花ID
+        const randomPosForTimestamp = Math.floor(Math.random() * snowId1.length);
+        const idWithTimestamp = combinedId.slice(0, randomPosForTimestamp) + timestampMd5 + combinedId.slice(randomPosForTimestamp);
+
+        // 随机截取16位作为Nonce
+        const startPosForSignature = Math.floor(Math.random() * (idWithTimestamp.length - 16));
+        const Nonce = idWithTimestamp.substr(startPosForSignature, 16);
         const prefix = 'U2FsdGVkX19VqXnNphGB1nW';
         const suffix = 'oAKh2huu35WlkLYe9M70=';
-
         const Signature = prefix + Version + Timestamp + Nonce + suffix;
+
         // 第一次加密
         const firstEncryption = md5(Signature);
         // 第一次翻转
