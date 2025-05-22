@@ -11,12 +11,12 @@
             </div>
         </div>
         <div class="content-box">
-            <easyRangeMeal ref="easyRangeMeal" @resetLoading="resetLoading" v-show="tabIndex == 0" />
-            <easyRangeModifier ref="easyRangeModifier" @resetLoading="resetLoading" v-show="tabIndex == 1" />
+            <easyRangeMeal ref="easyRangeMeal" @load="getLoad" v-show="tabIndex == 0" />
+            <easyRangeModifier ref="easyRangeModifier" @load="getLoad" v-show="tabIndex == 1" />
         </div>
         <div class="footer-box" v-if="currentScheme.id">
             <b-button variant="outline-primary" @click="reset">{{ $t('reset') }}</b-button>
-            <SubmitButton class="ml-20" :loading="submitLoading" :text="$t('save')" @click="submitFun" />
+            <SubmitButton class="ml-20" :text="$t('save')" @click="submitFun" />
         </div>
     </div>
 </template>
@@ -43,7 +43,10 @@ export default {
         return {
             tabIndex: 0,
             inputValue: '',
-            submitLoading: false
+            overLoad: {
+                meal: true,
+                modifer: true
+            }
         };
     },
     methods: {
@@ -58,18 +61,22 @@ export default {
         reset() {
             this.inputValue = '';
             this.$store.commit('printer/SET_KEYWORD', this.inputValue);
-            this.$refs.easyRangeMeal.reset();
-            this.$refs.easyRangeModifier.reset();
+            // 默认为0的话就给他调用下
+            this.tabIndex != 0 ? '' : this.$refs.easyRangeMeal.reset();
+            // 置为0会触发tab切换
+            this.tabIndex = 0;
+            // 是否有modifier模块
+            this.hasModifier ? this.$refs.easyRangeModifier.reset() : '';
         },
         submitFun() {
-            this.submitLoading = true;
+            this.$emit('load', true);
             const buffer = this.$refs.easyRangeMeal.submitFun();
             save_simple_meal_printer_range(buffer)
                 .then(() => {
                     this.getMealStatus();
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         },
         saveModifierRange() {
@@ -85,25 +92,40 @@ export default {
                                 this.reset();
                             })
                             .catch(() => {
-                                this.submitLoading = false;
+                                this.$emit('load', false);
                             });
                     });
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         },
         getMealStatus() {
             get_meal_printer_status(this.userInfo.merchantId)
                 .then((data) => {
                     if (data) {
-                        this.saveModifierRange();
+                        // 是否有口味加料tab 有再保存口味加料的
+                        if (this.hasModifier) {
+                            this.saveModifierRange();
+                        } else {
+                            // 没有直接走成功逻辑
+                            this.$store.commit('printer/SET_OPERATE', false);
+                            this.$store
+                                .dispatch('printer/getPrinterSchemeList')
+                                .finally(() => {
+                                    this.$message.success('successful');
+                                    this.reset();
+                                })
+                                .catch(() => {
+                                    this.$emit('load', false);
+                                });
+                        }
                     } else {
                         this.getMealStatus();
                     }
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         },
         // 获取状态
@@ -117,11 +139,8 @@ export default {
                     }
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
-        },
-        resetLoading() {
-            this.submitLoading = false;
         },
         onTabChange(type) {
             this.inputValue = '';
@@ -131,6 +150,20 @@ export default {
                 this.$refs.easyRangeModifier.getList('search');
             } else {
                 this.$refs.easyRangeMeal.getList('search');
+            }
+        },
+        getLoad(val, type) {
+            // meal和modifier同时请求的情况下 根据情况是否出现加载界面
+            if (type == 'resetMeal') {
+                this.overLoad.meal = val;
+            } else if (type == 'resetModifier') {
+                this.overLoad.modifer = val;
+            }
+            if (type) {
+                //  是否有modifier 没有那就只要判断餐品的
+                this.$emit('load', this.hasModifier ? !(!this.overLoad.meal && !this.overLoad.modifer) : !!this.overLoad.meal);
+            } else {
+                this.$emit('load', val);
             }
         }
     }

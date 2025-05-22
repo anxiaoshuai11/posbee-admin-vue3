@@ -28,12 +28,12 @@
                 {{ $t('printRange') }}
             </h2>
         </div>
-        <div class="range-content">
+        <div class="range-content" v-loading="loading">
             <printerSchemeList class="left-content" @refresh="refreshList" />
             <!-- 复杂模式 -->
-            <complexRange ref="complexRange" class="right-content" v-if="rangeModalType == 0" />
+            <complexRange ref="complexRange" class="right-content" @load="setLoading" v-if="rangeModalType == 0" />
             <!-- 简单模式 -->
-            <easyRange ref="easyRange" class="right-content" v-else />
+            <easyRange ref="easyRange" @load="setLoading" class="right-content" v-else />
         </div>
     </div>
 </template>
@@ -77,11 +77,15 @@ export default {
                 await this.$refs.easyRange.reset();
             }
             this.start = false;
+        },
+        setLoading(val) {
+            this.loading = val;
         }
     },
     data() {
         return {
-            start: false
+            start: false,
+            loading: false
         };
     }
 };
