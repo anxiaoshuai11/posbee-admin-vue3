@@ -8,13 +8,8 @@
             </div>
         </div>
 
-        <el-empty
-            v-loading="loading"
-            style="padding-top: 30px; box-sizing: border-box; height: calc(100vh - 290px)"
-            v-if="menuList.filter((menu) => menu.isShow).length == 0"
-            :description="$t('tableNoData')"
-        ></el-empty>
-        <div style="width: 100%" v-loading="loading" v-else>
+        <el-empty style="padding-top: 30px; box-sizing: border-box; height: calc(100vh - 290px)" v-if="menuList.filter((menu) => menu.isShow).length == 0" :description="$t('tableNoData')"></el-empty>
+        <div style="width: 100%" v-else>
             <div @click="getLightItems" v-if="countObj.mealCount > 0 || countObj.modifierCount > 0">
                 <el-alert
                     v-show="countObj.mealCount > 0 && countObj.modifierCount == 0"
@@ -234,7 +229,7 @@
 
         <div class="footer-box">
             <b-button variant="outline-primary" @click="reset">{{ $t('reset') }}</b-button>
-            <SubmitButton class="ml-20" :loading="submitLoading" :text="$t('save')" @click="submitFun" />
+            <SubmitButton class="ml-20" :text="$t('save')" @click="submitFun" />
         </div>
     </div>
 </template>
@@ -259,9 +254,7 @@ export default {
             menuList: [],
             inputValue: '',
             // isIndeterminate: true, // 部分选中
-            loading: false,
             isLightShow: false,
-            submitLoading: false,
             mealOpenList: [],
             countObj: { mealCount: 0, modifierCount: 0 },
             mealIdList: [], // 服务端返回的需要高亮的餐品id数组
@@ -308,7 +301,7 @@ export default {
             this.isLightShow = false;
         },
         getList(type) {
-            this.loading = true;
+            this.$emit('load', true);
             print_range_search({
                 merchantId: this.userInfo.merchantId,
                 schemeId: this.currentScheme?.id,
@@ -327,7 +320,7 @@ export default {
                         this.menuList = this.dealLightData(datas.rangeList, datas.specIdList, datas.optionIdList);
                     }
                     this.$nextTick(() => {
-                        this.loading = false;
+                        this.$emit('load', false);
                     });
                     this.countObj = {
                         mealCount: datas.mealIdList.length,
@@ -337,10 +330,10 @@ export default {
                     this.specIdList = datas.specIdList;
                 })
                 .catch(() => {
-                    this.loading = false;
+                    this.$emit('load', false);
                 })
                 .finally(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         },
         // 处理高亮 初始化赋值属性
@@ -507,7 +500,7 @@ export default {
         // 保存
         submitFun() {
             // console.log('当前保存数据---> 复杂模式 --- 🦀🦀🦀', this.menuList);
-            this.submitLoading = true;
+            this.$emit('load', true);
             var msgpack = require('msgpack-lite');
             var buffer = msgpack.encode({
                 menuList: this.menuList,
@@ -526,7 +519,7 @@ export default {
                     });
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         },
         // 查结果
@@ -540,7 +533,7 @@ export default {
                     }
                 })
                 .catch(() => {
-                    this.submitLoading = false;
+                    this.$emit('load', false);
                 });
         }
     }

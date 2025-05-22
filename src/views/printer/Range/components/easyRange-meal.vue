@@ -4,9 +4,8 @@
             :style="`padding-top: 30px; box-sizing: border-box; height: calc(100vh - ${!currentScheme.id ? '220' : '290'}px)`"
             v-if="menuList.filter((menu) => menu.isShow).length == 0"
             :description="$t('tableNoData')"
-            v-loading="loading"
         ></el-empty>
-        <div style="width: 100%" v-loading="loading" v-else>
+        <div style="width: 100%" v-else>
             <div class="menu-meal-box">
                 <!-- 左侧部分 -->
                 <div class="menu-box" ref="menubox" :style="`height: calc(100vh - ${!currentScheme.id ? '220' : '290'}px)`">
@@ -128,8 +127,7 @@ export default {
             visible: false,
             currentMenu: 'menu00',
             scrolling: false,
-            menuList: [],
-            loading: false
+            menuList: []
         };
     },
     methods: {
@@ -159,7 +157,7 @@ export default {
             this.currentMenu = 'menu00';
         },
         getList(type) {
-            this.loading = true;
+            this.$emit('load', true, type ? '' : 'resetMeal');
             get_simple_meal_printer_range({
                 merchantId: this.userInfo.merchantId,
                 schemeId: this.currentScheme?.id,
@@ -177,14 +175,14 @@ export default {
                         this.menuList = datas.map((item) => ({ ...item, collapse: true }));
                     }
                     this.$nextTick(() => {
-                        this.loading = false;
+                        this.$emit('load', false);
                     });
                 })
                 .finally(() => {
-                    this.$emit('resetLoading');
+                    this.$emit('load', false, type ? '' : 'resetMeal');
                 })
                 .catch(() => {
-                    this.loading = false;
+                    this.$emit('load', false, type ? '' : 'resetMeal');
                 });
         },
         // 左侧选中 右侧高亮并滚动对应位置
