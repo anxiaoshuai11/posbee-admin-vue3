@@ -3,7 +3,7 @@
         <div class="detail-box">
             <div class="w-full flex-row align-items-center justify-content-between mb-16">
                 <div class="title">
-                    {{ customReportDetail.userId ? customReportDetail.name : $t('guest') }} ({{ !customReportDetail.userId && $t('contactMobile') + ':' }}{{ customReportDetail.mobile }})
+                    {{ customReportDetail.mobile }}
                 </div>
                 <div>
                     {{ $t('total') }}
@@ -13,7 +13,13 @@
             <div class="tableBody">
                 <b-table responsive bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
                     <template #cell(payTime)="{ item }">
-                        {{ Date.intlDateTimeFormat({ timestamp: item.payTime, format: 'YYYY-MM-DD hh:mm:ss' }) }}
+                        <div style="width: 150px">
+                            {{ Date.intlDateTimeFormat({ timestamp: item.payTime, format: 'YYYY-MM-DD hh:mm:ss' }) }}
+                        </div>
+                    </template>
+                    <template #cell(orderSn)="{ item, index }">
+                        <div class="orderSn" :id="`orderSn-${index}-${item.orderSn}`">{{ item.orderSn }}</div>
+                        <b-tooltip :target="`orderSn-${index}-${item.orderSn}`" triggers="hover" placement="bottom">{{ item.orderSn }}</b-tooltip>
                     </template>
                     <template #cell(payAmount)="{ item }">${{ Number(item.payAmount / 100).toFixed(2) }}</template>
                     <template v-slot:empty>
@@ -35,8 +41,9 @@
 <script>
 import { mapState } from 'vuex';
 import { report_customer_card_detail } from '@/api/modules/report';
-
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 export default {
+    components: { TextPopoverTips },
     data() {
         return {
             tableData: [],
@@ -47,7 +54,7 @@ export default {
                 },
                 {
                     key: 'orderSn',
-                    label: this.$t('orderQuantity')
+                    label: this.$t('orderNumber')
                 },
                 {
                     key: 'cardType',
@@ -109,6 +116,14 @@ export default {
     justify-content: end;
     align-items: center;
 }
+
+.orderSn {
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .tableBody {
     height: 400px;
     overflow-x: hidden;

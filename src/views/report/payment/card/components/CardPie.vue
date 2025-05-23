@@ -87,7 +87,7 @@ export default {
         arrangeData() {
             return this.data.map((item) => ({
                 ...item,
-                value: item.totalAmount,
+                value: item.actualAmount,
                 name: item.cardType
             }));
         }
