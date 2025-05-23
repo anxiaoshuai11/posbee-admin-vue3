@@ -29,7 +29,7 @@ export default {
                         }
                     },
                     formatter: (params) => {
-                        return `${params.name} ${params.seriesName}<br />${this.$t('payAmount')}: $${params.value}<br />${this.$t('orderQuantity')}: ${params.data.num}`;
+                        return `${params.name} ${params.seriesName}<br />${this.$t('payAmount')}: $${params.value}<br />${this.$t('payNumber')}: ${params.data.num}`;
                     }
                 },
                 legend: {

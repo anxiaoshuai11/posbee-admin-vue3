@@ -21,10 +21,14 @@
                 </div>
                 <el-row>
                     <el-col :sm="24" :md="12">
-                        <PayPie :key="random" :data="chartData" />
+                        <PayPie :key="random" :data="chartData" v-if="chartData.length > 0" />
+                        <div class="no-data" v-else>
+                            <img src="@/assets/image/report/nodata.svg" alt="" />
+                            {{ $t('noMoreData') }}
+                        </div>
                     </el-col>
                     <el-col :sm="24" :md="12" class="flex-row align-items-center">
-                        <b-table bordered borderless responsive striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
+                        <b-table bordered borderless responsive striped hover show-empty :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
                             <template #cell(payChannelName)="{ item }">
                                 {{ item.payChannelName }}
                             </template>
@@ -32,6 +36,12 @@
                                 {{ item.orderNum }}
                             </template>
                             <template #cell(totalAmount)="{ item }">${{ item.totalAmount }}</template>
+                            <template v-slot:empty>
+                                <div class="no-data">
+                                    <img src="@/assets/image/report/nodata.svg" alt="" />
+                                    {{ $t('noMoreData') }}
+                                </div>
+                            </template>
                         </b-table>
                     </el-col>
                 </el-row>
@@ -184,11 +194,13 @@ export default {
             };
             report_pay(data).then((res) => {
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
-                if (res.payTypeByDayReport) {
-                    this.resultData = res.payTypeByDayReport;
+                this.resultData = res.payTypeByDayReport ?? {};
+                if (JSON.stringify(this.resultData) != '{}') {
+                    this.getTableColumn(this.resultData.payMethodByDayReports);
+                    this.initTableValue(this.resultData.payTypeInfoReportVOList);
+                } else {
+                    this.dayTableColumns = [];
                 }
-                this.getTableColumn(this.resultData.payMethodByDayReports);
-                this.initTableValue(this.resultData.payTypeInfoReportVOList);
                 this.chartData = res.reportPayTypeChartVOList.map((item) => ({
                     ...item,
                     totalAmount: (item.orderAmount / 100).toFixed(2)
@@ -288,6 +300,22 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.no-data {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    border-top: none;
+    font-size: 14px;
+    color: #999999;
+    padding: 17px 0;
+    img {
+        width: 100px;
+        height: 100px;
+        margin-top: 10px;
+    }
+}
 .timeTitle {
     font-size: 20px;
     font-style: normal;

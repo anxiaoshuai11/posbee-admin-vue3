@@ -18,7 +18,6 @@
             no-local-sorting
             @sort-changed="sortingChanged"
         >
-            <template #cell(username)="{ item }">{{ item.userId ? item.username : $t('guest') }} ({{ !item.userId ? $t('contactMobile') + ':' : '' }}{{ item.mobile }})</template>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="customOrderQuantityTips" text-tips="customOrderQuantityTips" />
             </template>
@@ -64,7 +63,7 @@ export default {
             sortDesc: true,
             tableColumns: [
                 {
-                    key: 'username',
+                    key: 'mobile',
                     label: this.$t('customerInfo'),
                     sortable: true
                 },
@@ -80,7 +79,7 @@ export default {
                 },
                 {
                     key: 'totalAmount',
-                    label: this.$t('total'),
+                    label: this.$t('actuallyPaid'),
                     sortable: true
                 },
                 {

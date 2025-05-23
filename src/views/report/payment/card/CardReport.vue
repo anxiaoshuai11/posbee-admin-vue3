@@ -196,13 +196,13 @@ export default {
                     this.resultData = {
                         ...res,
                         refundAmount: (res.refundAmount / 100).toFixed(2),
-                        totalAmount: (res.totalAmount / 100).toFixed(2)
+                        actualAmount: (res.actualAmount / 100).toFixed(2)
                     };
                     this.chartData = res.cardTypeDetailVOList.map((item) => ({
                         ...item,
                         processAmount: (item.processAmount / 100).toFixed(2),
                         refundAmount: (item.refundAmount / 100).toFixed(2),
-                        totalAmount: (item.totalAmount / 100).toFixed(2)
+                        actualAmount: (item.actualAmount / 100).toFixed(2)
                     }));
                 });
             }

@@ -45,7 +45,8 @@ import {
     BSpinner,
     BProgress,
     BBadge,
-    BFormFile
+    BFormFile,
+    BTooltip
 } from 'bootstrap-vue';
 import flatPickr from 'vue-flatpickr-component';
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -114,5 +115,6 @@ Vue.component('b-spinner', BSpinner);
 Vue.component('b-progress', BProgress);
 Vue.component('b-badge', BBadge);
 Vue.component('b-form-file', BFormFile);
+Vue.component('b-tooltip', BTooltip);
 
 Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar);

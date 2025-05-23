@@ -12,7 +12,7 @@
                 <div style="display: flex; flex-direction: row; padding: 40px 0 16px 0; font-size: 22px">
                     <div>
                         <span>{{ this.$t('total') }}</span>
-                        <span style="color: #333; padding-left: 8px; font-weight: 700">${{ this.data.totalAmount }}</span>
+                        <span style="color: #333; padding-left: 8px; font-weight: 700">${{ this.data.actualAmount }}</span>
                     </div>
                     <div style="padding-left: 20px">
                         <span>{{ this.$t('payNumber') }}</span>
@@ -81,7 +81,7 @@
                             <td style="text-align: center; padding: 0.72rem 2rem; vertical-align: middle">
                                 {{ item.orderNum }}
                             </td>
-                            <td style="text-align: right; padding: 0.72rem 2rem; vertical-align: middle">${{ item.totalAmount }}</td>
+                            <td style="text-align: right; padding: 0.72rem 2rem; vertical-align: middle">${{ item.actualAmount }}</td>
                         </tr>
                         <!-- <tr style="background-color: #fafafc; font-size: 22px"> -->
                         <!-- <td style="text-align: left; padding: 0.72rem 2rem; vertical-align: middle">
@@ -112,7 +112,7 @@
         <div class="flex-row py-20" style="flex-wrap: wrap; gap: 20px">
             <div>
                 <span>{{ this.$t('total') }}</span>
-                <span class="color695AFF pl-8">${{ this.data.totalAmount }}</span>
+                <span class="color695AFF pl-8">${{ this.data.actualAmount }}</span>
             </div>
             <div>
                 <span>{{ this.$t('payNumber') }}</span>
@@ -135,7 +135,7 @@
                 <b-tr>
                     <b-td>{{ item.cardType }}</b-td>
                     <b-td>{{ item.orderNum }}</b-td>
-                    <b-td>${{ item.totalAmount }}</b-td>
+                    <b-td>${{ item.actualAmount }}</b-td>
                 </b-tr>
                 <!-- <b-tr>
           <b-td>
