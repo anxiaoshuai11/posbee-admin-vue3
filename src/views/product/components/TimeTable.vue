@@ -14,6 +14,7 @@
                 <b-th :rowspan="item.rowspan || 1" v-if="showWeekFun(item)">{{ item.title }}</b-th>
                 <b-td v-show="item.status === 1">
                     {{ Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'hh:mm a' }) }} - {{ Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'hh:mm a' }) }}
+                    {{ item.endTimeIsNext ? $t('nextDay') : null }}
                 </b-td>
                 <b-td v-show="item.status === 0">{{ $t('duringRest') }}</b-td>
                 <b-td v-if="showPrice">{{ `$ ${Number(item.price)}` }}</b-td>

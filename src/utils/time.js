@@ -59,13 +59,19 @@ window.Date.weekDay = weekDay;
  *@description: 获取当前店铺时区的当前时间,输出的不是时间戳
  *@param:
  */
-export function zoneDate(zone) {
+
+export function zoneDate({ timestamp, zone } = {}) {
     let timeZoneName = zone || $store.state.user.merchantDetail?.timeZoneName;
-    if (!timeZoneName) return dayjs();
+    if (!timeZoneName) {
+        return dayjs();
+    }
+    if (timestamp) {
+        return dayjs(timestamp).tz(timeZoneName);
+    }
     return dayjs().tz(timeZoneName);
 }
-window.Date.zoneDate = zoneDate;
 
+window.Date.zoneDate = zoneDate;
 /**
  * @description: 将指定日期时间转换为某个时区的时间戳
  * @param {string} date - 日期时间字符串（格式为 'YYYY/MM/DD HH:mm'）或时间戳（毫秒）
@@ -198,4 +204,51 @@ export function isToday(timestamp) {
     const today = dayjs().tz(timeZoneName);
     // 判断是否是同一天
     return date.isSame(today, 'day');
+}
+
+/**
+ *@author: finor
+ *@date: 2025-04-11 15:13:51
+ *@description: 将其他周日期的的时间转为这周的日期 以今天为起始日期
+ *@param: Object  目前对应接口数据 只处理对象格式
+ *@param: startNum 从之前的几天开始 目前支持-6 -  6
+ */
+export function setOtherWeekToThisWeek(week, startNum = 0) {
+    if (startNum < -6 || startNum > 6) {
+        startNum = 0;
+    }
+    const currentWeek = zoneDate().isoWeekday() + startNum > 0 ? zoneDate().isoWeekday() + startNum : 7 + zoneDate().isoWeekday() + startNum;
+    Object.keys(week).forEach((target) => {
+        //转数组
+        week[target].map((item) => {
+            //通过dayNum计算相差天数
+            const diff = currentWeek > item.dayNum ? item.dayNum + 7 - currentWeek : item.dayNum - currentWeek;
+            item.startTime = setOtherTimeToToday(item.startTime, startNum).add(diff, 'day').valueOf();
+            item.endTime = setOtherTimeToToday(item.endTime, startNum).add(diff, 'day').valueOf();
+        });
+    });
+    return week;
+}
+
+/**
+ *@author: finor
+ *@date: 2025-04-09 17:13:51
+ *@description: 将其他日期的的时间转为今天的时间
+ *@param: timestamp
+ */
+export function setOtherTimeToToday(timestamp, startNum = 0) {
+    let timeZoneName = $store.state.user.merchantDetail?.timeZoneName;
+    const time = dayjs(timestamp).tz(timeZoneName);
+    const day = time.format('YYYY-MM-DD');
+    const targetHour = time.hour();
+    const targetMinute = time.minute();
+    const targetSecond = time.second();
+    //如果日期为06-07 就设为明天的日期
+    return day == '2024-06-07'
+        ? zoneDate()
+              .add(1 + startNum, 'day')
+              .hour(targetHour)
+              .minute(targetMinute)
+              .second(targetSecond)
+        : zoneDate().add(startNum, 'day').hour(targetHour).minute(targetMinute).second(targetSecond);
 }

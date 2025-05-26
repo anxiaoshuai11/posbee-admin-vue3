@@ -160,7 +160,7 @@ export default {
         onSubmit() {
             this.$refs.form.validate((valid) => {
                 if (valid) {
-                    let param = Vue.util.extend({}, this.form);
+                    let param = this.deepClone(this.form);
                     param.entryTime = this.form.entryTime ? Date.localTimestampToTimezone({ timestamp: this.form.entryTime }) : null;
                     param.leaveTime = this.form.leaveTime ? Date.localTimestampToTimezone({ timestamp: this.form.leaveTime }) : null;
                     param.hourlyWage = this.form.hourlyWage ? multiply100(Number(this.form.hourlyWage)) : null;

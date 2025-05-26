@@ -308,8 +308,8 @@
 <script>
 import draggable from 'vuedraggable';
 import vSelect from 'vue-select';
-import DaySet from '@/components/BusinessHours/DaySet';
-import WeekSet from '@/components/BusinessHours/WeekSet';
+import DaySet from '@/components/NewBusinessHours/DaySet';
+import WeekSet from '@/components/NewBusinessHours/WeekSet';
 import OrderNotes from './OrderNotes.vue';
 import { mapState } from 'vuex';
 import { businessHours } from '@/mixins/businessHours';
@@ -442,13 +442,7 @@ export default {
         },
         //恢复营业时间文本
         recoverBusinessTimeText() {
-            if (this.pauseBusinessType === 2) {
-                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'hh:mm a' });
-            }
-            if (this.pauseBusinessType === 3) {
-                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/DD hh:mm a' });
-            }
-            return '';
+            return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/DD hh:mm a' });
         }
     },
     watch: {
@@ -506,8 +500,9 @@ export default {
                     //按天或按周
                     this.limitTmeType = this.limitTimeTypeOption.find((item) => item.availableType === availableType);
                     this.dayAvailableTimeVO = dayAvailableTimeVO;
-                    this.weekAvailableTimeVO = weekAvailableTimeVO;
+                    this.weekAvailableTimeVO = this.deepClone(weekAvailableTimeVO);
                     this.recoverBusinessTime = recoverBusinessTime;
+
                     //按天
                     if (availableType === 1) {
                         this.setDayAvailableTimeVO(dayAvailableTimeVO);
@@ -516,7 +511,6 @@ export default {
                     if (availableType === 2) {
                         this.setWeekAvailableTimeVO(weekAvailableTimeVO);
                     }
-
                     let langArray = JSON.parse(langOption) instanceof Array ? JSON.parse(langOption) : [];
                     if (langArray.length !== 0) {
                         let abc = [];

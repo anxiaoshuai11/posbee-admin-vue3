@@ -4,7 +4,6 @@
  *@description: 处理营业时间的方法
  *@param:
  */
-
 export const businessText = {
     data() {
         this.weekArr = [
@@ -42,12 +41,17 @@ export const businessText = {
         setDayText(businessTime) {
             let timeList = [];
             let business = '';
-            businessTime.map((obj, index) => {
+            businessTime?.map((obj, index) => {
+                const date = Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'YYYY-MM-DD', zone: this.curTimeZone });
                 let time = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
                 if (index === businessTime.length - 1) {
-                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
+                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} ${
+                        date == '2024-06-07' ? this.$t('nextDay') : ''
+                    }`;
                 } else {
-                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} /`;
+                    business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} ${
+                        date == '2024-06-07' ? this.$t('nextDay') : ''
+                    }/`;
                 }
             });
             this.weekArr.map((item) => {
@@ -56,6 +60,7 @@ export const businessText = {
                     business: business
                 });
             });
+
             return timeList;
         },
         //周
@@ -78,10 +83,15 @@ export const businessText = {
                     //正常营业
                     businessTimeList[key].map((obj, index) => {
                         let time = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
+                        const date = Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'YYYY-MM-DD', zone: this.curTimeZone });
                         if (index === businessTimeList[key].length - 1) {
-                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
+                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} ${
+                                date == '2024-06-07' ? this.$t('nextDay') : ''
+                            }`;
                         } else {
-                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}/`;
+                            business = `${business} ${time} - ${Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} ${
+                                date == '2024-06-07' ? this.$t('nextDay') : ''
+                            }/`;
                         }
                     });
                     timeList.push({
