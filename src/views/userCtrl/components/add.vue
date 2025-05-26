@@ -149,7 +149,7 @@ export default {
         onSubmit() {
             this.$refs.form.validate((valid) => {
                 if (valid) {
-                    let param = Vue.util.extend({}, this.form);
+                    let param = this.deepClone(this.form);
                     param.roleId = [param.roleId];
                     param.hourlyWage = param.hourlyWage ? multiply100(Number(param.hourlyWage)) : null;
                     this.loading = true;

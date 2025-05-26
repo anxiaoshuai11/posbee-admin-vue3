@@ -48,8 +48,8 @@
 </template>
 
 <script>
-import DaySet from '@/components/BusinessHours/DaySet';
-import WeekSet from '@/components/BusinessHours/WeekSet';
+import DaySet from '@/components/NewBusinessHours/DaySet';
+import WeekSet from '@/components/NewBusinessHours/WeekSet';
 import { businessHours } from '@/mixins/businessHours';
 import { positiveIntegerFractionalPart } from '@/utils/validators';
 

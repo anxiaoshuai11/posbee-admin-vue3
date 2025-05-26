@@ -102,7 +102,6 @@ export const businessHours = {
             if (!Object.keys(weekAvailableTimeVO).length) {
                 return;
             }
-
             let weekSetTimeArr = [
                 { title: this.$t('Monday'), i18Title: 'Monday', dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: [] },
                 { title: this.$t('Tuesday'), i18Title: 'Tuesday', dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: [] },
@@ -138,7 +137,11 @@ export const businessHours = {
         getDayBusiness() {
             return this.daySetTimeArr.map((item) => {
                 let startTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.startTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
-                let endTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.endTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
+                let endTime = Date.convertToTimeStringInTimezone({
+                    timeString: `${item.endTimeIsNext ? '2024-06-07' : '2024-06-06'} ${item.endTime}`,
+                    format: 'YYYY-MM-DD HH:mm',
+                    zone: this.curTimeZone
+                });
                 return {
                     ...item,
                     dateOfWeek: 'day',
@@ -156,7 +159,11 @@ export const businessHours = {
             weekSetTimeArr.map((obj) => {
                 obj.timeArr.map((item) => {
                     let startTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.startTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
-                    let endTime = Date.convertToTimeStringInTimezone({ timeString: `2024-06-06 ${item.endTime}`, format: 'YYYY-MM-DD HH:mm', zone: this.curTimeZone });
+                    let endTime = Date.convertToTimeStringInTimezone({
+                        timeString: `${item.endTimeIsNext ? '2024-06-07' : '2024-06-06'} ${item.endTime}`,
+                        format: 'YYYY-MM-DD HH:mm',
+                        zone: this.curTimeZone
+                    });
 
                     businessTimeList.push({
                         ...item,

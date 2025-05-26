@@ -123,6 +123,7 @@ export default {
         minuteUp() {
             if (Number(this.minute) === 55) {
                 this.minute = '00';
+                this.dateChange();
                 return;
             }
             let minute = String(Number(this.minute) + this.minuteStep > 59 ? (Number(this.minute) + this.minuteStep) % 60 : Number(this.minute) + this.minuteStep);
@@ -132,6 +133,7 @@ export default {
         minuteDown() {
             if (Number(this.minute) === 0) {
                 this.minute = '55';
+                this.dateChange();
                 return;
             }
             let minute = String(Number(this.minute) - this.minuteStep < 0 ? Number(this.minute) + 60 - this.minuteStep : Number(this.minute) - this.minuteStep);
@@ -158,6 +160,7 @@ export default {
         dateChange() {
             //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
             let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
+
             this.$emit('input', Date.localTimeFormat(date, 'HH:mm'));
         }
     }
