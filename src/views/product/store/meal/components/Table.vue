@@ -410,6 +410,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
             this.meals = this.selectedMeals.length ? this.selectedMeals : [item];
+            this.$store.commit('mealList/SET_MEAL_IDS', [item.mealId]);
             this.$refs.moveMealModal.visible = true;
         },
         //批量修改渠道
