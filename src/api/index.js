@@ -38,8 +38,6 @@ function errorHandler(error) {
     return Promise.reject(error);
 }
 
-const snowflake = new Snowflake();
-
 function getVerifySignature() {
     return new Promise((resolve) => {
         const DeviceType = 'WEB';
@@ -48,7 +46,8 @@ function getVerifySignature() {
         const Version = packageJson.version;
         const Timestamp = new Date().getTime();
         // 生成雪花ID
-        const Nonce = snowflake.generate();
+        const snowflake = new Snowflake();
+        const Nonce = `${snowflake.generate()}${Math.random().toString(36).substring(2, 11)}`;
 
         const prefix = 'U2FsdGVkX19VqXnNphGB1nW';
         const suffix = 'oAKh2huu35WlkLYe9M70=';
