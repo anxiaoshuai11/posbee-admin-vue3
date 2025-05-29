@@ -167,7 +167,7 @@
             </b-form>
         </validation-observer>
 
-        <AddressSelectModal ref="addressModal" @handleConfirm="handleConfirm"></AddressSelectModal>
+        <AddressSelectModal ref="addressModal" :address.sync="form.address" @handleConfirm="handleConfirm"></AddressSelectModal>
     </div>
 </template>
 

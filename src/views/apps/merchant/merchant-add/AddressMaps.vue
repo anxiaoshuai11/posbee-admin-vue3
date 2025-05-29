@@ -49,10 +49,11 @@ export default {
         visible(newVal) {
             if (newVal) {
                 this.$nextTick(() => {
-                    this.initMap();
-                    if (this.address) {
-                        this.getGeocoder();
-                    }
+                    this.initMap(() => {
+                        if (this.address) {
+                            this.getGeocoder();
+                        }
+                    });
                 });
             } else {
                 let pacContainer = document.getElementsByClassName('pac-container');
@@ -65,7 +66,7 @@ export default {
         }
     },
     methods: {
-        initMap() {
+        initMap(callback) {
             this.$refs.mapRef.$mapPromise.then((map) => {
                 this.map = map;
                 const input = document.getElementById('pac-input');
@@ -106,6 +107,7 @@ export default {
                         marker.setVisible(true);
                     });
                 });
+                callback && callback();
             });
         },
         setPlace(place) {
