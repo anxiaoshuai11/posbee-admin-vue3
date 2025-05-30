@@ -199,8 +199,12 @@ export default {
         filterCashDatas(data) {
             let list = [];
             for (const key in data) {
-                if (data[key]) {
-                    list.push({ cashName: this.$t(key), ...data[key] });
+                if (Array.isArray(data[key])) {
+                    list = list.concat(data[key].map((item) => ({ ...item, cashName: item.payDeviceId })));
+                } else {
+                    if (data[key]) {
+                        list.push({ cashName: this.$t(key), ...data[key] });
+                    }
                 }
             }
             return list;
