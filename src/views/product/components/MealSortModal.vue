@@ -29,7 +29,7 @@
                             {{ setSpecification(item.mealSpecificationList) }}
                         </template>
                         <template #cell(price)="{ item }">
-                            {{ setPrice(item.mealSpecificationList) }}
+                            {{ item.price }}
                         </template>
                         <template #cell(sortNum)="{ item, index }">
                             <b-form-input
@@ -86,7 +86,8 @@ export default {
                 },
                 {
                     key: 'price',
-                    label: this.$t('cost')
+                    label: this.$t('cost'),
+                    sortable: true
                 },
                 { key: 'sortNum', label: this.$t('sort'), thStyle: { width: '120px' } }
             ],
@@ -163,6 +164,7 @@ export default {
                 this.sortList.map((item, index) => {
                     item.sort = index + 1;
                     item.index = index + 1;
+                    item.price = this.setPrice(item.mealSpecificationList);
                 });
                 this.oldList = JSON.parse(JSON.stringify(this.sortList));
                 this.mealTotal = res.total;
