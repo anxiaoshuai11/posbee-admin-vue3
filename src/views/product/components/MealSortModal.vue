@@ -53,6 +53,7 @@ import { meal_others_page, meal_others_sort } from '@/api/modules/product';
 import draggable from 'vuedraggable';
 import Sortable from 'sortablejs';
 import { positiveInteger } from '@/utils/validators';
+import { decimalDisplay } from '@/utils/calculate';
 import { createSmartSorter } from '@/utils/smartSorter';
 import Pagination from '@/views/product/components/Pagination/index.vue';
 import { mapState } from 'vuex';
@@ -305,9 +306,9 @@ export default {
                     }
                 });
                 if (minPrice === maxPrice) {
-                    price = `$${Number(minPrice) / 100}`;
+                    price = `$${decimalDisplay(Number(minPrice) / 100, 2)}`;
                 } else {
-                    price = `$${this.langReplace(this.$t('priceStartingFrom'), [Number(minPrice) / 100])}`;
+                    price = `$${this.langReplace(this.$t('priceStartingFrom'), [decimalDisplay(Number(minPrice) / 100, 2)])}`;
                 }
             } else if (this.menuType === 2 || this.menuType === 4) {
                 // 初始化最低价和最高价
@@ -323,9 +324,9 @@ export default {
                     }
                 });
                 if (minPrice === maxPrice) {
-                    price = `$${Number(minPrice) / 100}`;
+                    price = `$${decimalDisplay(Number(minPrice) / 100, 2)}`;
                 } else {
-                    price = `$${this.langReplace(this.$t('priceStartingFrom'), [Number(minPrice) / 100])}`;
+                    price = `$${this.langReplace(this.$t('priceStartingFrom'), [decimalDisplay(Number(minPrice) / 100, 2)])}`;
                 }
             }
 
