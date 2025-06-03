@@ -7834,7 +7834,7 @@
 
 "msgpack-lite@^0.1.26":
   "integrity" "sha512-SZ2IxeqZ1oRFGo0xFGbvBJWMp3yLIY9rlIJyxy8CGrwZn1f0ZK4r6jV/AM1r0FZMDUkWkglOk/eeKIL9g77Nxw=="
-  "resolved" "https://registry.npmjs.org/msgpack-lite/-/msgpack-lite-0.1.26.tgz"
+  "resolved" "https://registry.npmmirror.com/msgpack-lite/-/msgpack-lite-0.1.26.tgz"
   "version" "0.1.26"
   dependencies:
     "event-lite" "^0.1.1"

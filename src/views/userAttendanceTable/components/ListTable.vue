@@ -1,40 +1,35 @@
 <template>
     <div class="position-relative">
         <!-- class="table_1" -->
-        <b-table
-            :items="tableData"
-            :responsive="tableData.length >= 1"
-            :fields="tableColumns"
-            show-empty
-            primary-key="id"
-            class="ws-noWrp"
-            :empty-text="$t('tableNoData')"
-            no-sort-reset
-            :sort-by.sync="sortBy"
-            :sort-desc.sync="sortDesc"
-            no-local-sorting
-        >
-            <template #cell(totalWorkingHours)="{ item }">
-                {{ formatHoursMinutes(item.minutes) }}
-            </template>
-            <template #cell(clockTime)="{ item }">
-                <div class="ws-noWrp" v-for="(clockTimeItem, index) in item.clockTimeListVOS" :key="index">
-                    <span>{{ setClockTime(clockTimeItem.clockInTime) }}</span>
-                    -
-                    <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3">{{ setClockTime(clockTimeItem.clockOutTime) }}</span>
-                    <span v-show="clockTimeItem.clockType === 3" class="red">{{ $t('missed') }}</span>
-                    <span v-show="!clockTimeItem.clockOutTime" class="red">{{ $t('notClock') }}</span>
-                    <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3 && item.clockTimeListVOS.length > 1">（{{ formatHoursMinutes(clockTimeItem.minutes) }}）</span>
-                </div>
-            </template>
-
-            <template #cell(actions)="{ item }">
-                <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0 mr-1" @click="openEdit(item)">{{ $t('modify') }}</b-button>
-                    <b-button variant="flat-primary" class="p-0 mr-1" @click="openDel(item)">{{ $t('delete') }}</b-button>
-                </div>
-            </template>
-        </b-table>
+        <el-table :data="tableData" :summary-method="getSummaries" show-summary @sort-change="handleSortChange" :empty-text="$t('tableNoData')" :header-cell-style="{ background: '#f3f2f7' }">
+            <el-table-column prop="accountName" :label="$t('employee')" />
+            <el-table-column prop="roleName" :label="$t('role')" />
+            <el-table-column prop="minutes" :label="$t('totalWorkingHours')" sortable="custom">
+                <template slot-scope="scope">
+                    {{ formatHoursMinutes(scope.row.minutes) }}
+                </template>
+            </el-table-column>
+            <el-table-column :label="$t('clockTime')" width="400">
+                <template slot-scope="scope">
+                    <div class="ws-noWrp" v-for="(clockTimeItem, index) in scope.row.clockTimeListVOS" :key="index">
+                        <span>{{ setClockTime(clockTimeItem.clockInTime) }}</span>
+                        -
+                        <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3">{{ setClockTime(clockTimeItem.clockOutTime) }}</span>
+                        <span v-show="clockTimeItem.clockType === 3" class="red">{{ $t('missed') }}</span>
+                        <span v-show="!clockTimeItem.clockOutTime" class="red">{{ $t('notClock') }}</span>
+                        <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3 && scope.row.clockTimeListVOS.length > 1">（{{ formatHoursMinutes(clockTimeItem.minutes) }}）</span>
+                    </div>
+                </template>
+            </el-table-column>
+            <el-table-column :label="$t('actions')">
+                <template slot-scope="{ row }">
+                    <div class="ws-noWrp">
+                        <b-button variant="flat-primary" class="p-0 mr-1" @click="openEdit(row)">{{ $t('modify') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 mr-1" @click="openDel(row)">{{ $t('delete') }}</b-button>
+                    </div>
+                </template>
+            </el-table-column>
+        </el-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
         <!-- 修改打卡记录 -->
         <EditModal ref="editModalRef" :item="editItem" :accountList="accountList" @confirm="editClock" />
@@ -55,6 +50,10 @@ export default {
             type: Array,
             default: () => []
         },
+        totalMinutes: {
+            type: [Number, String],
+            default: 0
+        },
         totalRows: {
             type: [Number, String],
             default: 0
@@ -72,35 +71,12 @@ export default {
     },
     data() {
         return {
-            tableColumns: [
-                { key: 'accountName', label: this.$t('employee'), i18Label: 'employee', active: false },
-                { key: 'roleName', label: this.$t('role'), i18Label: 'role', active: false },
-                { key: 'totalWorkingHours', label: this.$t('totalWorkingHours'), i18Label: 'totalWorkingHours', sortable: true, active: false },
-                { key: 'clockTime', label: this.$t('clockTime'), i18Label: 'clockTime', active: false },
-                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
-            ],
-            //排序类型
-            sortBy: '',
-            //默认升序
-            sortDesc: true,
             //修改对象
             editItem: {}
         };
     },
     computed: {
         ...mapState('user', ['userInfo'])
-    },
-    watch: {
-        sortDesc: {
-            handler(newVal) {
-                console.log('newVal', newVal);
-                // 处理异步问题 即 从A排序到B排序 传参sortBy为上一次名称
-                setTimeout(() => {
-                    this.$emit('update:orderBy', !newVal);
-                    this.$emit('updateList');
-                });
-            }
-        }
     },
     methods: {
         //打开修改弹窗
@@ -177,15 +153,34 @@ export default {
                 cancelCallback: () => {}
             });
         },
+        //排序
+        handleSortChange(column) {
+            let sortdesc = null;
+            if (column.order) {
+                sortdesc = column.order === 'ascending' ? true : false;
+            }
 
+            this.$emit('update:orderBy', sortdesc);
+            this.$emit('updateList');
+        },
+        getSummaries(param) {
+            const { columns, data } = param;
+            const sums = [];
+            columns.forEach((column, index) => {
+                if (index === 0) {
+                    sums[index] = this.$t('total');
+                } else if (index === 2) {
+                    sums[index] = this.formatHoursMinutes(this.totalMinutes);
+                } else {
+                    sums[index] = '';
+                }
+            });
+
+            return sums;
+        },
         //格式化小时分钟
         formatHoursMinutes(minNum = 0) {
-            const hours = Math.floor(minNum / 60);
-            const minutes = minNum % 60;
-            const hourPart = hours > 0 ? `${hours} h` : '';
-            const minutePart = hours === 0 || minutes > 0 ? `${minutes} min` : '';
-
-            return hourPart && minutePart ? `${hourPart} ${minutePart}` : hourPart || minutePart;
+            return `${(minNum / 60).toFixed(2)} h`; // 保留两位小数
         },
         //格式化AM/PM
         setClockTime(stamp) {

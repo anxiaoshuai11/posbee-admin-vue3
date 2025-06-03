@@ -46,6 +46,7 @@
             <div class="orderList mt-20">
                 <AllistTable
                     :tableData.sync="tableData"
+                    :totalMinutes="totalMinutes"
                     :totalRows="totalRows"
                     :accountList="accountList"
                     :orderBy.sync="orderBy"
@@ -83,6 +84,7 @@ export default {
     },
     data() {
         return {
+            totalMinutes: 0,
             tableData: [],
             totalRows: 0,
             shortcuts: shortcuts.map((item) => ({
@@ -152,9 +154,10 @@ export default {
                 ...this.pagination
             };
             get_account_clock_list(params).then((res) => {
-                if (res.list) {
-                    this.tableData = res.list;
-                    this.totalRows = res.total || 0;
+                this.totalMinutes = res.totalMinutes;
+                if (res.attendanceListVOCommonPage.list) {
+                    this.tableData = res.attendanceListVOCommonPage.list;
+                    this.totalRows = res.attendanceListVOCommonPage.total || 0;
                 }
             });
         },
