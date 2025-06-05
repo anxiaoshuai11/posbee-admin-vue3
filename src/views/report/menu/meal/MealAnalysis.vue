@@ -92,7 +92,7 @@
                         <div class="column-4">{{ item.totalNum }}</div>
                         <div class="column-5">
                             <div v-show="item.open && item.mealSubReportPageVOList.length > 0">
-                                <div class="column-item" v-for="child in item.mealSubReportPageVOList" :key="child.id">
+                                <div class="column-item" v-for="(child, childIndex) in item.mealSubReportPageVOList" :key="`${index}${childIndex}`">
                                     <div class="item-1">
                                         {{ child.name }}
                                         <span v-show="child.isDelete" style="color: #ff3a3a">({{ $t('haveDelete') }})</span>
