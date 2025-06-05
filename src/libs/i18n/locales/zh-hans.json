@@ -902,7 +902,6 @@
     "signPassword": "账号密码登录",
     "displayNamePopover": "信用卡手续费",
     "edit": "编辑",
-    "nextDay": "次日",
     "houseNumber": "街道/小区/楼层",
     "detailAddress": "详细地址",
     "save": "保存",
@@ -1742,11 +1741,8 @@
     "bankCard_2": "银行卡",
     "orderingChannelsDishes": "菜品的可选点餐渠道",
     "numNamePhoneCard": "单号/顾客姓名/手机/银行卡号",
-    "BusinessHourChange": "营业时间调整",
     "paymentDetail": "付款详情",
     "operator": "操作人",
-    "newBusinessHour": "调整后的营业时间:",
-    "businessConfirmTip": "关闭后，营业时间将会调整，请确认是否修改？",
     "cancellationInfo": "取消信息",
     "immediatelyPickup": "立即取餐",
     "pos_automaticallyBased": "在POS系统中用户消费后，根据消费金额自动增加积分。订单号【{xxx}】",
@@ -2188,8 +2184,51 @@
     "closeReceiveSaleReport": "关闭后，收件人将不再收到“门店销售报表”报告",
     "confirmReceiveReport": "确定要停止接受此报告",
     "mechantSaleReport": "门店销售报表",
+    "emailLimit": "邮箱最多添加20个",
+    "bindEmailEnter": "请先绑定邮箱以接收营业报表",
     "interdevice": "智能设备",
     "interdeviceList": "智能设备集成",
+    "milkTeaCode": "奶茶机二维码",
+    "haveRelated": "已设置",
+    "smartBubbleTeaMachine": "智能奶茶机",
+    "setupInstructions": "对接说明:",
+    "setupInstructionsTip1": "1、请确保您的「口味加料库」中已经有冰度（温度）、甜度（糖度）这两个口味加料库。",
+    "setupInstructionsTip2": "2、将您的餐厅使用到的冰度（温度）、甜度（糖度）关联到下表中。",
+    "setupInstructionsTip3": "3、请保证标签打印机已经配置完成，并在样式配置中勾选了奶茶机二维码。",
+    "goSetting": "去设置",
+    "iceLevel": "冰度对应表",
+    "sugarLevel": "甜度对应表",
+    "iceLevelMachine": "奶茶机冰度",
+    "sugarLevelMachine": "奶茶机甜度",
+    "frontModifiers": "Front中口味加料库",
+    "selectModifiers": "关联口味到奶茶机",
+    "normalIce": "1-正常冰",
+    "lessIce": "2-少冰",
+    "noIce": "3-去冰",
+    "roomTermp": "4-常温",
+    "hot": "5-热",
+    "regularSugar": "1-正常糖",
+    "regularSugar1": "2-七分糖",
+    "regularSugar2": "3-五分糖",
+    "regularSugar3": "4-三分糖",
+    "regularSugar4": "5-无糖",
+    "selectSugurTip": "奶茶机目前支持5个冰度/甜度，请选择有5个口味加料选项的口味加料库",
+    "checkIceAndSugar": "冰度和甜度不可对应到同一个做法组，请检查",
+    "deleteMilkTip": "该做法已关联至奶茶机，暂不支持删除",
+    "itemsSetting": "关联餐品设置",
+    "noMealFound": "暂无餐品，请先添加",
+    "addMenuItems": "添加需要使用奶茶机制作的餐品",
+    "bubbleTeaRecipe": "奶茶机配方编号不可重复，请检查",
+    "enAbleBubble": "启用奶茶机",
+    "closeSwitchTip": "关闭奶茶机对接，会清除掉已关联的冰度和甜度，是否要继续？",
+    "bubbleTeaId": "奶茶机配方编号",
+    "changeAfter": "修改后",
+    "complxstaionTip": "适用于StationV3.7.4及以上版本",
+    "levelTip": "配方编号未编辑完毕，当前数据不会被保存，确认离开吗？",
+    "waitSetting": "待设置",
+    "haveSetting": "已设置",
+    "normalSelect": "选择",
+    "pleaseCheckAgain": "请再次确认修改（共{xxx}处）",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2408,9 +2447,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2420,9 +2466,17 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
