@@ -2,6 +2,13 @@
     <div class="ticket" @click.stop>
         <div id="label-canvas" class="canvas cursor-pointer" :style="canvasStyle">
             <div class="exceed-line" v-show="exceedLineShow"></div>
+            <img
+                v-show="ticketConfig.qrCode.showPart && bubbleTeaMachineSetting && bubbleTeaMachineSetting.isOpen === 1"
+                width="60"
+                height="60"
+                src="https://s3.us-east-2.amazonaws.com/www.posbee.com/common-files/bubble_tea_code.png"
+                alt=""
+            />
             <div class="d-flex justify-content-between">
                 <div class="border-line d-flex align-items-center" :style="setFontSize(ticketConfig.merchantName.size_1_0, ticketConfig.merchantName)" :class="activeFun(ticketConfig.merchantName)">
                     <span v-show="ticketConfig.merchantName.showPart" @click="selectPartFun(ticketConfig.merchantName)">{{ merchantDetail.merchantName }}</span>
@@ -131,7 +138,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('printer', ['submitParams', 'schemeDetail', 'orderTypeLanguage']),
+        ...mapState('printer', ['submitParams', 'schemeDetail', 'orderTypeLanguage', 'bubbleTeaMachineSetting']),
         userInfoSampleText() {
             //显示手机号后四位
             let userInfo = this.ticketConfig.userInfo;

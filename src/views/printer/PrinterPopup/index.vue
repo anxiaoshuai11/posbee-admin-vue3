@@ -33,12 +33,9 @@
                 </div>
             </div>
             <Foreground ref="Foreground" v-if="currentScheme && currentScheme.type === 1"></Foreground>
-            <!--  @rangeModalBtn="showNewRangeModal" -->
             <Kitchen ref="Kitchen" v-if="currentScheme && currentScheme.type === 2"></Kitchen>
-            <!--  @rangeModalBtn="showNewRangeModal" -->
             <Label ref="Label" v-if="currentScheme && currentScheme.type === 3"></Label>
             <Transaction ref="Transaction" v-if="currentScheme && currentScheme.type === 4"></Transaction>
-            <!-- @rangeModalBtn="showNewRangeModal" -->
             <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5"></Packer>
             <Report ref="Report" v-if="currentScheme && currentScheme.type === 6"></Report>
         </div>
@@ -52,8 +49,6 @@
             @cancel="visible = false"
             @retry="retrySubmitFun()"
         ></SaveModal>
-        <!--打印范围-->
-        <!-- <SelectUseScopeModal ref="SelectUseScopeModal" @confirm="rangeConfirm"></SelectUseScopeModal> -->
         <!--新建方案弹窗-->
         <CreateSchemeModal :modalType="modalType" ref="CreateSchemeModal" @confirm="createSchemeModalConfirmFun"></CreateSchemeModal>
         <EditModal ref="EditModal" :printerId="detail.id" @dataChange="printerDetailChangeFun"></EditModal>
@@ -78,8 +73,8 @@ import { transactionSettingInit } from '@/dictionary/template/transactionTicket'
 import { reportSettingInit } from '@/dictionary/template/reportTicket';
 import { printing_create, printing_remove, printing_update, printing_printer_detail, device_app_names_by_types } from '@/api/modules/printer';
 import EditModal from '../EditModal';
-// import SelectUseScopeModal from '../components/SelectUseScopeModal.vue';
 import SaveModal from '../components/SaveModal';
+import { get_milk_tea_setting_status } from '@/api/modules/bubble';
 
 export default {
     props: {
@@ -97,7 +92,6 @@ export default {
         Report,
         EditModal,
         Label,
-        // SelectUseScopeModal,
         SaveModal
     },
     data() {
@@ -163,7 +157,13 @@ export default {
                         item.localId = index + 1;
                         return item;
                     });
-                    this.$store.dispatch('printer/printingDetail', list[0].id).then((data) => {
+                    this.$store.dispatch('printer/printingDetail', list[0].id).then(async (data) => {
+                        if (data?.type === 3) {
+                            //如果是标签打印，需要获取奶茶机的状态配置
+                            const bubbleTeaMachineSetting = await get_milk_tea_setting_status({ merchantId: this.merchantDetail.merchantId });
+                            this.$store.commit('printer/SET_BUBBLE_TEA_MACHINE_SETTING', bubbleTeaMachineSetting);
+                        }
+
                         let initSetting = this.getInitSettingObj(data);
                         this.schemeList = list.map((item) => {
                             return item.id === data.id ? { ...item, ...initSetting } : item;
@@ -720,19 +720,6 @@ export default {
             this.$store.commit('printer/SCHEME_DETAIL', this.currentScheme);
             this.$store.commit('printer/SUBMIT_PARAMS', this.currentScheme);
         }
-        // showRangeModal() {
-        //     this.$refs['SelectUseScopeModal'].openModal(this.currentScheme);
-        // },
-        //打印范围设置
-        // rangeConfirm(val) {
-        //     this.schemeList = this.schemeList?.map((item) => {
-        //         if (this.currentScheme?.localId === item.localId) {
-        //             item.printerRange = val;
-        //             this.currentScheme = JSON.parse(JSON.stringify(item));
-        //         }
-        //         return item;
-        //     });
-        // }
     }
 };
 </script>

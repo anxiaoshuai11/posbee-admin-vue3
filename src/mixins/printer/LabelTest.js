@@ -14,7 +14,8 @@ export const LabelTest = {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('printer', ['bubbleTeaMachineSetting'])
     },
     methods: {
         //打印测试单
@@ -48,6 +49,10 @@ export const LabelTest = {
                 params.labelTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
                 params.labelTicketTemplate.type = this.schemeDetail.type;
                 params.labelTicketTemplate.extendJson = this.submitParams.extendJson;
+                //奶茶机关闭，则测试单不打印二维码
+                if (this.bubbleTeaMachineSetting?.isOpen === 0 && params.labelTicketTemplate.ticketConfig.hasOwnProperty('qrCode')) {
+                    params.labelTicketTemplate.ticketConfig.qrCode.showPart = false;
+                }
 
                 order_test_print_receipt(params)
                     .then((res) => {
@@ -156,6 +161,7 @@ export const LabelTest = {
             orderChannelSampleText = config.orderChannel.sampleText ? `[${config.orderChannel.sampleText}]` : '';
 
             return {
+                qrCode: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/common-files/bubble_tea_code.png',
                 merchantNameInfo: {
                     block: {
                         lineSpace: config.merchantName.lineSpacing

@@ -25,6 +25,9 @@ export function labelTicket() {
             lineSpacing: 1,
             bold: 400
         },
+        qrCode: {
+            showPart: false
+        },
         userInfo: {
             type: 'userInfo',
             showPart: true,

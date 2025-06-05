@@ -26,6 +26,7 @@ import printer from './routes/printer';
 import coupon from './routes/coupon';
 import marketing from './routes/marketing';
 import organization from './routes/organization';
+import milkTea from './routes/milkTea';
 Vue.use(VueRouter);
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password'];
@@ -54,6 +55,7 @@ const routes = [
     ...printer,
     ...coupon,
     ...organization,
+    ...milkTea,
     {
         path: '*',
         redirect: 'error-404'
@@ -75,7 +77,7 @@ VueRouter.prototype.push = function push(to) {
     return VueRouterPush.call(this, to).catch((err) => err);
 };
 
-router.beforeEach((to, _, next) => {
+router.beforeEach((to, from, next) => {
     const { user } = store.state;
 
     if (noAuthRoute.includes(to.name)) {
@@ -88,6 +90,28 @@ router.beforeEach((to, _, next) => {
         // if(!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
         //     next({name: 'apps-merchant-add'})
         // }
+
+        // 检查是否需要路由守卫
+        if (window.needRouteGuard && window.currentComponent) {
+            const hasUnsavedChanges = window.currentComponent.mealList.some((item) => item.drinkRecipeNumber);
+
+            if (true) {
+                window.currentComponent
+                    .$confirm(window.currentComponent.$t('confirm.unsavedChanges'), window.currentComponent.$t('warning'), {
+                        confirmButtonText: window.currentComponent.$t('confirm'),
+                        cancelButtonText: window.currentComponent.$t('cancel'),
+                        type: 'warning'
+                    })
+                    .then(() => {
+                        next();
+                    })
+                    .catch(() => {
+                        next(false);
+                    });
+                return;
+            }
+        }
+
         next();
     } else {
         next({ name: 'auth-login' });
