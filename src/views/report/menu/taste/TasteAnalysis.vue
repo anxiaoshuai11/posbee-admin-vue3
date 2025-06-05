@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('analysisTaste')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('analysisTaste')"></SubTitle>
                 <el-button type="success" @click="exportTasteAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
@@ -159,7 +159,12 @@ export default {
             sortBy: 'totalAmount',
             //默认降序
             sortDesc: true,
-            orderBy: 'totalAmount desc',
+            orders: [
+                {
+                    column: 'totalAmount',
+                    asc: false
+                }
+            ],
             pagination: {
                 pageNum: 1,
                 pageSize: 10
@@ -174,6 +179,8 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
+                shortValue: 0,
                 normalInputList: [
                     { key: 'optionName', label: 'tasteOptionsName', value: '', placeholder: 'placeholder.tasteOptionsName' },
                     { key: 'groupName', label: 'chargeName', value: '', placeholder: 'placeholder.inputchargeName' }
@@ -186,7 +193,12 @@ export default {
         resetSearchBtn() {
             this.sortBy = 'totalAmount';
             this.sortDesc = true;
-            this.orderBy = 'totalAmount desc';
+            this.orders = [
+                {
+                    column: 'totalAmount',
+                    asc: false
+                }
+            ];
             (this.searchParams = {
                 datePicker: timeCount(0, 1),
                 shortcuts: shortcuts.map((item) => ({
@@ -196,6 +208,8 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
+                shortValue: 0,
                 normalInputList: [
                     { key: 'optionName', label: 'tasteOptionsName', value: '', placeholder: 'placeholder.tasteOptionsName' },
                     { key: 'groupName', label: 'chargeName', value: '', placeholder: 'placeholder.inputchargeName' }
@@ -217,7 +231,9 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 groupName: this.groupName,
-                optionName: this.optionName
+                operatorId: this.searchParams.operatorId,
+                optionName: this.optionName,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
             export_report_taste_analysis(params).then((response) => {
                 exportFileFun(response, `${this.$t('analysisTaste')}.xlsx`);
@@ -231,8 +247,9 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 groupName: this.groupName,
-                orderBy: this.orderBy,
+                orders: this.orders,
                 pageVO: this.pagination,
+                operatorId: this.searchParams.operatorId,
                 optionName: this.optionName
             };
             report_sale_taste_list(data).then((res) => {
@@ -257,13 +274,20 @@ export default {
         },
         //当表格排序发生更改时触发
         sortingChanged(ctx) {
-            if (ctx.sortDesc) this.orderBy = ctx.sortBy + ' desc';
-            if (!ctx.sortDesc) this.orderBy = ctx.sortBy + ' asc';
+            this.orders = [
+                {
+                    column: ctx.sortBy,
+                    asc: !ctx.sortDesc
+                }
+            ];
             this.getTasteList();
         }
     },
     created() {
         this.$nextTick(() => {
+            if (Object.keys(this.$route.params).length > 0) {
+                this.searchParams = { ...this.searchParams, ...this.$route.params };
+            }
             this.getTasteList();
         });
     },

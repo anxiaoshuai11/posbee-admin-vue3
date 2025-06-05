@@ -74,7 +74,7 @@ export default {
     },
     watch: {
         pagination: {
-            handler(newVal, oldVal) {
+            handler(newVal) {
                 if (newVal.pageNum) {
                     this.$emit('pagination', this.pagination);
                 }
@@ -84,7 +84,10 @@ export default {
         curPageSize(newVal) {
             let obj = this.pageOptions.find((item) => item.text === newVal);
             if (obj) {
-                this.pagination.pageSize = obj.value;
+                this.pagination = {
+                    pageNum: 1,
+                    pageSize: obj.value
+                };
             }
         }
     },

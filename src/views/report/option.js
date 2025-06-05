@@ -30,9 +30,9 @@ export const reportOption = [
         },
         list: [
             {
-                label: 'menuLeaderboard',
-                remark: 'template.menuLeaderboard',
-                name: 'menu-leader',
+                label: 'mealSaleReport.menuSaleTitle',
+                remark: 'mealSaleReport.menuSaleTitleTips',
+                name: 'menu-meal-sale-report',
                 icon: 'top'
             },
             {

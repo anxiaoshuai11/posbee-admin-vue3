@@ -3,23 +3,19 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('menuLeaderboard')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('mealSaleReport.menuSaleTitle')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportMenuRank">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
-            <FilterSearch
-                class="default-card"
-                ref="filterSearch"
-                :key="'filterSearch' + searchRandom"
-                typeName="SaleReport"
-                :searchParams="searchParams"
-                @search="updateTableData"
-                @reset="resetSearchBtn"
-            />
-            <div class="default-card p-40 w-full mt-16" v-if="isMounted">
-                <MealSaleTop :key="'meal' + random" ref="meal" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
-                <TasteSaleTop :key="'taste' + random" ref="taste" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
-                <SaleClassTop :key="'saleClass' + random" ref="saleClass" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
+            <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="search" @reset="resetSearchBtn" />
+            <HeaderCount :saleCounts="saleCounts" />
+            <div class="default-card p-40 w-full mt-16">
+                <MealSaleTop :tableData="mealSaleTopData" :searchParams="searchParams" />
+                <TasteSaleTop :tableData="modifierSaleTopData" :searchParams="searchParams" />
+                <SaleClassStatistics v-show="saleClassStatisticsData.length > 0" :tableData="saleClassStatisticsData" :searchParams="searchParams" />
+                <ClassStatistics :tableData="classStatisticsData" />
+                <MenuStatistics :tableData="menuStatisticsData" />
+                <UnSaleMeal ref="unSaleMeal" :searchParams="unSaleMealSearchParams" />
             </div>
             <MealDetailPopup />
             <TasteDetailPopup />
@@ -33,35 +29,57 @@ import { timeCount } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
-import { export_report_menu_rank } from '@/api/modules/report';
+import { meal_sale_overview, report_sale_meal, report_sale_modifier_top, sale_class_statistics, class_statistics, menu_statistics, export_menu_sale_report } from '@/api/modules/report';
 import CardType from '@/views/report/sale/sale-report/components/CardType.vue';
 import MealDetailPopup from '@/views/report/components/MealDetailPopup.vue';
 import TasteDetailPopup from '@/views/report/components/TasteDetailPopup.vue';
-import SaleClassTop from '@/views/report/menu/menu-leader/components/SaleClassTop.vue';
+import SaleClassStatistics from '@/views/report/menu/menu-leader/components/SaleClassStatistics.vue';
 import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTop.vue';
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue';
+import ClassStatistics from './components/ClassStatistics.vue';
+import MenuStatistics from './components/MenuStatistics.vue';
+import UnSaleMeal from './components/UnSaleMeal.vue';
+import HeaderCount from './components/HeaderCount.vue';
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
+import merchant from '@/store/merchant';
 
 export default {
+    name: 'menu-meal-sale-report',
     components: {
         FilterSearch,
         ShortcutDatePicker,
         TasteDetailPopup,
         MealDetailPopup,
         CardType,
-        SaleClassTop,
+        SaleClassStatistics,
         TasteSaleTop,
-        MealSaleTop
+        MealSaleTop,
+        ClassStatistics,
+        UnSaleMeal,
+        HeaderCount,
+        MenuStatistics
     },
     mixins: [orderAllStatus],
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        params() {
+            return {
+                startTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' }),
+                endTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' }),
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
+                operatorId: this.searchParams.operatorId
+            };
+        }
+    },
     data() {
         return {
             showMask: false,
             menuOptions: [...reportOption],
             // 就餐方式
             random: 0,
-            isMounted: false,
             searchParams: {
                 datePicker: timeCount(0, 1),
                 shortcuts: shortcuts.map((item) => ({
@@ -70,12 +88,49 @@ export default {
                     time: item.valueOf()
                 })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                operatorId: '',
+                shortValue: 0
             },
-            searchRandom: 0
+            searchRandom: 0,
+            saleCounts: {}, // 上面4个方框的数据
+            mealSaleTopData: [], //餐品销售排行榜top10
+            modifierSaleTopData: [], // 口味加料排行榜top10
+            saleClassStatisticsData: [], // 销售分类统计
+            classStatisticsData: [],
+            menuStatisticsData: [],
+            unSaleMealSearchParams: null
         };
     },
     methods: {
+        search() {
+            this.unSaleMealSearchParams = { ...this.params };
+            this.getDatas();
+        },
+        getDatas() {
+            const params = { ...this.params };
+            const p1 = meal_sale_overview(params);
+            const p2 = report_sale_meal(params);
+            const p3 = report_sale_modifier_top({
+                ...params,
+                pageNum: 1,
+                pageSize: 10
+            });
+            const p4 = sale_class_statistics(params);
+            const p5 = class_statistics(params);
+            const p6 = menu_statistics(params);
+            Promise.all([p1, p2, p3, p4, p5, p6]).then((data) => {
+                this.saleCounts = data[0];
+                this.mealSaleTopData = data[1];
+                this.modifierSaleTopData = data[2];
+                this.saleClassStatisticsData = data[3];
+                this.classStatisticsData = data[4];
+                this.menuStatisticsData = data[5];
+            });
+            this.$nextTick(() => {
+                this.$refs.unSaleMeal.getSaleClass();
+            });
+        },
         resetSearchBtn() {
             this.searchParams = {
                 datePicker: timeCount(0, 1),
@@ -85,48 +140,29 @@ export default {
                     time: item.valueOf()
                 })),
                 orderWay: [''],
-                mealType: ['']
+                mealType: [''],
+                operatorId: '',
+                shortValue: 0
             };
-            this.searchRandom = Math.random();
-            this.random = Math.random();
-        },
-        updateTableData() {
-            this.$refs.meal.getSaleMeal();
-            this.$refs.taste.getSaleTasteLibrary();
-            this.$refs.saleClass.getSaleClass();
+            this.search();
         },
         exportMenuRank() {
             const params = {
-                startTime: this.startTime,
-                endTime: this.endTime,
-                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-                merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+                ...this.params,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
-            export_report_menu_rank(params).then((response) => {
-                exportFileFun(response, `${this.$t('menuLeaderboard')}.xlsx`);
+            export_menu_sale_report(params).then((response) => {
+                exportFileFun(response, `${this.$t('mealSaleReport.menuSaleTitle')}.xlsx`);
             });
         }
     },
-    created() {
-        this.$nextTick(() => {
-            this.isMounted = true;
+    beforeRouteEnter(to, from, next) {
+        next((vm) => {
+            const listRoute = ['meal-analysis', 'taste-analysis', 'saleClass-analysis'];
+            if (!listRoute.includes(from.name) || JSON.stringify(from.params) === '{}') {
+                vm.resetSearchBtn(from.name);
+            }
         });
-    },
-    computed: {
-        ...mapState('user', ['merchantDetail']),
-        // startTime() {
-        //     if (this.$refs.shortcutDatePicker.dateValue?.length) {
-        //         return Date.localTimestampToTimezone({timestamp: this.$refs.shortcutDatePicker.dateValue[0]?.getTime()});
-        //     }
-        //     return null;
-        // },
-        startTime() {
-            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
-        },
-        endTime() {
-            return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
-        }
     }
 };
 </script>

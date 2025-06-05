@@ -133,6 +133,7 @@ export default {
              datePicker : 0  //时间右侧，
              orderWay : ['']  //点餐渠道
              mealType : ['']  //就餐方式
+             operatorId: [''] // 服务生
              normalInputList： [] //输入框列表
         }
         */

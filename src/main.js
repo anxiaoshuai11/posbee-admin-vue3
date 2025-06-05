@@ -55,6 +55,7 @@ import './directive/index';
 import { langReplace, langReplaceColor, debounceFun, throttleFun, selectDictLabel, formatBy100, except100, deepClone, stringJoint, copyFun } from './utils/tools';
 import { copyMultipleTimes } from './utils/common';
 import { permissionIntercept } from './utils/permission';
+import { dealPrice } from './utils/calculate';
 
 Vue.prototype.langReplace = langReplace;
 Vue.prototype.langReplaceColor = langReplaceColor;
@@ -69,6 +70,7 @@ Vue.prototype.$confirm = MessageBox.confirm;
 Vue.prototype.stringJoint = stringJoint;
 Vue.prototype.$copyFun = copyFun;
 Vue.prototype.$copyMultipleTimes = copyMultipleTimes;
+Vue.prototype.dealPrice = dealPrice;
 // BSV Plugin Registration
 Vue.use(ToastPlugin);
 Vue.use(ModalPlugin);

@@ -333,7 +333,8 @@ export default {
     },
     beforeRouteEnter(to, from, next) {
         next((vm) => {
-            if (from.name == 'report' || !from.name) {
+            const listRoute = ['pay-method', 'pay-card'];
+            if (!listRoute.includes(from.name) || JSON.stringify(from.params) === '{}') {
                 vm.resetSearchBtn(from.name);
                 vm.updateTableData();
             }
