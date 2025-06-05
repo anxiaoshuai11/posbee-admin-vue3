@@ -239,11 +239,15 @@ export default {
                     material_remove({
                         ids,
                         merchantId: this.merchantDetail.merchantId
-                    }).then((res) => {
-                        this.materialPageList();
-                        this.$message.success();
-                        hideModal();
-                    });
+                    })
+                        .then((res) => {
+                            this.materialPageList();
+                            this.$message.success();
+                            hideModal();
+                        })
+                        .finally(() => {
+                            showSubmitLoading(false);
+                        });
                 }
             });
         },
@@ -258,11 +262,15 @@ export default {
                     material_remove({
                         ids,
                         merchantId: this.merchantDetail.merchantId
-                    }).then((res) => {
-                        this.materialPageList();
-                        this.$message.success();
-                        hideModal();
-                    });
+                    })
+                        .then((res) => {
+                            this.materialPageList();
+                            this.$message.success();
+                            hideModal();
+                        })
+                        .finally(() => {
+                            showSubmitLoading(false);
+                        });
                 }
             });
         },

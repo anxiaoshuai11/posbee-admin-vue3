@@ -22,7 +22,6 @@
 import BaseSetting from './BaseSetting';
 import StyleConfig from './StyleConfig';
 import Ticket from './Ticket';
-import { printing_update } from '@/api/modules/printer';
 import { LabelTest } from '@/mixins/printer/LabelTest';
 import { mapState } from 'vuex';
 
@@ -42,10 +41,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex', 'languageList']),
-        sliderTitle() {
-            return this.schemeDetail?.name || '';
-        }
+        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex', 'languageList'])
     },
     methods: {
         clickSidebarElementFun() {

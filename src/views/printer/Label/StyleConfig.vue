@@ -24,8 +24,8 @@
                     </div>
                     <div class="check-card d-flex align-items-center" ref="quantityCard">
                         <b-form-checkbox class="w-184" value="merchantName" v-model="merchantName">{{ $t('storeName') }}</b-form-checkbox>
-                        <!--餐品数量-->
-                        <b-form-checkbox value="mealQuantity" v-model="mealQuantity">{{ $t('quantityDishes') }}</b-form-checkbox>
+                        <b-form-checkbox class="w-184" value="mealQuantity" v-model="mealQuantity">{{ $t('quantityDishes') }}</b-form-checkbox>
+                        <b-form-checkbox v-if="bubbleTeaMachineSetting && bubbleTeaMachineSetting.isOpen === 1" value="qrCode" v-model="qrCode">{{ $t('milkTeaCode') }}</b-form-checkbox>
                     </div>
                     <div class="check-card d-flex align-items-center">
                         <!--顾客姓名/电话-->
@@ -35,7 +35,6 @@
                         <div>
                             <v-select class="w-280 mr-20" style="background-color: #ffffff" v-model="userInfo.rule" label="label" :options="userInfoRuleOptions" :clearable="false" />
                         </div>
-
                         <div class="w-100 d-flex align-items-center">
                             <!--示例文字-->
                             <div class="ws-noWrp mr-10">{{ $t('exampleText') }}:</div>
@@ -191,6 +190,8 @@ export default {
             merchantName: ['merchantName'],
             //餐品数量
             mealQuantity: ['mealQuantity'],
+            //奶茶机二维码
+            qrCode: [],
             //顾客姓名/电话
             userInfo: {
                 checked: ['userInfo'],
@@ -232,7 +233,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('printer', ['schemeDetail', 'submitParams', 'languageList']),
+        ...mapState('printer', ['schemeDetail', 'submitParams', 'languageList', 'bubbleTeaMachineSetting']),
 
         //语言去重
         ticketLanguage() {
@@ -302,6 +303,9 @@ export default {
                     if (key === 'modifier' && ticketConfig[key]?.isLineShow) {
                         this.modifier.isLineShow = ['isLineShow'];
                     }
+                    if (key === 'qrCode') {
+                        this.qrCode = ticketConfig[key]?.showPart ? ['qrCode'] : [];
+                    }
                 }
             },
             deep: true,
@@ -316,6 +320,12 @@ export default {
         mealQuantity(newVal) {
             this.$bus.$emit('labelTicketConfigUpdate', {
                 type: 'mealQuantity',
+                showPart: newVal.length === 1
+            });
+        },
+        qrCode(newVal) {
+            this.$bus.$emit('labelTicketConfigUpdate', {
+                type: 'qrCode',
                 showPart: newVal.length === 1
             });
         },
@@ -413,7 +423,6 @@ export default {
     created() {
         //对应的参数进行赋值，在Ticket中进行使用
         this.$bus.$on('setCurPart', (config) => {
-            console.log('=config=====', config);
             if (config.type === 'other') {
                 this.curPart = null;
                 this.sliderValue = config[`slider_${this.language.id}`];

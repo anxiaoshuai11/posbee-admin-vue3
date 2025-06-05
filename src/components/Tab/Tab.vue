@@ -5,11 +5,12 @@
                 <div
                     ref="tab"
                     class="tab mx-8 px-20 px-xs-12 px-md-12 px-sm-8 cursor-pointer user-select-none color666 font-medium-2 d-flex align-items-md-end"
-                    @click="tabChange(i)"
+                    :class="{ 'tab-disabled': disabled.includes(i) }"
+                    @click="!disabled.includes(i) && tabChange(i)"
                     v-for="(item, i) in tabArr"
                     :key="i"
                 >
-                    <span :class="item.active ? 'tab-active' : ''">{{ item.text }}</span>
+                    <span :class="[item.active ? 'tab-active' : '', disabled.includes(i) ? 'tab-disabled-text' : '']">{{ item.text }}</span>
                     <div class="line-active" :style="`width: ${item.width}px;`" v-if="item.active"></div>
                 </div>
             </b-col>
@@ -40,6 +41,11 @@ export default {
         removePaddingX: {
             type: Boolean,
             default: false
+        },
+        // 禁用的tab索引数组
+        disabled: {
+            type: Array,
+            default: () => []
         }
     },
     data() {
@@ -59,13 +65,17 @@ export default {
         }
     },
     mounted() {
-        let nodeArr = this.$refs['tab'];
-        let arr = this.tabArr.map((item, index) => {
-            item.width = nodeArr[index].offsetWidth;
-            return item;
+        this.$nextTick(() => {
+            let nodeArr = this.$refs['tab'];
+            if (nodeArr) {
+                let arr = this.tabArr.map((item, index) => {
+                    item.width = nodeArr[index].offsetWidth;
+                    return item;
+                });
+                this.$emit('update:tabArr', arr);
+                this.tabChange(this.activeIndex);
+            }
         });
-        this.$emit('update:tabArr', arr);
-        this.tabChange(this.activeIndex);
     },
     methods: {
         tabChange(i) {
@@ -117,6 +127,15 @@ export default {
 }
 .pc-show {
     display: block;
+}
+
+.tab-disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.tab-disabled-text {
+    color: #999;
 }
 
 @media screen and (max-width: 750px) {

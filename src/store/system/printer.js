@@ -42,7 +42,9 @@ export default {
         // 打印方案列表
         schemeList: [],
         // 搜索字段
-        keyword: ''
+        keyword: '',
+        //奶茶机的配置(用于标签小票的奶茶机二维码的显示)
+        bubbleTeaMachineSetting: null
     },
     getters: {},
     mutations: {
@@ -99,6 +101,9 @@ export default {
         },
         SET_KEYWORD(state, keyword) {
             state.keyword = keyword;
+        },
+        SET_BUBBLE_TEA_MACHINE_SETTING(state, bubbleTeaMachineSetting) {
+            state.bubbleTeaMachineSetting = bubbleTeaMachineSetting;
         }
     },
     actions: {
