@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('mealSale')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('mealSale')"></SubTitle>
                 <el-button type="success" @click="exportMealAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
@@ -134,7 +134,6 @@ import { exportFileFun } from '@/utils/export';
 import CardType from '@/views/report/sale/sale-report/components/CardType.vue';
 // import MealDetailPopup from '@/views/report/components/MealDetailPopup.vue';
 import TasteDetailPopup from '@/views/report/components/TasteDetailPopup.vue';
-import SaleClassTop from '@/views/report/menu/menu-leader/components/SaleClassTop.vue';
 import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTop.vue';
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
@@ -151,7 +150,6 @@ export default {
         // MealDetailPopup,
         TextPopper,
         CardType,
-        SaleClassTop,
         TasteSaleTop,
         MealSaleTop
     },
@@ -223,6 +221,8 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
+                shortValue: 0,
                 normalInputList: [{ key: 'keyword', label: 'mealModifierPlaceholder', value: '', placeholder: 'mealModifierPlaceholder' }]
             },
             searchRandom: 0,
@@ -264,6 +264,8 @@ export default {
                     })),
                     orderWay: [''],
                     mealType: [''],
+                    operatorId: '',
+                    shortValue: 0,
                     normalInputList: [{ key: 'keyword', label: 'mealName', value: '', placeholder: 'placeholder.inputMealName' }]
                 })
             )),
@@ -284,8 +286,10 @@ export default {
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
+                operatorId: this.searchParams.operatorId,
                 keyword: this.keyword,
-                orders: this.orders
+                orders: this.orders,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
             export_report_meal_analysis(params).then((response) => {
                 exportFileFun(response, `${this.$t('mealAnalysis')}.xlsx`);
@@ -300,6 +304,7 @@ export default {
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 keyword: this.keyword,
                 orders: this.orders,
+                operatorId: this.searchParams.operatorId,
                 ...this.pagination
             };
             report_sale_meal_list(data).then((res) => {
@@ -335,6 +340,9 @@ export default {
     },
     created() {
         this.$nextTick(() => {
+            if (Object.keys(this.$route.params).length > 0) {
+                this.searchParams = { ...this.searchParams, ...this.$route.params };
+            }
             this.getSaleMeal();
         });
     }

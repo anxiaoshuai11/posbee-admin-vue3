@@ -29,7 +29,7 @@ export default [
     },
     {
         path: '/report/menu-leader',
-        name: 'menu-leader',
+        name: 'menu-meal-sale-report',
         component: () => import('@/views/report/menu/menu-leader/MenuLeader.vue'),
         meta: {
             resource: 'product-recommend',

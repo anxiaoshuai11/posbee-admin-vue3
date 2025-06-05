@@ -3,7 +3,7 @@ import i18n from '@/libs/i18n';
 export default {
     namespaced: true,
     state: {
-        keepAliveList: ['sales-report'],
+        keepAliveList: ['sales-report', 'menu-meal-sale-report'],
         meuns: [
             {
                 //主页

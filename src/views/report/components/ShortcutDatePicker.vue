@@ -59,7 +59,7 @@ export default {
     watch: {
         shortValue: {
             handler(newVal) {
-                this.shortcutValue = this.shortcuts[this.shortValue];
+                this.shortcutValue = this.shortcuts[newVal];
             }
         },
         datePicker: {

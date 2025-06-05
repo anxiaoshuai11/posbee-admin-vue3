@@ -174,7 +174,7 @@ export function report_sale_tax(data) {
 //获取餐品TOP10-报表 /report/sale/meal/ten
 export function report_sale_meal(data) {
     return request({
-        url: 'report/sale/meal/ten',
+        url: 'report/meal/ten',
         method: 'post',
         data
     });
@@ -189,10 +189,37 @@ export function report_sale_modifier(data) {
     });
 }
 
-//获取口味加料库TOP10-菜单排行榜 /report/sale/modifier/analysis
-export function report_sale_modifier_analysis(data) {
+//获取口味加料库TOP10-菜单排行榜 /report/meal/modifier/ten
+export function report_sale_modifier_top(data) {
     return request({
-        url: 'report/sale/modifier/analysis',
+        url: 'report/meal/modifier/ten',
+        method: 'post',
+        data
+    });
+}
+
+// 餐品销售分类统计
+export function sale_class_statistics(data) {
+    return request({
+        url: 'report/meal/sale/class/statistics',
+        method: 'post',
+        data
+    });
+}
+
+// 分类统计
+export function class_statistics(data) {
+    return request({
+        url: 'report/meal/menu/statistics',
+        method: 'post',
+        data
+    });
+}
+
+// 报表-餐品销售概览-菜单统计
+export function menu_statistics(data) {
+    return request({
+        url: 'report/meal/top/menu/statistics',
         method: 'post',
         data
     });
@@ -303,6 +330,16 @@ export function export_report_taste_analysis(params) {
     });
 }
 
+// 导出菜单销售报表
+export function export_menu_sale_report(data) {
+    return request({
+        url: 'report/export/meal/sale/overview',
+        method: 'post',
+        data,
+        responseType: 'blob'
+    });
+}
+
 //获取菜单分析-口味加料 /report/modifier/analysis
 export function report_sale_taste_list(data) {
     return request({
@@ -326,6 +363,15 @@ export function export_report_sale_class_analysis(params) {
 export function report_sale_class_list(data) {
     return request({
         url: 'report/sale/class/analysis',
+        method: 'post',
+        data
+    });
+}
+
+// 报表-餐品销售概览-未售餐品列表
+export function get_meal_unsale_list(data) {
+    return request({
+        url: 'report/meal/unsale/meal/page',
         method: 'post',
         data
     });
@@ -428,6 +474,15 @@ export function report_sale_giftcard(data) {
 export function report_hisorder_detail(data) {
     return request({
         url: 'report/his/order/detail',
+        method: 'post',
+        data
+    });
+}
+
+// 报表-餐品销售概览
+export function meal_sale_overview(data) {
+    return request({
+        url: 'report/meal/overview',
         method: 'post',
         data
     });

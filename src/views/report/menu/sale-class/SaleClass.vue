@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('analysisSaleClass')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('analysisSaleClass')"></SubTitle>
                 <el-button type="success" @click="exportSaleClassAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
@@ -90,6 +90,8 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
+                shortValue: 0,
                 normalInputList: [{ key: 'keyword', label: 'saleClass', value: '', placeholder: 'enterScaleName' }]
             },
             searchRandom: 0,
@@ -143,6 +145,8 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
+                operatorId: '',
+                shortValue: 0,
                 normalInputList: [{ key: 'keyword', label: 'saleClass', value: '', placeholder: 'enterScaleName' }]
             }),
                 (this.searchRandom = Math.random());
@@ -161,7 +165,9 @@ export default {
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
-                keyword: this.keyword
+                operatorId: this.searchParams.operatorId,
+                keyword: this.keyword,
+                operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
             export_report_sale_class_analysis(params).then((response) => {
                 exportFileFun(response, `${this.$t('analysisSaleClass')}.xlsx`);
@@ -174,6 +180,7 @@ export default {
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
+                operatorId: this.searchParams.operatorId,
                 keyword: this.keyword,
                 orderBy: this.orderBy,
                 pageVO: this.pagination
@@ -197,6 +204,9 @@ export default {
     },
     created() {
         this.$nextTick(() => {
+            if (Object.keys(this.$route.params).length > 0) {
+                this.searchParams = { ...this.searchParams, ...this.$route.params };
+            }
             this.getSaleClass();
         });
     },
