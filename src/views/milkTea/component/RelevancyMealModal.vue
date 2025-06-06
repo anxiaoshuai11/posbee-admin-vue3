@@ -5,16 +5,22 @@
             <div class="d-flex">
                 <div class="groups">
                     <div class="category-title" :class="{ active: activeCategory === 'all' }" @click="clickCategory('all')">
-                        {{ $t('allCategories') }} ({{ checkboxOptions }}/{{ categories.length }})
+                        {{ $t('allCategories') }}({{ checkboxOptions }}/{{ categories.length }})
                     </div>
-                    <div class="category-item" :class="{ active: activeCategory === item.menuId }" v-for="item in categories" :key="item.id" @click.stop="clickCategory(item.menuId, item)">
+                    <div
+                        class="category-item"
+                        :class="{ active: activeCategory === item.menuId }"
+                        v-for="item in categories"
+                        :key="`${item.menuId}-${updateKey}`"
+                        @click.stop="clickCategory(item.menuId, item)"
+                    >
                         <b-form-checkbox v-model="item.check" :indeterminate="item.ind" @change="checkBoxClickCategory(item.menuId, item)" />
                         <span>{{ item.name }}</span>
-                        <span style="color: rgb(105, 90, 255); margin-left: 4px">({{ isSelectNum(item.childSpecificationList) }} /{{ item.childLength }})</span>
+                        <span style="color: rgb(105, 90, 255); margin-left: 4px">({{ isSelectNum(item.childSpecificationList) }}/{{ item.childLength }})</span>
                     </div>
                 </div>
                 <div class="tables">
-                    <SelectableMealGrid :grouping-data="mealList" :table-columns="tableFields" @change="tableDataChange" @checkAll="checkAllMeal" />
+                    <SelectableMealGrid :grouping-data="mealList" :table-columns="tableFields" @change="selectTableChange" />
                 </div>
             </div>
             <SelectedItemsDisplay :list="filterMeals" :isDefault="isDefaultList" @change="selectedListChange" @empty="emptyList"></SelectedItemsDisplay>
@@ -51,12 +57,12 @@ export default {
             tableFields: [
                 { key: 'check', label: '' },
                 { key: 'mealName', label: this.$t('mealName') },
-                // { key: 'specification', label: this.$t('specification') },
                 { key: 'priceAndSpecification', label: this.$t('cost') },
                 { key: 'paths', label: this.$t('menuOrGroupMembership') }
             ],
             mealList: [],
-            isDefaultList: []
+            isDefaultList: [],
+            updateKey: 0
         };
     },
     computed: {
@@ -92,12 +98,18 @@ export default {
             this.mealList = array;
         },
         checkBoxClickCategory(id, item) {
-            item.childSpecificationList.map((tar) => {
-                if (!this.isDefaultList.includes(tar.id)) {
-                    this.$set(tar, 'check', item.check);
+            this.$nextTick(() => {
+                if (!item.check && item.childSpecificationList.some((spec) => this.isDefaultList.includes(spec.id))) {
+                    this.$set(item, 'ind', true);
+                } else {
+                    this.$set(item, 'ind', false);
                 }
+                item.childSpecificationList.map((tar) => {
+                    if (!this.isDefaultList.includes(tar.id)) {
+                        this.$set(tar, 'check', item.check);
+                    }
+                });
             });
-            this.tableDataChange();
         },
         search() {
             const searchText = this.searchText.toLowerCase();
@@ -132,6 +144,7 @@ export default {
                             priceAndSpecification: tar.name ? `${except100(tar.price)}/${tar.name}` : except100(tar.price),
                             paths: item.paths[0]?.join('/') ?? '',
                             check: list.includes(tar.id),
+                            menuId: item.menuId,
                             disabled: isDefault ? list.includes(tar.id) : false,
                             ...tar
                         };
@@ -197,27 +210,72 @@ export default {
                 console.log(error);
             }
         },
-        tableDataChange(item) {
-            this.categories.map((tar) => {
-                let checkNum = 1;
-                let indNum = 1;
-                tar.childList.map((tar2) => {
-                    if (tar2.newMealSpecificationList.length > 0) {
-                        const isCheckNum = tar2?.newMealSpecificationList.filter((item) => item.check).length;
-                        if (isCheckNum == tar2.newMealSpecificationList.length) {
-                            checkNum++;
-                        }
-                        if (isCheckNum > 0 && isCheckNum < tar2.newMealSpecificationList.length) {
-                            indNum++;
-                        }
+        //选中规格响应左侧
+        selectTableChange(item) {
+            const menuIdList = [];
+            item.map((tar) => {
+                menuIdList.push(tar.menuId);
+            });
+            const SetMenuIdList = [...new Set(menuIdList)];
+
+            const foundChild = menuIdList && menuIdList.length ? this.categories.filter((child) => SetMenuIdList.includes(child.menuId)) : null;
+            if (foundChild && foundChild.length) {
+                foundChild.map((tar) => {
+                    // 计算选中数量
+                    const checkedCount = tar.childSpecificationList.filter((spec) => spec.check).length;
+                    const totalCount = tar.childSpecificationList.length;
+                    // 全选
+                    if (checkedCount === totalCount) {
+                        this.$set(tar, 'check', true);
+                        this.$set(tar, 'ind', false);
+                    }
+                    // 部分选中
+                    else if (checkedCount > 0) {
+                        this.$set(tar, 'check', false);
+                        this.$set(tar, 'ind', true);
+                    }
+                    // 未选中
+                    else {
+                        this.$set(tar, 'check', false);
+                        this.$set(tar, 'ind', false);
                     }
                 });
-                this.$set(tar, 'check', checkNum != 1);
-                this.$set(tar, 'ind', indNum != 1);
-            });
+            }
         },
-        checkAllMeal(item) {
-            this.tableDataChange();
+        handleCheckboxChange(val, item) {
+            this.$set(item, 'check', val);
+            this.checkBoxClickCategory(item.menuId, item);
+        },
+        tableDataChange(item) {
+            this.$nextTick(() => {
+                const newCategories = this.categories.map((tar) => {
+                    let checkNum = 0;
+                    let indNum = 0;
+                    tar.childList.forEach((tar2) => {
+                        if (tar2.newMealSpecificationList.length > 0) {
+                            const isCheckNum = tar2?.newMealSpecificationList.filter((item) => item.check).length;
+                            if (isCheckNum == tar2.newMealSpecificationList.length) {
+                                checkNum++;
+                            }
+                            if (isCheckNum > 0 && isCheckNum < tar2.newMealSpecificationList.length) {
+                                indNum++;
+                            }
+                        }
+                    });
+
+                    return {
+                        ...tar,
+                        check: checkNum == tar.childList.length && checkNum != 0,
+                        // 存在部分选中的子项 或 (不是全选且有选中的子项)
+                        ind: indNum > 0 || (checkNum > 0 && checkNum < tar.childList.length)
+                    };
+                });
+                console.log('ces', newCategories);
+                // 使用 Vue.set 更新整个数组
+                this.$set(this, 'categories', newCategories);
+                // 增加更新key触发重新渲染
+                this.updateKey++;
+            });
         },
         selectedListChange(item) {
             this.$set(item, 'check', false);

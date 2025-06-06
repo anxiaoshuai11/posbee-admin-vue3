@@ -17,9 +17,9 @@
     >
         <!-- 表头复选框 -->
         <template #head(check)>
-            <div class="d-flex justify-content-center align-items-center">
+            <!-- <div class="d-flex justify-content-center align-items-center">
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-            </div>
+            </div> -->
         </template>
         <!-- 单元格复选框 -->
         <template #cell(check)="{ item }">
