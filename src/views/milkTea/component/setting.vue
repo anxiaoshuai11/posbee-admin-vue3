@@ -1,13 +1,6 @@
 <template>
     <div class="milk-tea" v-loading="loading">
-        <div
-            class="d-flex align-items-center"
-            @click="
-                () => {
-                    this.$router.go(-1);
-                }
-            "
-        >
+        <div class="d-flex align-items-center" @click="goBack">
             <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M25 10L15 20L25 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -78,6 +71,9 @@ export default {
                 .finally(() => {
                     this.loading = false;
                 });
+        },
+        goBack() {
+            this.$router.push('/milk-tea');
         }
     }
 };
