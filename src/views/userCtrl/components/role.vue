@@ -15,21 +15,38 @@
                             <div class="labels">{{ role.label }}</div>
                             <div v-if="role.value == 'MAXIMUM_DISCOUNT' && !disabled" id="displayName-popover" class="popover-icon ml-8"></div>
                         </div>
-                        <div class="ipt" v-if="role.value == 'MAXIMUM_DISCOUNT' && checkedValues.includes('MAXIMUM_DISCOUNT')">
-                            <span>{{ $t('inMax') }}:</span>
-
-                            <b-input-group append="%" class="input-group-merge" :class="{ 'is-invalid': isError }">
-                                <b-form-input
-                                    @focus="isError = false"
-                                    :disabled="disabled"
-                                    :placeholder="$t('enterNumbers')"
-                                    :class="{ bInput: isError }"
-                                    v-model="discountCeiling"
-                                    @change="setValue(role)"
-                                />
-                            </b-input-group>
-                            <span class="off">off</span>
-                        </div>
+                        <!-- 折扣上限-->
+                        <PercentageInput
+                            :ref="'input_' + role.value"
+                            v-if="role.value === 'MAXIMUM_DISCOUNT' && checkedValues.includes('MAXIMUM_DISCOUNT')"
+                            :inputVal.sync="discountCeiling"
+                            :disabled="disabled"
+                            @change="(val) => setValue(role, val)"
+                        ></PercentageInput>
+                        <!-- 整单折扣按百分比-->
+                        <PercentageInput
+                            :ref="'input_' + role.value"
+                            v-if="role.value === 'ORDER_DISCOUNT' && checkedValues.includes('ORDER_DISCOUNT')"
+                            :inputVal.sync="orderDiscountPercentage"
+                            :disabled="disabled"
+                            @change="(val) => setValue(role, val)"
+                        ></PercentageInput>
+                        <!-- 整单折扣按金额-->
+                        <PriceInput
+                            :ref="'input_' + role.value"
+                            v-if="role.value === 'ORDER_DISCOUNT_AMOUNT' && checkedValues.includes('ORDER_DISCOUNT_AMOUNT')"
+                            :inputVal.sync="orderDiscountAmount"
+                            :disabled="disabled"
+                            @change="(val) => setValue(role, val)"
+                        ></PriceInput>
+                        <!-- 单品折扣-->
+                        <PercentageInput
+                            :ref="'input_' + role.value"
+                            v-if="role.value === 'ITEM_DISCOUNT' && checkedValues.includes('ITEM_DISCOUNT')"
+                            :inputVal.sync="itemDiscount"
+                            :disabled="disabled"
+                            @change="(val) => setValue(role, val)"
+                        ></PercentageInput>
                     </div>
                 </b-form-checkbox>
             </b-form-checkbox-group>
@@ -42,6 +59,9 @@
 </template>
 <script>
 import { mapState } from 'vuex';
+import PercentageInput from './PercentageInput.vue';
+import PriceInput from './PriceInput.vue';
+import { divide100 } from '@/utils/calculate';
 export default {
     props: {
         disabled: {
@@ -57,13 +77,24 @@ export default {
             default: {}
         }
     },
+    components: {
+        PercentageInput,
+        PriceInput
+    },
     data() {
         return {
             checkedValues: [],
             roles: [],
             checkAll: false,
             isIndeterminate: false,
-            discountCeiling: null,
+            //折扣上限
+            discountCeiling: '',
+            //单品折扣
+            itemDiscount: '',
+            //整单折扣按百分比
+            orderDiscountPercentage: '',
+            //整单折扣按金额
+            orderDiscountAmount: '',
             permissArray: [],
             isError: false
         };
@@ -85,6 +116,18 @@ export default {
                         if (item.discountCeiling) {
                             this.discountCeiling = item.discountCeiling;
                         }
+                        if (item.hasOwnProperty('inputValue')) {
+                            if (item.value === 'ITEM_DISCOUNT') {
+                                this.itemDiscount = item.inputValue || '';
+                            }
+                            if (item.value === 'ORDER_DISCOUNT') {
+                                this.orderDiscountPercentage = item.inputValue || '';
+                            }
+                            if (item.value === 'ORDER_DISCOUNT_AMOUNT') {
+                                //金额显示要除以100
+                                this.orderDiscountAmount = divide100(Number(item.inputValue)).toString();
+                            }
+                        }
                         const name = this.permissionList.filter((tar) => tar.value == item.value);
                         if (name.length) {
                             this.$set(item, 'label', name[0].label);
@@ -96,13 +139,19 @@ export default {
                             if (target[0].discountCeiling) {
                                 this.$set(item, 'discountCeiling', target[0].discountCeiling);
                             }
+                            //如果选中了折扣上限，对应的输入框的值要显示出来
+                            if (['ITEM_DISCOUNT', 'ORDER_DISCOUNT'].includes(target[0].value)) {
+                                this.$set(item, 'inputValue', target[0].inputValue || '');
+                            } else if (target[0].value === 'ORDER_DISCOUNT_AMOUNT') {
+                                //金额显示要除以100
+                                this.$set(item, 'inputValue', divide100(Number(target[0].inputValue)).toString());
+                            }
                             this.$set(item, 'show', target[0].show);
                         } else {
                             this.$set(item, 'show', false);
                         }
                     });
                     this.permissArray = this.permissionList;
-
                     // this.checkedValues = newVal;
                     this.isIndeterminate = true;
                 } else {
@@ -143,17 +192,12 @@ export default {
                 this.$set(item, 'show', target.length > 0);
             });
         },
-        setValue(val) {
-            if (!/^(100|([1-9]\d{0,1}))$/.test(this.discountCeiling)) {
-                // 如果输入的值不是非负整数，清空输入框
-                this.discountCeiling = null;
+        setValue(role, val) {
+            if (role.value === 'MAXIMUM_DISCOUNT') {
+                this.$set(role, 'discountCeiling', val);
             } else {
-                this.$set(val, 'discountCeiling', this.discountCeiling);
+                this.$set(role, 'inputValue', val);
             }
-        },
-        checkValue() {
-            this.isError = !/^(100|([1-9]\d{0,1}))$/.test(this.discountCeiling) || !this.discountCeiling;
-            return this.isError;
         }
     }
 };

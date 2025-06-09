@@ -1,5 +1,5 @@
 <template>
-    <div class="flex-column justify-content-between" v-loading="loading">
+    <div class="flex-column justify-content-between">
         <div class="d-flex justify-content-between align-items-center">
             <div class="cursor-pointer" @click="goBackFun">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,8 +21,8 @@
                 </el-form-item>
 
                 <el-form-item v-if="form.status != 2">
-                    <el-button type="primary" @click="onSubmit">{{ $t('saveChanges') }}</el-button>
-                    <el-button type="default" @click="goBackFun">{{ $t('cancel') }}</el-button>
+                    <SubmitButton :loading.sync="submitLoading" :text="$t('saveChanges')" @click="onSubmit" />
+                    <b-button class="cancel-btn ml-20" variant="outline-primary" @click="goBackFun">{{ $t('cancel') }}</b-button>
                 </el-form-item>
             </el-form>
         </div>
@@ -32,6 +32,7 @@
 import { check_role_name, add_role } from '@/api/modules/user';
 import { mapState } from 'vuex';
 import Role from './role.vue';
+import { multiply100 } from '@/utils/calculate';
 export default {
     components: {
         Role
@@ -74,8 +75,8 @@ export default {
             },
             target: null,
             name: '',
-            loading: false,
-            selectedList: []
+            selectedList: [],
+            submitLoading: false
         };
     },
 
@@ -96,20 +97,23 @@ export default {
         goBackFun() {
             this.$router.go(-1);
         },
-        onSubmit() {
-            // this.loading = true;
+        onSubmit({ showSubmitLoading }) {
             this.$refs.form.validate((valid) => {
                 if (valid) {
-                    if (this.$refs.roles.checkedValues.includes('MAXIMUM_DISCOUNT') && this.$refs.roles.checkValue()) return;
+                    if (!this.$refs.roles.checkValue()) {
+                        return;
+                    }
+                    showSubmitLoading(true);
                     //保底策略，防止提交的时候discountCeiling字段为null
-                    let rule = JSON.parse(JSON.stringify(this.$refs.roles.permissArray));
-                    rule.map((item) => {
+                    let rule = JSON.parse(JSON.stringify(this.$refs.roles.permissArray)).map((item) => {
                         if (item.hasOwnProperty('discountCeiling') && item.discountCeiling === null) {
                             item.discountCeiling = '';
                         }
+                        if (item.value === 'ORDER_DISCOUNT_AMOUNT') {
+                            item.inputValue = multiply100(Number(item.inputValue)).toString();
+                        }
                         return item;
                     });
-
                     let param = {
                         note: this.form.note,
                         merchantId: this.userInfo.merchantId,
@@ -119,14 +123,11 @@ export default {
                     };
                     add_role(param)
                         .then((res) => {
-                            this.loading = false;
                             this.goBackFun();
                         })
-                        .catch((err) => {
-                            this.loading = false;
+                        .finally((err) => {
+                            showSubmitLoading(false);
                         });
-                } else {
-                    this.loading = false;
                 }
             });
         }
