@@ -84,7 +84,7 @@
                         </div>
                         <div class="d-flex align-items-center mt-24">
                             <div>
-                                <b-form-checkbox class="w-184" value="tableNo" v-model="tableNo.checked">{{ $t('tableName') }}</b-form-checkbox>
+                                <b-form-checkbox class="w-184" value="tableNo" v-model="tableNo.checked">{{ $t('tableNameOrderLocator') }}</b-form-checkbox>
                             </div>
                             <div class="w-100 d-flex align-items-center">
                                 <div class="ws-noWrp mr-10">{{ $t('exampleText') }}:</div>
