@@ -2492,5 +2492,12 @@
         "menuSaleTitle": "Menu Sales Overview",
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
+    },
+    "confirmCheckTable": {
+        "mealName": "Items",
+        "groupName": "Category",
+        "menuName": "Menu",
+        "modifier": "Modifier Options",
+        "group": "Category"
     }
 }
