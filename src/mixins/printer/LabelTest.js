@@ -151,7 +151,7 @@ export const LabelTest = {
                     modifierDom = modifierDom + `<span style="font-size: ${fontSize}px;">${item.modifierText}</span>`;
                 });
                 modifierContentList.push({
-                    content: [modifierDom],
+                    content: [`[${modifierDom}]`],
                     fontSize: this.fontSizeFun(config.modifier.size_1_0),
                     bold: config.modifier.bold,
                     child: []
