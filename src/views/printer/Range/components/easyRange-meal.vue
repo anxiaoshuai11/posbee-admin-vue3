@@ -15,7 +15,6 @@
                             <AppCollapseItem :isVisible.sync="item.collapse">
                                 <template slot="header">
                                     <div class="menu">
-                                        <!-- <el-checkbox style="margin-right: 5px" :true-label="1" :false-label="0" @change="(val) => groupChange(val, item)"></el-checkbox> -->
                                         <div>
                                             <i class="el-icon-tickets" style="font-size: 20px"></i>
                                             {{ item.menuName }}
@@ -33,16 +32,20 @@
                                     :class="currentMenu == `menu${index}${i}` ? 'active' : ''"
                                     v-show="menu.isShow"
                                 >
-                                    <el-checkbox
-                                        v-show="currentScheme.id"
-                                        style="margin-right: 5px"
-                                        v-model="menu.isCheck"
-                                        :true-label="1"
-                                        :false-label="0"
-                                        @change="(val) => menuChange(val, menu)"
-                                    ></el-checkbox>
-                                    {{ menu.groupName }}
-                                    <span class="gray-count">({{ menu.mealList.length }})</span>
+                                    <div>
+                                        <el-checkbox
+                                            v-show="currentScheme.id"
+                                            style="margin-right: 5px"
+                                            v-model="menu.isCheck"
+                                            :true-label="1"
+                                            :false-label="0"
+                                            @change="(val) => menuChange(val, menu, item, true)"
+                                        ></el-checkbox>
+                                        {{ menu.groupName }}
+                                    </div>
+                                    <span class="gray-count">
+                                        ({{ menu.mealList.filter((meal) => meal.specificationList.filter((spec) => spec.isCheck).length > 0).length }}/{{ menu.mealList.length }})
+                                    </span>
                                 </div>
                             </AppCollapseItem>
                         </AppCollapse>
@@ -53,19 +56,18 @@
                     <!-- 菜单分组循环 -->
                     <div class="group-box" v-for="(item, index) in menuList" :key="index" v-show="item.isShow">
                         <div class="menu">
-                            <i class="el-icon-tickets" style="font-size: 20px"></i>
-                            {{ item.menuName }}
+                            <el-checkbox v-model="item.isCheck" :true-label="1" :false-label="0" @change="(val) => menuOutSideChange(val, item)">
+                                <div style="font-size: 16px; font-weight: bold; color: #000">{{ item.menuName }}</div>
+                            </el-checkbox>
                         </div>
                         <!-- 菜单循环 -->
                         <div v-for="(menu, i) in item.groupList" :key="i" :ref="`menu${index}${i}`" v-show="menu.isShow">
                             <div class="menu-item">
-                                <el-checkbox class="checkbox" v-show="currentScheme.id" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu)">
+                                <el-checkbox class="checkbox" v-show="currentScheme.id" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu, item, true)">
                                     {{ menu.groupName }}
-                                    <span class="gray-count">({{ menu.mealList.length }})</span>
                                 </el-checkbox>
                                 <div v-show="!currentScheme.id">
                                     {{ menu.groupName }}
-                                    <span class="gray-count">({{ menu.mealList.length }})</span>
                                 </div>
                                 <TagItem :tagsList="menu.channelList" />
                             </div>
@@ -83,7 +85,14 @@
                                         </div>
                                     </div>
                                     <!-- 正常情况下显示这个 -->
-                                    <el-checkbox v-show="currentScheme.id" class="justMeal2" v-model="meal.isCheck" :true-label="1" :false-label="0" @change="(val) => mealChange(val, meal)">
+                                    <el-checkbox
+                                        v-show="currentScheme.id"
+                                        class="justMeal2"
+                                        v-model="meal.isCheck"
+                                        :true-label="1"
+                                        :false-label="0"
+                                        @change="(val) => mealChange(val, meal, menu, item, true)"
+                                    >
                                         {{ meal.mealName }}
                                     </el-checkbox>
 
@@ -96,7 +105,7 @@
                                         "
                                     >
                                         <div class="spec-item" v-for="(spec, speI) in meal.specificationList" :key="speI" v-show="spec.isShow">
-                                            <el-checkbox class="justSpec" v-model="spec.isCheck" :true-label="1" :false-label="0" @change="(val) => mealSpecChange(val, spec, meal)">
+                                            <el-checkbox class="justSpec" v-model="spec.isCheck" :true-label="1" :false-label="0" @change="(val) => mealSpecChange(val, spec, meal, menu, item, true)">
                                                 {{ spec.specificationName }}
                                             </el-checkbox>
                                         </div>
@@ -131,10 +140,10 @@ export default {
         };
     },
     methods: {
-        reset() {
+        async reset() {
             this.currentMenu = 'menu00';
             this.menuList = [];
-            this.$store.commit('printer/SET_OPERATE', false);
+            await this.$store.dispatch('printer/clearAllDatas');
             this.getList();
         },
         // 替换isShow字段 搜索用
@@ -185,6 +194,13 @@ export default {
                     this.$emit('load', false, type ? '' : 'resetMeal');
                 });
         },
+        getRepeatObj(meal, menu, item) {
+            return {
+                mealName: meal.mealName,
+                groupName: menu.groupName,
+                menuName: item.menuName
+            };
+        },
         // 左侧选中 右侧高亮并滚动对应位置
         recordCurrentMenu(GroupIndex, menuIndex) {
             if (this.currentMenu == `menu${GroupIndex}${menuIndex}`) return;
@@ -196,51 +212,55 @@ export default {
                 top: offsetTop
             });
         },
-        // 右侧滚动到对应区域高亮左侧
-        // onScroll() {
-        //     // 左侧触发滚动
-        //     if (this.scrolling) {
-        //         // 打印范围标题高40 + 上下间距各20 （20 + 20） 头部高度50 = 40+40+50 = 130
-        //         let offsetTop = this.$refs[this.currentMenu][0].offsetTop - 130;
-        //         if (this.$refs.mealbox.scrollTop == offsetTop) {
-        //             this.scrolling = false;
-        //             return;
-        //         }
-        //     } else {
-        //         const viewportTop = this.$refs.mealbox.offsetTop - 30;
-        //         //  循环分组列表 用 for循环是因为return可以中断
-        //         for (var menuIndex = 0; menuIndex < this.menuList.length; menuIndex++) {
-        //             // 循环菜单列表
-        //             for (var GroupIndex = 0; GroupIndex < this.menuList[menuIndex].groupList.length; GroupIndex++) {
-        //                 const rect = this.$refs[`menu${menuIndex}${GroupIndex}`][0].getBoundingClientRect();
-        //                 if (rect.top + rect.height > viewportTop) {
-        //                     this.currentMenu = `menu${menuIndex}${GroupIndex}`;
-        //                     return;
-        //                 }
-        //             }
-        //         }
-        //     }
-        // },
         // 餐品规格选择
-        mealSpecChange() {
+        mealSpecChange(val, spec, meal, menu, item, mark) {
             // 向下管理
-            this.$store.commit('printer/SET_OPERATE', true);
+            if (meal.specificationList.length > 1 && mark) {
+                this.$store.dispatch('printer/pushOrRemoveSimpleMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}${spec.specificationId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    specificationsName: spec.specificationName,
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
         },
         // 餐品选择
-        mealChange(val, meal) {
-            this.$store.commit('printer/SET_OPERATE', true);
-            // 餐品选择时 需要把部分选中置为false
-            this.isIndeterminate = false;
+        mealChange(val, meal, menu, item, mark) {
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveSimpleMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
             meal.specificationList?.map((spec) => {
-                spec.isCheck = val;
+                this.mealSpecChange(val, spec, meal, menu, item, spec.isCheck != val);
+                if (spec.isCheck != val) this.$set(spec, 'isCheck', val);
+            });
+        },
+        // 菜单分组选择
+        menuChange(val, menu, item, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveSimpleGroup', {
+                    id: `${item.menuId}${menu.groupId}`,
+                    isCheck: val,
+                    groupName: menu.groupName,
+                    menuName: item.menuName
+                });
+            }
+            menu.mealList?.map(async (meal) => {
+                this.mealChange(val, meal, menu, item, meal.isCheck != val);
+                if (meal.isCheck != val) this.$set(meal, 'isCheck', val);
             });
         },
         // 菜单选择
-        menuChange(val, menu) {
-            this.$store.commit('printer/SET_OPERATE', true);
-            menu.mealList?.map((meal) => {
-                meal.isCheck = val;
-                this.mealChange(val, meal);
+        menuOutSideChange(val, item) {
+            item.groupList?.map(async (menu) => {
+                this.menuChange(val, menu, item, menu.isCheck != val);
+                if (menu.isCheck != val) this.$set(menu, 'isCheck', val);
             });
         },
         // 保存
@@ -281,6 +301,7 @@ export default {
     .gray-count {
         font-weight: 400;
         color: #706f6f;
+        flex-shrink: 0;
     }
     ::v-deep label {
         margin-bottom: 0 !important;
@@ -353,6 +374,8 @@ export default {
                 box-sizing: border-box;
                 font-weight: 400;
                 border-bottom: 1px solid #f5f5f5;
+                display: flex;
+                justify-content: space-between;
                 cursor: pointer;
                 .check-text {
                     font-size: 16px;
@@ -378,7 +401,6 @@ export default {
             .menu-item {
                 padding: 10px 0 10px 40px;
                 background-color: #f5f5fa;
-                display: flex;
                 flex-wrap: wrap;
                 gap: 10px;
                 position: sticky;
@@ -386,6 +408,7 @@ export default {
                 z-index: 98;
                 width: 100%;
                 font-weight: 600;
+                justify-content: flex-start;
                 cursor: unset;
                 .checkbox {
                     display: flex;

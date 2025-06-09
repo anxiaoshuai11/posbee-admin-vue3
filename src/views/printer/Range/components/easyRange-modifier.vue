@@ -20,15 +20,18 @@
                             :class="currentMenu == `menu${i}` ? 'active' : ''"
                             v-show="menu.isShow"
                         >
-                            <el-checkbox
-                                v-show="currentScheme.id"
-                                style="margin-right: 5px"
-                                v-model="menu.isCheck"
-                                :true-label="1"
-                                :false-label="0"
-                                @change="(val) => menuChange(val, menu)"
-                            ></el-checkbox>
-                            {{ menu.materialName }} ({{ menu.optionList.length }})
+                            <div>
+                                <el-checkbox
+                                    v-show="currentScheme.id"
+                                    style="margin-right: 5px"
+                                    v-model="menu.isCheck"
+                                    :true-label="1"
+                                    :false-label="0"
+                                    @change="(val) => menuChange(val, menu, true)"
+                                ></el-checkbox>
+                                {{ menu.materialName }}
+                            </div>
+                            <span class="gray-count">({{ menu.optionList.filter((mo) => mo.isCheck).length }}/{{ menu.optionList.length }})</span>
                         </div>
                     </div>
                 </div>
@@ -39,17 +42,24 @@
                         <!-- 加料组循环 -->
                         <div v-for="(menu, i) in menuList" :key="i" :ref="`menu${i}`" v-show="menu.isShow">
                             <div class="menu-item" :class="currentMenu == `menu${i}` ? 'active' : ''">
-                                <el-checkbox class="flexSpace" v-show="currentScheme.id" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu)">
-                                    {{ menu.materialName }} ({{ menu.optionList.length }})
+                                <el-checkbox class="flexSpace" v-show="currentScheme.id" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu, true)">
+                                    {{ menu.materialName }}
                                 </el-checkbox>
-                                <div v-show="!currentScheme.id">{{ menu.materialName }} ({{ menu.optionList.length }})</div>
+                                <div v-show="!currentScheme.id">{{ menu.materialName }}</div>
                             </div>
                             <div>
                                 <div class="meal-item">
                                     <!-- 加料项 -->
                                     <div class="spec-box">
                                         <div class="spec-item" v-for="(modifier, modifierI) in menu.optionList" :key="modifierI" v-show="modifier.isShow">
-                                            <el-checkbox class="flexSpace" v-show="currentScheme.id" v-model="modifier.isCheck" :true-label="1" :false-label="0" @change="modifierChange">
+                                            <el-checkbox
+                                                class="flexSpace"
+                                                v-show="currentScheme.id"
+                                                v-model="modifier.isCheck"
+                                                :true-label="1"
+                                                :false-label="0"
+                                                @change="(val) => modifierChange(val, modifier, menu, true)"
+                                            >
                                                 {{ modifier.optionName }}
                                             </el-checkbox>
                                             <div v-show="!currentScheme.id">{{ modifier.optionName }}</div>
@@ -84,10 +94,10 @@ export default {
         };
     },
     methods: {
-        reset() {
+        async reset() {
             this.currentMenu = 'menu0';
             this.menuList = [];
-            this.$store.commit('printer/SET_OPERATE', false);
+            await this.$store.dispatch('printer/clearAllDatas');
             this.getList();
         },
         // 替换isShow字段 搜索用
@@ -142,37 +152,38 @@ export default {
                 top: offsetTop
             });
         },
-        // 右侧滚动到对应区域高亮左侧
-        // onScroll() {
-        //     // 左侧触发滚动
-        //     if (this.scrolling) {
-        //         // 打印范围标题高40 + 上下间距各20 （20 + 20） 头部高度50 = 40+40+50 = 130
-        //         let offsetTop = this.$refs[this.currentMenu][0].offsetTop - 130;
-        //         if (this.$refs.mealbox.scrollTop == offsetTop) {
-        //             this.scrolling = false;
-        //             return;
-        //         }
-        //     } else {
-        //         const viewportTop = this.$refs.mealbox.offsetTop - 30;
-        //         //  循环分组列表 用 for循环是因为return可以中断
-        //         for (var Index = 0; Index < this.menuList.length; Index++) {
-        //             const rect = this.$refs[`menu${Index}`][0].getBoundingClientRect();
-        //             if (rect.top + rect.height > viewportTop) {
-        //                 this.currentMenu = `menu${Index}`;
-        //                 return;
-        //             }
-        //         }
-        //     }
-        // },
         // modifier选择
-        modifierChange() {
-            this.$store.commit('printer/SET_OPERATE', true);
+        modifierChange(val, modifier, menu, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveSimpleModifier', {
+                    id: `${menu.materialId}${modifier.optionId}`,
+                    sort: menu.materialId,
+                    isCheck: val,
+                    modifierName: modifier.optionName,
+                    modifierGroupName: menu.materialName
+                });
+            }
         },
         // 分组选择
-        menuChange(val, menu) {
-            this.$store.commit('printer/SET_OPERATE', true);
+        menuChange(val, menu, mark) {
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveSimpleModifierGroup', {
+                    id: `${menu.materialId}`,
+                    isCheck: val,
+                    modifierGroupName: menu.materialName
+                });
+            }
             menu.optionList?.map((modifier) => {
-                modifier.isCheck = val;
+                this.modifierChange(val, modifier, menu, modifier.isCheck != val);
+                if (modifier.isCheck != val) this.$set(modifier, 'isCheck', val);
+            });
+        },
+        // 全选
+        checkAll(val) {
+            this.menuList?.map((menu) => {
+                this.menuChange(val, menu, menu.isCheck != val);
+                if (menu.isCheck != val) this.$set(menu, 'isCheck', val);
             });
         },
         // 保存
@@ -192,6 +203,11 @@ export default {
 <style lang="scss" scoped>
 .easy-modifier-range {
     width: 100%;
+    .gray-count {
+        font-weight: 400;
+        color: #706f6f;
+        flex-shrink: 0;
+    }
     .header-box {
         height: 50px;
         background-color: #fff;
@@ -290,6 +306,8 @@ export default {
                 box-sizing: border-box;
                 font-weight: 600;
                 border-bottom: 1px solid #f5f5f5;
+                display: flex;
+                justify-content: space-between;
                 .check-text {
                     font-size: 16px;
                 }
@@ -312,6 +330,7 @@ export default {
                 top: 0;
                 z-index: 99;
                 width: 100%;
+                justify-content: flex-start;
                 ::v-deep .el-checkbox__label {
                     font-size: 15px;
                     color: #000;

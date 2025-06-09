@@ -6,6 +6,7 @@ import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
 import { labelTicket } from '@/dictionary/template/labelTicket';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import { packerTicket } from '@/dictionary/template/packerTicket';
+import { printerStorage } from '@/utils/printerStorage';
 import i18n from '@/libs/i18n';
 
 export default {
@@ -35,10 +36,10 @@ export default {
         rangeModalType: 1,
         // 当前打印方案
         currentScheme: {
-            type: 3
+            type: 3, // 后厨
+            rangeMode: 0 // 0 复杂 1 简单
         },
-        // 当前打印方案的范围是否操作过
-        isOperate: false,
+
         // 打印方案列表
         schemeList: [],
         // 搜索字段
@@ -92,12 +93,6 @@ export default {
         },
         SET_CURRENT_SCHEME(state, currentScheme) {
             state.currentScheme = currentScheme;
-        },
-        SET_OPERATE(state, isOperate) {
-            state.isOperate = isOperate;
-        },
-        SET_SCHEMELIST(state, schemeList) {
-            state.schemeList = schemeList;
         },
         SET_KEYWORD(state, keyword) {
             state.keyword = keyword;
@@ -213,7 +208,7 @@ export default {
                         type: null
                     });
                     // }
-                    commit('SET_SCHEMELIST', schemeList);
+                    state.schemeList = schemeList;
                     // 刚进来 或者 当前在未配置时刷新没有未配置配置项了 需要重置到第一个
                     // || (!state.currentScheme.id && datas.mealRangeList.length == 0 && datas.materialRangeList.length == 0)
                     if (start) {
@@ -230,6 +225,57 @@ export default {
                     resolve();
                 });
             });
+        },
+        // 添加新的 actions 来处理 IndexedDB 操作
+        async pushOrRemoveSimpleGroup({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('simpleGroup', item);
+        },
+
+        async pushOrRemoveSimpleMeal({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('simpleMeal', item);
+        },
+
+        async pushOrRemoveSimpleModifier({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('simpleModifier', item);
+        },
+
+        async pushOrRemoveSimpleModifierGroup({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('simpleModifierGroup', item);
+        },
+        // 获取所有简单模式数据
+        async loadSimpleDatas({ commit }) {
+            const [groups, meals, modifiers, modifierGroups] = await Promise.all([
+                printerStorage.getList('simpleGroup'),
+                printerStorage.getList('simpleMeal'),
+                printerStorage.getList('simpleModifier'),
+                printerStorage.getList('simpleModifierGroup')
+            ]);
+            return { groups, meals, modifiers, modifierGroups };
+        },
+
+        // 添加新的 actions 来处理 IndexedDB 操作
+        async pushOrRemoveComplexGroup({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('complexGroup', item);
+        },
+
+        async pushOrRemoveComplexMeal({ commit }, item) {
+            await printerStorage.pushOrRemoveItem('complexMeal', item);
+        },
+        // 清空所有数据
+        async clearAllDatas({ commit }) {
+            await Promise.all([
+                printerStorage.clearType('simpleGroup'),
+                printerStorage.clearType('simpleMeal'),
+                printerStorage.clearType('simpleModifier'),
+                printerStorage.clearType('simpleModifierGroup'),
+                printerStorage.clearType('complexGroup'),
+                printerStorage.clearType('complexMeal')
+            ]);
+        },
+        // 获取所有复杂模式数据
+        async loadComplexDatas({ commit }) {
+            const [groups, meals] = await Promise.all([printerStorage.getList('complexGroup'), printerStorage.getList('complexMeal')]);
+            return { groups, meals };
         }
     }
 };

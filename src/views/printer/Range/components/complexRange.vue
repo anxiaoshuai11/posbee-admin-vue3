@@ -46,7 +46,6 @@
                             <AppCollapseItem :isVisible.sync="item.collapse">
                                 <template slot="header">
                                     <div class="menu">
-                                        <!-- <el-checkbox style="margin-right: 5px" :true-label="1" :false-label="0" @change="(val) => groupChange(val, item)"></el-checkbox> -->
                                         <div>
                                             <i class="el-icon-tickets" style="font-size: 20px"></i>
                                             {{ item.menuName }}
@@ -64,9 +63,19 @@
                                     :class="currentMenu == `menu${index}${i}` ? 'active' : ''"
                                     v-show="menu.isShow"
                                 >
-                                    <el-checkbox style="margin-right: 5px" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu)"></el-checkbox>
-                                    {{ menu.groupName }}
-                                    <span class="gray-count">({{ menu.mealList.length }})</span>
+                                    <div>
+                                        <el-checkbox
+                                            style="margin-right: 5px"
+                                            v-model="menu.isCheck"
+                                            :true-label="1"
+                                            :false-label="0"
+                                            @change="(val) => menuChange(val, menu, item, true)"
+                                        ></el-checkbox>
+                                        {{ menu.groupName }}
+                                    </div>
+                                    <span class="gray-count">
+                                        ({{ menu.mealList.filter((meal) => meal.specificationList.filter((spec) => spec.isCheck).length > 0).length }}/{{ menu.mealList.length }})
+                                    </span>
                                 </div>
                             </AppCollapseItem>
                         </AppCollapse>
@@ -74,18 +83,18 @@
                 </div>
                 <!-- 右侧部分 -->
                 <div class="meal-box" ref="mealbox" :style="!countObj.mealCount && !countObj.modifierCount ? `height: calc(100vh - 290px);` : ''">
-                    <!-- 菜单分组循环 -->
+                    <!-- 菜单循环 -->
                     <div class="group-box" v-for="(item, index) in menuList" :key="index" v-show="item.isShow">
                         <div class="menu">
-                            <i class="el-icon-tickets" style="font-size: 20px"></i>
-                            {{ item.menuName }}
+                            <el-checkbox v-model="item.isCheck" :true-label="1" :false-label="0" @change="(val) => menuOutSideChange(val, item)">
+                                <div style="font-size: 16px; font-weight: bold">{{ item.menuName }}</div>
+                            </el-checkbox>
                         </div>
-                        <!-- 菜单循环 -->
+                        <!-- 菜单分组循环 -->
                         <div v-for="(menu, i) in item.groupList" :key="i" :ref="`menu${index}${i}`" v-show="menu.isShow">
-                            <div class="menu-item d-flex">
-                                <el-checkbox class="flexSpace" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu)">
+                            <div class="menu-item">
+                                <el-checkbox class="flexSpace" v-model="menu.isCheck" :true-label="1" :false-label="0" @change="(val) => menuChange(val, menu, item, true)">
                                     {{ menu.groupName }}
-                                    <span class="gray-count">({{ menu.mealList.length }})</span>
                                 </el-checkbox>
                                 <TagItem :tagsList="menu.channelList" />
                             </div>
@@ -108,7 +117,7 @@
                                         v-model="meal.isCheck"
                                         :true-label="1"
                                         :false-label="0"
-                                        @change="(val) => mealChange(val, meal)"
+                                        @change="(val) => mealChange(val, meal, menu, item, true)"
                                     >
                                         {{ meal.mealName }}
                                     </el-checkbox>
@@ -155,7 +164,7 @@
                                                             v-model="meal.isCheck"
                                                             :true-label="1"
                                                             :false-label="0"
-                                                            @change="(val) => mealChange(val, meal)"
+                                                            @change="(val) => mealChange(val, meal, menu, item, true)"
                                                         ></el-checkbox>
                                                         {{ meal.mealName }}
                                                     </div>
@@ -167,7 +176,12 @@
                                                 <el-tab-pane lazy v-for="spec in meal.specificationList" :name="`spec${spec.specificationId}`" :key="spec.specificationId" v-show="spec.isShow">
                                                     <template slot="label">
                                                         <div class="spec-tab-box" :class="spec.isLight && isLightShow ? 'light-bg' : ''">
-                                                            <el-checkbox v-model="spec.isCheck" :true-label="1" :false-label="0" @change="(val) => mealSpecChange(val, spec, meal)"></el-checkbox>
+                                                            <el-checkbox
+                                                                v-model="spec.isCheck"
+                                                                :true-label="1"
+                                                                :false-label="0"
+                                                                @change="(val) => mealSpecChange(val, spec, meal, menu, item, true)"
+                                                            ></el-checkbox>
                                                             <span class="check-text">{{ spec.specificationName }}</span>
                                                         </div>
                                                     </template>
@@ -177,7 +191,7 @@
                                                             <div class="modifier-group-item" v-for="(modifierGroup, mdgI) in spec.materialList" :key="mdgI" v-show="modifierGroup.isShow">
                                                                 <AppCollapseItem :isVisible.sync="modifierGroup.collapse">
                                                                     <!-- modifier -->
-                                                                    <tempalte slot="header">
+                                                                    <template slot="header">
                                                                         <div class="modifier-group-title" :class="modifierGroup.isLight && isLightShow ? 'light-bg' : ''">
                                                                             <div class="d-flex">
                                                                                 <el-checkbox
@@ -186,13 +200,13 @@
                                                                                     :true-label="1"
                                                                                     :false-label="0"
                                                                                     @click.native.stop
-                                                                                    @change="(val) => modifierGroupChange(val, modifierGroup, spec, meal)"
+                                                                                    @change="(val) => modifierGroupChange(val, modifierGroup, spec, meal, menu, item, true)"
                                                                                 ></el-checkbox>
                                                                                 {{ modifierGroup.materialName }}
                                                                             </div>
                                                                             <i :class="modifierGroup.collapse ? 'el-icon-arrow-up' : 'el-icon-arrow-down'" style="font-size: 20px"></i>
                                                                         </div>
-                                                                    </tempalte>
+                                                                    </template>
                                                                     <div class="modifier-box">
                                                                         <div
                                                                             class="modifier-item"
@@ -205,7 +219,7 @@
                                                                                 v-model="modifier.isCheck"
                                                                                 :true-label="1"
                                                                                 :false-label="0"
-                                                                                @change="(val) => modifierChange(val, modifier, modifierGroup, spec, meal)"
+                                                                                @change="(val) => modifierChange(val, modifier, modifierGroup, spec, meal, menu, item, true)"
                                                                             >
                                                                                 {{ modifier.optionName }}
                                                                             </el-checkbox>
@@ -229,12 +243,16 @@
 
         <div class="footer-box">
             <b-button variant="outline-primary" @click="reset">{{ $t('reset') }}</b-button>
-            <SubmitButton class="ml-20" :text="$t('save')" @click="submitFun" />
+            <SubmitButton class="ml-20" :text="$t('save')" @click="openCheckModal" />
         </div>
+
+        <!-- 确认修改弹窗 -->
+        <complexChangeModal :complexDatas="complexDatas" @confirm="submitFun" ref="complexChangeModal" />
     </div>
 </template>
 <script>
 import { print_range_search, save_print_range, get_complex_printer_status } from '@/api/modules/printer.js';
+import complexChangeModal from './Modal/complexChangeModal.vue';
 import modalSelect from './modalSelect';
 import { mapState } from 'vuex';
 import TagItem from './TagItem.vue';
@@ -242,9 +260,9 @@ import TagItem from './TagItem.vue';
 export default {
     computed: {
         ...mapState('user', ['userInfo']),
-        ...mapState('printer', ['currentScheme', 'keyword'])
+        ...mapState('printer', ['currentScheme', 'keyword', 'rangeModalType'])
     },
-    components: { modalSelect, TagItem },
+    components: { modalSelect, TagItem, complexChangeModal },
     data() {
         return {
             visible: false,
@@ -253,13 +271,14 @@ export default {
             defaultVisible: true,
             menuList: [],
             inputValue: '',
-            // isIndeterminate: true, // 部分选中
             isLightShow: false,
             mealOpenList: [],
             countObj: { mealCount: 0, modifierCount: 0 },
             mealIdList: [], // 服务端返回的需要高亮的餐品id数组
             defaultIds: [], // 服务端返回的初始需要高亮的口味加料及其所有父级id数组
-            specIdList: [] // 服务端返回的需要高亮的规格id数组
+            specIdList: [], // 服务端返回的需要高亮的规格id数组
+            lastSrollTop: 0,
+            complexDatas: {}
         };
     },
     methods: {
@@ -269,7 +288,7 @@ export default {
             this.currentMenu = 'menu00';
             this.mealOpenList = [];
             this.isLightShow = false;
-            this.$store.commit('printer/SET_OPERATE', false);
+            this.$store.dispatch('printer/clearAllDatas');
             this.getList();
         },
         // 替换isShow字段 搜索用
@@ -338,46 +357,71 @@ export default {
         },
         // 处理高亮 初始化赋值属性
         dealLightData(list, specIdList, modifierList) {
-            list.forEach((menu) => {
-                // 测试用
-                menu.collapse = true;
-                menu.groupList.forEach((group) => {
-                    group.mealList.forEach((meal) => {
+            // 将需要查找的ID转为Set提高查找性能
+            const specIdSet = new Set(specIdList);
+            const modifierIdSet = new Set(modifierList);
+            const defaultIds = new Set(); // 使用Set自动去重
+            // 遍历菜单数据
+            for (const menu of list) {
+                menu.collapse = true; // 测试用
+                // 遍历分组
+                for (const group of menu.groupList) {
+                    // 遍历餐品
+                    for (const meal of group.mealList) {
                         meal.isLight = 0;
                         meal.collapse = false;
-                        meal.specificationList.forEach((spec) => {
+                        let mealShouldHighlight = false;
+                        // 遍历规格
+                        for (const spec of meal.specificationList) {
                             spec.isLight = 0;
-                            // 规格往上控制高亮
-                            if (specIdList.includes(spec.specificationId)) {
+                            let specShouldHighlight = false;
+                            // 检查规格是否需要高亮
+                            if (specIdSet.has(spec.specificationId)) {
                                 spec.isLight = 1;
-                                meal.isLight = 1;
-                                this.defaultIds.push(spec.specificationId);
-                                this.defaultIds.push(meal.mealId);
+                                mealShouldHighlight = true;
+                                defaultIds.add(spec.specificationId);
+                                defaultIds.add(meal.mealId);
+                                specShouldHighlight = true;
                             }
-                            spec.materialList.forEach((modifierGroup) => {
+                            // 遍历加料组
+                            for (const modifierGroup of spec.materialList) {
                                 modifierGroup.collapse = true;
                                 modifierGroup.isLight = 0;
-                                modifierGroup.optionList.forEach((modifier) => {
+                                let groupShouldHighlight = false;
+                                // 遍历加料选项
+                                for (const modifier of modifierGroup.optionList) {
                                     modifier.isLight = 0;
-                                    if (modifierList.includes(modifier.optionId)) {
+                                    if (modifierIdSet.has(modifier.optionId)) {
                                         modifier.isLight = 1;
-                                        modifierGroup.isLight = 1;
-                                        spec.isLight = 1;
-                                        meal.isLight = 1;
-                                        // 记录服务端初始返回所有需要高亮的id数组
-                                        this.defaultIds.push(modifier.optionId);
-                                        this.defaultIds.push(modifierGroup.materialId);
-                                        this.defaultIds.push(spec.specificationId);
-                                        this.defaultIds.push(meal.mealId);
+                                        groupShouldHighlight = true;
+                                        specShouldHighlight = true;
+                                        mealShouldHighlight = true;
+                                        // 记录所有相关ID
+                                        defaultIds.add(modifier.optionId);
+                                        defaultIds.add(modifierGroup.materialId);
+                                        defaultIds.add(spec.specificationId);
+                                        defaultIds.add(meal.mealId);
                                     }
-                                });
-                            });
-                        });
-                    });
-                });
-            });
-            // 去重
-            this.defaultIds = [...new Set(this.defaultIds)];
+                                }
+                                // 设置加料组高亮状态
+                                if (groupShouldHighlight) {
+                                    modifierGroup.isLight = 1;
+                                }
+                            }
+                            // 设置规格高亮状态
+                            if (specShouldHighlight) {
+                                spec.isLight = 1;
+                            }
+                        }
+                        // 设置餐品高亮状态
+                        if (mealShouldHighlight) {
+                            meal.isLight = 1;
+                        }
+                    }
+                }
+            }
+            // 将Set转为数组
+            this.defaultIds = Array.from(defaultIds);
             return list;
         },
         // 左侧选中 右侧高亮并滚动对应位置
@@ -394,99 +438,135 @@ export default {
                 top: offsetTop
             });
         },
+        getRepeatObj(meal, menu, item) {
+            return {
+                mealName: meal.mealName,
+                groupName: menu.groupName,
+                menuName: item.menuName
+            };
+        },
         // modifier选择
-        modifierChange(val, modifier, modifierGroup, spec, meal) {
-            this.$store.commit('printer/SET_OPERATE', true);
+        modifierChange(val, modifier, modifierGroup, spec, meal, menu, item, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveComplexMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}${spec.specificationId}${modifierGroup.materialId}${modifier.optionId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    modifierName: modifier.optionName,
+                    modifierGroupName: modifierGroup.materialName,
+                    specificationsName: spec.specificationName ? spec.specificationName : '-',
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
             // 是服务端返回的需要高亮的数组 再进行高亮处理
             if (this.defaultIds.includes(modifier.optionId)) {
-                modifier.isLight = val ? 0 : 1;
+                this.$set(modifier, 'isLight', val ? 0 : 1);
                 // 判断是否全部不亮 修改加料组状态
                 const isCheckList = modifierGroup.optionList.filter((item) => item.isLight == 0);
-                modifierGroup.isLight = Boolean(isCheckList.length === modifierGroup.optionList.length) ? 0 : 1;
+                this.$set(modifierGroup, 'isLight', Boolean(isCheckList.length === modifierGroup.optionList.length) ? 0 : 1);
                 //  判断是否加料组全部不亮 修改规格状态
                 const isSpecCheckList = spec.materialList.filter((item) => item.isLight == 0);
-                spec.isLight = Boolean(isSpecCheckList.length === spec.materialList.length) ? 0 : 1;
+                this.$set(spec, 'isLight', Boolean(isSpecCheckList.length === spec.materialList.length) ? 0 : 1);
                 //  判断是否所有规格全部不亮 修改餐品状态
                 const isMealCheckList = meal.specificationList.filter((item) => item.isLight == 0);
-                meal.isLight = Boolean(isMealCheckList.length === meal.specificationList.length) ? 0 : 1;
+                this.$set(meal, 'isLight', Boolean(isMealCheckList.length === meal.specificationList.length) ? 0 : 1);
             }
         },
         // modifier分组选择
-        modifierGroupChange(val, modifierGroup, spec, meal) {
-            this.$store.commit('printer/SET_OPERATE', true);
+        modifierGroupChange(val, modifierGroup, spec, meal, menu, item, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveComplexMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}${spec.specificationId}${modifierGroup.materialId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    modifierName: '-',
+                    modifierGroupName: modifierGroup.materialName,
+                    specificationsName: spec.specificationName ? spec.specificationName : '-',
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
             modifierGroup.optionList?.map((modifier) => {
-                modifier.isCheck = val;
-                if (this.defaultIds.includes(modifierGroup.materialId)) {
-                    this.modifierChange(val, modifier, modifierGroup, spec, meal);
-                }
+                this.modifierChange(val, modifier, modifierGroup, spec, meal, menu, item, modifier.isCheck != val);
+                if (modifier.isCheck != val) this.$set(modifier, 'isCheck', val);
             });
         },
         // 餐品规格选择
-        mealSpecChange(val, spec, meal) {
-            this.$store.commit('printer/SET_OPERATE', true);
+        mealSpecChange(val, spec, meal, menu, item, mark) {
+            // 多规格 且 mark ：是否发生变动 才做记录
+            if (meal.specificationList.length > 1 && mark) {
+                this.$store.dispatch('printer/pushOrRemoveComplexMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}${spec.specificationId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    modifierName: '-',
+                    modifierGroupName: '-',
+                    specificationsName: spec.specificationName ? spec.specificationName : '-',
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
             // 向下管理
             spec.materialList?.map((modifierGroup) => {
-                modifierGroup.isCheck = val;
-                this.modifierGroupChange(val, modifierGroup, spec, meal);
+                this.modifierGroupChange(val, modifierGroup, spec, meal, menu, item, modifierGroup.isCheck != val);
+                if (modifierGroup.isCheck != val) this.$set(modifierGroup, 'isCheck', val);
             });
-            // this.isIndeterminate = true;
-            // 向上管理 主动选择规格时 需要与餐品同步状态
-            // if (meal) {
-            //     const isCheckList = meal.specificationList.filter((item) => item.isCheck);
-            //     meal.isCheck = Boolean(isCheckList.length === meal.specificationList.length) ? 1 : 0;
-            // }
             // 修改自身高亮状态 及 餐品是否高亮
             if (this.defaultIds.includes(spec.specificationId)) {
-                spec.isLight = val ? 0 : 1;
+                this.$set(spec, 'isLight', val ? 0 : 1);
                 // 是否全不亮
                 const isCheckList = meal.specificationList.filter((item) => item.isLight == 0);
-                meal.isLight = Boolean(isCheckList.length === meal.specificationList.length) ? 0 : 1;
+                this.$set(meal, 'isLight', Boolean(isCheckList.length === meal.specificationList.length) ? 0 : 1);
             }
         },
-        // 餐品部分选择显示
-        // getPartChoose(meal) {
-        //     if (this.isIndeterminate) {
-        //         const isCheckList = meal.specificationList.filter((item) => item.isCheck);
-        //         return Boolean(isCheckList.length < meal.specificationList.length && isCheckList.length != 0);
-        //     }
-        //     return this.isIndeterminate;
-        // },
         // 餐品选择
-        mealChange(val, meal) {
-            this.$store.commit('printer/SET_OPERATE', true);
-            // 餐品选择时 需要把部分选中置为false
-            // this.isIndeterminate = false;
+        mealChange(val, meal, menu, item, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveComplexMeal', {
+                    id: `${item.menuId}${menu.groupId}${meal.mealId}`,
+                    sort: meal.mealId,
+                    isCheck: val,
+                    modifierName: '-',
+                    modifierGroupName: '-',
+                    specificationsName: '-',
+                    ...this.getRepeatObj(meal, menu, item)
+                });
+            }
             meal.specificationList?.map((spec) => {
-                spec.isCheck = val;
-                this.mealSpecChange(val, spec, meal);
+                this.mealSpecChange(val, spec, meal, menu, item, spec.isCheck != val);
+                if (spec.isCheck != val) this.$set(spec, 'isCheck', val);
+            });
+        },
+        // 菜单分组选择
+        menuChange(val, menu, item, mark) {
+            // mark ：是否发生变动 才做记录
+            if (mark) {
+                this.$store.dispatch('printer/pushOrRemoveComplexGroup', {
+                    id: `${item.menuId}${menu.groupId}`,
+                    isCheck: val,
+                    groupName: menu.groupName,
+                    menuName: item.menuName
+                });
+            }
+            menu.mealList?.map((meal) => {
+                this.mealChange(val, meal, menu, item, meal.isCheck != val);
+                if (meal.isCheck != val) this.$set(meal, 'isCheck', val);
             });
         },
         // 菜单选择
-        menuChange(val, menu) {
-            this.$store.commit('printer/SET_OPERATE', true);
-            menu.mealList?.map((meal) => {
-                meal.isCheck = val;
-                this.mealChange(val, meal);
+        menuOutSideChange(val, item) {
+            item.groupList?.map((menu) => {
+                this.menuChange(val, menu, item, menu.isCheck != val);
+                if (menu.isCheck != val) this.$set(menu, 'isCheck', val);
             });
         },
-        // 分组选择
-        // groupChange(val, group) {
-        //     group.groupList?.map((menu) => {
-        //         menu.isCheck = val;
-        //         this.menuChange(val, menu);
-        //     });
-        // },
         // 默认展开所有modifier
         openCollapse(spec) {
             return spec.materialList?.map((item) => item.materialId);
         },
         // 获取高亮List
         getLightItems() {
-            // if (this.isLightShow) {
-            //     this.$message.success(this.$t('closeUnsetPrintSchemeTip'));
-            // } else {
-            //     this.$message.success(this.$t('openUnsetPrintSchemeTip'));
-            // }
             this.isLightShow = !this.isLightShow;
         },
         // 点击时才打开对应的项
@@ -497,9 +577,28 @@ export default {
                 }
             });
         },
+        // 打开二次确认弹框
+        async openCheckModal() {
+            const data = await this.$store.dispatch('printer/loadComplexDatas');
+            const { groups, meals } = data;
+            // 页面勾选未变更
+            if (groups.length == 0 && meals.length == 0) {
+                // 打印模式也没变更
+                if (this.currentScheme.rangeMode == this.rangeModalType) {
+                    this.$message.success('successful');
+                } else {
+                    // 打印模式变更
+                    this.submitFun();
+                }
+            } else {
+                this.complexDatas = data;
+                this.$refs.complexChangeModal.visible = true;
+            }
+        },
         // 保存
         submitFun() {
             // console.log('当前保存数据---> 复杂模式 --- 🦀🦀🦀', this.menuList);
+            this.$refs.complexChangeModal.visible = false;
             this.$emit('load', true);
             var msgpack = require('msgpack-lite');
             var buffer = msgpack.encode({
@@ -511,7 +610,6 @@ export default {
                 .then(() => {
                     // 轮循查结果
                     this.getResult(() => {
-                        this.$store.commit('printer/SET_OPERATE', false);
                         this.$message.success('successful');
                         this.$store.dispatch('printer/getPrinterSchemeList').then(() => {
                             this.reset();
@@ -564,6 +662,7 @@ export default {
     .gray-count {
         font-weight: 400;
         color: #706f6f;
+        flex-shrink: 0;
     }
     ::v-deep .el-tabs__active-bar {
         background-color: #7367f0 !important;
@@ -571,6 +670,10 @@ export default {
     ::v-deep .el-checkbox__input.is-checked .el-checkbox__inner {
         background-color: #7367f0 !important;
         border-color: #7367f0 !important;
+        transition: none !important;
+        transform: none !important;
+    }
+    ::v-deep .el-checkbox__input.is-disabled .el-checkbox__inner {
         transition: none !important;
         transform: none !important;
     }
@@ -646,6 +749,8 @@ export default {
                 gap: 5px;
                 background-color: #fff;
                 cursor: pointer;
+                display: flex;
+                justify-content: space-between;
                 ::v-deep .el-checkbox__label {
                     font-weight: bold;
                 }
@@ -681,6 +786,7 @@ export default {
                 font-weight: 600;
                 background-color: #f5f5fa;
                 font-weight: bold;
+                justify-content: flex-start;
                 cursor: unset;
             }
             .meal-item {

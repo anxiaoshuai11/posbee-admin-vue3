@@ -29,6 +29,7 @@
             </h2>
         </div>
         <div class="range-content" v-loading="loading">
+            <!-- 左侧打印方案 -->
             <printerSchemeList class="left-content" @refresh="refreshList" />
             <!-- 复杂模式 -->
             <complexRange ref="complexRange" class="right-content" @load="setLoading" v-if="rangeModalType == 0" />
@@ -69,6 +70,9 @@ export default {
             this.refreshList();
         });
     },
+    async beforeDestroy() {
+        await this.$store.dispatch('printer/clearAllDatas');
+    },
     methods: {
         async refreshList() {
             if (this.rangeModalType == 0) {
@@ -79,6 +83,9 @@ export default {
             this.start = false;
         },
         setLoading(val) {
+            if (this.loading == val) {
+                return;
+            }
             this.loading = val;
         }
     },

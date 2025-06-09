@@ -1,5 +1,5 @@
 <template>
-    <div class="model-box" v-show="currentScheme.type == 2">
+    <div class="model-box" v-show="currentScheme.type == 2" v-clickoutside="handlerClose">
         <div class="model" @click="show = !show">
             {{ title }}
             <i class="el-icon-arrow-down"></i>
@@ -11,6 +11,7 @@
                     <i v-show="item.value == rangeModalType" class="el-icon-check" style="color: #7367f0; font-weight: bold"></i>
                 </div>
                 {{ item.desc }}
+                <div style="color: red" v-show="item.tip">{{ item.tip }}</div>
             </div>
         </div>
     </div>
@@ -18,9 +19,11 @@
 
 <script>
 import { mapState } from 'vuex';
+import clickoutside from 'element-ui/src/utils/clickoutside';
 export default {
+    directives: { clickoutside },
     computed: {
-        ...mapState('printer', ['rangeModalType', 'isOperate', 'currentScheme']),
+        ...mapState('printer', ['rangeModalType', 'currentScheme']),
         title() {
             return this.selectList.find((item) => item.value == this.rangeModalType).title;
         }
@@ -37,6 +40,7 @@ export default {
                 {
                     value: 0,
                     title: this.$t('complexModal'),
+                    tip: this.$t('complxstaionTip'),
                     desc: this.$t('complexModalTips')
                 }
             ]
@@ -48,7 +52,11 @@ export default {
             this.$store.commit('printer/SET_RANGE_TYPE', item.value);
             this.show = false;
         },
-        changeType(item) {
+        handlerClose() {
+            this.show = false;
+        },
+        async changeType(item) {
+            // 切简洁
             if (item.value == 1) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -61,7 +69,12 @@ export default {
                     }
                 });
             } else {
-                if (this.isOperate) {
+                // 要切复杂 说明当前在简单
+                const data = await this.$store.dispatch('printer/loadSimpleDatas');
+                const { groups, meals, modifiers, modifierGroups } = data;
+                if (groups.length == 0 && meals.length == 0 && modifiers.length == 0 && modifierGroups.length == 0) {
+                    this.changeModal(item);
+                } else {
                     this.$bus.$emit('confirmModal', {
                         visible: true,
                         title: this.$t('confirmTitle'),
@@ -73,8 +86,6 @@ export default {
                             this.changeModal(item);
                         }
                     });
-                } else {
-                    this.changeModal(item);
                 }
             }
         }
@@ -92,7 +103,8 @@ export default {
         background: #fff;
         padding: 15px 20px;
         z-index: 999;
-        width: 200px;
+        width: 250px;
+        top: 25px;
         right: 0;
         border-radius: 5px;
         box-shadow: 0 5px 25px rgba(34, 41, 47, 0.1);

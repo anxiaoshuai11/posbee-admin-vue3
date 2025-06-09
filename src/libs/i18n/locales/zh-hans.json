@@ -2492,5 +2492,12 @@
         "menuSaleTitle": "菜单销售概览",
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
+    },
+    "confirmCheckTable": {
+        "mealName": "餐品名称",
+        "groupName": "分组名称",
+        "menuName": "菜单名称",
+        "modifier": "口味加料选项",
+        "group": "分组"
     }
 }

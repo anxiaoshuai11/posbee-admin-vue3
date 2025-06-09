@@ -13,7 +13,7 @@
 import { mapState } from 'vuex';
 export default {
     computed: {
-        ...mapState('printer', ['currentScheme', 'schemeList', 'isOperate', 'rangeModalType'])
+        ...mapState('printer', ['currentScheme', 'schemeList', 'rangeModalType'])
     },
     data() {
         return {};
@@ -27,21 +27,46 @@ export default {
             }
             this.$store.commit('printer/SET_RANGE_TYPE', item.rangeMode);
         },
-        schemeClick(item) {
-            if (this.isOperate) {
-                this.$bus.$emit('confirmModal', {
-                    visible: true,
-                    title: this.$t('confirmTitle'),
-                    content: this.$t('confirmChangePrintScheme'),
-                    confirmText: this.$t('printerConfirmText'),
-                    cancelText: this.$t('printerCancelText'),
-                    confirmCallback: ({ hideModal }) => {
-                        hideModal();
-                        this.changeModal(item);
-                    }
-                });
+        async schemeClick(item) {
+            // rangeModalType 0 复杂 1 简单
+            if (this.rangeModalType == 1) {
+                const data = await this.$store.dispatch('printer/loadSimpleDatas');
+                const { groups, meals, modifiers, modifierGroups } = data;
+                // 没改动 就让他切方案
+                if (groups.length == 0 && meals.length == 0 && modifiers.length == 0 && modifierGroups.length == 0) {
+                    this.changeModal(item);
+                } else {
+                    this.$bus.$emit('confirmModal', {
+                        visible: true,
+                        title: this.$t('confirmTitle'),
+                        content: this.$t('confirmChangePrintScheme'),
+                        confirmText: this.$t('printerConfirmText'),
+                        cancelText: this.$t('printerCancelText'),
+                        confirmCallback: ({ hideModal }) => {
+                            hideModal();
+                            this.changeModal(item);
+                        }
+                    });
+                }
             } else {
-                this.changeModal(item);
+                const data = await this.$store.dispatch('printer/loadComplexDatas');
+                const { groups, meals } = data;
+                // 没改动 就让他切方案
+                if (groups.length == 0 && meals.length == 0) {
+                    this.changeModal(item);
+                } else {
+                    this.$bus.$emit('confirmModal', {
+                        visible: true,
+                        title: this.$t('confirmTitle'),
+                        content: this.$t('confirmChangePrintScheme'),
+                        confirmText: this.$t('printerConfirmText'),
+                        cancelText: this.$t('printerCancelText'),
+                        confirmCallback: ({ hideModal }) => {
+                            hideModal();
+                            this.changeModal(item);
+                        }
+                    });
+                }
             }
         }
     }
