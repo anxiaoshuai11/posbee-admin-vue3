@@ -56,9 +56,12 @@
                     <!-- 菜单分组循环 -->
                     <div class="group-box" v-for="(item, index) in menuList" :key="index" v-show="item.isShow">
                         <div class="menu">
-                            <el-checkbox v-model="item.isCheck" :true-label="1" :false-label="0" @change="(val) => menuOutSideChange(val, item)">
+                            <el-checkbox v-show="currentScheme.id" v-model="item.isCheck" :true-label="1" :false-label="0" @change="(val) => menuOutSideChange(val, item)">
                                 <div style="font-size: 16px; font-weight: bold; color: #000">{{ item.menuName }}</div>
                             </el-checkbox>
+                            <div v-show="!currentScheme.id" style="font-size: 16px; font-weight: bold; color: #000">
+                                {{ item.menuName }}
+                            </div>
                         </div>
                         <!-- 菜单循环 -->
                         <div v-for="(menu, i) in item.groupList" :key="i" :ref="`menu${index}${i}`" v-show="menu.isShow">

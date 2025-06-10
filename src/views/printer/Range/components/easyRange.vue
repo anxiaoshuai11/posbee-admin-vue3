@@ -168,14 +168,17 @@ export default {
                     this.$emit('load', false);
                 });
         },
-        onTabChange(type) {
+        async onTabChange(type) {
             this.inputValue = '';
             this.$store.commit('printer/SET_KEYWORD', this.inputValue);
-            // 只重置搜索 不影响
+            const data = await this.$store.dispatch('printer/loadSimpleDatas');
+            const { groups, meals, modifiers, modifierGroups } = data;
+            // 存在勾选操作则走search(不影响原先勾选记录变更) 不存在勾选操作走reset（主要针对b方案在modifier的tab切到a会重置到meal的tab会触发这个方法）
+            const noOperation = groups.length == 0 && meals.length == 0 && modifiers.length == 0 && modifierGroups.length == 0;
             if (type == 1) {
-                this.$refs.easyRangeModifier.getList('search');
+                noOperation ? this.$refs.easyRangeModifier.reset() : this.$refs.easyRangeModifier.getList('search');
             } else {
-                this.$refs.easyRangeMeal.getList('search');
+                noOperation ? this.$refs.easyRangeMeal.reset() : this.$refs.easyRangeMeal.getList('search');
             }
         },
         getLoad(val, type) {
