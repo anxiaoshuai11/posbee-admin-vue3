@@ -39,7 +39,6 @@ export default {
             type: 3, // 后厨
             rangeMode: 0 // 0 复杂 1 简单
         },
-
         // 打印方案列表
         schemeList: [],
         // 搜索字段

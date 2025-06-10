@@ -19,7 +19,7 @@ export default {
         return {};
     },
     methods: {
-        changeModal(item) {
+        changeScheme(item) {
             this.$store.commit('printer/SET_CURRENT_SCHEME', item);
             // 当前切换的方案的模式跟切换前的模式是一个 就得手动刷一下 因为模式相同外层未检测变动则不会刷
             if (item.rangeMode == this.rangeModalType) {
@@ -34,7 +34,7 @@ export default {
                 const { groups, meals, modifiers, modifierGroups } = data;
                 // 没改动 就让他切方案
                 if (groups.length == 0 && meals.length == 0 && modifiers.length == 0 && modifierGroups.length == 0) {
-                    this.changeModal(item);
+                    this.changeScheme(item);
                 } else {
                     this.$bus.$emit('confirmModal', {
                         visible: true,
@@ -44,7 +44,7 @@ export default {
                         cancelText: this.$t('printerCancelText'),
                         confirmCallback: ({ hideModal }) => {
                             hideModal();
-                            this.changeModal(item);
+                            this.changeScheme(item);
                         }
                     });
                 }
@@ -53,7 +53,7 @@ export default {
                 const { groups, meals } = data;
                 // 没改动 就让他切方案
                 if (groups.length == 0 && meals.length == 0) {
-                    this.changeModal(item);
+                    this.changeScheme(item);
                 } else {
                     this.$bus.$emit('confirmModal', {
                         visible: true,
@@ -63,7 +63,7 @@ export default {
                         cancelText: this.$t('printerCancelText'),
                         confirmCallback: ({ hideModal }) => {
                             hideModal();
-                            this.changeModal(item);
+                            this.changeScheme(item);
                         }
                     });
                 }
