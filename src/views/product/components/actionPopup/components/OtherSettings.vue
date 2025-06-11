@@ -206,7 +206,8 @@ export default {
             for (let key in this.setForm) {
                 this.setForm[key] = newVal[key];
             }
-            this.getSalesClass();
+            //注释掉防止打开编辑的时候会多调用一次获取销售分类的接口
+            // this.getSalesClass();
         },
         actionPopup: {
             handler(newVal) {

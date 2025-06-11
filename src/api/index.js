@@ -86,7 +86,6 @@ request.interceptors.request.use(async (config) => {
     }
 
     const result = await getVerifySignature();
-    console.log('getVerifySignature', result);
     // 设置验签
     config.headers.devicetype = result.DeviceType;
     config.headers.version = result.Version;
