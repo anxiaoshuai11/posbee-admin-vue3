@@ -116,6 +116,8 @@ export default {
                         }
                     });
                 }
+            } else {
+                this.detailData = {};
             }
         }
     },
