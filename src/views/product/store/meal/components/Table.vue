@@ -12,7 +12,7 @@
                         <i class="el-icon-caret-bottom"></i>
                     </el-button>
                     <el-dropdown-menu slot="dropdown">
-                        <el-dropdown-item @click.native="moveFun">{{ $t('move') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="moveFun()">{{ $t('move') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="batchDelete">{{ $t('delete') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickEdit">{{ $t('updatePrice') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickUpdateDes">{{ $t('updateDes') }}</el-dropdown-item>
@@ -410,7 +410,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
             this.meals = this.selectedMeals.length ? this.selectedMeals : [item];
-            this.$store.commit('mealList/SET_MEAL_IDS', [item.mealId]);
+            if (item) this.$store.commit('mealList/SET_MEAL_IDS', [item.mealId]);
             this.$refs.moveMealModal.visible = true;
         },
         //批量修改渠道
