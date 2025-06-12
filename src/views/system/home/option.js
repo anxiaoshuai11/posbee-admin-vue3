@@ -27,6 +27,14 @@ export const systemOption = [
                 params: {
                     tabIndex: 1
                 }
+            },
+            {
+                label: 'messageNotice',
+                remark: 'template.messageNotice',
+                name: 'account',
+                params: {
+                    tabIndex: 2
+                }
             }
         ]
     },
