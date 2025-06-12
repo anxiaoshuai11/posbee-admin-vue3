@@ -205,6 +205,7 @@ export default {
                         this.pageStatus = 1;
                         this.$store.dispatch('user/getAccountDetail');
                         this.$message.success();
+                        this.$emit('bindOk');
                     });
                 }
             });

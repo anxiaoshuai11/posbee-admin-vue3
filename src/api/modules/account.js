@@ -12,6 +12,24 @@ export function edit_username(params) {
     });
 }
 
+// 编辑销售报表通知的设置
+export function set_sale_message_info(data) {
+    return request({
+        url: 'merchant/sale/report/setting/save',
+        method: 'post',
+        data
+    });
+}
+
+// 编辑销售报表通知详情
+export function get_sale_message_info(params) {
+    return request({
+        url: 'merchant/sale/report/setting/detail',
+        method: 'get',
+        params
+    });
+}
+
 // 重置密码/merchant/account/password
 export function edit_password(data) {
     return request({
