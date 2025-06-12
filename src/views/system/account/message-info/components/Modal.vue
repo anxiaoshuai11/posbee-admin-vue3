@@ -64,7 +64,6 @@ export default {
         }
     },
     computed: {
-        ...mapState('user', ['userInfo']),
         ...mapState('user', ['merchantDetail'])
     },
     watch: {
