@@ -97,17 +97,22 @@ export default {
                 this.payFirstEnable = res.payFirstEnable === 1;
                 this.payfirstManualOrderEnable = res.payfirstManualOrderEnable === 1;
                 this.orderEnterEnable = res.orderEnterEnable === 1;
+                const checkedList = [],
+                    orderChecked = [];
                 for (let key in payFirstSetting) {
                     if (payFirstSetting[key]) {
-                        this.checked.push(key);
+                        checkedList.push(key);
                     }
                 }
+
                 //订单
                 for (let key in orderEnterSetting) {
                     if (orderEnterSetting[key]) {
-                        this.orderChecked.push(key);
+                        orderChecked.push(key);
                     }
                 }
+                this.checked = checkedList;
+                this.orderChecked = orderChecked;
             });
         },
         submitFun() {
