@@ -2,7 +2,7 @@
     <b-row>
         <b-col cols="12" v-if="!visitToken">
             <!-- <v-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" :options="merchantList" :clearable="false" /> -->
-            <el-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" filterable>
+            <el-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" filterable @change="isToggleMerchant = true">
                 <el-option v-for="item in merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
             </el-select>
         </b-col>
@@ -39,7 +39,9 @@ export default {
     data() {
         return {
             merchantId: '',
-            merchantName: ''
+            merchantName: '',
+            //是否进行切换店铺操作，解决登录账号默认店铺为null的时候，切换店铺不生效的问题
+            isToggleMerchant: false
         };
     },
     computed: {
@@ -54,7 +56,8 @@ export default {
     },
     watch: {
         merchantId(newVal, oldVal) {
-            if (oldVal) {
+            if (this.isToggleMerchant || oldVal) {
+                this.isToggleMerchant = false;
                 //切换商家时，清除菜单推荐页面vuex中的数据，避免影响到新的商家
                 this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {});
                 this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {});
