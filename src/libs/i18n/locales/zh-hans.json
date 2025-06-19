@@ -1831,6 +1831,7 @@
     "cardTip": "刷卡小费",
     "onlineTip": "线上小费",
     "cashTips": "现金小费",
+    "totalTips": "小费合计",
     "thirdTip": "三方外卖小费",
     "GrantuityTips": "统计时间内，订单中所有自动收取的服务费的合计，不含已退款部分。",
     "modifyChannel": "修改渠道",
@@ -2229,6 +2230,10 @@
     "haveSetting": "已设置",
     "normalSelect": "选择",
     "pleaseCheckAgain": "请再次确认修改（共{xxx}处）",
+    "totalTipTips": "统计时间内收到的现金小费、刷卡小费、现金Gratuity、刷卡Gratuity、三方外卖小费合计",
+    "tipSeparate": "小费分出",
+    "cashGratuity": "现金Gratuity",
+    "cardGratuity": "刷卡Gratuity",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

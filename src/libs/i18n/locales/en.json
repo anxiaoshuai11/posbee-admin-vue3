@@ -1831,6 +1831,7 @@
     "cardTip": "Card Tips",
     "onlineTip": "Online Tips",
     "cashTips": "Cash Tips",
+    "totalTips": "Total Tips",
     "thirdTip": "Third-Party Tips",
     "GrantuityTips": "Total amount of all automatically collected service fees in the orders within the reporting period, excluding refunded portions.",
     "modifyChannel": "Modify Order Channel",
@@ -2229,6 +2230,10 @@
     "haveSetting": "Enabled",
     "normalSelect": "Select",
     "pleaseCheckAgain": "Please review and confirm ({xxx} changes)",
+    "totalTipTips": "Total Cash Tips, Card Tips, Cash Gratuity, Card Gratuity, and Third-Party Delivery Tips (Selected Period)",
+    "tipSeparate": "Tip Out",
+    "cashGratuity": "Cash Gratuity",
+    "cardGratuity": "Card Gratuity",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

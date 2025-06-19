@@ -5655,6 +5655,11 @@
     "inherits" "^2.0.1"
     "readable-stream" "^2.0.0"
 
+"front-ui-admin@^1.0.18":
+  "integrity" "sha512-tZpUQQPdteLLHq8QC+a9WZ/aE0OXK96hW4aG1FlV5RX0AQjhnI1gjbTu5+TF+s+HqJhcqp/3sfL9XcBNxX9+SQ=="
+  "resolved" "https://registry.npmjs.org/front-ui-admin/-/front-ui-admin-1.0.18.tgz"
+  "version" "1.0.18"
+
 "fs-constants@^1.0.0":
   "integrity" "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow=="
   "resolved" "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz"

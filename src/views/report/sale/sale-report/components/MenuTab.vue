@@ -3,10 +3,10 @@
         <div v-for="(item, index) in options" :key="index">
             <div class="flex-box">
                 <div class="title">
-                    <div v-if="item.name === 'all'">
+                    <div class="d-flex" v-if="item.name === 'all'">
                         <b-form-checkbox id="allCheck" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck" />
+                        {{ $t(item.name) }}
                     </div>
-                    <div>{{ $t(item.name) }}</div>
                 </div>
                 <div class="item-box">
                     <div class="item" @change="changeCheckBox(it)" v-for="(it, i) in item.list" :key="i">
