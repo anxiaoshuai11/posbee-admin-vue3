@@ -1,52 +1,42 @@
 <template>
-    <div class="mobile-box">
-        <AppCollapse>
-            <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
-                <template slot="header">
-                    <CollapseHeader :title="$t('dayReport')" :contraction="contraction" />
-                </template>
-                <b-table-simple responsive outlined borderless hover>
-                    <b-thead>
-                        <b-tr>
-                            <b-th>
-                                <SortColumn columnValue="date" :columnName="$t('date')" :activeColumn="activeColumn" @sortFun="sortFun" />
-                            </b-th>
-                            <b-th>
-                                <SortColumn columnValue="orderAmount" :columnName="$t('reallyAmount')" :activeColumn="activeColumn" @sortFun="sortFun" />
-                            </b-th>
-                            <b-th>
-                                <SortColumn columnValue="tipAmount" :columnName="$t('tipTotal')" :activeColumn="activeColumn" @sortFun="sortFun" />
-                            </b-th>
-                        </b-tr>
-                    </b-thead>
-                    <b-tbody>
-                        <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style">
-                            <b-td>{{ item.dateStr }}</b-td>
-                            <b-td>${{ divide100(item.orderAmount) }}</b-td>
-                            <b-td>${{ divide100(item.tipAmount) }}</b-td>
-                        </b-tr>
-
-                        <!-- 最后一列显示总价 -->
-                        <b-tr class="fw-600" v-if="tableData.length">
-                            <b-td>{{ $t('total') }}</b-td>
-                            <b-td>${{ divide100(resData.totalOrderAmount) }}</b-td>
-                            <b-td>${{ divide100(resData.totalTipAmount) }}</b-td>
-                        </b-tr>
-                    </b-tbody>
-                </b-table-simple>
-                <div v-if="tableData.length <= 0 || !tableData" class="no-data">
-                    <img src="@/assets/image/report/nodata.svg" alt="" />
-                    {{ $t('noMoreData') }}
+    <div class="day-report">
+        <Title :title="$t('salesSummary')" />
+        <div class="sale_summary" v-show="JSON.stringify(resData) != '{}'" @scroll="handelScroll">
+            <div class="list_1" :style="`width: ${getWidth}`">
+                <div class="item"></div>
+                <div :header-cell-style="{ background: '#f3f2f7' }" style="white-space: nowrap" v-for="(item, index) in resData.names" :key="index" :class="getClass(item.key, true)">
+                    <TextPopper :title="item.displayName" v-if="getTips(item.key)">
+                        <div>{{ getTips(item.key) }}</div>
+                    </TextPopper>
+                    <div v-else>{{ item.displayName }}</div>
                 </div>
-            </AppCollapseItem>
-        </AppCollapse>
+            </div>
+            <!-- 总计 -->
+            <div class="list_2" :style="`width: ${getWidth}`" :class="{ box_shadow: showShadow }">
+                <div class="item" style="padding-right: 80px">{{ $t('total') }}</div>
+                <div v-for="(item, index) in resData.names" :key="index" :class="getClass(item.key, false)">
+                    {{ getItems(item, resData.total) }}
+                </div>
+            </div>
+            <div class="list_3" v-for="(date, it) in resData.newRevenueReportListVO" :key="it" :style="`width: ${getWidth}`">
+                <div class="item">{{ date.dateStr }}</div>
+                <div v-for="(item, index) in resData.names" :key="index" :class="getClass(item.key, false)">
+                    {{ getItems(item, date.newRevenueReportVO) }}
+                </div>
+            </div>
+        </div>
+        <div class="no-data" v-show="JSON.stringify(resData) == '{}'">
+            <img src="@/assets/image/report/nodata.svg" alt="" />
+            {{ $t('noMoreData') }}
+        </div>
     </div>
 </template>
 
 <script>
-import { divide100 } from '@/utils/calculate.js';
+import { dealPrice } from '@/utils/calculate.js';
 import CollapseHeader from '@/views/report/sale/sale-report/components/CollapseHeader.vue';
-import SortColumn from '@/views/report/sale/sale-report/components/common/SortColumn.vue';
+import Title from '@/views/report/sale/sale-report/components/common/Title.vue';
+import TextPopper from '@/views/report/sale/sale-report/components/common/textPopper.vue';
 export default {
     props: {
         resData: {
@@ -54,56 +44,70 @@ export default {
             default: {}
         }
     },
-    components: { CollapseHeader, SortColumn },
+    computed: {
+        getWidth() {
+            const length = this.resData?.newRevenueReportListVO?.length;
+            return Number(100 / (length + 2)).toFixed(2) + '%';
+        }
+    },
+    components: { CollapseHeader, Title, TextPopper },
     data() {
         return {
             defaultVisible: true,
             contraction: true,
-            activeColumn: '',
-            tableData: [],
-            tableColumns: [
-                {
-                    key: 'dateStr',
-                    label: this.$t('date'),
-                    sortable: true,
-                    thStyle: { width: '33.3%' }
-                },
-                {
-                    key: 'orderAmount',
-                    label: this.$t('reallyAmount'),
-                    sortable: true,
-                    thStyle: { width: '33.3%' }
-                },
-                {
-                    key: 'tipAmount',
-                    label: this.$t('tipTotal'),
-                    sortable: true,
-                    thStyle: { width: '33.3%' }
-                }
-            ]
+            showShadow: false
         };
     },
-    watch: {
-        resData: {
-            handler(newVal) {
-                this.tableData = newVal.dayReportVOList || [];
-            }
-        }
-    },
     methods: {
-        divide100,
+        dealPrice,
         visibleChange(val) {
             this.contraction = val;
         },
-        sortFun(sortBy, sortDesc) {
-            this.activeColumn = sortBy;
-            this.tableData = this.tableData.sort((a, b) => {
-                if (sortDesc === 'asc') {
-                    return a[sortBy] - b[sortBy];
-                } else {
-                    return b[sortBy] - a[sortBy];
+        getTips(key) {
+            return {
+                totalAmount: this.$t('totalAmountTips'),
+                netSalesFee: this.$t('netSalesTips'),
+                taxSaleAmount: this.$t('taxNetSalesTips'),
+                amountCollected: this.$t('reallyAmountTips'),
+                cashAmount: this.$t('cashBoxAmountTips'),
+                TotalTip: this.$t('totalTipTips')
+            }[key];
+        },
+        getItems(item, obj) {
+            for (const key in obj) {
+                // 如果是数组 比如税 小费 tipFee/taxAmount
+                if (Array.isArray(obj[key])) {
+                    for (var i = 0; i < obj[key].length; i++) {
+                        if (obj[key][i].key == item.key) return this.dealPrice(obj[key][i].amount);
+                    }
+                    // 否则是对象的话就匹配key是否对应
+                } else if (obj[key].key == item.key) {
+                    return this.dealPrice(obj[key].amount);
                 }
-            });
+            }
+            return '$0';
+        },
+        getClass(key, needIn) {
+            // tip子级缩进
+            if (key.includes('Tip') && key != 'TotalTip' && needIn) {
+                return 'left_item item';
+            }
+            const className = {
+                amountCollected: 'bg_bold',
+                cashAmount: 'bg_bold',
+                totalAmount: 'bold',
+                netSalesFee: 'bold',
+                taxSaleAmount: 'bold',
+                TotalTip: 'bold',
+                discountAmount: 'red',
+                refundAmount: 'red'
+            }[key];
+            return className ? `${className} item` : 'item';
+        },
+        handelScroll(event) {
+            // 阻止事件冒泡避免循环触发
+            event.stopPropagation();
+            this.showShadow = event.target.scrollLeft > 0;
         }
     }
 };
@@ -111,4 +115,67 @@ export default {
 
 <style scoped lang="scss">
 @import '../scss/common.scss';
+.sale_summary {
+    display: flex;
+    overflow-x: scroll;
+    .list_1 {
+        min-width: 200px;
+        left: 0;
+        position: sticky;
+    }
+    .list_2 {
+        left: 200px;
+        min-width: fit-content;
+        position: sticky;
+    }
+    .box_shadow {
+        box-shadow: 10px 0 10px -5px rgba(0, 0, 0, 0.12);
+    }
+    .list_3 {
+        min-width: 100px;
+    }
+    .item {
+        min-width: fit-content;
+        padding: 0 10px;
+        min-height: 45px;
+        display: flex;
+        align-items: center;
+        background-color: #fff;
+        border-bottom: 1px solid #ededed;
+        font-size: 14px;
+        color: #333;
+    }
+    .item:nth-of-type(1) {
+        background-color: #f3f2f7;
+        min-height: 55px;
+        border-top: 1px solid #ededed;
+        font-weight: bold;
+        font-size: 15px;
+        color: #909399;
+    }
+    .bg_bold {
+        background-color: #f5f7fa;
+        font-weight: bold;
+        font-size: 15px;
+        color: #000;
+    }
+    .bold {
+        font-weight: bold;
+        font-size: 15px;
+        color: #000;
+    }
+    .red {
+        color: rgb(177, 3, 3);
+    }
+    .left_item {
+        padding-left: 15px;
+        font-size: 13px;
+        color: #666;
+    }
+    .right_box {
+        display: flex;
+        width: 100%;
+        overflow-x: scroll;
+    }
+}
 </style>

@@ -27,6 +27,10 @@ export default {
         shortValue: {
             type: Number,
             default: () => 0
+        },
+        disabledDays: {
+            type: Number,
+            default: () => 180
         }
     },
     data() {
@@ -41,7 +45,7 @@ export default {
                 disabledDate: (time) => {
                     if (this.selectDate !== '') {
                         const oneDay = 24 * 3600 * 1000;
-                        const disabledDays = 179 * oneDay;
+                        const disabledDays = (this.disabledDays - 1) * oneDay;
                         const minTime = this.selectDate - disabledDays;
                         const maxTime = this.selectDate + disabledDays;
                         return time.getTime() < minTime || time.getTime() > maxTime;
@@ -60,6 +64,7 @@ export default {
         shortValue: {
             handler(newVal) {
                 this.shortcutValue = this.shortcuts[newVal];
+                this.$emit('changeTime');
             }
         },
         datePicker: {
@@ -78,17 +83,17 @@ export default {
                 if (!newVal) {
                     this.shortcutValue = { label: this.$t('diy') };
                 }
-                const shortValue = this.shortcuts?.findIndex((item) => item?.value == newVal?.value);
-                this.$emit('shortChange', shortValue == -1 ? 9 : shortValue);
+
                 if (this.dateWatch) {
                     this.shortcutWatch = false;
-
                     if (newVal && newVal.value === 'diy') {
                         //确保值更新后在聚焦
                         setTimeout(() => {
                             this.$refs.datePicker.focus();
                         }, 500);
                     } else {
+                        const shortValue = this.shortcuts?.findIndex((item) => item?.value == newVal?.value);
+                        this.$emit('shortChange', shortValue);
                         this.dateValue = newVal.time;
                         this.$emit('update:date-picker', newVal.time);
                     }
@@ -122,6 +127,7 @@ export default {
                 // 联动时防止进行二次更新
                 setTimeout(() => {
                     this.dateWatch = true;
+                    this.$emit('changeTime');
                 }, 500);
             }
         }

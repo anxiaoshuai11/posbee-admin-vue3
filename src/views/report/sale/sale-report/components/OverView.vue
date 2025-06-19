@@ -1,6 +1,6 @@
 <template>
     <div class="mobile-box">
-        <Title :title="title" />
+        <Title :title="$t('saleOverview')" />
         <b-table-simple outlined borderless>
             <b-thead>
                 <b-tr>
@@ -145,45 +145,57 @@
                         <span>{{ dealPrice(saleDatas.transactionFee) }}</span>
                     </b-td>
                 </b-tr>
-                <!-- 小费 -->
-                <b-tr class="tr-style">
+                <!-- 小费合计 -->
+                <b-tr class="tr-style bold-tr">
                     <b-td class="col-two">
-                        <TextPopper :title="$t('tip')">
-                            <div class="flex-bt tip-box mb-20">
-                                <div>{{ $t('cardTip') }}</div>
-                                <div>{{ dealPrice(tipDetail.cardTip) }}</div>
-                            </div>
-                            <div class="flex-bt tip-box mb-20">
-                                <div>{{ $t('onlineTip') }}</div>
-                                <div>{{ dealPrice(tipDetail.onlineTip) }}</div>
-                            </div>
-                            <div class="flex-bt tip-box mb-20">
-                                <div>{{ $t('cashTips') }}</div>
-                                <div>{{ dealPrice(tipDetail.cashTip) }}</div>
-                            </div>
-                            <div class="flex-bt tip-box">
-                                <div class="flex-full">{{ $t('thirdTip') }}</div>
-                                <div>{{ dealPrice(tipDetail.thirdTip) }}</div>
-                            </div>
-                            <Liner />
-                            <div class="flex-bt tip-box f-20">
-                                <div>{{ $t('cashTip') }}</div>
-                                <div>{{ dealPrice(tipDetail.totalTip) }}</div>
-                            </div>
+                        <TextPopper :title="$t('totalTips')">
+                            {{ $t('totalTipTips') }}
                         </TextPopper>
                     </b-td>
                     <b-td class="alignRight">
-                        <span>{{ dealPrice(saleDatas.tipFee) }}</span>
+                        <span>{{ dealPrice(tipDetail.totalTip) }}</span>
                     </b-td>
                 </b-tr>
-                <!--Grantuity-->
-                <b-tr class="tr-style" v-if="saleDatas.tipGPrice > 0">
-                    <b-td class="col-two">
-                        <TextPopper :title="gratuityAlias">
-                            <div class="w-600">{{ $t('GrantuityTips') }}</div>
-                        </TextPopper>
+                <!-- 小费子级 -->
+                <b-tr class="tr-child-style" v-show="tipDetail.cashTip">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('cashTips') }}</span>
                     </b-td>
-                    <b-td class="alignRight">{{ dealPrice(saleDatas.tipGPrice) }}</b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(tipDetail.cashTip) }}</span>
+                    </b-td>
+                </b-tr>
+                <b-tr class="tr-child-style" v-show="tipDetail.cardTip">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('cardTip') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(tipDetail.cardTip) }}</span>
+                    </b-td>
+                </b-tr>
+                <b-tr class="tr-child-style" v-show="tipDetail.cashTipGPrice">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('cashGratuity') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(tipDetail.cashTipGPrice) }}</span>
+                    </b-td>
+                </b-tr>
+                <b-tr class="tr-child-style" v-show="tipDetail.cardTipGPrice">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('cardGratuity') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(tipDetail.cardTipGPrice) }}</span>
+                    </b-td>
+                </b-tr>
+                <b-tr class="tr-child-style" v-show="tipDetail.thirdTip">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('thirdTip') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(tipDetail.thirdTip) }}</span>
+                    </b-td>
                 </b-tr>
                 <!--其他费用-->
                 <b-tr class="tr-style" v-if="saleDatas.feeAmount > 0">
@@ -292,7 +304,6 @@ import Liner from './common/Line.vue';
 import TextPopper from './common/textPopper.vue';
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate';
-import { get_gratuity_setting } from '@/api/modules/pay';
 import { get_over_view, report_hisorder_detail, report_sale_tax, get_card_detail, get_tip_detail, get_discount_detail, get_other_detail, get_refund_detail } from '@/api/modules/report';
 import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
@@ -302,10 +313,6 @@ export default {
         params: {
             type: Object,
             default: {}
-        },
-        title: {
-            type: String,
-            default: i18n.t('saleOverview')
         }
     },
     data() {
@@ -338,8 +345,7 @@ export default {
             },
             taxDetail: [],
             tipDetail: {},
-            historyDetail: null,
-            gratuityAlias: 'Gratuity'
+            historyDetail: null
         };
     },
     computed: {
@@ -351,12 +357,6 @@ export default {
     methods: {
         dealPrice,
         async getPagesData() {
-            //获取Gratuity name的自定义名称
-            get_gratuity_setting({ merchantId: this.merchantDetail.merchantId }).then((res) => {
-                if (res?.gratuityAlias) {
-                    this.gratuityAlias = res?.gratuityAlias;
-                }
-            });
             const params = {
                 startTime: this.params.startTime,
                 endTime: this.params.endTime,
@@ -410,6 +410,15 @@ export default {
     text-align: right;
     font-size: 16px;
     margin-top: 5px;
+}
+.tr-child-style {
+    height: 50px;
+    border-bottom: 1px solid #ebe9f1;
+    font-size: 14px;
+    color: #666;
+}
+.col-two-child {
+    padding-left: 35px !important;
 }
 .red {
     color: #fb5f58;

@@ -8,7 +8,9 @@
                     :shortValue.sync="searchParams.shortValue"
                     :date-picker.sync="searchParams.datePicker"
                     :shortcuts="searchParams.shortcuts"
+                    :disabledDays="searchParams.disabledDays"
                     @shortChange="shortChange"
+                    @changeTime="getEmployeeList"
                 />
             </el-form-item>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
@@ -23,7 +25,7 @@
             </el-form-item>
             <el-form-item :label="$t('waiter_2')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
                 <el-select class="mb-16 w-full" v-model="searchParams.operatorId">
-                    <el-option v-for="item in waiterList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
+                    <el-option v-for="(item, index) in waiterList" :key="index" :label="item.nickName" :value="item.accountId"></el-option>
                 </el-select>
             </el-form-item>
             <template v-for="(item, idx) in searchParams.normalInputList">
@@ -124,7 +126,7 @@ import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 import { mapState } from 'vuex';
 import { get_filte_methods } from '@/api/modules/order';
-import { account_employee_list } from '@/api/modules/order';
+import { account_employee_list } from '@/api/modules/report';
 export default {
     /*
         searchParams : {
@@ -159,16 +161,9 @@ export default {
         }).then((data) => {
             this.orderWayList = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
         });
-
-        if (this.searchParams.hasOwnProperty('operatorId')) {
-            account_employee_list({
-                merchantId: this.userInfo.merchantId,
-                status: '1,2,4',
-                leaveMonth: 3
-            }).then((res) => {
-                this.waiterList = [...this.waiterList, ...res];
-            });
-        }
+    },
+    mounted() {
+        this.getEmployeeList();
     },
     data() {
         return {
@@ -184,7 +179,7 @@ export default {
             // 点餐渠道
             orderWayList: [{ id: '', label: this.$t('all') }],
             // 服务生
-            waiterList: [{ nickName: this.$t('all'), accountId: '' }],
+            waiterList: [],
             selectionShow: false,
             showContent: false
         };
@@ -201,16 +196,33 @@ export default {
     methods: {
         changeMealType(val) {
             this.searchParams.mealType = val[val.length - 1] ? this.searchParams.mealType.filter((item) => item) : [''];
+            this.getEmployeeList();
         },
         changeOrderWay(val) {
             this.searchParams.orderWay = val[val.length - 1] ? this.searchParams.orderWay.filter((item) => item) : [''];
+            this.getEmployeeList();
         },
         updateDatePicker(time) {
             this.searchParams.datePicker = time;
+            this.getEmployeeList();
         },
         shortChange(val) {
             this.searchParams.shortValue = val;
             this.$emit('shortChange', val);
+        },
+        getEmployeeList() {
+            if (this.searchParams.hasOwnProperty('operatorId')) {
+                this.searchParams.operatorId = '';
+                account_employee_list({
+                    startTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' }),
+                    endTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' }),
+                    orderType: this.searchParams.mealType.join(','),
+                    merchantId: this.userInfo.merchantId,
+                    orderChannel: this.searchParams.orderWay.join(',')
+                }).then((res) => {
+                    this.waiterList = [{ nickName: this.$t('all'), accountId: '' }, ...res];
+                });
+            }
         },
         closeDialog() {
             this.selectionShow = false;

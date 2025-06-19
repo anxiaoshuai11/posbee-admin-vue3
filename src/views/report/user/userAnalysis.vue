@@ -47,19 +47,8 @@
             <div class="w-full flex-row">
                 <div class="w-full bg-ffffff pb-20 w-100 pl-24 pr-24">
                     <div class="d-flex flex-column">
-                        <!-- 收入报表 -->
-                        <OverView
-                            ref="overViewComponents"
-                            :title="$t('salesSummary')"
-                            :params="{
-                                startTime: startTime,
-                                endTime: endTime,
-                                ...searchParams
-                            }"
-                            @nextGo="getOtherDatas"
-                        />
                         <!-- 每日报表 -->
-                        <DayReport ref="dayReport" :resData="dayReport" />
+                        <DayReport v-loading="saleLoading" ref="dayReport" :resData="dayReport" />
                         <!-- 小费报表 -->
                         <TipReport ref="tipReport" :resData="tipReport" />
                         <!-- 考勤薪资 -->
@@ -79,8 +68,7 @@ import MenuTab from './components/MenuTab.vue';
 import { timeCount, timeStamp } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
-import { report_user_day, report_user_tip, report_user_attendance, report_user_sale, report_export_user } from '@/api/modules/report';
-import OverView from '@/views/report/sale/sale-report/components/OverView.vue';
+import { report_user_sale_day, report_user_tip, report_user_attendance, report_user_sale, report_export_user } from '@/api/modules/report';
 import DayReport from './components/DayReport.vue';
 import AttendanceSalary from './components/AttendanceSalary.vue';
 import TipReport from './components/TipReport.vue';
@@ -89,7 +77,7 @@ import FilterSearch from '@/views/report/components/FilterSearch';
 import { get_table_header, update_table_header } from '@/api/modules/tableSet';
 export default {
     name: 'user-analysis',
-    components: { FilterSearch, MenuTab, OverView, AttendanceSalary, DayReport, TipReport, SaleDetail },
+    components: { FilterSearch, MenuTab, AttendanceSalary, DayReport, TipReport, SaleDetail },
     data() {
         return {
             menuOptions: [...reportOption],
@@ -100,15 +88,18 @@ export default {
             // 就餐方式
             searchParams: {
                 datePicker: timeCount(0, 1),
-                shortcuts: shortcuts.map((item) => ({
-                    label: `${this.$t(item.text)}`,
-                    value: item.value,
-                    time: item.valueOf()
-                })),
+                shortcuts: shortcuts
+                    .filter((it) => it.value != 'threeMouths' && it.value != 'sixMouths')
+                    .map((item) => ({
+                        label: `${this.$t(item.text)}`,
+                        value: item.value,
+                        time: item.valueOf()
+                    })),
                 orderWay: [''],
                 mealType: [''],
                 operatorId: '',
-                shortValue: 0
+                shortValue: 0,
+                disabledDays: 31
             },
             pageVO: {
                 pageNum: 1,
@@ -116,6 +107,7 @@ export default {
             },
             orderBy: '',
             menuShow: false, // 是否展示导出筛选项
+            saleLoading: false,
             exportFilterList: [], // 筛选项列表回显
             saleDatas: {}, // 销售概览
             dayReport: {}, // 每日报表
@@ -152,7 +144,7 @@ export default {
         getExportFilter() {
             get_table_header({
                 merchantId: this.merchantDetail.merchantId,
-                type: 13
+                type: 14
             }).then((res) => {
                 if (res) {
                     this.exportFilterList = JSON.parse(res);
@@ -160,21 +152,24 @@ export default {
             });
         },
         // 报表数据
-        async updateTableData() {
-            // 销售概览 ---这个页面接口太多了 我挪进去
-            this.$nextTick(() => {
-                this.$refs.overViewComponents.getPagesData();
-                // 表格排序恢复默认
-                this.$refs.dayReport.activeColumn = '';
-                this.$refs.tipReport.activeColumn = '';
-                this.$refs.attendanceSalary.activeColumn = '';
-                this.$refs.saleDetail.activeColumn = '';
-            });
-        },
-        async getOtherDatas(params) {
-            report_user_day(params).then((dayReport) => {
-                this.dayReport = dayReport;
-            }); // 员工每日报表
+        updateTableData() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType.join(','),
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay.join(','),
+                operatorId: this.searchParams.operatorId
+            };
+
+            this.saleLoading = true;
+            report_user_sale_day(params)
+                .then((dayReport) => {
+                    this.dayReport = dayReport;
+                })
+                .finally(() => {
+                    this.saleLoading = false;
+                }); // 员工每日报表
 
             report_user_tip(params).then((tipReport) => {
                 this.tipReport = tipReport;
@@ -250,7 +245,7 @@ export default {
             update_table_header({
                 htmlJson: JSON.stringify(filterData),
                 merchantId: this.merchantDetail.merchantId,
-                type: 13
+                type: 14
             }).then(() => {
                 this.getExportFilter();
             });

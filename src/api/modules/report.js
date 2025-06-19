@@ -139,7 +139,7 @@ export function get_refund_detail(data) {
 // 小费详情
 export function get_tip_detail(data) {
     return request({
-        url: 'report/new/revenue/tip',
+        url: 'report/new/revenue/new/tip',
         method: 'post',
         data
     });
@@ -497,6 +497,16 @@ export function report_user_day(data) {
     });
 }
 
+// 报表员工每日数据 销售汇总
+export function report_user_sale_day(data) {
+    return request({
+        url: 'report/report/user/day/list',
+        method: 'post',
+        data,
+        timeout: 45000
+    });
+}
+
 // 小费报表
 export function report_user_tip(data) {
     return request({
@@ -531,5 +541,14 @@ export function report_export_user(data) {
         method: 'post',
         data,
         responseType: 'blob'
+    });
+}
+
+// 获取员工
+export function account_employee_list(data) {
+    return request({
+        url: 'report/report/user/info',
+        method: 'post',
+        data
     });
 }
