@@ -20,6 +20,7 @@
 </template>
 
 <script>
+import { langReplace } from '@/utils/tools';
 export default {
     props: {
         datePicker: Array,
@@ -70,9 +71,9 @@ export default {
         datePicker: {
             handler(newVal, oldVal) {
                 // 大于 180 天 报错 恢复上一次值 只针对自定义
-                if (!this.shortcutValue?.time && new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
+                if (!this.shortcutValue?.time && new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > this.disabledDays * 24 * 60 * 60 * 1000) {
                     this.dateValue = oldVal;
-                    this.$message.error(this.$t('exceed180daysTip'));
+                    this.$message.error(this.langReplace(this.$t('exceed180daysTip'), [this.disabledDays]));
                 } else {
                     this.dateValue = newVal;
                 }
@@ -133,6 +134,7 @@ export default {
         }
     },
     methods: {
+        langReplace,
         setDataValue(val) {
             this.dateValue = val;
         },
