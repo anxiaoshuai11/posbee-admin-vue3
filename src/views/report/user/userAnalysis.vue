@@ -223,7 +223,8 @@ export default {
                 orderWay: [''],
                 mealType: [''],
                 operatorId: '',
-                shortValue: 0
+                shortValue: 0,
+                disabledDays: 31
             };
             this.pageVO = {
                 pageNum: 1,
