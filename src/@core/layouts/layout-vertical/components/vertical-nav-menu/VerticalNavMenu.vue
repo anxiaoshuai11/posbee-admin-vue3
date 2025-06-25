@@ -11,35 +11,28 @@
         @mouseleave="updateMouseHovered(false)"
     >
         <!-- main menu header-->
-        <div class="navbar-header expanded">
+
+        <div class="navbar-header expanded" :style="!isVerticalMenuCollapsed || (isVerticalMenuCollapsed && isMouseHovered) ? 'width:260px' : 'width:80px;display:flex;align-items: center;'">
             <slot name="header" :toggleVerticalMenuActive="toggleVerticalMenuActive" :toggleCollapsed="toggleCollapsed" :collapseTogglerIcon="collapseTogglerIcon">
                 <ul class="nav navbar-nav flex-row">
                     <!-- Logo & Text -->
-                    <li class="nav-item mr-auto">
+                    <li class="nav-item mr-auto" v-if="!isVerticalMenuCollapsed || (isVerticalMenuCollapsed && isMouseHovered)">
                         <b-link class="navbar-brand">
                             <div class="admin-logo">
                                 <b-img :src="appLogoImage" alt="appName" />
                             </div>
                         </b-link>
                     </li>
-
+                    <li v-else>
+                        <b-img :src="appLogoImageCollapsed" alt="appName" />
+                    </li>
                     <!-- Toggler Button -->
-                    <!-- <li class="nav-item nav-toggle">
-            <b-link class="nav-link modern-nav-toggle">
-              <feather-icon
-                icon="XIcon"
-                size="20"
-                class="d-block d-xl-none"
-                @click="toggleVerticalMenuActive"
-              />
-              <feather-icon
-                :icon="collapseTogglerIconFeather"
-                size="20"
-                class="d-none d-xl-block collapse-toggle-icon"
-                @click="toggleCollapsed"
-              />
-            </b-link>
-          </li> -->
+                    <li class="nav-item nav-toggle" v-show="windowWidth >= 1200">
+                        <b-link class="nav-link modern-nav-toggle">
+                            <b-img v-if="isVerticalMenuCollapsed" src="@/assets/image/common/tab_left.svg" alt="appName" @click="toggleCollapsed" />
+                            <b-img v-else src="@/assets/image/common/tab_right.svg" alt="appName" @click="toggleCollapsed" />
+                        </b-link>
+                    </li>
                 </ul>
             </slot>
         </div>
@@ -60,7 +53,7 @@
             "
         >
             <!--菜单-->
-            <vertical-nav-menu-items :items="navMenuItems" class="navigation navigation-main" />
+            <vertical-nav-menu-items :isMouseHovered="isMouseHovered" :isVerticalMenuCollapsed="isVerticalMenuCollapsed" :items="navMenuItems" class="navigation navigation-main" />
         </vue-perfect-scrollbar>
     </div>
 </template>
@@ -96,6 +89,16 @@ export default {
             required: true
         }
     },
+    provide() {
+        return {
+            isMouseHovered: this.isMouseHovered
+        };
+    },
+    data() {
+        return {
+            windowWidth: 0
+        };
+    },
     computed: {
         ...mapState('user', ['visitToken', 'userInfo', 'switchPermission', 'merchantList']),
         ...mapState('menu', ['meuns']),
@@ -127,6 +130,25 @@ export default {
                 }
                 return item;
             });
+        },
+        innerWidth() {
+            return window.innerWidth;
+        }
+    },
+    mounted() {
+        this.windowWidth = window.innerWidth;
+        window.addEventListener('resize', this.handleResize);
+    },
+    beforeDestroy() {
+        window.removeEventListener('resize', this.handleResize);
+    },
+    methods: {
+        handleResize() {
+            this.windowWidth = window.innerWidth;
+            if (this.windowWidth < 1200 && this.isVerticalMenuCollapsed) {
+                this.toggleCollapsed();
+            }
+            // 在这里添加你的响应逻辑
         }
     },
     setup(props) {
@@ -137,7 +159,7 @@ export default {
         // Shadow bottom is UI specific and can be removed by user => It's not in `useVerticalNavMenu`
         const shallShadowBottom = ref(false);
 
-        provide('isMouseHovered', isMouseHovered);
+        // provide('isMouseHovered', isMouseHovered);
 
         const perfectScrollbarSettings = {
             maxScrollbarLength: 60,
@@ -147,7 +169,7 @@ export default {
         const collapseTogglerIconFeather = computed(() => (collapseTogglerIcon.value === 'unpinned' ? 'CircleIcon' : 'DiscIcon'));
 
         // App Name
-        const { appName, appLogoImage } = $themeConfig.app;
+        const { appName, appLogoImage, appLogoImageCollapsed } = $themeConfig.app;
 
         return {
             // navMenuItems,
@@ -167,7 +189,8 @@ export default {
 
             // App Name
             appName,
-            appLogoImage
+            appLogoImage,
+            appLogoImageCollapsed
         };
     }
 };
