@@ -132,6 +132,11 @@ export default {
                 });
         },
         getResult(Function, failFun) {
+            // 如果是定时发布，则不做状态轮询
+            if (this.effect.value === 2) {
+                Function();
+                return;
+            }
             get_publish_status(this.merchantDetail.merchantId)
                 .then((data) => {
                     if (data) {
