@@ -26,10 +26,12 @@ export default function useVerticalNavMenu(props) {
 
     const updateMouseHovered = (val) => {
         isMouseHovered.value = val;
+        store.commit('app/TOGGLE_MOUSE_HOVERED', val);
     };
 
     const toggleCollapsed = () => {
         isVerticalMenuCollapsed.value = !isVerticalMenuCollapsed.value;
+        store.commit('app/TOGGLE_VERTICAL_MENU_COLLAPSED', isVerticalMenuCollapsed.value);
     };
 
     return {

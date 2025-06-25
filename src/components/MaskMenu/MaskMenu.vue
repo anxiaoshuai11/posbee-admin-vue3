@@ -1,6 +1,6 @@
 <template>
     <div style="height: 0">
-        <div class="maskIcon cursor-pointer" :style="currentBreakPoint == 'xl' ? 'left: 260px' : 'left: 0px'" @click="openMask">
+        <div class="maskIcon cursor-pointer" :style="styles" @click="openMask">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path
                     fill-rule="evenodd"
@@ -10,7 +10,7 @@
                 />
             </svg>
         </div>
-        <div id="mask" v-show="showMask" class="ml-sm-0 ml-xl-260">
+        <div id="mask" v-show="showMask" class="ml-sm-0" :class="!isVerticalMenuCollapsed || (isVerticalMenuCollapsed && isMouseHovered) ? 'ml-xl-260' : 'ml-xl-160'">
             <div class="mask-left p-20">
                 <div>
                     <div v-for="(item, index) in options" :key="index" class="mb-20">
@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 export default {
     props: {
         options: {
@@ -67,7 +67,13 @@ export default {
         };
     },
     computed: {
-        ...mapGetters('app', ['currentBreakPoint'])
+        ...mapGetters('app', ['currentBreakPoint']),
+        ...mapState('app', ['isVerticalMenuCollapsed', 'isMouseHovered']),
+        styles() {
+            return {
+                left: this.currentBreakPoint == 'xl' ? (!this.isVerticalMenuCollapsed || (this.isVerticalMenuCollapsed && this.isMouseHovered) ? '260px' : '80px') : '0px'
+            };
+        }
     },
     methods: {
         openMask() {
@@ -193,5 +199,9 @@ export default {
     top: 100px;
     border-radius: 0 15px 15px 0;
     z-index: 999;
+}
+
+.ml-xl-160 {
+    margin-left: 80px !important;
 }
 </style>

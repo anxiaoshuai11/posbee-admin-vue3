@@ -40,7 +40,7 @@
                     <span class="color695AFF pl-8">{{ dealPrice(this.resultData.amountCollected) }}</span>
                 </div>
             </div>
-            <b-table responsive :no-border-collapse="false" :items="tableData" :fields="tableColumns" show-empty>
+            <b-table responsive :no-border-collapse="false" style="position: relative; z-index: 1" :items="tableData" :fields="tableColumns" show-empty>
                 <template #cell(time)="{ item }">
                     <div style="width: 90px">
                         {{ Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'YYYY-MM-DD' }) }}

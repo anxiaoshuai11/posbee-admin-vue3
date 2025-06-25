@@ -11,7 +11,8 @@ export const $themeConfig = {
     app: {
         appName: 'Front', // Will update name in navigation menu (Branding)
         // eslint-disable-next-line global-require
-        appLogoImage: require('@/assets/images/logo/Frame.svg') // Will update logo in navigation menu (Branding)
+        appLogoImage: require('@/assets/images/logo/Frame.svg'), // Will update logo in navigation menu (Branding)
+        appLogoImageCollapsed: require('@/assets/images/logo/Frame-collapsed.svg') // Will update logo in navigation menu (Branding)
     },
     layout: {
         isRTL: false,

@@ -8,7 +8,9 @@ export default {
         shallShowOverlay: false,
         third: [8, 9, 10],
         //切换系统语言
-        systemLanguage: {}
+        systemLanguage: {},
+        isVerticalMenuCollapsed: false,
+        isMouseHovered: false
     },
     getters: {
         currentBreakPoint: (state) => {
@@ -32,6 +34,12 @@ export default {
         },
         SYSTEM_LANGUAGE(state, val) {
             state.systemLanguage = val;
+        },
+        TOGGLE_VERTICAL_MENU_COLLAPSED(state, val) {
+            state.isVerticalMenuCollapsed = val;
+        },
+        TOGGLE_MOUSE_HOVERED(state, val) {
+            state.isMouseHovered = val;
         }
     },
     actions: {}

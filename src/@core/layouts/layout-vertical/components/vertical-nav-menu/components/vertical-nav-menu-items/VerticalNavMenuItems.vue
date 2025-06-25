@@ -1,6 +1,13 @@
 <template>
     <ul>
-        <component :is="resolveNavItemComponent(menu)" v-for="menu in items" :key="menu.header || menu.title" :item="menu" />
+        <component
+            :is="resolveNavItemComponent(menu)"
+            v-for="menu in items"
+            :key="menu.header || menu.title"
+            :item="menu"
+            :isMouseHovered="isMouseHovered"
+            :isVerticalMenuCollapsed="isVerticalMenuCollapsed"
+        />
     </ul>
 </template>
 
@@ -21,6 +28,14 @@ export default {
         items: {
             type: Array,
             required: true
+        },
+        isMouseHovered: {
+            type: Boolean,
+            default: false
+        },
+        isVerticalMenuCollapsed: {
+            type: Boolean,
+            default: false
         }
     },
     setup() {
