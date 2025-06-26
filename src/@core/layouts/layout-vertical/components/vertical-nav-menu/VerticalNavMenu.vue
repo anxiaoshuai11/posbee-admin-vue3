@@ -137,6 +137,7 @@ export default {
     },
     mounted() {
         this.windowWidth = window.innerWidth;
+        this.$store.commit('app/TOGGLE_VERTICAL_MENU_COLLAPSED', false);
         window.addEventListener('resize', this.handleResize);
     },
     beforeDestroy() {
