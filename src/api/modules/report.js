@@ -503,7 +503,7 @@ export function report_user_sale_day(data) {
         url: 'report/report/user/day/list',
         method: 'post',
         data,
-        timeout: 45000
+        timeout: 60000
     });
 }
 
@@ -540,6 +540,7 @@ export function report_export_user(data) {
         url: 'report/export/user',
         method: 'post',
         data,
+        timeout: 60000,
         responseType: 'blob'
     });
 }

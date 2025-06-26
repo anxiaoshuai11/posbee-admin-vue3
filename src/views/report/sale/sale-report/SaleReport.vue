@@ -18,7 +18,7 @@
                             >
                                 {{ $t('cancel') }}
                             </b-button>
-                            <b-button style="width: 130px" variant="primary" @click="exportData">{{ $t('sure') }}</b-button>
+                            <b-button style="width: 130px" variant="primary" :disabled="exportLoad" @click="exportData">{{ $t('sure') }}</b-button>
                         </div>
                     </div>
                 </div>
@@ -148,7 +148,8 @@ export default {
             UnpaidList: [], // 未付报表
             popData: {},
             giftCardList: [], // 礼品卡列表
-            fromRouter: ''
+            fromRouter: '',
+            exportLoad: false
         };
     },
     created() {
@@ -294,6 +295,7 @@ export default {
             }
         },
         exportData() {
+            this.exportLoad = true;
             const filterData = this.showTableArr.map((item) => item.id);
             // 保存上次导出筛选
             update_table_header({
@@ -313,11 +315,15 @@ export default {
                 operatorId: this.searchParams.operatorId,
                 operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
-            export_report_overview(params).then((response) => {
-                exportFileFun(response, `${this.$t('salesReport')}_${this.merchantDetail.merchantName}.xlsx`);
-                this.$message.success();
-                this.menuShow = false;
-            });
+            export_report_overview(params)
+                .then((response) => {
+                    exportFileFun(response, `${this.$t('salesReport')}_${this.merchantDetail.merchantName}.xlsx`);
+                    this.$message.success();
+                    this.menuShow = false;
+                })
+                .finally(() => {
+                    this.exportLoad = false;
+                });
         },
         handleResize() {
             if (window.innerWidth < 750) {
