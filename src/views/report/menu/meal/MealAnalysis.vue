@@ -1,6 +1,5 @@
 <template>
     <div>
-        <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
                 <SubTitle :title="$t('mealSale')"></SubTitle>

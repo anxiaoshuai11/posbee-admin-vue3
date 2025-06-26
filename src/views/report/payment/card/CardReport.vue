@@ -1,6 +1,5 @@
 <template>
     <div>
-        <MaskMenu :options="menuOptions" />
         <div class="default-card w-full">
             <div @touchmove.prevent>
                 <div class="export-header w-full">
