@@ -21,7 +21,7 @@
                             >
                                 {{ $t('cancel') }}
                             </b-button>
-                            <b-button style="width: 130px" variant="primary" @click="exportData">{{ $t('sure') }}</b-button>
+                            <b-button style="width: 130px" variant="primary" :disabled="exportLoad" @click="exportData">{{ $t('sure') }}</b-button>
                         </div>
                     </div>
                 </div>
@@ -112,7 +112,8 @@ export default {
             dayReport: {}, // 每日报表
             tipReport: {}, // 小费报表
             attendanceReport: {}, // 考勤薪资
-            saleReport: {} // 销售明细
+            saleReport: {}, // 销售明细
+            exportLoad: false
         };
     },
     created() {
@@ -240,6 +241,7 @@ export default {
             }
         },
         exportData() {
+            this.exportLoad = true;
             const filterData = this.showTableArr.map((item) => item.id);
             // 保存上次导出筛选
             update_table_header({
@@ -259,11 +261,15 @@ export default {
                 operatorId: this.searchParams.operatorId,
                 operatorUsername: this.$refs.filterSearch.waiterList.find((item) => item.accountId == this.searchParams.operatorId)?.nickName ?? $t('all')
             };
-            report_export_user(params).then((response) => {
-                exportFileFun(response, `${this.$t('userAnalysis')}_${this.merchantDetail.merchantName}.xlsx`);
-                this.$message.success();
-                this.menuShow = false;
-            });
+            report_export_user(params)
+                .then((response) => {
+                    exportFileFun(response, `${this.$t('userAnalysis')}_${this.merchantDetail.merchantName}.xlsx`);
+                    this.$message.success();
+                    this.menuShow = false;
+                })
+                .finally(() => {
+                    this.exportLoad = false;
+                });
         },
         shortChange(val) {
             this.searchParams.shortValue = val;
