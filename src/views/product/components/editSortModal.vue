@@ -56,7 +56,7 @@ export default {
     data() {
         return {
             visible: false,
-            selectSort: null,
+            selectSort: { id: '', name: this.$t('doNotSet') },
             newTabList: []
         };
     },
@@ -77,8 +77,8 @@ export default {
         },
         async getList() {
             salesclass_list(this.merchantDetail.merchantId).then((res) => {
-                this.selectSort = null;
-                const data = this.deepClone(res);
+                let data = res;
+                data.unshift({ id: '', name: this.$t('doNotSet') });
                 data.push({
                     id: 'edit',
                     name: ' + ' + this.$t('addNewSalesCategory')

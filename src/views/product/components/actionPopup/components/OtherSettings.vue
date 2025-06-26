@@ -76,7 +76,6 @@
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="name"
                         :options="salesclassOptions"
-                        :placeholder="$t('selectScale')"
                         @input="salesChangeFun"
                         :clearable="false"
                     />
@@ -197,17 +196,26 @@ export default {
     },
     watch: {
         salesClass(newVal) {
-            if (newVal?.id) {
+            if (newVal?.id != 'create') {
                 this.oldSalesClass = newVal;
-                this.setForm.salesClassId = newVal ? newVal.id : '';
+                this.setForm.salesClassId = newVal.id;
             }
         },
-        initData(newVal) {
-            for (let key in this.setForm) {
-                this.setForm[key] = newVal[key];
-            }
-            //注释掉防止打开编辑的时候会多调用一次获取销售分类的接口
-            // this.getSalesClass();
+        initData: {
+            handler(newVal) {
+                //编辑进入，等待详情数据
+                if (this.actionPopup.id) {
+                    if (Object.keys(newVal).length !== 0) {
+                        for (let key in this.setForm) {
+                            this.setForm[key] = newVal[key];
+                        }
+                        this.getSalesClass();
+                    }
+                } else {
+                    this.getSalesClass();
+                }
+            },
+            immediate: true
         },
         actionPopup: {
             handler(newVal) {
@@ -222,10 +230,6 @@ export default {
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data());
-            //创建
-            if (!this.initData.name) {
-                this.getSalesClass();
-            }
         },
         //获取餐品标签列表
         async getMealLabelListAjax() {
@@ -273,23 +277,25 @@ export default {
 
         getSalesClass() {
             salesclass_list(this.merchantDetail.merchantId).then((res) => {
-                const { setForm } = this;
-                if (setForm.salesClassId) {
-                    this.salesClass = res.find((item) => item.id === setForm.salesClassId);
-                } else if (!this.initData.name) {
-                    //创建默认选中第一个
-                    this.salesClass = res ? res[0] : null;
-                }
-                res.push({
-                    id: '',
+                let list = res;
+                list.unshift({ id: '', description: '', name: i18n.t('doNotSet') });
+                list.push({
+                    id: 'create',
                     description: '',
                     name: `${'+ ' + i18n.t('addNewSalesCategory')}`
                 });
-                this.salesclassOptions = res;
+                this.salesclassOptions = list;
+                const { setForm } = this;
+                if (setForm.salesClassId) {
+                    this.salesClass = res.find((item) => item.id === setForm.salesClassId);
+                } else {
+                    //创建和未设置销售分类，默认选中不设置
+                    this.salesClass = { id: '', description: '', name: i18n.t('doNotSet') };
+                }
             });
         },
         salesChangeFun(val) {
-            if (!val.id) {
+            if (val.id === 'create') {
                 this.salesClass = this.oldSalesClass;
                 this.$refs.ActionsModal.visible = true;
             }
