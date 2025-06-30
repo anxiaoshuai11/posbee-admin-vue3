@@ -164,16 +164,12 @@ export default {
         ...mapGetters('app', ['currentBreakPoint']),
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            if (this.searchParams?.datePicker?.length) {
-                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' });
-            }
-            return null;
+            let timeString = this.searchParams?.datePicker?.length > 0 ? this.searchParams.datePicker[0] : timeCount(0, 1)[0];
+            return Date.convertToTimeStringInTimezone({ timeString, format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         endTime() {
-            if (this.searchParams?.datePicker?.length) {
-                return Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
-            }
-            return null;
+            let timeString = this.searchParams?.datePicker?.length > 0 ? this.searchParams.datePicker[1] : timeCount(0, 1)[1];
+            return Date.convertToTimeStringInTimezone({ timeString, format: 'YYYY-MM-DD hh:mm:ss A' });
         },
         showGiftCard() {
             return this.searchParams.orderWay?.some((val) => val === '' || val == 2);
@@ -265,6 +261,7 @@ export default {
             }); // 礼品卡
 
             get_unpaid_list(params).then((UnpaidList) => {
+                console.log('=get_unpaid_list====', UnpaidList);
                 this.UnpaidList = UnpaidList ?? [];
             }); // 获取未付报表
         },
