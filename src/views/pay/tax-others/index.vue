@@ -121,49 +121,54 @@
             <div class="default-card p-40 p-xs-28 mt-1">
                 <b-row>
                     <b-col lg="12" md="12" sm="12">
-                        <div class="d-flex algin-items-center justify-content-between">
-                            <div class="d-flex">
-                                <LineTitle :title="$t('gratuitySetting')"></LineTitle>
-                                <b-form-checkbox
-                                    class="ml-2"
-                                    v-model="ruleForm.gratuityEnable"
-                                    name="check-button"
-                                    switch
-                                    inline
-                                    @change="(val) => waitSwitchChange('gratuity', val)"
-                                ></b-form-checkbox>
-                            </div>
-                        </div>
+                        <LineTitle :title="$t('gratuitySurchargeSet')"></LineTitle>
                     </b-col>
                 </b-row>
+                <div class="d-flex align-items-center my-28">
+                    <div>{{ $t('ourStoreUses') }}：</div>
+                    <v-select
+                        v-model="ruleForm.gratuityEnable"
+                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                        :clearable="false"
+                        :options="gratuityList"
+                        :reduce="(option) => option.value"
+                        @input="changeGratuity"
+                        style="width: 260px"
+                    />
+                </div>
                 <div class="setting-box">
-                    <div class="setting-box-content">
+                    <div class="setting-box-content" v-show="ruleForm.gratuityEnable != 0">
                         <div>{{ $t('gratuityInputBefore') }}</div>
                         <el-form-item style="margin: 0 10px" label="" prop="gratuityNumber">
-                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityNumber"></el-input>
+                            <el-input style="width: 200px" v-model="ruleForm.gratuityNumber"></el-input>
                         </el-form-item>
                         <div>{{ $t('gratuityInputAfter') }}</div>
                         <el-select v-model="ruleForm.gratuityType">
                             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></el-option>
                         </el-select>
                         <el-form-item style="margin: 0 10px" label="" prop="gratuityPercent">
-                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent">
+                            <el-input style="width: 200px" v-model="ruleForm.gratuityPercent">
                                 <template v-if="ruleForm.gratuityType == 1" slot="prepend">$</template>
                                 <template v-else slot="append">%</template>
                             </el-input>
                         </el-form-item>
-                        <div>{{ $t('gratuity') }}</div>
+                        <div v-show="ruleForm.gratuityEnable == 1">Gratuity</div>
+                        <div v-show="ruleForm.gratuityEnable == 3">Surcharge</div>
                     </div>
-                    <div class="d-flex align-items-center my-28">
+                    <div class="d-flex align-items-center mt-28" v-if="ruleForm.gratuityEnable == 1">
                         <div class="d-flex align-items-center">
                             <div>{{ $t('reportDisplayName') }}</div>
                             <div id="gratuityAlias-popover" class="popover-icon ml-8"></div>
                         </div>
+                        <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
+                            <!--展示名称仅用于报表统计-->
+                            <span>{{ $t('gratuityAliasPopover') }}</span>
+                        </b-popover>
                         <el-form-item style="margin: 0 10px" label="" prop="gratuityAlias">
-                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityAlias"></el-input>
+                            <el-input style="width: 200px" v-model="ruleForm.gratuityAlias"></el-input>
                         </el-form-item>
                     </div>
-                    <b-button class="ml-0" :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
+                    <b-button :disabled="ruleForm.gratuityEnable == 0" class="ml-0 mt-28" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
                 </div>
             </div>
             <!-- 小费分配 -->
@@ -182,11 +187,6 @@
                 <b-button class="ml-0" variant="primary" @click="validTipRatio">{{ $t('save') }}</b-button>
             </div>
         </el-form>
-
-        <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
-            <!--展示名称仅用于报表统计-->
-            <span>{{ $t('gratuityAliasPopover') }}</span>
-        </b-popover>
 
         <b-popover target="displayName-popover" triggers="hover" placement="top">
             <!--信用卡手续费-->
@@ -249,7 +249,7 @@ export default {
             tipEnable: true,
             ruleForm: {
                 cardTipEnable: false,
-                gratuityEnable: false,
+                gratuityEnable: 0,
                 cardTipPercent: '',
                 gratuityNumber: '',
                 gratuityPercent: '',
@@ -257,6 +257,12 @@ export default {
                 gratuityAlias: '',
                 gratuityType: 1
             },
+            oldGratuityEnable: 0,
+            gratuityList: [
+                { label: 'Gratuity', value: 1 },
+                { label: 'Surcharge(Can charge on tax)', value: 3 },
+                { label: 'None', value: 0 }
+            ],
             tipRatio: 0,
             rules: {
                 cardTipPercent: [
@@ -297,6 +303,9 @@ export default {
     watch: {
         list(newVal) {
             this.getSetting(newVal);
+        },
+        'ruleForm.gratuityEnable'(newVal, oldVal) {
+            this.oldGratuityEnable = oldVal;
         }
     },
     mounted() {
@@ -306,7 +315,7 @@ export default {
         });
         // 获取card Tip和gratuity设置
         get_gratuity_setting({ merchantId: this.merchantDetail.merchantId }).then((data) => {
-            this.ruleForm = { ...data, cardTipEnable: Boolean(data.cardTipEnable), gratuityEnable: Boolean(data.gratuityEnable) };
+            this.ruleForm = { ...data, cardTipEnable: Boolean(data.cardTipEnable) };
         });
     },
     beforeDestroy() {
@@ -421,14 +430,6 @@ export default {
                     .catch((err) => {
                         this.ruleForm[enable] = !val;
                     });
-            } else if (enable == 'gratuityEnable') {
-                gratuity_setting(data)
-                    .then((res) => {
-                        this.$message.success();
-                    })
-                    .catch((err) => {
-                        this.ruleForm[enable] = !val;
-                    });
             }
         },
         waitSwitchChange(type, val) {
@@ -464,24 +465,6 @@ export default {
                         this.posSettingFun('cardTipEnable', data, val);
                     }
                     break;
-                case 'gratuity':
-                    data.isEnable = val ? 1 : 0;
-                    if (!val) {
-                        this.$confirm(this.$t('posSettingCloseTips'), this.$t('tips'), {
-                            confirmButtonText: this.$t('sure'),
-                            cancelButtonText: this.$t('cancel'),
-                            type: 'warning'
-                        })
-                            .then(() => {
-                                this.posSettingFun('gratuityEnable', data, val);
-                            })
-                            .catch(() => {
-                                this.ruleForm.gratuityEnable = !val;
-                            });
-                    } else {
-                        this.posSettingFun('gratuityEnable', data, val);
-                    }
-                    break;
                 default:
             }
         },
@@ -510,6 +493,22 @@ export default {
                     });
                 }
             });
+        },
+        async changeGratuity() {
+            const params = {
+                merchantId: this.merchantDetail.merchantId,
+                isEnable: this.ruleForm.gratuityEnable
+            };
+            await gratuity_setting(params)
+                .then((res) => {
+                    this.$message.success();
+                })
+                .catch((err) => {
+                    this.ruleForm.gratuityEnable = this.oldGratuityEnable;
+                });
+            // if (this.ruleForm.gratuityEnable == 3) {
+            //     this.ruleForm.gratuityAlias = ''
+            // }
         },
         validGratuity() {
             let isPass = 0;
