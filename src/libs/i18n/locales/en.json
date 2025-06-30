@@ -2241,6 +2241,8 @@
     "cardGratuity": "Card Gratuity",
     "doNotSet": "Not Set",
     "voidOrder": "Voided Orders",
+    "gratuitySurchargeSet": "Gratuity/Surcharge Settings",
+    "ourStoreUses": "Local Mode",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
