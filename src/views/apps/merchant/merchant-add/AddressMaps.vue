@@ -51,7 +51,7 @@ export default {
                 this.$nextTick(() => {
                     this.initMap(() => {
                         if (this.address) {
-                            this.getGeocoder();
+                            this.getGeocoder(this.address);
                         }
                     });
                 });
@@ -113,31 +113,37 @@ export default {
         setPlace(place) {
             this.currentPlace = place;
         },
-        getGeocoder() {
-            let geocoder = new this.google.maps.Geocoder();
-            geocoder.geocode({ address: this.address }).then((response, status) => {
-                if (response) {
-                    const marker = new this.google.maps.Marker({
-                        map: this.map,
-                        anchorPoint: new this.google.maps.Point(0, -29)
-                    });
-                    marker.setVisible(false);
-                    this.map.setCenter(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
-                    this.map.setZoom(17);
-                    marker.setPosition(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
-                    this.lnglat = JSON.parse(JSON.stringify(response.results[0].geometry.location));
-                    marker.setVisible(true);
-                }
+        getGeocoder(address) {
+            return new Promise((resolve, reject) => {
+                let geocoder = new this.google.maps.Geocoder();
+                geocoder.geocode({ address: address }).then((response, status) => {
+                    if (response) {
+                        const marker = new this.google.maps.Marker({
+                            map: this.map,
+                            anchorPoint: new this.google.maps.Point(0, -29)
+                        });
+                        marker.setVisible(false);
+                        this.map.setCenter(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
+                        this.map.setZoom(17);
+                        marker.setPosition(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
+                        this.lnglat = JSON.parse(JSON.stringify(response.results[0].geometry.location));
+                        marker.setVisible(true);
+                        resolve();
+                    } else {
+                        reject();
+                    }
+                });
             });
         },
-        handleConfirm() {
+        async handleConfirm() {
             let input = document.getElementById('pac-input');
             this.currentPlace = this.currentPlace ? this.currentPlace : input.value;
+            //需要更新一下地址对应的经纬度
+            await this.getGeocoder(input.value);
             let geocoder = new this.google.maps.Geocoder();
             let obj = {};
-            const _this = this;
             // 使用Geocoder进行逆地理编码
-            geocoder.geocode({ location: this.lnglat }, async function (results, status) {
+            geocoder.geocode({ location: this.lnglat }, async (results, status) => {
                 if (status === 'OK' && results[0]) {
                     let location = {
                         lat: results[0].geometry.location.lat(),
@@ -176,11 +182,11 @@ export default {
                     obj.state = state;
                     obj.zipCode = zipCode;
                 }
-                _this.$emit('handleConfirm', {
+                this.$emit('handleConfirm', {
                     ...obj,
-                    address: _this.currentPlace.formatted_address ? _this.currentPlace.formatted_address : _this.currentPlace,
-                    longitude: _this.lnglat.lng,
-                    latitude: _this.lnglat.lat
+                    address: this.currentPlace.formatted_address ? this.currentPlace.formatted_address : this.currentPlace,
+                    longitude: this.lnglat.lng,
+                    latitude: this.lnglat.lat
                 });
             });
         },
