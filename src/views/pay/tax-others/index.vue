@@ -260,7 +260,7 @@ export default {
             oldGratuityEnable: 0,
             gratuityList: [
                 { label: 'Gratuity', value: 1 },
-                { label: 'Surcharge(Can charge on tax)', value: 3 },
+                { label: 'Gratutiy (taxable)', value: 3 },
                 { label: 'None', value: 0 }
             ],
             tipRatio: 0,
