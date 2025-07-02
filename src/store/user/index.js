@@ -60,9 +60,7 @@ export default {
             if (Object.keys(userInfo || {}).length === 0) {
                 state.userInfo = {};
             } else {
-                for (let key in userInfo) {
-                    state.userInfo[key] = userInfo[key];
-                }
+                state.userInfo = { ...state.userInfo, ...userInfo };
             }
         },
         SET_IMPORTFAILED_MODAL(state, infoData) {
