@@ -15,7 +15,7 @@
             <easyRangeModifier ref="easyRangeModifier" @load="getLoad" v-show="tabIndex == 1" />
         </div>
         <div class="footer-box" v-if="currentScheme.id" :style="`justify-content: ${tabIndex == 1 ? 'space-between' : 'flex-end'};`">
-            <b-form-checkbox v-show="tabIndex == 1" @change="checkAllChange">{{ $t('allSelected') }}</b-form-checkbox>
+            <b-form-checkbox v-model="selectAll" v-show="tabIndex == 1" @change="checkAllChange">{{ $t('allSelected') }}</b-form-checkbox>
             <div>
                 <b-button variant="outline-primary" @click="reset">{{ $t('reset') }}</b-button>
                 <SubmitButton class="ml-20" :text="$t('save')" @click="openCheckModal" />
@@ -55,7 +55,8 @@ export default {
             overLoad: {
                 meal: true,
                 modifer: true
-            }
+            },
+            selectAll: false
         };
     },
     methods: {
@@ -75,7 +76,10 @@ export default {
             // 置为0会触发tab切换 --- 点击保存不重置tab为0 初始进来的时候要重置tab
             if (!noreset) this.tabIndex = 0;
             // 是否有modifier模块
-            this.hasModifier ? this.$refs.easyRangeModifier.reset() : '';
+            if (this.hasModifier) {
+                this.$refs.easyRangeModifier.reset();
+                this.selectAll = false;
+            }
         },
         // 打开二次确认弹框
         async openCheckModal() {
