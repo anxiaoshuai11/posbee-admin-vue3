@@ -88,7 +88,8 @@ export const orderAllStatus = {
                 { label: this.$t('delivery'), value: '2' }, // 自营外卖
                 { label: this.$t('pickup'), value: '3' }, // 门店自提
                 { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-                { label: this.$t('dine'), value: '14' } // 堂食
+                { label: this.$t('dine'), value: '14' }, // 堂食
+                { label: this.$t('walkInAndDine'), value: '5' } // 来取/堂食
             ],
             newMealTypeOptions: [
                 { label: this.$t('all'), value: '' },
