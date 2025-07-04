@@ -2243,6 +2243,7 @@
     "voidOrder": "Voided Orders",
     "gratuitySurchargeSet": "Gratuity Settings",
     "ourStoreUses": "Local Mode",
+    "walkInAndDine": "Walk in/Dine in",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
