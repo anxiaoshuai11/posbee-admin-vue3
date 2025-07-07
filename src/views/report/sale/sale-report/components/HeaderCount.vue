@@ -64,6 +64,14 @@
             </TextPopper>
             <div class="count">{{ saleCounts.orderDataVO.validOrders }}</div>
         </div>
+        <!-- 作废订单 -->
+        <div class="common-box">
+            <div>{{ $t('voidOrder') }}</div>
+            <div class="count">
+                <div class="left">{{ saleCounts.voidOrderDataVO.orderNum }}</div>
+                <div style="font-size: 20px; font-weight: 400; color: #666">{{ dealPrice(saleCounts.voidOrderDataVO.orderAmount) }}</div>
+            </div>
+        </div>
         <!-- 配送费用 -->
         <div class="common-box">
             <!-- 配送费用 -->
@@ -120,6 +128,13 @@ export default {
             font-size: 28px;
             margin-top: 16px;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            .left {
+                border-right: 1px solid #ededed;
+                padding-right: 10px;
+                margin-right: 10px;
+            }
         }
     }
 }
