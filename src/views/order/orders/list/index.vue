@@ -102,7 +102,7 @@
                 </b-row>
                 <b-row>
                     <b-col class="d-flex">
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="getOrderList">{{ $t('query') }}</b-button>
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="search">{{ $t('query') }}</b-button>
                         <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}</b-button>
                     </b-col>
                 </b-row>
@@ -309,6 +309,10 @@ export default {
                     this.totalRows = res.total || 0;
                 }
             });
+        },
+        search() {
+            this.pagination.pageNum = 1;
+            this.getOrderList();
         },
         //重置
         resetSearchBtn() {

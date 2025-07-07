@@ -280,6 +280,7 @@ export default {
         },
         //查询
         queryList() {
+            this.pagination.pageNum = 1;
             this.getOrderList();
         },
         //获取列表

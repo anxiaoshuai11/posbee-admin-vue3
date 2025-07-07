@@ -29,7 +29,7 @@
                             {{ formData.accountUsername }}
                             <span v-if="formData.accountMobile">(+1 {{ formData.accountMobile }})</span>
                         </div>
-                        <div v-else class="mt-half">----</div>
+                        <div v-else class="mt-half">-</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -60,7 +60,7 @@
                 <b-col cols="12">
                     <b-form-group :label="$t('foodCode')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.orderType !== 1">{{ formData.ticketNum }}</div>
-                        <div v-else class="mt-half">----</div>
+                        <div v-else class="mt-half">-</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
@@ -81,7 +81,7 @@
                             {{ formData.username }}
                             <span v-if="formData.mobile">({{ formData.mobile ? (formData.mobile[0] == '(' ? formData.mobile.slice(1, -1) : `+1 ${formData.mobile}`) : '-' }})</span>
                         </div>
-                        <div class="mt-half" v-else>----</div>
+                        <div class="mt-half" v-else>-</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
@@ -134,7 +134,7 @@
                         <div class="mt-half" v-if="formData.payStatus != 1">
                             {{ getPayType([...payTypeOption, ...posPayTypeOption], formData) }}
                         </div>
-                        <div v-else class="mt-half">----</div>
+                        <div v-else class="mt-half">-</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -398,6 +398,7 @@ export default {
             if (orderInfo.payType == 11 && orderInfo.multiplePayType != 0) {
                 return this.selectDictLabel(options, orderInfo.multiplePayType);
             }
+            if (orderInfo.payType == 0) return '-';
             return this.selectDictLabel(options, orderInfo.payType);
         },
         payMethod(item) {
@@ -413,7 +414,7 @@ export default {
         },
         setServerName(serverName) {
             if (!serverName) {
-                return '----';
+                return '-';
             }
             return serverName === 'sys_online' ? 'Online' : serverName;
         }
