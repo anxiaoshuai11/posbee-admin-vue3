@@ -35,7 +35,7 @@
             <template #cell(totalAmount)="{ item }">{{ item.payStatus == 5 || !item.paymentAmount || item.paymentAmount <= 0 ? '-' : dealPrice(item.paymentAmount) }}</template>
             <template #cell(userInfo)="data">
                 <div>
-                    {{ data.item.accountUsername ? data.item.accountUsername : '--' }}
+                    {{ data.item.accountUsername ? data.item.accountUsername : '-' }}
                 </div>
                 <div class="color999" v-if="data.item.accountMobile">+{{ data.item.accountMobile }}</div>
             </template>
@@ -66,14 +66,14 @@
             </template>
             <template #cell(paymentDetail)="{ item }">
                 <div>
-                    {{ item.cardLastNum ? `${item.cardType}(****${item.cardLastNum})` : '----' }}
+                    {{ item.cardLastNum ? `${item.cardType}(****${item.cardLastNum})` : '-' }}
                 </div>
             </template>
             <template #cell(payType)="data">
                 <div v-if="data.item.payStatus != 1">
                     {{ getPayType([...payTypeOption, ...posPayTypeOption], data.item) }}
                 </div>
-                <div v-else>----</div>
+                <div v-else>-</div>
             </template>
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
@@ -397,11 +397,12 @@ export default {
             if (orderInfo.payType == 11 && orderInfo.multiplePayType != 0) {
                 return this.selectDictLabel(options, orderInfo.multiplePayType);
             }
+            if (orderInfo.payType == 0) return '-';
             return this.selectDictLabel(options, orderInfo.payType);
         },
         setServerName(serverName) {
             if (!serverName) {
-                return '----';
+                return '-';
             }
             return serverName === 'sys_online' ? 'Online' : serverName;
         }
