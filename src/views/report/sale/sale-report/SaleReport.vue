@@ -191,20 +191,6 @@ export default {
                 }
             });
         },
-        // 现金报表数据过滤
-        filterCashDatas(data) {
-            let list = [];
-            for (const key in data) {
-                if (Array.isArray(data[key])) {
-                    list = list.concat(data[key].map((item) => ({ ...item, cashName: item.payDeviceId })));
-                } else {
-                    if (data[key]) {
-                        list.push({ cashName: this.$t(key), ...data[key] });
-                    }
-                }
-            }
-            return list;
-        },
         // 报表数据
         async updateTableData() {
             const params = {
@@ -253,7 +239,7 @@ export default {
             }); // 刷卡设备信息
 
             get_revenue_cash(params).then((CashReport) => {
-                this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
+                this.CashReport = CashReport ?? [];
             }); // 现金金额报表
 
             report_sale_giftcard(params).then((giftCard) => {

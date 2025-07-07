@@ -85,7 +85,7 @@ export function get_over_view(data) {
 // 现金金额报表
 export function get_revenue_cash(data) {
     return request({
-        url: 'report/new/revenue/cash',
+        url: 'report/new/revenue/new/cash',
         method: 'post',
         data
     });
