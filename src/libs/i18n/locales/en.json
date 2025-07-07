@@ -549,7 +549,7 @@
     "onlineOrderSet": "Online Ordering Settings",
     "takeWaySetting": "Delivery(Self-Operated) Settings",
     "thirdTakeAwaySetting": "Third Party Delivery Platform Settings",
-    "undefined": "Order details",
+    "undefined": "Online ordering address",
     "pointDes": "Loyalty Points description",
     "estimatedPickupTime": "Estimated Pickup Time (pickup/curbside)",
     "merchantsTakeOrdersMethods": "Merchant Order Acceptance Method",
@@ -2243,6 +2243,8 @@
     "voidOrder": "Voided Orders",
     "gratuitySurchargeSet": "Gratuity Settings",
     "ourStoreUses": "Local Mode",
+    "orderCompletion": "Order Completion SMS Notification",
+    "orderCompletionTip": "Used when a customer places an order by phone or their number is entered at the POS. After the order is completed, an order confirmation SMS will be sent automatically.",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2461,9 +2463,16 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-    "recoverbusiness": { "tipText": "Need to resume business manually" },
-    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+    "onlineorder": {
+        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+    },
+    "recoverbusiness": {
+        "tipText": "Need to resume business manually"
+    },
+    "stopbusines": {
+        "halfHour": "Suspended, resumed in half an hour",
+        "nextDay": "Suspended, resumed the next day"
+    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2473,9 +2482,17 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": { "title": "New order notification" },
-    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
-    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
+    "newOrderNotification": {
+        "title": "New order notification"
+    },
+    "input": {
+        "voicePhoneNumber": "Phone Number",
+        "phoneNumber": "Phone Number"
+    },
+    "noticeCancelOrder": {
+        "title": "Order Cancellation Notice",
+        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
+    },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2492,5 +2509,11 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
+    "confirmCheckTable": {
+        "mealName": "Items",
+        "groupName": "Category",
+        "menuName": "Menu",
+        "modifier": "Modifier Options",
+        "group": "Category"
+    }
 }

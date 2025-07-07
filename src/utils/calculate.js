@@ -24,11 +24,11 @@ export function divide100(num) {
 export function dealPrice(price) {
     try {
         if (typeof price !== 'number') {
-            return '$0';
+            return '$0.00';
         }
-        return (price < 0 ? '-$' : '$') + divide100(Math.abs(price));
+        return (price < 0 ? '-$' : '$') + divide100(Math.abs(price)).toFixed(2);
     } catch {
-        return '$0';
+        return '$0.00';
     }
 }
 

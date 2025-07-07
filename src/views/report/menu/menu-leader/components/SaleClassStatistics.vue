@@ -4,7 +4,7 @@
             <Title :title="$t('saleClassStatistics')" />
             <el-button @click="goRouter">{{ $t('seeMore') }}</el-button>
         </div>
-        <b-table-simple bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
+        <b-table-simple bordered borderless responsive striped hover :items="tableData" show-empty>
             <b-thead>
                 <b-tr>
                     <b-th class="th-font" style="width: 40px">#</b-th>
