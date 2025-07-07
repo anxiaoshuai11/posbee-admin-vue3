@@ -5,10 +5,9 @@ import router from '@/router';
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 import Vue from 'vue';
 import i18n from '@/libs/i18n';
-import Snowflake from 'snowflake-id';
 import md5 from 'js-md5';
 import { reversedString } from '@/utils/tools';
-import packageJson from '../../package.json';
+import { v4 as uuidv4 } from 'uuid';
 // 设置api前缀
 // axios.defaults.baseURL = process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
 axios.defaults.baseURL = process.env.VUE_APP_BASE_API;
@@ -30,39 +29,23 @@ function errorHandler(error) {
             timeout: 5000
         }
     );
-    // 弹窗提示错误信息
-    // message({
-    //   type: 'error',
-    //   message: error.message,
-    // })
     return Promise.reject(error);
 }
+// 用来存所有生成过的 Nonce
+const generatedNonces = new Set();
 
-function getVerifySignature() {
-    return new Promise((resolve) => {
-        const DeviceType = 'WEB';
-        // 获取版本号
-        const packageJson = require('../../package.json');
-        const Version = packageJson.version;
-        const Timestamp = new Date().getTime();
-        // 生成雪花ID
-        const snowflake = new Snowflake();
-        const Nonce = `${snowflake.generate()}${Math.random().toString(36).substring(2, 11)}`;
-
-        const prefix = 'U2FsdGVkX19VqXnNphGB1nW';
-        const suffix = 'oAKh2huu35WlkLYe9M70=';
-
-        const Signature = prefix + Version + Timestamp + Nonce + suffix;
-        // 第一次加密
-        const firstEncryption = md5(Signature);
-        // 第一次翻转
-        const firstFlip = reversedString(firstEncryption);
-        // 第二次加密
-        const secondEncryption = md5(firstFlip);
-        // 第二次翻转
-        const secondFlip = reversedString(secondEncryption);
-        resolve({ DeviceType, Version, Timestamp, Nonce, Signature: secondFlip });
-    });
+//对Nonce进行去重，保证Nonce的唯一性
+function generateUniqueNonce() {
+    // 如果集合中的 Nonce 数量超过 20，清空集合
+    if (generatedNonces.size > 20) {
+        generatedNonces.clear();
+    }
+    let nonce;
+    do {
+        nonce = uuidv4();
+    } while (generatedNonces.has(nonce));
+    generatedNonces.add(nonce);
+    return nonce;
 }
 
 // 创建axio例
@@ -85,15 +68,35 @@ request.interceptors.request.use(async (config) => {
         config.headers.token = store.state.user.userInfo.token;
     }
 
-    const result = await getVerifySignature();
+    let DeviceType = 'WEB';
+    let packageJson = require('../../package.json');
+    let Version = packageJson.version;
+    let Timestamp = new Date().getTime();
+    let Nonce = generateUniqueNonce();
+    let prefix = 'U2FsdGVkX19VqXnNphGB1nW';
+    let suffix = 'oAKh2huu35WlkLYe9M70=';
+
+    let Signature = prefix + Version + Timestamp + Nonce + suffix;
+    // 第一次加密
+    let firstEncryption = md5(Signature);
+    // 第一次翻转
+    let firstFlip = reversedString(firstEncryption);
+    // 第二次加密
+    let secondEncryption = md5(firstFlip);
+    // 第二次翻转
+    let secondFlip = reversedString(secondEncryption);
+
     // 设置验签
-    config.headers.devicetype = result.DeviceType;
-    config.headers.version = result.Version;
-    config.headers.timestamp = result.Timestamp;
-    config.headers.nonce = result.Nonce;
-    config.headers.signature = result.Signature;
+    config.headers.devicetype = DeviceType;
+    config.headers.version = Version;
+    config.headers.timestamp = Timestamp;
+    config.headers.nonce = Nonce;
+    config.headers.signature = secondFlip;
     // 鉴权 base64加密
     config.headers.authorization = `Basic ${btoa('Front:ZBSFront')}`;
+    if (store.state.user && store.state.user.token) {
+        config.headers.Authorization = `Bearer ${store.state.user.token}`;
+    }
     return config;
 }, errorHandler);
 
@@ -143,13 +146,5 @@ request.interceptors.response.use((response) => {
     }
     return Promise.resolve(data.data);
 }, errorHandler);
-
-// 请求拦截器
-request.interceptors.request.use((config) => {
-    if (store.state.user && store.state.user.token) {
-        config.headers.Authorization = `Bearer ${store.state.user.token}`;
-    }
-    return config;
-});
 
 export default request;
