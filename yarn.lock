@@ -10420,13 +10420,6 @@
     "source-map-resolve" "^0.5.0"
     "use" "^3.1.0"
 
-"snowflake-id@^1.1.0":
-  "integrity" "sha512-aBOppRJ/HIe4PxkIxK5QMO4+X9pO6ejjE1i1gXgGXCEd312vtBZnvOfc2D7W2MKhVhyld7a7AwrO5ZIl297KbA=="
-  "resolved" "https://registry.npmjs.org/snowflake-id/-/snowflake-id-1.1.0.tgz"
-  "version" "1.1.0"
-  dependencies:
-    "babel-runtime" "^6.26.0"
-
 "sockjs-client@^1.5.0":
   "integrity" "sha512-2g0tjOR+fRs0amxENLi/q5TiJTqY+WXFOzb5UwXndlK6TO3U/mirZznpx6w34HVMoc3g7cY24yC/ZMIYnDlfkw=="
   "resolved" "https://registry.npmmirror.com/sockjs-client/-/sockjs-client-1.6.1.tgz"
@@ -11579,9 +11572,9 @@
   "resolved" "https://registry.npmmirror.com/uuid/-/uuid-3.4.0.tgz"
   "version" "3.4.0"
 
-"uuid@^8.3.0", "uuid@^8.3.2", "uuid@8.3.2":
+"uuid@^8.3.0", "uuid@^8.3.2":
   "integrity" "sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg=="
-  "resolved" "https://registry.npmmirror.com/uuid/-/uuid-8.3.2.tgz"
+  "resolved" "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz"
   "version" "8.3.2"
 
 "uuid@8.0.0":
