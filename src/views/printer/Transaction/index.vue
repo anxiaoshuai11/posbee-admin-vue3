@@ -36,10 +36,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex']),
-        sliderTitle() {
-            return this.schemeDetail?.name || '';
-        }
+        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex'])
     },
     methods: {
         submitFun() {
@@ -49,6 +46,7 @@ export default {
                 params.dingStyleIds = JSON.stringify(params.dingStyleIds);
                 params.languageIds = JSON.stringify(params.languageIds);
                 params.extendJson = JSON.stringify(params.extendJson);
+
                 params.ticketConfig = JSON.stringify(params.ticketConfig);
                 // 关联id置空
                 params.assPrintingDTO = null;

@@ -266,7 +266,7 @@ export default {
             this.$bus.$emit('updateTicketConfig', 'orderType', {
                 showPart: newVal.includes('orderType')
             });
-            //订单类型
+            //订单渠道
             this.$bus.$emit('updateTicketConfig', 'channel', {
                 showPart: newVal.includes('channel')
             });

@@ -247,7 +247,6 @@ export default {
             }); // 礼品卡
 
             get_unpaid_list(params).then((UnpaidList) => {
-                console.log('=get_unpaid_list====', UnpaidList);
                 this.UnpaidList = UnpaidList ?? [];
             }); // 获取未付报表
         },

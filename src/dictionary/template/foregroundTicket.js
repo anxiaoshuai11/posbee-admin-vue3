@@ -72,7 +72,7 @@ export function foregroundTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
-        //订单类型
+        //订单类型(station) 20250616
         orderType: {
             type: 'orderType',
             showPart: true,
@@ -81,9 +81,29 @@ export function foregroundTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
-        //下单渠道
+        //下单渠道(station)
         channel: {
             type: 'channel',
+            showPart: true,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //online order 和三方外卖 20250616 新增
+        ooOrderType: {
+            type: 'ooOrderType',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //online order 和三方外卖 20250616 新增
+        ooChannel: {
+            type: 'ooChannel',
             showPart: true,
             size_1_0: 16,
             size_2_0: 28,

@@ -284,6 +284,8 @@ export default {
         login() {
             this.$refs.loginForm.validate().then((success) => {
                 if (success) {
+                    //登录的时候清除掉免密登录的信息，保证是账号密码登录
+                    this.$store.commit('user/UPDATE_VISIT_TOKEN', null);
                     if (this.signType == 'pwd') {
                         pwd_login({
                             mobile: this.mobile,

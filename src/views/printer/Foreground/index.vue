@@ -1,7 +1,7 @@
 <template>
     <b-row class="d-flex pt-12">
         <b-col lg="5" md="12" sm="12" class="d-flex justify-content-center" @click="$refs.Ticket.clickContainerElement()">
-            <Ticket ref="Ticket" :channelChoose="channelChoose"></Ticket>
+            <Ticket ref="Ticket" :channelChoose="channelChoose" :orderMsgType.sync="orderMsgType"></Ticket>
         </b-col>
         <b-col lg="6" md="12" sm="12" class="bg-ffffff pt-12">
             <div class="d-flex justify-content-between">
@@ -26,7 +26,7 @@
                         />
                         <div class="ticket--slider mt-20">
                             <div class="mb-12 font-weight-bolder">{{ $t('fontSizeAdjustment') }}</div>
-                            <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr" />
+                            <vue-slider :value="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr" />
                         </div>
                     </b-col>
                 </b-row>
@@ -35,7 +35,7 @@
                         <div class="ticket-instructions mt-12">{{ $t('textAdjustmentTips') }}</div>
                         <div class="mt-12">
                             <span class="mr-12">{{ $t('lineSpacing') }}</span>
-                            <b-form-spinbutton id="sb-inline" v-model="lineSpacing" inline min="0" max="6" @input="lineSpacingChangeFun" />
+                            <b-form-spinbutton id="sb-inline" :value="lineSpacing" inline min="0" max="6" @input="lineSpacingChangeFun" />
                         </div>
                     </b-col>
                 </b-row>
@@ -70,7 +70,7 @@
                                     </b-form-group>
                                 </b-col>
                             </b-row>
-                            <Merchant id="fore-merchant-option" mode="foreground"></Merchant>
+                            <Merchant id="fore-merchant-option" mode="foreground" :orderMsgType="orderMsgType"></Merchant>
                             <Contact id="fore-contact-option" class="mt-20" mode="foreground"></Contact>
                             <Meal id="fore-meal-option" class="mt-20" mode="foreground"></Meal>
                             <Order id="fore-order-option" class="mt-20" mode="foreground"></Order>
@@ -118,7 +118,9 @@ export default {
             tabArr: [{ text: this.$t('baseConfigure') }, { text: this.$t('styleCongigure') }],
             channelChoose: [2, 1, 8],
             font: fontOption[0],
-            price0: hideMealPriceOption[0]
+            price0: hideMealPriceOption[0],
+            //Front Station/在线点餐/三方外卖
+            orderMsgType: 1
         };
     },
     computed: {
@@ -136,6 +138,8 @@ export default {
                 if (!newVal.ticketConfig) {
                     return;
                 }
+                //将小票的类型重置成Front Station
+                this.orderMsgType = 1;
                 this.font = fontOption.find((item) => item.value === newVal.ticketConfig.other.font);
                 this.price0 = hideMealPriceOption.find((item) => item.value === newVal.ticketConfig.other.showMealPrice0);
             },
