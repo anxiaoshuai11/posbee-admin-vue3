@@ -91,6 +91,26 @@ export function kitchenTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
+        //online order 和三方外卖 20250616 新增
+        ooOrderType: {
+            type: 'ooOrderType',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //online order 和三方外卖 20250616 新增
+        ooChannel: {
+            type: 'ooChannel',
+            showPart: true,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
         //下单时间
         createTime: {
             type: 'createTime',

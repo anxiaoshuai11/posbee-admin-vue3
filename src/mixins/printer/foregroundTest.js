@@ -108,7 +108,7 @@ export const foregroundTest = {
         },
         //订单小票和后厨小票的测试单数据
         getForegroundTemplate(baseSet, config) {
-            const { merchant, order, user, meal, note, expense, pay, footer } = config;
+            const { merchant, order, user, meal, note, expense, pay, footer, ooOrderType } = config;
             const { merchantDetail } = this;
             let defaultLangId = baseSet.languageIds[0];
             //堂食,在线订单,三方外卖
@@ -126,11 +126,11 @@ export const foregroundTest = {
             let diningOptionDom = '';
             //就餐方式
             orderTypeList.map((item) => {
-                let fontSize = this.fontSizeFun(order[`size_1_${item.id}`]);
+                let fontSize = this.fontSizeFun(ooOrderType[`size_2_${item.id}`]);
                 diningOptionDom = diningOptionDom + `<span style="font-size:${fontSize}px">${item.label}</span>`;
             });
             if (!diningOptionDom && orderMsgType !== 1) {
-                diningOptionDom = `<span style="font-size:${this.fontSizeFun(order[`size_1_${expense_diy_id}`])}px">Delivery</span>`;
+                diningOptionDom = `<span style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px">Delivery</span>`;
             }
 
             //小计
@@ -209,7 +209,7 @@ export const foregroundTest = {
                 }
             ];
             //取餐时间的label
-            let pickUpTime = selectLanguageList[0].code === 'zh_hans' ? 'Customer PickUp Time' : '顾客取餐时间';
+            let pickUpTime = selectLanguageList[0].code === 'zh_hans' ? '顾客取餐时间' : 'Customer PickUp Time';
             //餐具
             let cutleryInfo = null;
             if (orderMsgType === 1) {
@@ -239,6 +239,33 @@ export const foregroundTest = {
                         content: [total, '$72.38'],
                         fontSize: this.fontSizeFun(expense.size_2_0),
                         bold: 700
+                    }
+                ];
+                customerContentList = [
+                    {
+                        content: [pickUpTime],
+                        fontSize: this.fontSizeFun(user.size_1_0),
+                        bold: 400
+                    },
+                    {
+                        content: ['12/8/24 7:58 PM'],
+                        fontSize: this.fontSizeFun(user.size_2_0),
+                        bold: 700
+                    },
+                    {
+                        content: ['Chance Smith'],
+                        fontSize: this.fontSizeFun(user.size_1_0),
+                        bold: 400
+                    },
+                    {
+                        content: ['987-654-3210'],
+                        fontSize: this.fontSizeFun(user.size_1_0),
+                        bold: 400
+                    },
+                    {
+                        content: ['987 Blessing Dr, Atlanta, GA 98760'],
+                        fontSize: this.fontSizeFun(user.size_1_0),
+                        bold: 400
                     }
                 ];
             } else if (orderMsgType === 2) {
@@ -473,92 +500,108 @@ export const foregroundTest = {
                     orderTime: {
                         content: ['12/8/2022 7:58:11 AM'],
                         fontSize: this.fontSizeFun(config.createTime.size_1_0),
-                        bold: 400
+                        bold: 400,
+                        lineSpace: config.createTime.lineSpacing
                     },
                     //单号
                     orderNumber: {
                         content: ['#1'],
                         fontSize: this.fontSizeFun(config.orderSort.size_2_0),
-                        bold: 700
+                        bold: 700,
+                        lineSpace: config.orderSort.lineSpacing
                     },
                     //就餐方式
                     diningOption: {
                         content: [diningOptionDom],
-                        fontSize: this.fontSizeFun(config.orderType[`size_2_${defaultLangId}`]),
-                        bold: 400
+                        fontSize: this.fontSizeFun(config.ooOrderType[`size_2_${defaultLangId}`]),
+                        bold: 400,
+                        lineSpace: config.ooOrderType.lineSpacing
                     },
                     //服务员
                     server: {
                         content: ['TomTom'],
                         fontSize: this.fontSizeFun(config.server.size_1_0),
-                        bold: 400
+                        bold: 400,
+                        lineSpace: config.server.lineSpacing
                     },
                     //就餐人数
                     guests: {
                         content: ['1'],
                         fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
-                        bold: 700
+                        bold: 700,
+                        lineSpace: config.tableInfo.lineSpacing
                     },
                     //桌号
                     table: {
                         content: ['S2'],
                         fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
-                        bold: 700
+                        bold: 700,
+                        lineSpace: config.tableInfo.lineSpacing
                     },
                     //台牌号
                     plate: {
                         content: ['台牌号'],
                         fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
-                        bold: 700
+                        bold: 700,
+                        lineSpace: config.tableInfo.lineSpacing
                     },
                     //取餐码
                     confirmationNumber: {
                         content: [orderMsgType === 3 ? 'U032321' : 'P0001'],
                         fontSize: this.fontSizeFun(config.ticketNum.size_2_0),
-                        bold: 700
+                        bold: 700,
+                        lineSpace: config.tableInfo.lineSpacing
                     },
                     //渠道名称
                     orderingChannel: {
-                        content: [orderingChannelText],
-                        fontSize: this.fontSizeFun(config.channel[`size_2_${expense_diy_id}`]),
-                        bold: 700
+                        content: orderMsgType === 1 ? [] : [orderingChannelText],
+                        fontSize: this.fontSizeFun(config.ooChannel[`size_1_${expense_diy_id}`]),
+                        bold: 700,
+                        lineSpace: config.ooChannel.lineSpacing
                     },
                     // 如果orderingChannel为空，则取该字段(非三方外卖显示用餐方式)
                     orderingChannelDiningOption: {
-                        content: [],
-                        fontSize: this.fontSizeFun(config.orderType.size_2_0),
-                        bold: 700
+                        content: orderMsgType === 1 ? [orderingChannelText] : [],
+                        fontSize: this.fontSizeFun(config.orderType[`size_2_${defaultLangId}`]),
+                        bold: 700,
+                        lineSpace: config.orderType.lineSpacing
                     }
                 },
-                orderLocatorInfo: {
-                    block: {
-                        lineSpace: config.orderLocator.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            bold: 400,
-                            content: [selectLanguageList[0].code === 'zh_hans' ? '号码牌' : 'Order Locator'],
-                            fontSize: this.fontSizeFun(config.orderLocator.size_1_0)
-                        },
-                        {
-                            bold: 700,
-                            content: ['48'],
-                            fontSize: this.fontSizeFun(config.orderLocator.size_2_0)
-                        }
-                    ]
-                },
-                deviceNameInfo: {
-                    block: {
-                        lineSpace: config.deviceName.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            bold: 700,
-                            content: ['Kiosk(8888)'],
-                            fontSize: this.fontSizeFun(config.deviceName.size_1_0)
-                        }
-                    ]
-                },
+                orderLocatorInfo:
+                    orderMsgType === 1
+                        ? {
+                              block: {
+                                  lineSpace: config.orderLocator.lineSpacing
+                              },
+                              contentList: [
+                                  {
+                                      bold: 400,
+                                      content: [selectLanguageList[0].code === 'zh_hans' ? '号码牌' : 'Order Locator'],
+                                      fontSize: this.fontSizeFun(config.orderLocator.size_1_0)
+                                  },
+                                  {
+                                      bold: 700,
+                                      content: ['48'],
+                                      fontSize: this.fontSizeFun(config.orderLocator.size_2_0)
+                                  }
+                              ]
+                          }
+                        : null,
+                deviceNameInfo:
+                    orderMsgType === 1
+                        ? {
+                              block: {
+                                  lineSpace: config.deviceName.lineSpacing
+                              },
+                              contentList: [
+                                  {
+                                      bold: 700,
+                                      content: ['Kiosk(8888)'],
+                                      fontSize: this.fontSizeFun(config.deviceName.size_1_0)
+                                  }
+                              ]
+                          }
+                        : null,
                 //后厨小票才有数量总计
                 totalItemsInfo: {
                     block: {
@@ -764,7 +807,8 @@ export const foregroundTest = {
                         child.push({
                             content: ['', mealName, ''],
                             fontSize: this.fontSizeFun(meal[`size_2_${lang.id}`]),
-                            bold: 400
+                            bold: 400,
+                            contentType: 0
                         });
                     }
                 });
@@ -773,7 +817,8 @@ export const foregroundTest = {
                         child.push({
                             content: ['', 'Note:no spice', ''],
                             fontSize: this.fontSizeFun(meal.note_size),
-                            bold: 700
+                            bold: 700,
+                            contentType: 0
                         });
                     } else if (sort === 'modifier') {
                         //口味加料
@@ -794,7 +839,8 @@ export const foregroundTest = {
                                 child.push({
                                     content: ['', text, `${modifier.price}`],
                                     fontSize: this.fontSizeFun(meal.size_1_0),
-                                    bold: 400
+                                    bold: 400,
+                                    contentType: 0
                                 });
                             });
                         }
@@ -804,6 +850,7 @@ export const foregroundTest = {
                     content,
                     fontSize: this.fontSizeFun(meal[`size_2_${defaultLangId}`]),
                     bold: 400,
+                    contentType: 0,
                     child
                 });
             });

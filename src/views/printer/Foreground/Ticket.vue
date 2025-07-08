@@ -1,6 +1,6 @@
 <template>
     <div class="ticket" @click.stop>
-        <el-radio-group class="mb-12" v-model.number="orderMsgType">
+        <el-radio-group class="mb-12" :value="orderMsgType" @input="orderMsgTypeChangeFun">
             <el-radio-button label="1" v-show="channelChoose.includes(2)">Front Station</el-radio-button>
             <el-radio-button label="2" v-show="channelChoose.includes(1)">{{ $t('onlineOrder_2') }}</el-radio-button>
             <el-radio-button label="3" v-show="channelChoose.includes(8)">{{ $t('thirdPartyDelivery') }}</el-radio-button>
@@ -108,17 +108,19 @@
                             >
                                 #1
                             </div>
-                            <div v-if="orderType.showPart" :class="activeFun(orderType)" @click="selectPartFun('orderType')">
-                                <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(orderType[`size_2_${zh_hans_id}`], orderType)" class="font-weight-bold">在线点餐</div>
-                                <div v-else :style="setFontSize(orderType[`size_2_${expense_diy_id}`], orderType)" class="font-weight-bold">Online</div>
+                            <div v-if="ooOrderType.showPart" :class="activeFun(ooOrderType)" @click="selectPartFun('ooOrderType')">
+                                <span v-if="orderTypeList.length">
+                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(ooOrderType[`size_2_${item.id}`], ooOrderType)">{{ item.label }}</span>
+                                </span>
+                                <span v-else :style="setFontSize(ooOrderType[`size_2_${expense_diy_id}`], ooOrderType)">Delivery</span>
                             </div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div v-if="channel.showPart" :class="activeFun(channel)" @click="selectPartFun('channel')">
-                                <span v-if="orderTypeList.length">
-                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(channel[`size_1_${item.id}`], channel)">{{ item.label }}</span>
-                                </span>
-                                <span v-else :style="setFontSize(channel[`size_1_${expense_diy_id}`], channel)">Delivery</span>
+                            <div>
+                                <div v-if="ooChannel.showPart" :class="activeFun(ooChannel)" @click="selectPartFun('ooChannel')">
+                                    <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(ooChannel[`size_1_${zh_hans_id}`], ooChannel)" class="font-weight-bold">在线点餐</div>
+                                    <div v-else :style="setFontSize(ooChannel[`size_1_${expense_diy_id}`], ooChannel)" class="font-weight-bold">Online</div>
+                                </div>
                             </div>
                             <div
                                 v-if="ticketNum.showPart"
@@ -145,22 +147,24 @@
                             >
                                 #1
                             </div>
-                            <div
-                                v-if="orderType.showPart"
-                                :style="setFontSize(orderType[`size_2_${expense_diy_id}`], orderType)"
-                                class="font-weight-bold"
-                                :class="activeFun(orderType)"
-                                @click="selectPartFun('orderType')"
-                            >
-                                UberEats
+                            <div v-if="ooOrderType.showPart" :class="activeFun(ooOrderType)" @click="selectPartFun('ooOrderType')">
+                                <span v-if="orderTypeList.length">
+                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(ooOrderType[`size_2_${item.id}`], ooOrderType)">{{ item.label }}</span>
+                                </span>
+                                <span v-else :style="setFontSize(ooOrderType[`size_2_${expense_diy_id}`], ooOrderType)">Delivery</span>
                             </div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div v-if="channel.showPart" :class="activeFun(channel)" @click="selectPartFun('channel')">
-                                <span v-if="orderTypeList.length">
-                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(channel[`size_1_${item.id}`], channel)">{{ item.label }}</span>
-                                </span>
-                                <span v-else :style="setFontSize(channel[`size_1_${expense_diy_id}`], channel)">Delivery</span>
+                            <div>
+                                <div
+                                    v-if="ooChannel.showPart"
+                                    :style="setFontSize(ooChannel[`size_1_${expense_diy_id}`], ooChannel)"
+                                    class="font-weight-bold"
+                                    :class="activeFun(ooChannel)"
+                                    @click="selectPartFun('ooChannel')"
+                                >
+                                    UberEats
+                                </div>
                             </div>
                             <div
                                 v-if="ticketNum.showPart"
@@ -581,14 +585,18 @@ export default {
         channelChoose: {
             type: Array,
             default: [2, 1, 8]
+        },
+        //小票的类型（Front Station/在线订单/三方外卖）
+        orderMsgType: {
+            type: Number,
+            default: 1
         }
     },
     mixins: [foregroundLogic],
     data() {
         return {
             curPart: null,
-            ticketConfig: foregroundTicket(),
-            orderMsgType: 1
+            ticketConfig: foregroundTicket()
         };
     },
     computed: {
@@ -653,6 +661,11 @@ export default {
                 });
             },
             deep: true
+        }
+    },
+    methods: {
+        orderMsgTypeChangeFun(val) {
+            this.$emit('update:orderMsgType', Number(val));
         }
     }
 };

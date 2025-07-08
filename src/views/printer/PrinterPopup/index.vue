@@ -315,6 +315,18 @@ export default {
             if (params.languageIds && typeof params.languageIds !== 'string') {
                 params.languageIds = JSON.stringify(params.languageIds);
             }
+            //交易小票复制一份ooOrderType和ooChannel, 订单类型和订单渠道区分开
+            if (params.type === 4) {
+                if (params.ticketConfig?.orderType) {
+                    params.ticketConfig.ooOrderType = JSON.parse(JSON.stringify(params.ticketConfig.orderType));
+                    params.ticketConfig.ooOrderType.type = 'ooOrderType';
+                }
+                if (params.ticketConfig?.channel) {
+                    params.ticketConfig.ooChannel = JSON.parse(JSON.stringify(params.ticketConfig.channel));
+                    params.ticketConfig.ooChannel.type = 'ooChannel';
+                }
+            }
+
             if (params.ticketConfig && typeof params.ticketConfig !== 'string') {
                 params.ticketConfig = JSON.stringify(params.ticketConfig);
             }
@@ -341,6 +353,7 @@ export default {
             if (!params.printerId) {
                 return;
             }
+
             if (params?.id) {
                 //编辑
                 printing_update(params)
@@ -546,8 +559,8 @@ export default {
                 return;
             }
             let ticket = JSON.parse(JSON.stringify(ticketConfig));
-            //需要进行多语言处理的模块
-            const LANGUAGE_LIST = ['order', 'meal', 'expense', 'totalItems', 'orderType', 'channel', 'tranAmount', 'tranId', 'tranTime', 'tranPayMethod', 'tranAmount'];
+            //需要进行多语言处理的模块('orderType', 'channel', 是给station用的 'ooOrderType', 'ooChannel'是给online order用的 )
+            const LANGUAGE_LIST = ['order', 'meal', 'expense', 'totalItems', 'orderType', 'channel', 'ooOrderType', 'ooChannel', 'tranAmount', 'tranId', 'tranTime', 'tranPayMethod', 'tranAmount'];
             for (let key in ticket) {
                 languageIds.map((langId) => {
                     //往配置中插入对应语言的slider初始值
