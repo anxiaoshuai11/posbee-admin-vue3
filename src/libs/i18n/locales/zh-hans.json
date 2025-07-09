@@ -2245,6 +2245,7 @@
     "ourStoreUses": "本店使用",
     "orderCompletion": "订单完成短信通知",
     "orderCompletionTip": "适用于顾客通过电话订餐或POS下单过程中填写顾客手机号的场景。当订单完成后，系统会向顾客发送订餐成功短信通知。",
+    "gratuityTaxableTip": "请注意！此项仅支持Station3.8.6及以上版本",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
