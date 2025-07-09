@@ -135,6 +135,7 @@
                         @input="changeGratuity"
                         style="width: 260px"
                     />
+                    <div class="text-danger ml-20 font-weight-bolder" v-if="ruleForm.gratuityEnable === 3">{{ $t('gratuityTaxableTip') }}</div>
                 </div>
                 <div class="setting-box">
                     <div class="setting-box-content" v-show="ruleForm.gratuityEnable != 0">
