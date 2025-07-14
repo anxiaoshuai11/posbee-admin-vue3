@@ -32,21 +32,21 @@ function errorHandler(error) {
     return Promise.reject(error);
 }
 // 用来存所有生成过的 Nonce
-const generatedNonces = new Set();
+// const generatedNonces = new Set();
 
 //对Nonce进行去重，保证Nonce的唯一性
-function generateUniqueNonce() {
-    // 如果集合中的 Nonce 数量超过 20，清空集合
-    if (generatedNonces.size > 20) {
-        generatedNonces.clear();
-    }
-    let nonce;
-    do {
-        nonce = uuidv4();
-    } while (generatedNonces.has(nonce));
-    generatedNonces.add(nonce);
-    return nonce;
-}
+// function generateUniqueNonce() {
+//     // 如果集合中的 Nonce 数量超过 20，清空集合
+//     if (generatedNonces.size > 20) {
+//         generatedNonces.clear();
+//     }
+//     let nonce;
+//     do {
+//         nonce = uuidv4() + Date.now();
+//     } while (generatedNonces.has(nonce));
+//     generatedNonces.add(nonce);
+//     return nonce;
+// }
 
 // 创建axio例
 const request = axios.create({
@@ -57,7 +57,7 @@ const request = axios.create({
 });
 
 // 设置请求拦截器
-request.interceptors.request.use(async (config) => {
+request.interceptors.request.use((config) => {
     // 设置多语言
     config.headers.lang = Vue.prototype.$bus.$i18n.locale;
     // 静默登录
@@ -72,7 +72,7 @@ request.interceptors.request.use(async (config) => {
     let packageJson = require('../../package.json');
     let Version = packageJson.version;
     let Timestamp = new Date().getTime();
-    let Nonce = generateUniqueNonce();
+    let Nonce = md5(uuidv4() + Date.now());
     let prefix = 'U2FsdGVkX19VqXnNphGB1nW';
     let suffix = 'oAKh2huu35WlkLYe9M70=';
 

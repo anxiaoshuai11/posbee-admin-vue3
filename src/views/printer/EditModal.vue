@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="visible" :title="$t('editPrinter')" size="lg" :confirm-text="$t('save')" @confirm="submitFun" @cancel="visible = false">
-        <PrinterSetting ref="PrinterSetting" :printerDetail="printerDetail"></PrinterSetting>
+        <PrinterSetting ref="PrinterSetting" :printerId="printerId" :printerDetail="printerDetail"></PrinterSetting>
         <DeviceAssociationReminderModal ref="DeviceAssociationReminder" :bindDeviceDetail="bindDeviceDetail" @confirm="assConfirmFun"></DeviceAssociationReminderModal>
     </Modal>
 </template>
@@ -26,7 +26,7 @@ export default {
         return {
             visible: false,
             printerDetail: null,
-            bindDeviceDetail: {},
+            bindDeviceDetail: [],
             createData: null
         };
     },

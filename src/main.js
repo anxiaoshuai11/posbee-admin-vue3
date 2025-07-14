@@ -37,7 +37,7 @@ import 'vant/lib/index.css';
 import './utils/bootstrap';
 
 // 全局引入front-ui-admin
-import './utils/frontUi';
+import './utils/frontAdmin';
 
 /// 全局引入表单校验组件
 import './utils/form';

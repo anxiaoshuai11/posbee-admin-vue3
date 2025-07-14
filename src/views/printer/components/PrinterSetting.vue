@@ -1,7 +1,7 @@
 <template>
     <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }">
         <b-row class="d-flex justify-content-center mt-20 mb-8">
-            <b-col lg="11" md="11" sm="12" style="min-height: 50vh; max-height: 70vh">
+            <b-col lg="11" md="11" sm="12" style="min-height: 50vh; max-height: 70vh" v-loading="showLoading">
                 <validation-observer ref="newPrint" tag="form">
                     <b-row>
                         <b-col lg="6" md="6" sm="12">
@@ -69,6 +69,18 @@
                                 />
                             </b-form-group>
                         </b-col>
+                        <b-col lg="6" md="12" sm="12" v-if="connectionMethod.value === 1">
+                            <div class="d-flex">
+                                <label class="font-small-4">{{ $t('backupPrinter') }}</label>
+                                <div id="backup-printer-tip" class="popover-icon ml-8"></div>
+                            </div>
+                            <el-select class="w-100" v-model="backupPrinterId" :placeholder="$t('selectPlease')">
+                                <el-option v-for="item in backupPrinterOptions" :key="item.id" :label="item.label" :value="item.id"></el-option>
+                            </el-select>
+                            <b-popover target="backup-printer-tip" triggers="hover" placement="top">
+                                <div>{{ $t('backupPrinterTip') }}</div>
+                            </b-popover>
+                        </b-col>
                     </b-row>
                     <!--绑定收银设备, 如果只有一台收银设备，不需要绑定，隐藏绑定界面-->
                     <b-row class="mt-32" v-show="printerType.value === 1 && connectionMethod.value === 1 && deviceAppVersionOption.length > 1">
@@ -86,19 +98,11 @@
 </template>
 
 <script>
-import { device_app_names_by_types, printing_printer_check_device_ass } from '@/api/modules/printer';
-import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
-import { transactionTicket } from '@/dictionary/template/transactionTicket';
-import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { packerTicket } from '@/dictionary/template/packerTicket';
-import { labelTicket } from '@/dictionary/template/labelTicket';
+import { device_app_names_by_types, printing_printer_page } from '@/api/modules/printer';
 import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
-import { receiptList } from '@/dictionary/printer';
 import { speedOptions, cueToneOption, printerConnectionMethodOption, printerTypeOption, printerSizeOptions, labelSizeOptions } from '@/dictionary/printer';
 import InputIP from '../components/InputIP';
-import { forPrintedOptions } from '@/dictionary/template/foregroundTicket';
-import { kitPrintedOptions } from '@/dictionary/template/kitchenTicket';
 
 export default {
     components: {
@@ -106,6 +110,11 @@ export default {
         InputIP
     },
     props: {
+        //用来获取备用打印机的时候过滤掉自己，如果使用printerDetail中的id，需要等接口返回会很慢
+        printerId: {
+            type: [Number, String],
+            default: ''
+        },
         printerDetail: {
             type: Object,
             default: () => {}
@@ -116,6 +125,11 @@ export default {
         this.cueToneOption = cueToneOption;
         this.speedOptions = speedOptions();
         this.printerTypeOption = printerTypeOption();
+        //不设置备用打印机
+        this.noSet = {
+            id: 0,
+            label: this.$t('doNotSet')
+        };
         return {
             printerName: null,
             printSize: this.printerSizeOptions[0],
@@ -136,7 +150,14 @@ export default {
             //内置收银设备列表
             hasInnerPrintOption: [],
             //内置
-            deviceAppVersion: null
+            deviceAppVersion: null,
+            //备用打印机
+            backupPrinterId: 0,
+            //标签类小票
+            labelPrinterOptions: [this.noSet],
+            //非标签类小票
+            nonLabelPrinterOptions: [this.noSet],
+            showLoading: false
         };
     },
     computed: {
@@ -154,14 +175,26 @@ export default {
                 return printerConnectionMethodOption().filter((item) => item.value === 1);
             }
             return printerConnectionMethodOption();
+        },
+        backupPrinterOptions() {
+            return this.printerType.value === 3 ? this.labelPrinterOptions : this.nonLabelPrinterOptions;
         }
     },
     watch: {
+        printerType(newVal, oldVal) {
+            //如果只前台打印机和厨房打印机之间切换，不做任何处理
+            if ([1, 2].includes(oldVal.value) && [1, 2].includes(newVal.value)) {
+                return;
+            }
+            this.backupPrinterId = 0;
+        },
         printerDetail: {
             handler(newVal) {
                 if (!newVal || !newVal.id) {
                     return;
                 }
+                //回填备用打印机
+                this.backupPrinterId = newVal.backupPrinterId;
                 this.printerName = newVal.name;
                 this.printerType = this.printerTypeOption?.find((item) => item.value === newVal.type);
                 if (newVal.cueToneJson) {
@@ -198,27 +231,67 @@ export default {
             }
         },
         getOptions() {
-            let params = {
-                appTypes: [1],
-                merchantId: this.merchantDetail.merchantId
-            };
-            device_app_names_by_types(params).then((res) => {
-                this.deviceAppVersionOption = res.map((item) => {
-                    if (item.serialNumber) {
-                        item.realDeviceName = `${item.realDeviceName}(${String(item.serialNumber).slice(-4)})`;
-                    }
-                    return item;
-                });
-                this.hasInnerPrintOption = this.deviceAppVersionOption.filter((item) => item.hasInnerPrint === 1);
-                //如果绑定收银设备只有一台，则进行默认绑定
-                if (this.deviceAppVersionOption?.length === 1) {
-                    this.deviceAppVersionIds.push(res[0].id);
-                }
-                //打印机详情和获取绑定设备是异步的接口，
-                if (this.printerDetail && !this.deviceAppVersion && this.connectionMethod?.value === 2) {
-                    //内置打印机
-                    this.deviceAppVersion = this.deviceAppVersionOption?.find((item) => item.id === this.printerDetail.deviceAppVersionIdList[0]);
-                }
+            this.showLoading = true;
+            const p1 = new Promise((resolve, reject) => {
+                let params = {
+                    appTypes: [1],
+                    merchantId: this.merchantDetail.merchantId
+                };
+                device_app_names_by_types(params)
+                    .then((res) => {
+                        this.deviceAppVersionOption = res.map((item) => {
+                            if (item.serialNumber) {
+                                item.realDeviceName = `${item.realDeviceName}(${String(item.serialNumber).slice(-4)})`;
+                            }
+                            return item;
+                        });
+                        this.hasInnerPrintOption = this.deviceAppVersionOption.filter((item) => item.hasInnerPrint === 1);
+                        //如果绑定收银设备只有一台，则进行默认绑定
+                        if (this.deviceAppVersionOption?.length === 1) {
+                            this.deviceAppVersionIds.push(res[0].id);
+                        }
+                        //打印机详情和获取绑定设备是异步的接口，
+                        if (this.printerDetail && !this.deviceAppVersion && this.connectionMethod?.value === 2) {
+                            //内置打印机
+                            this.deviceAppVersion = this.deviceAppVersionOption?.find((item) => item.id === this.printerDetail.deviceAppVersionIdList[0]);
+                        }
+                        resolve();
+                    })
+                    .catch((err) => reject());
+            });
+            const p2 = new Promise((resolve, reject) => {
+                let params = {
+                    condition: {
+                        merchantId: this.merchantDetail.merchantId,
+                        name: ''
+                    },
+                    orders: [
+                        { asc: true, column: 'sort' },
+                        { asc: true, column: 'createTime' }
+                    ],
+                    pageNum: 1,
+                    pageSize: 9999
+                };
+                printing_printer_page(params)
+                    .then(({ list }) => {
+                        list?.forEach((item) => {
+                            //只有配置了打印机IP的打印机才可以作为备用打印机,编辑的时候过滤掉自身，内置打印机不能作为备用打印机
+                            if (!item.printerIp || item.id === this.printerId || item.printerType === 2) {
+                                return;
+                            }
+                            let label = `${item.name} (${item.printerIp})`;
+                            if (item.type === 3) {
+                                this.labelPrinterOptions.push({ ...item, label });
+                            } else {
+                                this.nonLabelPrinterOptions.push({ ...item, label });
+                            }
+                        });
+                        resolve();
+                    })
+                    .catch(() => reject());
+            });
+            Promise.all([p1, p2]).finally(() => {
+                this.showLoading = false;
             });
         },
         //重置data数据
@@ -249,7 +322,9 @@ export default {
                     printerType: this.connectionMethod.value,
                     sizeJson: JSON.stringify(this.printSize),
                     speedJson: JSON.stringify(this.printSpeed),
-                    type: this.printerType.value
+                    type: this.printerType.value,
+                    //内置打印机不能设置备用打印机
+                    backupPrinterId: this.connectionMethod?.value === 1 ? this.backupPrinterId : 0
                 };
                 callback && callback(data);
             });
@@ -268,9 +343,6 @@ export default {
     background-color: #f7f6f9;
     gap: 20px;
 }
-/*::v-deep .vs__selected-options {
-    flex-wrap: wrap !important;
-}*/
 ::v-deep .vs__dropdown-toggle {
     height: 40px;
 }
