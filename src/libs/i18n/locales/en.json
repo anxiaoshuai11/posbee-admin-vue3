@@ -1568,7 +1568,7 @@
     "organization": "Organization",
     "merchantCtrl": "Location",
     "merchantCtrlLabel": "Location opening and information setting",
-    "userCtrl": "Member",
+    "userCtrl": "Employee",
     "userCtrlLabel": "Manage employee information",
     "brandCtrl": "Brand",
     "brandCtrlLabel": "Brand launch and chain operation",

@@ -182,6 +182,10 @@ export default {
     },
     watch: {
         printerType(newVal, oldVal) {
+            //编辑打印机无法切换打印机类型
+            if (this.printerDetail?.id) {
+                return;
+            }
             //如果只前台打印机和厨房打印机之间切换，不做任何处理
             if ([1, 2].includes(oldVal.value) && [1, 2].includes(newVal.value)) {
                 return;
@@ -193,8 +197,7 @@ export default {
                 if (!newVal || !newVal.id) {
                     return;
                 }
-                //回填备用打印机
-                this.backupPrinterId = newVal.backupPrinterId;
+
                 this.printerName = newVal.name;
                 this.printerType = this.printerTypeOption?.find((item) => item.value === newVal.type);
                 if (newVal.cueToneJson) {
@@ -218,6 +221,8 @@ export default {
                         this.deviceAppVersion = this.deviceAppVersionOption?.find((item) => item.id === newVal.deviceAppVersionIdList[0]);
                     }
                 }
+                //回填备用打印机
+                this.backupPrinterId = newVal.backupPrinterId;
             },
             immediate: true
         }
