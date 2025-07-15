@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="w-100 d-flex justify-content-between">
-            <SubTitle :title="$t('customerManagement')"></SubTitle>
+            <SubTitle :title="$t('customerList')"></SubTitle>
             <div class="d-flex align-items-center justify-content-end">
                 <b-button class="mr-2" style="background: #fff" variant="outline-primary" @click="$refs.CustomerInfoImportModal.visible = true">
                     <span class="text-nowrap">{{ $t('customerInfoImport') }}</span>
@@ -28,7 +28,7 @@
                     <b-col cols="12" md="3">
                         <!--客户类型-->
                         <b-form-group :label="$t('customerType')" label-for="input-default">
-                            <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
+                            <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="typeOPtions" :clearable="false" :placeholder="$t('all')" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
@@ -63,6 +63,21 @@
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
+                    <b-col cols="12" md="3">
+                        <!--创建门店-->
+                        <b-form-group :label="$t('createStore')" label-for="input-default">
+                            <v-select
+                                v-model="createMerchantId"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="merchantName"
+                                :reduce="(item) => item.merchantId"
+                                :options="createStoreList"
+                                :clearable="false"
+                                :placeholder="$t('all')"
+                            />
+                        </b-form-group>
+                    </b-col>
+
                     <b-col cols="12" md="3">
                         <!--创建时间-->
                         <b-form-group :label="$t('createdTime')" label-for="input-default" class="xs-dis-none">
@@ -194,6 +209,7 @@
 import CustomerInfoImportModal from './components/CustomerInfoImportModal.vue';
 import UserChangeModal from './components/UserChangeModal.vue';
 import { get_customer_list, user_export } from '@/api/modules/customer';
+import { organization_merchant_list } from '@/api/modules/organization';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
@@ -234,6 +250,8 @@ export default {
                 maxPoints: '',
                 address: ''
             },
+            createMerchantId: '',
+            createStoreList: [],
             firstdatePicker: [],
             lastdatePicker: [],
             createdatePicker: [],
@@ -258,6 +276,7 @@ export default {
                 { key: 'totalPoints', label: this.$t('integral'), sortable: true },
                 //Visit Nums
                 { key: 'orderNum', label: this.$t('orderNums'), sortable: false },
+                { key: 'merchantName', label: this.$t('createStore'), sortable: false },
                 { key: 'createTime', label: this.$t('createdTime'), sortable: false },
                 //First Active Time
                 { key: 'firstOrderTime', label: this.$t('firstTimeofOrder'), sortable: false },
@@ -278,7 +297,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'currentOrganization']),
         isOpenSms() {
             return this.queryParams.isOpenSms;
         },
@@ -354,7 +373,8 @@ export default {
                 maxPoints: this.queryParams.maxPoints,
                 mixPoints: this.queryParams.mixPoints,
                 orderType: this.orderType,
-                type: this.userType
+                type: this.userType,
+                createMerchantId: this.createMerchantId
             };
         },
         orderby() {
@@ -375,6 +395,7 @@ export default {
         }
     },
     mounted() {
+        this.getCreateStoreList();
         this.getCustomerList();
         this.$bus.$on('customerList', this.getCustomerList);
     },
@@ -392,6 +413,13 @@ export default {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? timestr : Date(timestr.replace(/-/g, '/')).getTime();
             return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY hh:mm a' });
+        },
+        getCreateStoreList() {
+            organization_merchant_list({
+                organizationId: this.currentOrganization.organizationId
+            }).then((res) => {
+                this.createStoreList = [{ merchantName: this.$t('all'), merchantId: '' }, ...res];
+            });
         },
         getCustomerList() {
             get_customer_list({
@@ -429,6 +457,7 @@ export default {
                 mixPoints: '',
                 maxPoints: ''
             };
+            this.createMerchantId = '';
             this.getCustomerList();
         },
         checkboxChangeFun() {},
@@ -463,7 +492,7 @@ export default {
         },
         toDetail(item) {
             this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');
-            this.$router.push({ name: 'apps-users-view', params: { id: item.userId } });
+            this.$router.push({ name: 'apps-users-view', params: { id: item.userId, merchantId: item.merchantId } });
         }
     }
 };

@@ -11,18 +11,18 @@
             <!-- search form-->
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col cols="12" lg="2" md="4" sm="12" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" lg="3" md="4" sm="12" class="d-flex align-items-center flex-wrap">
                         <!--手机号-->
                         <b-form-group :label="$t('mobile')" label-for="input-default" class="w-100">
                             <b-form-input v-model="mobile" :placeholder="$t('placeholder.inputMobile')" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" lg="2" md="4" sm="12" class="d-flex justify-content-start align-items-start pt-24">
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                    <b-col cols="12" lg="3" md="4" sm="12" class="d-flex justify-content-start align-items-start pt-24">
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="queryList">
                             {{ $t('query') }}
                         </b-button>
                         <!--重置-->
-                        <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}</b-button>
+                        <b-button class="resetBtn cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}</b-button>
                     </b-col>
                 </b-row>
             </b-form>
@@ -84,7 +84,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail', 'merchantList'])
+        ...mapState('user', ['merchantDetail', 'organizationList'])
     },
     mounted() {
         this.getList();

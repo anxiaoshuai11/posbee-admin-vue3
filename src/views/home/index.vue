@@ -26,7 +26,7 @@ import { mapState, mapGetters } from 'vuex';
 
 export default {
     computed: {
-        ...mapState('user', ['merchantList', 'visitToken']),
+        ...mapState('user', ['organizationList', 'visitToken']),
         ...mapGetters('user', ['isEmployee'])
     },
     components: {

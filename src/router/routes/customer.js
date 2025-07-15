@@ -18,7 +18,7 @@ export default [
         }
     },
     {
-        path: '/apps/users/view/:id',
+        path: '/apps/users/view',
         name: 'apps-users-view',
         component: () => import('@/views/apps/user/users-view/UsersView.vue'),
         meta: {

@@ -504,7 +504,7 @@ export default {
                     //静默登录不需要回到列表页面
                     if (!this.visitToken) {
                         const list = await get_merchant_list();
-                        this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+                        this.$store.commit('user/UPDATE_ORGANIZATION_LIST', list);
                     }
                     //非静默登录
                     const detail = await get_merchant_detail({ merchantId: this.merchantDetail.merchantId });

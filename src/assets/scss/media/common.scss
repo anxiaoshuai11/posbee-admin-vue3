@@ -199,6 +199,11 @@
     margin-top: 0.57rem;
 }
 
+.my-10,
+.mt-10 {
+    margin-top: 0.71rem;
+}
+
 .my-12,
 .mt-12 {
     margin-top: 0.85rem;
@@ -597,6 +602,14 @@
     text-align: center;
 }
 
+.fs-14 {
+    font-size: 14px;
+}
+
+.fs-20 {
+    font-size: 20px;
+}
+
 .fs-24 {
     font-size: 24px;
 }
@@ -607,4 +620,8 @@
 
 .fw-600 {
     font-weight: 600;
+}
+
+.fw-700 {
+    font-weight: 700;
 }

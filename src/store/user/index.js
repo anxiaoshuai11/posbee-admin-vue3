@@ -6,7 +6,9 @@ export default {
     namespaced: true,
     state: {
         userInfo: {},
-        merchantList: [],
+        // 当前所在组织
+        currentOrganization: {},
+        organizationList: [],
         otherMerchantList: [],
         // 短信的用量
         sendSmsNum: 0,
@@ -38,14 +40,16 @@ export default {
     },
     getters: {
         merchantName(state) {
-            const obj = state.merchantList.find((item) => item.merchantId === state.userInfo.merchantId);
+            const obj = state.organizationList
+                .find((org) => org.merchantList.some((item) => item.merchantId === state.userInfo.merchantId))
+                ?.merchantList.find((item) => item.merchantId === state.userInfo.merchantId);
             return obj ? obj.merchantName : '';
         },
         //判断是否是员工账号
         isEmployee(state) {
-            if (state.visitToken || state.merchantList?.length) {
+            if (state.visitToken || state.organizationList?.length) {
                 return false;
-            } else if (state.merchantList.length === 0 && state.otherMerchantList.length === 0) {
+            } else if (state.organizationList.length === 0 && state.otherMerchantList.length === 0) {
                 return false;
             } else {
                 return true;
@@ -66,8 +70,11 @@ export default {
         SET_IMPORTFAILED_MODAL(state, infoData) {
             state.infoData = infoData;
         },
-        UPDATE_MERCHANT_LIST(state, merchantList) {
-            state.merchantList = merchantList;
+        UPDATE_CURRENT_ORGANIZATION(state, currentOrganization) {
+            state.currentOrganization = currentOrganization;
+        },
+        UPDATE_ORGANIZATION_LIST(state, organizationList) {
+            state.organizationList = organizationList;
         },
         UPDATE_OHTER_MERCHANT_LIST(state, otherMerchant) {
             state.otherMerchantList = otherMerchant;
@@ -112,7 +119,7 @@ export default {
     actions: {
         __resetStoreState({ commit }) {
             commit('UPDATE_USERINFO', {});
-            commit('UPDATE_MERCHANT_LIST', []);
+            commit('UPDATE_ORGANIZATION_LIST', []);
             commit('UPDATE_SENDSMSNUM', 0);
             commit('UPDATA_VISITTIME_LIST', null);
             commit('SET_MERCHANT_DETAIL', {});

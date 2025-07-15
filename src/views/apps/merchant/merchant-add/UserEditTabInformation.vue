@@ -407,6 +407,8 @@ export default {
                 }
                 params.timeZoneName = params.timeZoneObj.zone;
                 params.timeZone = params.timeZoneObj.value;
+                params.organizationId = this.$route.query.oId;
+
                 add_merchant(params)
                     .then((res) => {
                         const merchantId = res.id;
@@ -419,7 +421,9 @@ export default {
                         set_last_merchant({ merchantId }).then((_) => {
                             get_merchant_list().then((list) => {
                                 this.$store.commit('user/UPDATE_USERINFO', { merchantId });
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+                                this.$store.commit('user/UPDATE_ORGANIZATION_LIST', list);
+                                const org = list.find((org) => org.merchantList.some((mer) => mer.merchantId === merchantId));
+                                this.$store.commit('user/UPDATE_CURRENT_ORGANIZATION', org);
                                 if (this.$route.query.type == 'home') {
                                     this.$router.replace({ name: 'home' });
                                 } else {

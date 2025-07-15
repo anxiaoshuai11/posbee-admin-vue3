@@ -1,5 +1,6 @@
 <template>
     <div>
+        <SubTitle :title="$t('customerTags')"></SubTitle>
         <div class="default-card p-40">
             <!--添加标签类别-->
             <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">{{ $t('addTagCategory') }}</b-button>

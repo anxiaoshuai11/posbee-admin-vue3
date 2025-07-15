@@ -9,6 +9,7 @@
                 <SubNav v-if="isSwitch ? modal === 'list' : true" :menus="menus" direction="row" class="subnavWrp subnavRow"></SubNav>
             </div>
             <div class="menusWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
+                <slot></slot>
                 <div class="modeWrp" :class="[isSwitch ? 'modeWrp-pr' : '']">
                     <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
                         <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
@@ -152,6 +153,7 @@ export default {
             // align-items: flex-start;
             flex-direction: column;
             justify-content: flex-start;
+
             .modeWrp {
                 width: 100%;
             }

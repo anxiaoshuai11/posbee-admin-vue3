@@ -226,7 +226,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantList', 'otherMerchantList']),
+        ...mapState('user', ['organizationList', 'otherMerchantList']),
         sendFlag() {
             return !(this.countdown === 60 && this.mobile.length > 0);
         },
@@ -272,12 +272,15 @@ export default {
             });
         },
         //先判断merchant有没有数据，没有再判断是不是员工账号
-        async getMerchantStoreList() {
-            const merchantList = await get_merchant_list();
-            this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
+        async getMerchantStoreList(userData) {
+            const organizationList = await get_merchant_list();
+            this.$store.commit('user/UPDATE_ORGANIZATION_LIST', organizationList);
+            const org = organizationList.find((org) => org.merchantList.some((mer) => mer.merchantId === userData.merchantId));
+            this.$store.commit('user/UPDATE_CURRENT_ORGANIZATION', org);
             const otherMerchant = await get_other_store_list();
             this.$store.commit('user/UPDATE_OHTER_MERCHANT_LIST', otherMerchant);
-            if (this.merchantList.length === 0 && this.otherMerchantList.length === 0) {
+            const merchantListEmpty = this.organizationList.every((item) => item.merchantList.length === 0);
+            if (merchantListEmpty && this.otherMerchantList.length === 0) {
                 this.$router.replace({ name: 'apps-merchant-add' });
             }
         },
@@ -293,7 +296,7 @@ export default {
                         })
                             .then(async (userData) => {
                                 this.$store.commit('user/UPDATE_USERINFO', userData);
-                                this.getMerchantStoreList();
+                                this.getMerchantStoreList(userData);
                                 let curr = store.state.user.preRoute;
                                 if (!curr) {
                                     this.$router.replace('/');
@@ -311,7 +314,7 @@ export default {
                         })
                             .then(async (userData) => {
                                 this.$store.commit('user/UPDATE_USERINFO', userData);
-                                this.getMerchantStoreList();
+                                this.getMerchantStoreList(userData);
                                 this.$router.replace('/');
                             })
                             .catch((err) => {

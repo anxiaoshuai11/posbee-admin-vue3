@@ -106,7 +106,7 @@
                             {{ dealPrice(item.totalAmount) }}
                         </template>
                         <template #cell(actions)="{ item }">
-                            <b-button variant="flat-primary" class="p-0" :to="{ name: 'order-list', params: { orderId: item.orderId } }">{{ $t('details') }}</b-button>
+                            <b-button variant="flat-primary" class="p-0" @click="detailBtn(item)">{{ $t('details') }}</b-button>
                         </template>
                     </b-table>
                     <Pagination :tableData="tableData" :totalRows="orderTotal" @pagination="paginationFun" />
@@ -122,17 +122,23 @@
                 $bus.$emit('customerList');
             "
         ></UserChangeModal>
+        <!-- 详情弹层 -->
+        <DetailModal ref="detailModal"></DetailModal>
+        <!-- pos详情弹层 -->
+        <POSDetailModal ref="posDetailModal"></POSDetailModal>
     </div>
 </template>
 
 <script>
 import { userId_order_list } from '@/api/modules/order';
 import UserChangeModal from '../users-list/components/UserChangeModal.vue';
+import DetailModal from '@/views/order/orders/list/components/DetailModal.vue';
+import POSDetailModal from '@/views/order/orders/offlineList/components/DetailModal.vue';
 import { mapState, mapActions } from 'vuex';
 import { update_user_avatar } from '@/api/modules/customer';
 import { dealPrice } from '@/utils/calculate';
 export default {
-    components: { UserChangeModal },
+    components: { UserChangeModal, DetailModal, POSDetailModal },
     props: {
         userData: {
             type: Object,
@@ -160,7 +166,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['currentOrganization'])
     },
     mounted() {
         this.getOrderList();
@@ -170,13 +176,28 @@ export default {
         //订单列表
         getOrderList() {
             let params = {
-                merchantId: this.merchantDetail.merchantId,
+                organizationId: this.currentOrganization.organizationId,
+                merchantId: this.$route.params.merchantId,
                 ...this.queryParams
             };
             userId_order_list(params).then((res) => {
                 this.orderTotal = res.total;
                 this.tableData = res.list;
             });
+        },
+        // 详情
+        detailBtn(item) {
+            if (item.originType == 0) {
+                this.$refs.posDetailModal.getForm(item);
+                setTimeout(() => {
+                    this.$refs.posDetailModal.visible = true;
+                }, 1000);
+            } else {
+                this.$refs.detailModal.getForm(item);
+                setTimeout(() => {
+                    this.$refs.detailModal.visible = true;
+                }, 1000);
+            }
         },
         //切页
         paginationFun(val) {
@@ -192,7 +213,7 @@ export default {
         handleAutoLoad(val) {
             let data = {
                 headImg: this.userData.headImg[0].url,
-                merchantId: this.merchantDetail.merchantId,
+                merchantId: this.$route.params.merchantId,
                 userId: this.userData.id
             };
             update_user_avatar(data).then((res) => {

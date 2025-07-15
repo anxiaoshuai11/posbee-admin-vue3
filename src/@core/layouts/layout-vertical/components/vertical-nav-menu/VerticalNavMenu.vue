@@ -42,7 +42,7 @@
         <div :class="{ 'd-block': shallShadowBottom }" class="shadow-bottom" />
         <!--左侧菜单容器-->
         <vue-perfect-scrollbar
-            v-if="visitToken || merchantList.length"
+            v-if="visitToken || organizationList.length"
             :settings="perfectScrollbarSettings"
             class="main-menu-content scroll-area"
             tagname="ul"
@@ -100,7 +100,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['visitToken', 'userInfo', 'switchPermission', 'merchantList']),
+        ...mapState('user', ['visitToken', 'userInfo', 'switchPermission', 'organizationList']),
         ...mapState('menu', ['meuns']),
         navMenuItems() {
             const { meuns, switchPermission } = this;

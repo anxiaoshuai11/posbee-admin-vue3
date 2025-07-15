@@ -23,7 +23,21 @@
                 </b-col>
             </b-row>
             <b-row>
-                <b-col cols="8" class="d-flex align-items-center flex-wrap">
+                <b-col cols="12" md="4">
+                    <!--相关门店-->
+                    <b-form-group :label="$t('relatedStores')" label-for="input-default">
+                        <v-select
+                            v-model="createMerchantId"
+                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                            label="merchantName"
+                            :reduce="(item) => item.merchantId"
+                            :options="pointsStoreList"
+                            :clearable="false"
+                            :placeholder="$t('all')"
+                        />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="8" md="4" class="d-flex align-items-center flex-wrap">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange"></MobileDatePicker>
                     <!--积分变动时间-->
                     <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none w-100">
@@ -84,7 +98,7 @@
                 <div v-else>{{ item.points > 0 ? '-' + item.points : item.points }}</div>
             </template>
             <template #cell(operationDetails)="{ item }">
-                <div v-if="item.earnType === 1">{{ langReplace($t('rootActionIntegralAdd'), [item.operatorName, item.points, item.note ? item.note : '']) }}</div>
+                <div v-if="item.earnType === 1">{{ langReplace($t('rootActionIntegralAdd'), [setOperatorName(item.operatorName), item.points, item.note ? item.note : '']) }}</div>
                 <div v-else-if="item.earnType === 2">{{ langReplace($t('rootActionIngeReduce'), [item.operatorName, item.points, item.note ? item.note : '']) }}</div>
                 <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorName, item.points]) }}</div>
                 <div v-else-if="item.earnType === 4">{{ langReplace($t('orderDCF'), [item.operatorName, item.points]) }}</div>
@@ -105,6 +119,7 @@ import vSelect from 'vue-select';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { point_merchant_list } from '@/api/modules/customer';
+import { organization_merchant_list } from '@/api/modules/organization';
 
 export default {
     components: {
@@ -113,6 +128,8 @@ export default {
     mixins: [tableCheck],
     data() {
         return {
+            createMerchantId: '',
+            pointsStoreList: [],
             keyword: '',
             orderSn: '',
             earnType: { label: this.$t('allTypes'), value: 0 },
@@ -128,6 +145,7 @@ export default {
                 { key: 'check', label: '', width: '50px' },
                 { key: 'customerInfo', label: this.$t('customerInfo') },
                 { key: 'earnType', label: this.$t('actionsType') },
+                { key: 'merchantName', label: this.$t('relatedStores') },
                 { key: 'points', label: this.$t('pointsChanges') },
                 { key: 'remainPoint', label: this.$t('excess') },
                 { key: 'createTime', label: this.$t('dayTime') },
@@ -162,7 +180,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'currentOrganization']),
         earntype() {
             let obj = this.earnTypeOPtions.find((item) => item.label === this.earnType.label);
             return obj?.value || '';
@@ -181,9 +199,17 @@ export default {
         }
     },
     mounted() {
+        this.getPointsStoreList();
         this.getPointList();
     },
     methods: {
+        getPointsStoreList() {
+            organization_merchant_list({
+                organizationId: this.currentOrganization.organizationId
+            }).then((res) => {
+                this.pointsStoreList = [{ merchantName: this.$t('all'), merchantId: '' }, ...res];
+            });
+        },
         getPointList() {
             let data = {
                 merchantId: this.merchantDetail.merchantId,
@@ -192,6 +218,7 @@ export default {
                 startTime: this.startTime,
                 endTime: this.endTime,
                 earnType: this.earntype,
+                createMerchantId: this.createMerchantId,
                 pageVO: this.pageVO
             };
             point_merchant_list(data).then((res) => {
@@ -204,6 +231,15 @@ export default {
         },
         queryList() {
             this.getPointList();
+        },
+        setOperatorName(str) {
+            if (!str) return '';
+            const language = localStorage.getItem('posbee_lang');
+            if (language === 'zh-hans') {
+                return `【${str}】`;
+            } else {
+                return ` [${str}] `;
+            }
         },
         resetSearchBtn() {
             (this.keyword = ''), (this.orderSn = '');

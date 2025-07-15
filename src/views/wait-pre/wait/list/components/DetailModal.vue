@@ -132,7 +132,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail', 'merchantList']),
+        ...mapState('user', ['merchantDetail', 'organizationList']),
         ...mapState('wait', ['sourceOption', 'orderStatusOption']),
         ...mapGetters('user', ['merchantName']),
         orderStatus() {
