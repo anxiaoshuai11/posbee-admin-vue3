@@ -92,7 +92,8 @@ export default {
                 path: '/organization/organizationEdit',
                 query: {
                     oId: item.id,
-                    oName: item.name
+                    oName: item.name,
+                    oTotal: this.tableList.length
                 }
             });
         },

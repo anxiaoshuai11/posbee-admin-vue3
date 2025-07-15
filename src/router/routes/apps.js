@@ -1,3 +1,4 @@
+import i18n from '@/libs/i18n';
 export default [
     {
         path: '/apps/calendar',
@@ -198,14 +199,14 @@ export default [
         name: 'apps-merchant-view',
         component: () => import('@/views/apps/merchant/merchant-view/MerchantView.vue'),
         meta: {
-            pageTitle: 'merchant',
+            pageTitle: i18n.t('merchant'),
             breadcrumb: [
                 {
-                    text: 'merchant',
+                    text: i18n.t('merchant'),
                     to: '/apps/merchant/list'
                 },
                 {
-                    text: 'details',
+                    text: i18n.t('details'),
                     active: true
                 }
             ]
@@ -216,14 +217,14 @@ export default [
         name: 'apps-merchant-edit',
         component: () => import('@/views/apps/merchant/merchant-edit/MerchantEdit.vue'),
         meta: {
-            pageTitle: 'merchant',
+            pageTitle: i18n.t('merchant'),
             breadcrumb: [
                 {
-                    text: 'merchant',
+                    text: i18n.t('merchant'),
                     to: '/apps/merchant/list'
                 },
                 {
-                    text: 'edit',
+                    text: i18n.t('edit'),
                     active: true
                 }
             ]
@@ -234,14 +235,14 @@ export default [
         name: 'apps-merchant-add',
         component: () => import('@/views/apps/merchant/merchant-add/MerchantAdd.vue'),
         meta: {
-            pageTitle: 'merchant',
+            pageTitle: i18n.t('merchant'),
             breadcrumb: [
                 {
-                    text: 'merchant',
+                    text: i18n.t('merchant'),
                     to: '/apps/merchant/list'
                 },
                 {
-                    text: 'add',
+                    text: i18n.t('add_2'),
                     active: true
                 }
             ]

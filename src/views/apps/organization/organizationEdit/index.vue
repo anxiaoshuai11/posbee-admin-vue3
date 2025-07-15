@@ -28,7 +28,7 @@
                 no-border-collapse
                 hover
                 :empty-text="$t('tableNoData')"
-                style="width: 100%; margin-top: 20px; overflow-y: auto"
+                style="width: 100%; margin-top: 20px; overflow: visible"
             >
                 <template #cell(merchantName)="{ item }">
                     <b-media vertical-align="center" style="align-items: center">
@@ -43,30 +43,53 @@
 
                 <template #cell(actions)="{ item }">
                     <div style="min-width: 120px">
-                        <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL">
+                        <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL" append-to-body>
                             <template #button-content>
                                 <feather-icon icon="MoreVerticalIcon" size="16" class="align-middle text-body" />
                             </template>
-                            <b-dropdown-item @click="openDel(item)">
-                                <span class="align-middle ml-50">{{ $t('removeFromOrganization') }}</span>
+                            <b-dropdown-item
+                                :to="{
+                                    name: 'apps-merchant-view',
+                                    query: { id: item.merchantId }
+                                }"
+                            >
+                                <feather-icon icon="FileTextIcon" />
+                                <span class="align-middle ml-50">{{ $t('details') }}</span>
+                            </b-dropdown-item>
+                            <b-dropdown-item
+                                :to="{
+                                    name: 'apps-merchant-edit',
+                                    params: { id: item.merchantId }
+                                }"
+                            >
+                                <feather-icon icon="EditIcon" />
+                                <span class="align-middle ml-50">{{ $t('edit') }}</span>
+                            </b-dropdown-item>
+                            <b-dropdown-item v-if="$route.query.oTotal > 1" @click="changeOrganizationFun(item)">
+                                <feather-icon icon="RepeatIcon" />
+                                <span class="align-middle ml-50">{{ $t('changeOrganization') }}</span>
                             </b-dropdown-item>
                         </b-dropdown>
                     </div>
                 </template>
             </b-table>
         </div>
-        <AddStores ref="addStoresModal" :organizationId="$route.query.oId" @updateList="getOrganizationMerchantList"></AddStores>
+        <AddStores ref="addStoresModal" :defaultOrganization="defaultOrganization" @updateList="getOrganizationMerchantList"></AddStores>
+        <ChangeOrganization ref="changeOrganizationModal" :organizationList="organizationList" :selectMerchant="selectMerchant" @updateList="getOrganizationMerchantList"></ChangeOrganization>
         <EditOrganizationModal ref="editOrganizationModal" :title="$t('edit')" :item="organizationObj" @confirm="submitEdit"></EditOrganizationModal>
     </div>
 </template>
 <script>
-import { organization_merchant_list, organization_detail, update_organization, organization_merchant_remove } from '@/api/modules/organization';
-import AddStores from '../addStores';
+import { organization_merchant_list, organization_detail, update_organization, organization_list } from '@/api/modules/organization';
+import { get_merchant_list } from '@/api/modules/merchant';
+import AddStores from '../components/AddStores';
+import ChangeOrganization from '../components/ChangeOrganization';
 import EditOrganizationModal from '../components/EditOrganizationModal';
 import { mapState } from 'vuex';
 export default {
     components: {
         AddStores,
+        ChangeOrganization,
         EditOrganizationModal
     },
     data() {
@@ -81,16 +104,20 @@ export default {
                 { key: 'address', label: this.$t('address'), i18Label: 'address' },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
             ],
+            defaultOrganization: {},
             organizationObj: {},
+            organizationList: [],
+            selectMerchant: {},
             tableList: []
         };
     },
     computed: {
         ...mapState('user', ['userInfo'])
     },
-    created() {
-        this.getOrganizationDetail();
+    async created() {
         this.getOrganizationMerchantList();
+        await this.getOrganizationDetail();
+        this.getOrganizationList();
     },
 
     methods: {
@@ -101,17 +128,34 @@ export default {
             });
         },
         //组织详情
-        getOrganizationDetail() {
-            organization_detail({ id: this.$route.query.oId }).then((res) => {
-                this.organizationObj = res;
+        async getOrganizationDetail() {
+            const res = await organization_detail({ id: this.$route.query.oId });
+            this.organizationObj = res;
+        },
+        //组织列表
+        getOrganizationList() {
+            organization_list(this.userInfo.merchantId).then((res) => {
+                this.organizationList = res.filter((i) => i.id != this.organizationObj.id);
             });
         },
         goBackFun() {
             this.$router.go(-1);
         },
         //打开新增门店
-        addFun() {
-            this.$refs.addStoresModal.visible = true;
+        async addFun() {
+            // 只有一个组织 且 当前创建的是第二个门店
+            if (this.$route.query.oTotal === 1 && this.organizationObj.name == 'Default' && this.tableList.length === 1) {
+                const res = await organization_list();
+                this.defaultOrganization = res[0];
+                this.$refs.addStoresModal.visible = true;
+            } else {
+                this.$router.push({
+                    path: `/apps/merchant/add`,
+                    query: {
+                        oId: this.organizationObj.id
+                    }
+                });
+            }
         },
         //打开修改组织信息
         openEdit() {
@@ -125,8 +169,10 @@ export default {
                 name: item.name
             };
             update_organization(params)
-                .then(() => {
+                .then(async () => {
                     this.getOrganizationDetail();
+                    const organizationList = await get_merchant_list();
+                    this.$store.commit('user/UPDATE_ORGANIZATION_LIST', organizationList);
                     this.$message.success();
                     this.$refs.editOrganizationModal.visible = false;
                 })
@@ -134,36 +180,10 @@ export default {
                     showSubmitLoading(false);
                 });
         },
-        //打开删除
-        openDel(item) {
-            if (this.tableList.length === 1 && this.organizationObj.cardNums > 0) {
-                this.$confirm(this.$t('lastStoreDelTips'), this.$t('tips'), {
-                    confirmButtonText: this.$t('sure'),
-                    cancelButtonText: this.$t('cancel'),
-                    type: 'warning'
-                })
-                    .then(() => {
-                        this.submitDel(item);
-                    })
-                    .catch(() => {});
-            } else {
-                this.submitDel(item);
-            }
-        },
-        //提交删除
-        submitDel(item) {
-            const params = {
-                merchantId: item.merchantId,
-                organizationId: this.$route.query.oId
-            };
-            organization_merchant_remove(params)
-                .then(() => {
-                    this.$message.success();
-                    this.getOrganizationMerchantList();
-                })
-                .catch((err) => {
-                    console.log(err);
-                });
+        // 切换组织
+        changeOrganizationFun(item) {
+            this.selectMerchant = item;
+            this.$refs.changeOrganizationModal.visible = true;
         }
     }
 };

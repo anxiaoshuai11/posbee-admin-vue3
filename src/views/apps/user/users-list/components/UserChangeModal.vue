@@ -312,7 +312,7 @@ export default {
                 birthday: this.form.birthday ? `${this.form.birthday} 12:00:00` : '',
                 isOpenSms: this.form.isOpen,
                 username: this.form.username,
-                tagList: this.form.tagList,
+                tags: this.form.tagList.join(','),
                 sex: this.form.sex,
                 //v1.0.1新增
                 merchantId: this.userInfo.merchantId,
@@ -345,7 +345,7 @@ export default {
                 isOpen: this.form.isOpen,
                 userId: this.userId,
                 userName: this.form.username,
-                tagList: this.form.tagList,
+                tags: this.form.tagList.join(','),
                 sex: this.form.sex,
                 mobile: this.form.mobile,
                 //v1.0.1新增

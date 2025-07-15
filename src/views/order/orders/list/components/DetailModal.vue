@@ -26,10 +26,10 @@ export default {
         ...mapState('app', ['systemLanguage'])
     },
     methods: {
-        getForm(val) {
+        getForm(item) {
             let data = {
-                merchantId: this.merchantDetail.merchantId,
-                orderId: val.orderId
+                merchantId: item.merchantId || this.merchantDetail.merchantId,
+                orderId: item.orderId
             };
             let headers = {
                 languageId: this.systemLanguage.id

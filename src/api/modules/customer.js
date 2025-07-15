@@ -165,7 +165,7 @@ export function point_merchant_list(data) {
 // 保存积分设置
 export function point_setting_post(data) {
     return request({
-        url: 'point/setting',
+        url: 'point/setting/update/by/organization',
         method: 'post',
         data
     });
@@ -174,8 +174,8 @@ export function point_setting_post(data) {
 // 获取积分设置
 export function point_setting_get(params) {
     return request({
-        url: 'point/setting',
-        method: 'get',
+        url: 'point/setting/by/organization',
+        method: 'post',
         params
     });
 }

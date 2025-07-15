@@ -12,7 +12,7 @@ export function set_last_merchant(params) {
 // 获取列表
 export function get_merchant_list(params) {
     return request({
-        url: 'merchant',
+        url: 'merchant/list/of/organization',
         method: 'get',
         params
     });
@@ -31,6 +31,15 @@ export function add_merchant(data) {
     return request({
         url: 'merchant',
         method: 'post',
+        data
+    });
+}
+
+// 创建门店提示
+export function merchant_create_tip(data) {
+    return request({
+        url: 'merchant/create/tip',
+        method: 'get',
         data
     });
 }
@@ -66,6 +75,14 @@ export function get_manage_user_VO(params) {
 export function update_merchant(data) {
     return request({
         url: 'merchant/detail',
+        method: 'put',
+        data
+    });
+}
+// 门店变更组织
+export function merchant_change_organization(data) {
+    return request({
+        url: 'merchant/change/organization',
         method: 'put',
         data
     });

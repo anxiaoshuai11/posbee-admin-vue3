@@ -7,7 +7,6 @@
 import { offline_order_detail } from '@/api/modules/order';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { mapState } from 'vuex';
-
 import Details from './Details';
 export default {
     components: {
@@ -32,7 +31,7 @@ export default {
             let data = {
                 customerId: item.customerId || '',
                 orderId: item.orderId,
-                shopId: this.merchantDetail.merchantId
+                shopId: item.merchantId || this.merchantDetail.merchantId
             };
             offline_order_detail(data)
                 .then((res) => {

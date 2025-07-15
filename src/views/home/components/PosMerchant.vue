@@ -28,16 +28,46 @@
             </div>
             <div class="pos-footer">
                 {{ $t('hasOrNoMerchant') }}
-                <span class="color695AFF" @click="$router.push({ name: 'apps-merchant-add', query: { type: 'home' } })">{{ $t('createMerchant') }}</span>
+                <span class="color695AFF" @click="createMerchantFun">{{ $t('createMerchant') }}</span>
             </div>
         </div>
+        <AddStores ref="addStoresModal" :defaultOrganization="defaultOrganization"></AddStores>
     </div>
 </template>
 <script>
+import { merchant_create_tip } from '@/api/modules/merchant';
+import { organization_list } from '@/api/modules/organization';
+import AddStores from '@/views/apps/organization/components/AddStores';
 import { mapState } from 'vuex';
 export default {
+    components: {
+        AddStores
+    },
+    data() {
+        return {
+            defaultOrganization: {}
+        };
+    },
     computed: {
-        ...mapState('user', ['otherMerchantList', 'merchantDetail'])
+        ...mapState('user', ['otherMerchantList', 'merchantDetail', 'currentOrganization'])
+    },
+    methods: {
+        async createMerchantFun() {
+            // 判断是否符合打开弹窗的条件
+            const flag = await merchant_create_tip();
+            if (flag) {
+                const res = await organization_list();
+                this.defaultOrganization = res[0];
+                this.$refs.addStoresModal.visible = true;
+                return;
+            }
+            this.$router.push({
+                path: `/apps/merchant/add`,
+                query: {
+                    oId: this.currentOrganization.organizationId
+                }
+            });
+        }
     }
 };
 </script>

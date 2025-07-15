@@ -86,7 +86,7 @@
                 <b-form-radio class="mt-2" v-model="expireType" value="2">{{ $t('hasPointAging') }}</b-form-radio>
             </b-form-group>
             <!-- 设定时间 -->
-            <div v-show="expireType === '2'">
+            <div class="d-flex" v-if="expireType === '2'">
                 <validation-provider #default="{ errors }" :name="$t('dayTime')" rules="required">
                     <b-form-group>
                         <el-date-picker
@@ -100,6 +100,7 @@
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
+                <div class="ml-20 mt-8" v-show="expireTime">{{ $t('expirationTimeTips') }}</div>
             </div>
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -144,7 +145,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail', 'currentOrganization'])
     },
     created() {
         this.getSetting();
@@ -152,8 +153,10 @@ export default {
     methods: {
         // 保存
         saveIntervalBtn() {
+            if (this.expireType == 2 && !this.expireTime) return;
             let expireTime = this.expireTime + ' 23:59:59';
             let data = {
+                organizationId: this.currentOrganization.organizationId,
                 merchantId: this.merchantDetail.merchantId,
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
                 obtainType: this.obtainType ? Number(this.obtainType) : 1,
@@ -161,7 +164,7 @@ export default {
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: Date.localTimestampToTimezone({ timestamp: timeStamp(expireTime) })
+                expireTime: Date.localTimestampToTimezone({ timestamp: timeStamp(expireTime), zone: 'America/Los_Angeles' })
             };
             point_setting_post(data).then(() => {
                 this.$message.success();
@@ -171,7 +174,8 @@ export default {
         //获取页面配置
         getSetting() {
             let params = {
-                merchantId: this.merchantDetail.merchantId
+                merchantId: this.merchantDetail.merchantId,
+                organizationId: this.currentOrganization.organizationId
             };
             point_setting_get(params).then((res) => {
                 this.pointsEnable = res.pointsEnable === 1;
@@ -182,13 +186,14 @@ export default {
                 this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum;
                 this.redeemNum = res.redeemNum;
                 this.expireType = JSON.stringify(res.expireType);
-                this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'YYYY-MM-DD hh:mm:ss' });
+                this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'YYYY-MM-DD hh:mm:ss', zone: 'America/Los_Angeles' });
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
             });
         },
         //开关设置
         pointsSwitchChange(type, val) {
             let base = {
+                organizationId: this.currentOrganization.organizationId,
                 merchantId: this.merchantDetail.merchantId,
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : ''
