@@ -98,7 +98,7 @@ export default {
             }
             get_merchant_detail({ merchantId: this.merchantId }).then((res) => {
                 console.log('页面刚刚进来时候调用了merchant/detail接口');
-                if (!this.organizationList.length) this.getMerchantStoreList(this.merchantId);
+                if (!this.visitToken && !this.organizationList.length) this.getMerchantStoreList(this.merchantId);
 
                 //短信用量
                 this.$store.commit('user/UPDATE_SENDSMSNUM', res.sendSmsNum);
