@@ -25,7 +25,10 @@
         </div>
         <template #footer>
             <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible = false">{{ $t('cancel') }}</b-button>
-            <b-button :disabled="selected == 2 && !name" variant="primary" @click="submit">{{ $t('confirmContinue') }}</b-button>
+            <b-button :disabled="(selected == 2 && !name) || loading" variant="primary" @click="submit">
+                <b-spinner v-show="loading" class="mr-12" small />
+                <span>{{ $t('confirmContinue') }}</span>
+            </b-button>
         </template>
     </Modal>
 </template>
@@ -44,7 +47,8 @@ export default {
         return {
             visible: false,
             selected: 1,
-            name: ''
+            name: '',
+            loading: false
         };
     },
     computed: {},
@@ -56,7 +60,7 @@ export default {
     },
     methods: {
         //确认提交
-        submit({ hideModal, showSubmitLoading }) {
+        submit() {
             //如果不创建新组织
             if (this.selected == 1) {
                 this.$router.push({
@@ -70,7 +74,7 @@ export default {
             const params = {
                 name: this.name
             };
-            showSubmitLoading(true);
+            this.loading = true;
             add_organization(params)
                 .then((res) => {
                     this.$message.success();
@@ -86,7 +90,7 @@ export default {
                     console.log(err);
                 })
                 .finally(() => {
-                    showSubmitLoading(false);
+                    this.loading = false;
                 });
         }
     }
