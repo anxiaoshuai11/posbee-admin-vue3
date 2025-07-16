@@ -67,9 +67,13 @@
                             </div>
                             <div class="right-tips" v-if="refundDetail.onlineRefunding > 0">{{ $t('abountRefunding') }} -{{ dealPrice(refundDetail.onlineRefunding) }}</div>
                             <Liner />
-                            <div class="flex-bt tip-box">
+                            <div class="flex-bt tip-box mb-20">
                                 <div class="flex-full">{{ $t('thirdMark') }}</div>
                                 <div>-{{ dealPrice(refundDetail.thirdMarkRefund) }}</div>
+                            </div>
+                            <div class="flex-bt tip-box">
+                                <div class="flex-full">{{ $t('otherRefund') }}</div>
+                                <div>-{{ dealPrice(refundDetail.otherRefund) }}</div>
                             </div>
                             <Liner />
                             <div class="flex-bt tip-box">
