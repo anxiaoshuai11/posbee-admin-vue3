@@ -31,22 +31,22 @@ function errorHandler(error) {
     );
     return Promise.reject(error);
 }
+// 初始化时生成一次（每次页面刷新都会变,用于解决浏览器或 SPA 页面缓存引起 nonce 重复）
+const sessionId = uuidv4();
+
 // 用来存所有生成过的 Nonce
-// const generatedNonces = new Set();
+const generatedNonces = new Set();
 
 //对Nonce进行去重，保证Nonce的唯一性
-// function generateUniqueNonce() {
-//     // 如果集合中的 Nonce 数量超过 20，清空集合
-//     if (generatedNonces.size > 20) {
-//         generatedNonces.clear();
-//     }
-//     let nonce;
-//     do {
-//         nonce = uuidv4() + Date.now();
-//     } while (generatedNonces.has(nonce));
-//     generatedNonces.add(nonce);
-//     return nonce;
-// }
+function generateSafeNonce() {
+    let nonce;
+    do {
+        nonce = md5(sessionId + uuidv4() + Date.now());
+    } while (generatedNonces.has(nonce));
+    if (generatedNonces.size > 80) generatedNonces.clear();
+    generatedNonces.add(nonce);
+    return nonce;
+}
 
 // 创建axio例
 const request = axios.create({
@@ -72,7 +72,7 @@ request.interceptors.request.use((config) => {
     let packageJson = require('../../package.json');
     let Version = packageJson.version;
     let Timestamp = new Date().getTime();
-    let Nonce = md5(uuidv4() + Date.now());
+    let Nonce = generateSafeNonce();
     let prefix = 'U2FsdGVkX19VqXnNphGB1nW';
     let suffix = 'oAKh2huu35WlkLYe9M70=';
 
