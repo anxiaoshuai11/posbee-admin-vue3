@@ -1,82 +1,86 @@
 <template>
-    <section>
-        <div class="d-flex flex-column justify-content-center mt-20vh" v-if="step === 1">
-            <PDragUpload :limit="10000" multiple class="m-auto" ref="fileUpload" type="image" folder="product" @upload="uploadFileFun" needLocalUrl :fileList.sync="fileList"></PDragUpload>
-            <div class="d-flex justify-content-center color999 mt-20">{{ $t('imgFormat') }}</div>
+    <div>
+        <div v-show="step === 1">
+            <div class="d-flex flex-column justify-content-center mt-20vh">
+                <PDragUpload :limit="10000" multiple class="m-auto" ref="fileUpload" type="image" folder="product" @upload="uploadFileFun" needLocalUrl :fileList.sync="fileList"></PDragUpload>
+                <div class="d-flex justify-content-center color999 mt-20">{{ $t('imgFormat') }}</div>
+            </div>
         </div>
-        <b-row v-if="step === 2" class="d-flex justify-content-center mt-40">
-            <b-col lg="11" md="12" sm="12">
-                <b-row>
-                    <b-col class="d-flex align-items-center">
-                        <div class="font-weight-bolder">{{ $t('importMealImg') }}{{ tableData.length }}</div>
-                        <b-badge variant="light-success ml-20">{{ $t('matched') }} {{ matchAlready }}</b-badge>
-                        <b-badge variant="light-danger ml-20">{{ $t('unMatched') }} {{ matchUnmatched }}</b-badge>
-                    </b-col>
-                    <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                        <b-button class="cancel-btn position-relative" target="continue-upload-img" variant="outline-primary">
-                            <feather-icon icon="PlusIcon" size="14" />
-                            <span class="ml-8">{{ $t('continueUpload') }}</span>
-                            <input type="file" class="file-input cursor-pointer" accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @input="changeImageFun" multiple />
-                        </b-button>
-                    </b-col>
-                </b-row>
-                <b-row class="mt-40">
-                    <b-col>
-                        <b-form-radio-group v-model="importType" :options="modeOptions" />
-                        <div class="mt-12 text-danger">{{ typeRemark }}</div>
-                    </b-col>
-                </b-row>
-                <b-row style="height: 40vh" class="mt-40">
-                    <b-col>
-                        <b-table
-                            :items="tableData"
-                            responsive="lg"
-                            :fields="tableColumns"
-                            show-empty
-                            primary-key="id"
-                            no-sort-reset
-                            hover
-                            no-local-sorting
-                            sticky-header="40vh"
-                            :empty-text="$t('tableNoData')"
-                        >
-                            <template v-slot:head(check)="{ item }">
-                                <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-                            </template>
-                            <template #cell(check)="{ item }">
-                                <b-form-checkbox-group v-model="tableChecked">
-                                    <b-form-checkbox :disabled="item.disabledCheck" :value="item.index"></b-form-checkbox>
-                                </b-form-checkbox-group>
-                            </template>
-                            <template #cell(imageUrl)="{ item }">
-                                <b-img width="50px" :src="item.imageUrl" alt="" />
-                            </template>
-                            <template #cell(name)="{ item }">
-                                <b-form-input
-                                    v-model="item.name"
-                                    :disabled="item.disabledInput"
-                                    @change="nameChangeFun(item)"
-                                    @keydown.enter.native="nameChangeFun(item)"
-                                    :placeholder="$t('placeholder.inputchargeName')"
-                                />
-                            </template>
-                            <template #cell(assMeal)="{ item }">
-                                <div>{{ item.assMeal || '—' }}</div>
-                                <div class="color999" v-if="item.assMeal">{{ langReplace($t('howNumSameItems'), [item.ids.length]) }}</div>
-                            </template>
-                            <template #cell(importState)="{ item }">
-                                <span v-if="item.importState === 1">{{ $t('noFound') }}</span>
-                                <span v-if="item.importState === 2">{{ $t('successful') }}</span>
-                            </template>
-                        </b-table>
-                    </b-col>
-                </b-row>
-                <div class="d-flex justify-content-center mt-40">
-                    <SubmitButton style="min-width: 160px" :loading="submitLoading" :text="$t('import')" @click="importBatchFun" />
-                </div>
-            </b-col>
-        </b-row>
-    </section>
+        <div v-show="step === 2">
+            <b-row class="d-flex justify-content-center mt-40">
+                <b-col lg="11" md="12" sm="12">
+                    <b-row>
+                        <b-col class="d-flex align-items-center">
+                            <div class="font-weight-bolder">{{ $t('importMealImg') }}{{ tableData.length }}</div>
+                            <b-badge variant="light-success ml-20">{{ $t('matched') }} {{ matchAlready }}</b-badge>
+                            <b-badge variant="light-danger ml-20">{{ $t('unMatched') }} {{ matchUnmatched }}</b-badge>
+                        </b-col>
+                        <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
+                            <b-button class="cancel-btn position-relative" target="continue-upload-img" variant="outline-primary">
+                                <feather-icon icon="PlusIcon" size="14" />
+                                <span class="ml-8">{{ $t('continueUpload') }}</span>
+                                <input type="file" class="file-input cursor-pointer" accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @input="changeImageFun" multiple />
+                            </b-button>
+                        </b-col>
+                    </b-row>
+                    <b-row class="mt-40">
+                        <b-col>
+                            <b-form-radio-group v-model="importType" :options="modeOptions" />
+                            <div class="mt-12 text-danger">{{ typeRemark }}</div>
+                        </b-col>
+                    </b-row>
+                    <b-row style="height: 40vh" class="mt-40">
+                        <b-col>
+                            <b-table
+                                :items="tableData"
+                                responsive="lg"
+                                :fields="tableColumns"
+                                show-empty
+                                primary-key="id"
+                                no-sort-reset
+                                hover
+                                no-local-sorting
+                                sticky-header="40vh"
+                                :empty-text="$t('tableNoData')"
+                            >
+                                <template v-slot:head(check)="{ item }">
+                                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                                </template>
+                                <template #cell(check)="{ item }">
+                                    <b-form-checkbox-group v-model="tableChecked">
+                                        <b-form-checkbox :disabled="item.disabledCheck" :value="item.index"></b-form-checkbox>
+                                    </b-form-checkbox-group>
+                                </template>
+                                <template #cell(imageUrl)="{ item }">
+                                    <b-img width="50px" :src="item.imageUrl" alt="" />
+                                </template>
+                                <template #cell(name)="{ item }">
+                                    <b-form-input
+                                        v-model="item.name"
+                                        :disabled="item.disabledInput"
+                                        @change="nameChangeFun(item)"
+                                        @keydown.enter.native="nameChangeFun(item)"
+                                        :placeholder="$t('placeholder.inputchargeName')"
+                                    />
+                                </template>
+                                <template #cell(assMeal)="{ item }">
+                                    <div>{{ item.assMeal || '—' }}</div>
+                                    <div class="color999" v-if="item.assMeal">{{ langReplace($t('howNumSameItems'), [item.ids.length]) }}</div>
+                                </template>
+                                <template #cell(importState)="{ item }">
+                                    <span v-if="item.importState === 1">{{ $t('noFound') }}</span>
+                                    <span v-if="item.importState === 2">{{ $t('successful') }}</span>
+                                </template>
+                            </b-table>
+                        </b-col>
+                    </b-row>
+                    <div class="d-flex justify-content-center mt-40">
+                        <SubmitButton style="min-width: 160px" :loading="submitLoading" :text="$t('import')" @click="importBatchFun" />
+                    </div>
+                </b-col>
+            </b-row>
+        </div>
+    </div>
 </template>
 
 <script>
@@ -151,9 +155,9 @@ export default {
             }
         },
         uploadFileFun(val) {
-            setTimeout(() => {
+            this.$nextTick(() => {
                 this.step = 2;
-            }, 0);
+            });
             let imgName = val.name.substring(0, val.name.lastIndexOf('.'));
             meal_image_import_list({
                 mealName: imgName,
