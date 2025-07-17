@@ -112,8 +112,6 @@ export default {
                 mealSettings: []
             };
             this.mealList.map((tar) => {
-                this.$set(tar, 'isFocus', false);
-                this.$set(tar, 'isFail', this.isDuplicateValue(tar.drinkRecipeNumber, this.mealList.indexOf(tar)));
                 if (tar.drinkRecipeNumber) {
                     data.mealSettings.push({
                         mealId: tar.specId ? tar.specId : tar.id ? tar.id : tar.mealId,
