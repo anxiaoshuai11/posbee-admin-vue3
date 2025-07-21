@@ -18,6 +18,8 @@
     "waitAndReservation": "Waitlist & Reservation",
     "waitManagement": "Waitlist",
     "preManagement": "Reservation",
+    "previewDual":"Preview Dual Pricing Menu",
+    "downloadCode":"Download QR Code",
     "waitList": "Waitlist Order",
     "baseSetting": "General",
     "smsInfoSet": "SMS Text",

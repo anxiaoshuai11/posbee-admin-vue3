@@ -1,11 +1,12 @@
 <template>
-    <el-dialog :title="$t('scanOrderOnline')" center :show-close="false" :visible.sync="visible" width="350px">
+    <el-dialog :title="$t(title)" center :show-close="false" :visible.sync="visible" width="350px">
         <div class="content-box">
             <div id="qrcode" class="code"></div>
             <div id="qrcode-download" class="code-download"></div>
         </div>
+        <slot name="url"></slot>
         <div class="footer">
-            <el-button @click="downLoadQR">{{ $t('codeDownload') }}</el-button>
+            <el-button @click="downLoadQR" type="primary">{{ $t('codeDownload') }}</el-button>
         </div>
     </el-dialog>
 </template>
@@ -21,6 +22,20 @@ export default {
             url: '',
             qrcode: null
         };
+    },
+    props: {
+        codeUrl: {
+            type: String,
+            default: ''
+        },
+        title: {
+            type: String,
+            default: 'scanOrderOnline'
+        },
+        downloadName: {
+            type: String,
+            default: ''
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
@@ -50,14 +65,14 @@ export default {
         getCode() {
             if (this.qrcode) return;
             this.qrcode = new QRCode(document.getElementById('qrcode'), {
-                text: this.url,
+                text: this.codeUrl || this.url,
                 width: 200,
                 height: 200,
                 colorDark: '#000000',
                 colorLight: '#ffffff'
             });
             new QRCode(document.getElementById('qrcode-download'), {
-                text: this.url,
+                text: this.codeUrl || this.url,
                 width: 400,
                 height: 400,
                 colorDark: '#000000',
@@ -67,10 +82,10 @@ export default {
         downLoadQR() {
             const qrcode = document.getElementById('qrcode-download');
             const canvas = qrcode.querySelector('canvas');
-            const imgUrl = canvas.toDataURL('image/jpeg', 1.0);
+            const imgUrl = canvas.toDataURL('image/png', 1.0);
             const a = document.createElement('a');
             a.href = imgUrl;
-            a.download = `${this.merchantDetail.merchantName}(Online).png`;
+            a.download = this.downloadName || `${this.merchantDetail.merchantName}(Online).png`;
             a.click();
             this.visible = false;
         }

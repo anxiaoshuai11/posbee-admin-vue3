@@ -1,8 +1,9 @@
 <template>
-    <div class="w-100">
+    <div class="w-100" v-loading="loading">
         <div class="w-100 mb-12 d-flex justify-content-between">
             <div class="d-flex" style="gap: 36px; height: 48px">
                 <SubTitle :title="$t('menuManage')"></SubTitle>
+                <div class="menu-preview" @click="showMenuPreview">{{ $t('previewDual') }}</div>
                 <transition name="tax-fade">
                     <div v-show="mealNotaxCount" class="tax-tips">
                         <feather-icon class="alert-icon" icon="AlertCircleIcon" size="20" fill="#ff9f43" stroke="#FFFFFF" />
@@ -105,7 +106,14 @@
                 </div>
             </div>
         </div>
-
+        <LoadCodeModal :downloadName="downloadName" :title="$t('previewDual')" :codeUrl="codeUrl" ref="loadCodeModal">
+            <template #url>
+                <div style="margin-top: 20px; text-align: center">
+                    {{ codeUrl }}
+                    <feather-icon icon="CopyIcon" class="copy-icon" style="margin-left: 8px; cursor: pointer" @click="copyCodeUrl" />
+                </div>
+            </template>
+        </LoadCodeModal>
         <!--新建菜单-->
         <AddMenu ref="addMenu" />
         <!--新建分组-->
@@ -138,7 +146,8 @@ import { localTimeFormat } from '@/utils/time';
 import ImportExportPopup from '@/views/product/components/ImportExportPopup/index.vue';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import { mapState } from 'vuex';
-
+import { get_menu_code } from '@/api/modules/product.js';
+import LoadCodeModal from '@/components/LoadCodeModal/LoadCodeModal.vue';
 export default {
     components: {
         AddMenu,
@@ -150,13 +159,18 @@ export default {
         MenuMeals,
         GroupsList,
         MenusList,
-        MealActionPopup
+        MealActionPopup,
+        LoadCodeModal
     },
     data() {
         return {
             mealKeyword: '', //餐品搜索关键字
             showTaxTips: false,
-            formaSaleTime: ''
+            formaSaleTime: '',
+            picVisible: false,
+            codeUrl: '',
+            qrCode: null,
+            loading: false
         };
     },
     computed: {
@@ -165,6 +179,9 @@ export default {
         ...mapState('mealList', ['mealList', 'searchParams', 'mealNotaxCount']),
         noGroups() {
             return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch;
+        },
+        downloadName() {
+            return `Dual Pricing Menu - ${this.merchantDetail.merchantName}`;
         }
     },
     created() {
@@ -383,6 +400,33 @@ export default {
             // 判断小时和分钟是否相同
             const isSameHourAndMinute = hours1 === hours2 && minutes1 === minutes2;
             return isSameHourAndMinute;
+        },
+        showMenuPreview() {
+            this.loading = true;
+            get_menu_code(this.merchantDetail.merchantId)
+                .then((res) => {
+                    this.codeUrl = res;
+                    this.$refs.loadCodeModal.visible = true;
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+        copyCodeUrl() {
+            if (!this.codeUrl) return;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(this.codeUrl).then(() => {
+                    this.$message.success('已复制到剪贴板');
+                });
+            } else {
+                const input = document.createElement('input');
+                input.value = this.codeUrl;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                this.$message.success('已复制到剪贴板');
+            }
         }
     }
 };
@@ -433,7 +477,19 @@ export default {
     gap: 8px;
     margin: auto 36px;
 }
+.menu-preview {
+    color: #695aff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 40px;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
+.code {
+    width: 200px;
+    height: 200px;
+}
 /* 过渡效果的 CSS */
 .tax-fade-enter-active,
 .tax-fade-leave-active {

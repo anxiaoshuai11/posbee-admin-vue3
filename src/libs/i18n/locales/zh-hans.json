@@ -19,6 +19,8 @@
     "waitManagement": "等位管理",
     "preManagement": "预约管理",
     "waitList": "等位订单",
+    "previewDual":"Dual Pricing 菜单预览",
+    "downloadCode":"下载二维码",
     "baseSetting": "基础设置",
     "smsInfoSet": "SMS信息设置",
     "manualTransmission": "手动发送信息设置",

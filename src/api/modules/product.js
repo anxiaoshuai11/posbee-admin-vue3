@@ -922,3 +922,16 @@ export function meal_label_create(data) {
         data
     });
 }
+
+/**
+ *@author: FinorJ
+ *@date: 2025-07-21 14:31:38
+ *@description: 获取菜单二维码
+ *@param: param：参数
+ */
+export function get_menu_code(merchantId) {
+    return request({
+        url: `online/setting/dual/qr/short/${merchantId}`,
+        method: 'get'
+    });
+}
