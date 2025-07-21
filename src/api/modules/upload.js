@@ -1,6 +1,5 @@
 import { get_aws_sts } from '@/api/modules/common';
 import AWS from 'aws-sdk';
-
 /**
  *@author: Jarvan
  *@date: 2023-05-23 14:31:38
