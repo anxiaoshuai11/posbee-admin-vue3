@@ -42,6 +42,15 @@ export function organization_merchant_list(params) {
     });
 }
 
+//根据组织id查询店铺列表(可免登录使用)
+export function merchant_list_by_organization(params) {
+    return request({
+        url: `merchant/list/by/organization`,
+        method: 'get',
+        params
+    });
+}
+
 //没有组织的门店
 export function disorganization_merchant_list() {
     return request({

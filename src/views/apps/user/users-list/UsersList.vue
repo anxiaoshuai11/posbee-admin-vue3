@@ -209,7 +209,7 @@
 import CustomerInfoImportModal from './components/CustomerInfoImportModal.vue';
 import UserChangeModal from './components/UserChangeModal.vue';
 import { get_customer_list, user_export } from '@/api/modules/customer';
-import { organization_merchant_list } from '@/api/modules/organization';
+import { merchant_list_by_organization } from '@/api/modules/organization';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
@@ -297,7 +297,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail', 'currentOrganization']),
+        ...mapState('user', ['merchantDetail']),
         isOpenSms() {
             return this.queryParams.isOpenSms;
         },
@@ -414,8 +414,8 @@ export default {
             return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/DD/YYYY hh:mm a' });
         },
         getCreateStoreList() {
-            organization_merchant_list({
-                organizationId: this.currentOrganization.organizationId
+            merchant_list_by_organization({
+                organizationId: this.merchantDetail.organizationId
             }).then((res) => {
                 this.createStoreList = [{ merchantName: this.$t('all'), merchantId: '' }, ...res];
             });
