@@ -84,7 +84,7 @@ export function get_pin_value(params) {
 //获取考勤列表
 export function get_account_clock_list(data) {
     return request({
-        url: 'merchant/account/clock/list',
+        url: 'merchant/clock/merchant/account/clock/list/admin',
         method: 'POST',
         data
     });
@@ -120,7 +120,7 @@ export function clock_del(data) {
 //考勤导出
 export function clock_export(data) {
     return request({
-        url: 'merchant/account/clock/export',
+        url: 'merchant/clock/merchant/account/clock/export/new',
         method: 'POST',
         responseType: 'blob',
         data
@@ -142,5 +142,32 @@ export function set_clockout_setting(data) {
         url: 'merchant/pos/setting/clock',
         method: 'POST',
         params: data
+    });
+}
+
+// 获取打卡休息设置
+export function get_break_setting(params) {
+    return request({
+        url: 'merchant/clock/break/setting/List',
+        method: 'get',
+        params
+    });
+}
+
+// 新增或修改打卡休息设置
+export function save_break_setting(data) {
+    return request({
+        url: 'merchant/clock/break/setting/update',
+        method: 'post',
+        data
+    });
+}
+
+// 获取成员考勤详情
+export function get_attendance_detail(params) {
+    return request({
+        url: 'merchant/clock/merchant/account/clock/detail/admin',
+        method: 'get',
+        params
     });
 }
