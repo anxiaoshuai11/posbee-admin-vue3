@@ -32,7 +32,7 @@ function errorHandler(error) {
     return Promise.reject(error);
 }
 // 初始化时生成一次（每次页面刷新都会变,用于解决浏览器或 SPA 页面缓存引起 nonce 重复）
-const sessionId = uuidv4();
+let sessionId = uuidv4();
 
 // 用来存所有生成过的 Nonce
 const generatedNonces = new Set();
@@ -43,7 +43,10 @@ function generateSafeNonce() {
     do {
         nonce = md5(sessionId + uuidv4() + Date.now());
     } while (generatedNonces.has(nonce));
-    if (generatedNonces.size > 80) generatedNonces.clear();
+    if (generatedNonces.size > 120) {
+        generatedNonces.clear();
+        sessionId = uuidv4();
+    }
     generatedNonces.add(nonce);
     return nonce;
 }

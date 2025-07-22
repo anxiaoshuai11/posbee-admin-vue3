@@ -399,12 +399,11 @@ export default {
         this.getCustomerList();
         this.$bus.$on('customerList', this.getCustomerList);
     },
-    // activated() {
-    //     this.getCustomerList();
-    // },
     beforeRouteLeave(to, from, next) {
-        if (to.name != 'apps-users-view') {
+        if (to.name !== 'apps-users-view') {
             this.$bus.$off('customerList');
+            //去掉该页面的缓存
+            this.$store.commit('menu/REMOVE_KEEP_ALIVE_LIST', 'apps-users-list');
         }
         next();
     },
@@ -460,7 +459,6 @@ export default {
             this.createMerchantId = '';
             this.getCustomerList();
         },
-        checkboxChangeFun() {},
         paginationFun(val) {
             this.queryParams.pageVO = val;
             this.getCustomerList();
@@ -491,6 +489,7 @@ export default {
             return Date.intlDateTimeFormat({ timestamp: item.birthday, format: 'MM/DD/YYYY' });
         },
         toDetail(item) {
+            //将该页面进行缓存
             this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');
             this.$router.push({ name: 'apps-users-view', params: { id: item.userId, merchantId: item.merchantId } });
         }
