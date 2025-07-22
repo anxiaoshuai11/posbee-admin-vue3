@@ -3,6 +3,7 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('userAttendanceTable')"></SubTitle>
             <div>
+                <b-button class="mr-20" size="md" variant="outline-primary" @click="restSet">{{ $t('restSet') }}</b-button>
                 <!--打卡设置-->
                 <b-button class="mr-20" size="md" variant="outline-primary" @click="clockOutSet">
                     {{ $t('clockInSet') }}
@@ -17,7 +18,7 @@
         <div class="default-card mt-1 pl-40">
             <el-form inline label-position="top" label-width="140px" class="pc-filter">
                 <el-form-item :label="$t('dayTime')" class="formItemNone">
-                    <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts" />
+                    <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="shortValue" :date-picker.sync="datePicker" :shortcuts="shortcuts" />
                 </el-form-item>
                 <el-form-item :label="$t('role')" class="formItemNone">
                     <el-select class="mb-16 w-full" v-model="roleId" collapse-tags @change="roleChange">
@@ -50,6 +51,7 @@
                     :totalRows="totalRows"
                     :accountList="accountList"
                     :orderBy.sync="orderBy"
+                    :sortBy.sync="sortBy"
                     @updatePagination="updatePagination"
                     @updateList="getClockList"
                 ></AllistTable>
@@ -62,29 +64,34 @@
                 <b-form-checkbox v-model="isAllow" switch />
             </div>
         </Modal>
-        <!-- 新增打卡记录 -->
-        <AddModal ref="addModalRef" :accountList="allAccountList" @confirm="addClock" />
+        <!-- 新增打卡记录-->
+        <AddModal ref="AddModalRef" :accountList="allAccountList" @confirm="addClock" />
+        <!-- 休息设置 -->
+        <RestTimeModal ref="restTimeModal" @confirm="addOrEditSet"></RestTimeModal>
     </div>
 </template>
 
 <script>
-import { get_account_clock_list, get_user_list, get_role_list, clock_add, clock_export, get_clockout_setting, set_clockout_setting } from '@/api/modules/employee.js';
-import ShortcutDatePicker from './components/ShortcutDatePicker';
+import { get_account_clock_list, get_user_list, get_role_list, clock_add, clock_export, get_clockout_setting, set_clockout_setting, save_break_setting } from '@/api/modules/employee.js';
+import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import AllistTable from './components/ListTable.vue';
 import AddModal from './components/AddModal';
+import RestTimeModal from './components/RestTimeModal';
 import { timeCount } from '@/utils/time';
 import { shortcuts } from '@/views/userAttendanceTable/option';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
+import { setSecondsToZero } from '@/utils/time';
 export default {
     components: {
         ShortcutDatePicker,
         AllistTable,
-        AddModal
+        AddModal,
+        RestTimeModal
     },
     data() {
         return {
-            totalMinutes: 0,
+            totalMinutes: {},
             tableData: [],
             totalRows: 0,
             shortcuts: shortcuts.map((item) => ({
@@ -92,12 +99,14 @@ export default {
                 value: item.value,
                 time: item.getTime()
             })),
+            shortValue: 0,
             datePicker: timeCount(0, 1),
             pagination: {
                 pageSize: 10,
                 pageNum: 1
             },
             orderBy: null,
+            sortBy: null,
             roleId: '',
             accountId: '',
             roleList: [],
@@ -125,6 +134,10 @@ export default {
         this.getUserList();
     },
     methods: {
+        // 休息设置
+        restSet() {
+            this.$refs.restTimeModal.visible = true;
+        },
         // 打卡设置
         clockOutSet() {
             get_clockout_setting(this.merchantDetail.merchantId).then((data) => {
@@ -151,13 +164,15 @@ export default {
                 startTime: this.startTime,
                 endTime: this.endTime,
                 orderBy: this.orderBy,
+                sortBy: this.sortBy,
                 ...this.pagination
             };
             get_account_clock_list(params).then((res) => {
-                this.totalMinutes = res.totalMinutes;
-                if (res.attendanceListVOCommonPage.list) {
-                    this.tableData = res.attendanceListVOCommonPage.list;
-                    this.totalRows = res.attendanceListVOCommonPage.total || 0;
+                const { totalClockTimeHours, totalPaidBreakHoursHours, totalUnpaidBreakHoursHours, totalWorkHoursHours } = res;
+                this.totalMinutes = { totalClockTimeHours, totalPaidBreakHoursHours, totalUnpaidBreakHoursHours, totalWorkHoursHours };
+                if (res.userAttendanceListVOCommonPage.list) {
+                    this.tableData = res.userAttendanceListVOCommonPage.list;
+                    this.totalRows = res.userAttendanceListVOCommonPage.total || 0;
                 }
             });
         },
@@ -190,22 +205,36 @@ export default {
             });
         },
         //提交新增打卡记录
-        addClock(form, showSubmitLoading) {
+        addClock(param, showSubmitLoading) {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                accountId: form.accountId,
-                clockInTime: Date.localTimestampToTimezone({ timestamp: form.clockInTime }),
-                clockOutTime: form.clockOutTime ? Date.localTimestampToTimezone({ timestamp: form.clockOutTime }) : form.clockOutTime
+                ...param,
+                clockInTime: Date.localTimestampToTimezone({ timestamp: setSecondsToZero(param.clockInTime) }),
+                clockOutTime: param.clockOutTime ? Date.localTimestampToTimezone({ timestamp: setSecondsToZero(param.clockOutTime) }) : null,
+                addUserBreakDTO: param.addUserBreakDTO.map((item) => ({
+                    ...item,
+                    breakStartTime: Date.localTimestampToTimezone({ timestamp: setSecondsToZero(item.breakStartTime) }),
+                    breakEndTime: item.breakEndTime ? Date.localTimestampToTimezone({ timestamp: setSecondsToZero(item.breakEndTime) }) : null
+                }))
             };
             clock_add(params)
                 .then((res) => {
                     this.$message.success();
-                    this.$refs.addModalRef.visible = false;
+                    this.$refs.AddModalRef.visible = false;
                     this.getClockList();
                 })
                 .finally(() => {
                     showSubmitLoading(false);
                 });
+        },
+        // 休息打卡设置
+        addOrEditSet(params, showSubmitLoading) {
+            showSubmitLoading(true);
+            const param = params.map((item) => ({ ...item, isEnable: item.isEnable ? 1 : 0, merchantId: this.merchantDetail.merchantId }));
+            save_break_setting(param).then((res) => {
+                showSubmitLoading(false);
+                this.$refs.restTimeModal.visible = false;
+            });
         },
         //导出
         handleExport() {
@@ -232,7 +261,7 @@ export default {
         },
         //打开新增弹窗
         addCheckIn() {
-            this.$refs.addModalRef.visible = true;
+            this.$refs.AddModalRef.visible = true;
         },
         //切换角色
         roleChange() {
@@ -255,6 +284,12 @@ export default {
         },
         //重置
         resetSearchBtn() {
+            this.shortcuts = shortcuts.map((item) => ({
+                label: `${this.$t(item.text)}`,
+                value: item.value,
+                time: item.getTime()
+            }));
+            this.shortValue = 0;
             this.datePicker = timeCount(0, 1);
             this.accountId = '';
             this.roleId = '';

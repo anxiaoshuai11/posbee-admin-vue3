@@ -212,20 +212,25 @@ export default {
             };
             this.getSaleDetails(params);
         },
-        resetSearchBtn() {
+        resetSearchBtn(from) {
             this.searchParams = {
                 datePicker: timeCount(0, 1),
-                shortcuts: shortcuts.map((item) => ({
-                    label: `${this.$t(item.text)}`,
-                    value: item.value,
-                    time: item.valueOf()
-                })),
+                shortcuts: shortcuts
+                    .filter((it) => it.value != 'threeMouths' && it.value != 'sixMouths')
+                    .map((item) => ({
+                        label: `${this.$t(item.text)}`,
+                        value: item.value,
+                        time: item.valueOf()
+                    })),
                 orderWay: [''],
                 mealType: [''],
                 operatorId: '',
                 shortValue: 0,
                 disabledDays: 31
             };
+            if (from) {
+                this.random = Math.random();
+            }
             this.pageVO = {
                 pageNum: 1,
                 pageSize: 25

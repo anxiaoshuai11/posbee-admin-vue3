@@ -252,3 +252,8 @@ export function setOtherTimeToToday(timestamp, startNum = 0) {
               .second(targetSecond)
         : zoneDate().add(startNum, 'day').hour(targetHour).minute(targetMinute).second(targetSecond);
 }
+
+// 把秒数置为0
+export function setSecondsToZero(timestamp) {
+    return dayjs(timestamp).second(0).millisecond(0).valueOf();
+}

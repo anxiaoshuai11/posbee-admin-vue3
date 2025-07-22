@@ -1515,7 +1515,7 @@
     "failNum": "Failed count",
     "submit": "Submit",
     "messageNum": "Text Messages",
-    "sendMsgCtrl": "Bulk SMS Management",
+    "sendMsgCtrl": "SMS Management",
     "sendMsgContent": "Will resend this message to [{xxx}]. Confirm sending?",
     "failedPart": "Resend Failed",
     "printingMethod": "Printing Method",

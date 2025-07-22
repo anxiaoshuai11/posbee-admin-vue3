@@ -11,12 +11,14 @@
                     <el-table-column prop="roleName" :label="$t('role')" min-width="150"></el-table-column>
                     <el-table-column prop="clockInTimeStr" :label="$t('clockIn')" min-width="150"></el-table-column>
                     <el-table-column prop="clockOutTimeStr" :label="$t('clockOut')" min-width="150"></el-table-column>
+                    <el-table-column prop="paidBreakHours" :label="$t('paidRestHours')" min-width="150"></el-table-column>
+                    <el-table-column prop="unpaidBreakHours" :label="$t('unpaidRestHours')" min-width="150"></el-table-column>
                     <el-table-column prop="hourlyWage" :label="$t('hourlyWage')" min-width="150">
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.hourlyWage) }}
                         </template>
                     </el-table-column>
-                    <el-table-column prop="duration" :label="$t('duration')" sortable min-width="150"></el-table-column>
+                    <el-table-column prop="duration" :label="$t('workingHours')" sortable min-width="150"></el-table-column>
                     <el-table-column prop="subtotal" :label="$t('subtotal')" min-width="150" sortable>
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.subtotal) }}
@@ -90,6 +92,8 @@ export default {
         getSummaries(params) {
             return [
                 this.$t('total'),
+                '',
+                '',
                 '',
                 '',
                 '',
