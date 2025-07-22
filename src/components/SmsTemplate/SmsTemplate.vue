@@ -105,7 +105,9 @@ export default {
             //点餐地址
             { key: 'online_url', text: this.$t('orderReceiptLink'), value: 'https://xxxxx' },
             //订单号
-            { key: 'order_number', text: this.$t('orderNumber'), value: 'xxxxxxxxx' }
+            { key: 'order_number', text: this.$t('orderNumber'), value: 'xxxxxxxxx' },
+            //线上点餐地址
+            { key: 'online_Ordering_url', text: this.$t('onlineOrderingAddress'), value: 'https://xxxxx' }
         ];
         return {
             switchChecked: false,

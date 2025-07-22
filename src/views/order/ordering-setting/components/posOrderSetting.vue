@@ -15,8 +15,24 @@
                 :defaultHTML="contents"
                 :title="$t('posOrderCallWarn')"
                 :defaultVariable="['restaurant_name', 'customer_name', 'merchant_table_number']"
-                @saveBtn="(val) => saveBtn(val, 'orderSuccess')"
+                @saveBtn="(val) => saveBtn(val, '1')"
             ></SmsTemplate>
+            <SmsTemplate
+                id="posOrderSms"
+                :showSwitch="true"
+                :defaultSwitch="data.posOrderSuccessEnable"
+                smsId="posOrderSms"
+                class="smsPosition"
+                :defaultHTML="successContens"
+                :title="$t('orderCompletion')"
+                :defaultVariable="['restaurant_name', 'customer_name', 'merchant_address', 'online_Ordering_url']"
+                @saveBtn="(val) => saveBtn(val, '2')"
+                @switchChange="(val) => saveBtn(val, '2')"
+            >
+                <template #top>
+                    <div class="mt-1 posOrder-placeholder" style="margin-bottom: 20px">{{ $t('orderCompletionTip') }}</div>
+                </template>
+            </SmsTemplate>
         </div>
     </div>
 </template>
@@ -28,8 +44,10 @@ export default {
         return {
             switchs: false,
             contents: '',
+            successContens: '',
             data: {
-                posOrderNoticeEnable: false
+                posOrderNoticeEnable: false,
+                posOrderSuccessEnable: false
             }
         };
     },
@@ -46,14 +64,23 @@ export default {
             };
             order_base_get(params).then((res) => {
                 this.data = res;
+                this.data.posOrderSuccessEnable = res.posOrderSuccessEnable == 1;
                 this.contents = res.posOrderNoticeContent;
                 this.switchs = res.posOrderNoticeEnable == 1;
+                this.successContens = res.posOrderSuccessContent;
             });
         },
-        saveBtn(val) {
+        saveBtn(val, type) {
             let param = this.deepClone(this.data);
-            param.posOrderNoticeContent = val.submitText;
-            param.posOrderNoticeEnable = this.switchs ? 1 : 0;
+            if (type == '1') {
+                param.posOrderNoticeContent = val.submitText;
+                param.posOrderNoticeEnable = this.switchs ? 1 : 0;
+                param.posOrderSuccessEnable = this.data.posOrderSuccessEnable ? 1 : 0;
+            } else {
+                param.posOrderSuccessContent = val?.submitText;
+                const type = this.data.posOrderSuccessEnable ? 1 : 0;
+                param.posOrderSuccessEnable = val.editorHTML ? type : val.switch ? 1 : 0;
+            }
             order_base_post(param).then((res) => {
                 this.$message.success();
                 this.init();
@@ -62,6 +89,7 @@ export default {
         switchChange(val) {
             let param = this.deepClone(this.data);
             param.posOrderNoticeEnable = this.switchs ? 1 : 0;
+            param.posOrderSuccessEnable = this.data.posOrderSuccessEnable ? 1 : 0;
             order_base_post(param).then((res) => {
                 this.$message.success();
                 this.init();
