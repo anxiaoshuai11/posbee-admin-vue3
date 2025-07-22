@@ -117,6 +117,10 @@ export default {
             this.$store.commit('user/UPDATE_OHTER_MERCHANT_LIST', otherMerchant);
         },
         toggleMerchant() {
+            //免密登录不用调用这个接口，否则会报登录失败
+            if (this.visitToken) {
+                return;
+            }
             set_last_merchant({ merchantId: this.merchantId }).then((_) => {
                 this.getMerchantDetailAjax(this.merchantId);
                 this.$store.commit('user/UPDATE_USERINFO', { merchantId: this.merchantId });

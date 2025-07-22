@@ -13,8 +13,9 @@ export default [
         name: 'apps-users-list',
         component: () => import('@/views/apps/user/users-list/UsersList.vue'),
         meta: {
-            contentClass: 'bg-f5f5f5',
-            keepAlive: true
+            action: 'read',
+            contentClass: 'bg-f5f5f5'
+            // keepAlive: true
         }
     },
     {
@@ -22,6 +23,7 @@ export default [
         name: 'apps-users-view',
         component: () => import('@/views/apps/user/users-view/UsersView.vue'),
         meta: {
+            action: 'read'
             // pageTitle: 'customer',
         }
     },
