@@ -145,7 +145,11 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail', 'currentOrganization'])
+        ...mapState('user', ['merchantDetail', 'currentOrganization']),
+        organizationId() {
+            //如果是免密登录，currentOrganization中就不会有organizationId，只能取merchantDetail中的
+            return this.currentOrganization?.organizationId || this.merchantDetail.organizationId;
+        }
     },
     created() {
         this.getSetting();
@@ -156,7 +160,7 @@ export default {
             if (this.expireType == 2 && !this.expireTime) return;
             let expireTime = this.expireTime + ' 23:59:59';
             let data = {
-                organizationId: this.currentOrganization.organizationId,
+                organizationId: this.organizationId,
                 merchantId: this.merchantDetail.merchantId,
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
                 obtainType: this.obtainType ? Number(this.obtainType) : 1,
@@ -175,7 +179,7 @@ export default {
         getSetting() {
             let params = {
                 merchantId: this.merchantDetail.merchantId,
-                organizationId: this.currentOrganization.organizationId
+                organizationId: this.organizationId
             };
             point_setting_get(params).then((res) => {
                 this.pointsEnable = res.pointsEnable === 1;
@@ -193,7 +197,7 @@ export default {
         //开关设置
         pointsSwitchChange(type, val) {
             let base = {
-                organizationId: this.currentOrganization.organizationId,
+                organizationId: this.organizationId,
                 merchantId: this.merchantDetail.merchantId,
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : ''

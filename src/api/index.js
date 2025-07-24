@@ -45,7 +45,6 @@ function generateSafeNonce() {
     } while (generatedNonces.has(nonce));
     if (generatedNonces.size > 120) {
         generatedNonces.clear();
-        sessionId = uuidv4();
     }
     generatedNonces.add(nonce);
     return nonce;
@@ -61,16 +60,6 @@ const request = axios.create({
 
 // 设置请求拦截器
 request.interceptors.request.use((config) => {
-    // 设置多语言
-    config.headers.lang = Vue.prototype.$bus.$i18n.locale;
-    // 静默登录
-    if (store.state.user.visitToken) {
-        config.headers.visit = store.state.user.visitToken;
-    } else if (store.state.user.userInfo && store.state.user.userInfo.token) {
-        // 如果本地有TOEKN则携带
-        config.headers.token = store.state.user.userInfo.token;
-    }
-
     let DeviceType = 'WEB';
     let packageJson = require('../../package.json');
     let Version = packageJson.version;
@@ -89,17 +78,29 @@ request.interceptors.request.use((config) => {
     // 第二次翻转
     let secondFlip = reversedString(secondEncryption);
 
-    // 设置验签
-    config.headers.devicetype = DeviceType;
-    config.headers.version = Version;
-    config.headers.timestamp = Timestamp;
-    config.headers.nonce = Nonce;
-    config.headers.signature = secondFlip;
-    // 鉴权 base64加密
-    config.headers.authorization = `Basic ${btoa('Front:ZBSFront')}`;
-    if (store.state.user && store.state.user.token) {
-        config.headers.Authorization = `Bearer ${store.state.user.token}`;
+    let headers = {
+        ...config.headers,
+        // 设置验签
+        devicetype: DeviceType,
+        version: Version,
+        timestamp: Timestamp,
+        nonce: Nonce,
+        signature: secondFlip,
+        authorization: `Basic ${btoa('Front:ZBSFront')}`,
+        // 设置多语言
+        lang: Vue.prototype.$bus.$i18n.locale
+    };
+    // 静默登录
+    if (store.state.user.visitToken) {
+        headers.visit = store.state.user.visitToken;
+    } else if (store.state.user.userInfo && store.state.user.userInfo.token) {
+        // 如果本地有TOEKN则携带
+        headers.token = store.state.user.userInfo.token;
     }
+    if (store.state.user && store.state.user.token) {
+        headers.Authorization = `Bearer ${store.state.user.token}`;
+    }
+    config.headers = headers;
     return config;
 }, errorHandler);
 
