@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="visible" :title="selectedId ? $t('editDemand') : $t('addDemand')" width="60%" class="modals">
-        <b-form ref="form" :model="form" :rules="rules" v-loading="loading">
+        <b-form ref="form" :model="form" :rules="rules">
             <b-form-group>
                 <b-row>
                     <b-col :cols="6">
@@ -64,7 +64,7 @@
         </b-form>
         <template slot="footer">
             <b-button class="cancel-btn mr-20" v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="outline-primary" @click="visible = false">{{ $t('closeBtn') }}</b-button>
-            <b-button variant="primary" @click="saveFun" :disabled="btnDisabled">{{ $t('saveAndPublish') }}</b-button>
+            <SubmitButton variant="primary" :loading.sync="submitLoading" @click="saveFun" :disabled="btnDisabled">{{ $t('saveAndPublish') }}</SubmitButton>
         </template>
     </Modal>
 </template>
@@ -73,6 +73,7 @@
 import { mapState } from 'vuex';
 import { add_material, get_group_detail, group_update, group_check } from '@/api/modules/demand';
 import { validatorNum } from '@/utils/validators';
+import { material_create_async, material_update_async } from '@/api/modules/product';
 export default {
     props: {
         salesId: {
@@ -92,14 +93,11 @@ export default {
             },
             selectedId: null,
             isEdit: false,
-            loading: false
+            submitLoading: false
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail', 'firstLanguageName']),
-        comfirmDisabled() {
-            return this.form.name.length;
-        },
         btnDisabled() {
             let disabled = false;
             this.form.configList.map((item) => {
@@ -114,15 +112,6 @@ export default {
             set(val) {
                 const disabledList = this.form.configList.filter((item) => item.isDelete);
                 this.form.configList = [...val, ...disabledList];
-                // val.map(item => {
-                //   this.form.configList.map(target=>{
-
-                //     if(item.id == target.id) {
-                //       console.log('ces',item.sort,target.sort)
-                //       this.$set(target,'sort',item.sort)
-                //     }
-                //   })
-                // })
             }
         }
     },
@@ -144,8 +133,12 @@ export default {
             }
         }
     },
+    beforeDestroy() {
+        this.modifierCreateInterval && clearInterval(this.modifierCreateInterval);
+        this.modifierUpdateInterval && clearInterval(this.modifierUpdateInterval);
+    },
     methods: {
-        async saveFun() {
+        async saveFun({ showSubmitLoading }) {
             const form = this.deepClone(this.form);
             form.configList.map((item, index) => {
                 this.$set(item, 'name', item.name ? item.name.trim() : '');
@@ -166,27 +159,49 @@ export default {
                 },
                 type: 1
             };
+            showSubmitLoading(true);
             if (this.isEdit) {
                 param.id = this.selectedId;
             }
             if (this.isEdit) {
-                group_update(param)
-                    .then((res) => {
-                        this.loading = false;
-                        this.$emit('getLists');
-                        this.$message.success('success');
-                        this.visible = false;
-                    })
-                    .catch(() => [(this.loading = false)]);
+                await group_update(param);
+                //轮询去查询口味加料库异步创建状态(立马执行一次查询接口，返回的还是false)
+                this.modifierUpdateInterval && clearInterval(this.modifierUpdateInterval);
+                this.modifierUpdateInterval = setInterval(() => {
+                    material_update_async(this.merchantDetail.merchantId)
+                        .then((data) => {
+                            if (data) {
+                                clearInterval(this.modifierUpdateInterval);
+                                showSubmitLoading(false);
+                                this.$emit('getLists');
+                                this.$message.success('success');
+                                this.visible = false;
+                            }
+                        })
+                        .catch(() => {
+                            showSubmitLoading(false);
+                            clearInterval(this.modifierUpdateInterval);
+                        });
+                }, 2000);
             } else {
-                add_material(param)
-                    .then((res) => {
-                        this.loading = false;
-                        this.$emit('getLists');
-                        this.$message.success('success');
-                        this.visible = false;
-                    })
-                    .catch(() => [(this.loading = false)]);
+                await add_material(param);
+                this.modifierCreateInterval && clearInterval(this.modifierCreateInterval);
+                this.modifierCreateInterval = setInterval(() => {
+                    material_create_async(this.merchantDetail.merchantId)
+                        .then((data) => {
+                            if (data) {
+                                clearInterval(this.modifierCreateInterval);
+                                showSubmitLoading(false);
+                                this.$emit('getLists');
+                                this.$message.success('success');
+                                this.visible = false;
+                            }
+                        })
+                        .catch(() => {
+                            showSubmitLoading(false);
+                            clearInterval(this.modifierCreateInterval);
+                        });
+                }, 2000);
             }
         },
         addBtn() {
@@ -220,7 +235,6 @@ export default {
         },
         //后端重复性验证
         async check(list) {
-            this.loading = true;
             const res = await group_check({
                 merchantId: this.$store.state.user.merchantDetail.merchantId,
                 optionList: list,
@@ -230,7 +244,6 @@ export default {
                 res.map((item) => {
                     this.$set(list[item], 'errorIptText', this.$t('demandNotRepeat'));
                 });
-                this.loading = false;
                 return false;
             } else {
                 return true;

@@ -46,7 +46,7 @@ import OptionSetting from './OptionSetting';
 import AssociatedMeal from './AssociatedMeal';
 import Print from './Print';
 import { mapState } from 'vuex';
-import { material_create, material_detail, material_update, menu_channel, menu_others_list } from '@/api/modules/product';
+import { material_create, material_create_async, material_detail, material_update, material_update_async, menu_channel, menu_others_list } from '@/api/modules/product';
 
 export default {
     components: {
@@ -70,7 +70,11 @@ export default {
             chargingDetail: {},
             channelIds: [],
             loading: false,
-            channelDatas: null
+            channelDatas: null,
+            //新建的轮询
+            modifierCreateInterval: null,
+            //修改的轮询
+            modifierUpdateInterval: null
         };
     },
     computed: {
@@ -98,8 +102,6 @@ export default {
                     if (newVal.id) {
                         this.materialDetailFun(newVal.id);
                     }
-                } else {
-                    // this.showLoading = false
                 }
             },
             deep: true
@@ -109,6 +111,10 @@ export default {
         this.$store.commit('chargingList/SET_ACTION_POPUP', {
             visible: false
         });
+    },
+    beforeDestroy() {
+        this.modifierCreateInterval && clearInterval(this.modifierCreateInterval);
+        this.modifierUpdateInterval && clearInterval(this.modifierUpdateInterval);
     },
     methods: {
         //查询详情
@@ -216,37 +222,60 @@ export default {
             });
         },
         //新建
-        createChargingFun(params, { showSubmitLoading }) {
-            material_create(params)
-                .then((res) => {
-                    showSubmitLoading(false);
-                    //更新列表
-                    this.$emit('confirm');
-                    this.$store.commit('chargingList/SET_ACTION_POPUP', {
-                        visible: false
-                    });
-                    this.$message.success();
-                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true);
-                })
-                .catch((err) => {
-                    showSubmitLoading(false);
-                });
+        async createChargingFun(params, { showSubmitLoading }) {
+            try {
+                await material_create(params);
+                //轮询去查询口味加料库异步创建状态(立马执行一次查询接口，返回的还是false)
+                this.modifierCreateInterval && clearInterval(this.modifierCreateInterval);
+                this.modifierCreateInterval = setInterval(() => {
+                    material_create_async(this.merchantDetail.merchantId)
+                        .then((data) => {
+                            if (data) {
+                                clearInterval(this.modifierCreateInterval);
+                                showSubmitLoading(false);
+                                //更新列表
+                                this.$emit('confirm');
+                                this.$store.commit('chargingList/SET_ACTION_POPUP', {
+                                    visible: false
+                                });
+                                this.$message.success();
+                                this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true);
+                            }
+                        })
+                        .catch(() => {
+                            clearInterval(this.modifierCreateInterval);
+                            showSubmitLoading(false);
+                        });
+                }, 2000);
+            } catch (error) {
+                showSubmitLoading(false);
+            }
         },
         //编辑
-        materialUpdateFun(params, { showSubmitLoading }) {
-            material_update({
-                ...params,
-                id: this.actionPopup.id
-            })
-                .then((res) => {
-                    this.$emit('confirm');
-                    this.cancelFun();
-                    this.$message.success();
-                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true);
-                })
-                .catch((err) => {
-                    showSubmitLoading(false);
-                });
+        async materialUpdateFun(params, { showSubmitLoading }) {
+            try {
+                await material_update({ ...params, id: this.actionPopup.id });
+                this.modifierUpdateInterval && clearInterval(this.modifierUpdateInterval);
+                this.modifierUpdateInterval = setInterval(() => {
+                    material_update_async(this.merchantDetail.merchantId)
+                        .then((data) => {
+                            if (data) {
+                                clearInterval(this.modifierUpdateInterval);
+                                showSubmitLoading(false);
+                                this.$emit('confirm');
+                                this.cancelFun();
+                                this.$message.success();
+                                this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true);
+                            }
+                        })
+                        .catch(() => {
+                            clearInterval(this.modifierUpdateInterval);
+                            showSubmitLoading(false);
+                        });
+                }, 2000);
+            } catch (error) {
+                showSubmitLoading(false);
+            }
         },
         cancelFun() {
             this.$store.commit('chargingList/SET_ACTION_POPUP', {

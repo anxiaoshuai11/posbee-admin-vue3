@@ -551,6 +551,21 @@ export function material_options_printing_list(data) {
     });
 }
 
+//查询口味加料库异步创建状态
+export function material_create_async(merchantId) {
+    return request({
+        url: `material/create/async/${merchantId}`,
+        method: 'get'
+    });
+}
+//查询口味加料库异步更新状态
+export function material_update_async(merchantId) {
+    return request({
+        url: `material/update/async/${merchantId}`,
+        method: 'get'
+    });
+}
+
 /*====================发布更新===========================*/
 
 //创建发布任务/publish
