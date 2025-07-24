@@ -37,6 +37,15 @@
                         <div>{{ discountAmoutText(item) }}</div>
                     </template>
                     <template #cell(createTime)="{ item }"></template>
+                    <template #cell(userType)="{ item }">
+                        <span v-if="item.userType === 1">{{ $t('allMembers') }}</span>
+                        <span v-else-if="item.userType === 2">{{ $t('newMembers') }}</span>
+                        <span v-else>-</span>
+                    </template>
+                    <template #cell(userLimitNum)="{ item }">
+                        <span v-if="item.userLimitNum === 0">{{ item.userType === 2 ? '-' : $t('unLimit') }}</span>
+                        <span v-else>{{ item.userLimitNum }}</span>
+                    </template>
                     <template #cell(status)="{ item }">
                         <b-badge pill variant="info" v-if="isPendingActive(item)">{{ $t('toBeEffective') }}</b-badge>
                         <b-badge pill variant="success" v-if="isOngoing(item)">{{ $t('progressing') }}</b-badge>
@@ -90,6 +99,8 @@ export default {
                 { key: 'createTime', label: '' },
                 { key: 'status', label: this.$t('status') },
                 { key: 'lifeTime', label: this.$t('effectiveTime') },
+                { key: 'userType', label: this.$t('forTheCrowd') },
+                { key: 'userLimitNum', label: this.$t('userLimitNum') },
                 { key: 'rule', label: this.$t('sharingRule') },
                 { key: 'total', label: this.$t('usedAndTotal') },
                 { key: 'operation', label: this.$t('actions') }
