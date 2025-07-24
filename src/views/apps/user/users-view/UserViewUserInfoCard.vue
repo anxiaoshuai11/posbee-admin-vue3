@@ -166,7 +166,11 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['currentOrganization'])
+        ...mapState('user', ['currentOrganization', 'merchantDetail']),
+        organizationId() {
+            //如果是免密登录，currentOrganization中就不会有organizationId，只能取merchantDetail中的
+            return this.currentOrganization?.organizationId || this.merchantDetail.organizationId;
+        }
     },
     mounted() {
         this.getOrderList();
@@ -176,7 +180,7 @@ export default {
         //订单列表
         getOrderList() {
             let params = {
-                organizationId: this.currentOrganization.organizationId,
+                organizationId: this.organizationId,
                 merchantId: this.$route.params.merchantId,
                 ...this.queryParams
             };

@@ -49,7 +49,11 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['otherMerchantList', 'merchantDetail', 'currentOrganization'])
+        ...mapState('user', ['otherMerchantList', 'merchantDetail', 'currentOrganization']),
+        organizationId() {
+            //如果是免密登录，currentOrganization中就不会有organizationId，只能取merchantDetail中的
+            return this.currentOrganization?.organizationId || this.merchantDetail.organizationId;
+        }
     },
     methods: {
         async createMerchantFun() {
@@ -64,7 +68,7 @@ export default {
             this.$router.push({
                 path: `/apps/merchant/add`,
                 query: {
-                    oId: this.currentOrganization.organizationId
+                    oId: this.organizationId
                 }
             });
         }

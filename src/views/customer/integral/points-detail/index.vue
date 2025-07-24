@@ -119,7 +119,7 @@ import vSelect from 'vue-select';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { point_merchant_list } from '@/api/modules/customer';
-import { organization_merchant_list } from '@/api/modules/organization';
+import { merchant_list_by_organization } from '@/api/modules/organization';
 
 export default {
     components: {
@@ -196,6 +196,10 @@ export default {
                 return Date.localTimestampToTimezone({ timestamp: this.datePicker[1].getTime() });
             }
             return null;
+        },
+        organizationId() {
+            //如果是免密登录，currentOrganization中就不会有organizationId，只能取merchantDetail中的
+            return this.currentOrganization?.organizationId || this.merchantDetail.organizationId;
         }
     },
     mounted() {
@@ -204,8 +208,8 @@ export default {
     },
     methods: {
         getPointsStoreList() {
-            organization_merchant_list({
-                organizationId: this.currentOrganization.organizationId
+            merchant_list_by_organization({
+                organizationId: this.organizationId
             }).then((res) => {
                 this.pointsStoreList = [{ merchantName: this.$t('all'), merchantId: '' }, ...res];
             });
