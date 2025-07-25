@@ -142,7 +142,9 @@ export default {
                     if (data) {
                         Function();
                     } else {
-                        this.getResult(Function, failFun);
+                        setTimeout(() => {
+                            this.getResult(Function, failFun);
+                        }, 2000);
                     }
                 })
                 .catch((err) => {
