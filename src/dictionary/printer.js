@@ -131,7 +131,9 @@ export const userOptions = [
     { label: i18n.t('shippingAddress'), value: 'address' },
     { label: i18n.t('customerPhone'), value: 'mobile' },
     //顾客取餐时间
-    { label: i18n.t('customerPickupTime'), value: 'mealPickupTime' }
+    { label: i18n.t('customerPickupTime'), value: 'mealPickupTime' },
+    //配送距离
+    { label: i18n.t('deliveryDistance'), value: 'deliveryDistance' }
 ];
 //餐品信息
 export const mealOptions = [

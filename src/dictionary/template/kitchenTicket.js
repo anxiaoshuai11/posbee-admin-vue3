@@ -167,6 +167,8 @@ export function kitchenTicket() {
             address: false,
             mobile: false,
             mealPickupTime: false,
+            //配送距离
+            deliveryDistance: false,
 
             size_1_0: 20,
             default_size_1_0: 20,

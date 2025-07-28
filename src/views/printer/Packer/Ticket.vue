@@ -206,6 +206,9 @@
                         987 Blessing Dr, Atlanta, GA 98760
                         <span v-show="orderMsgType == 3">(Extra Address Info)</span>
                     </div>
+                    <div class="canvas--userInfo-text" v-show="user.deliveryDistance" :style="setFontSize(user.size_1_0, user)">
+                        <span>[ 2.15miles ]</span>
+                    </div>
                 </div>
                 <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
