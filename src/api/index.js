@@ -40,7 +40,9 @@ const request = axios.create({
     // 基本URL(纯MOCKJS情况下无效)
     // baseURL: process.env.VUE_APP_API_BASE_URL,
     // 请求超时时间
-    timeout: 30000
+    timeout: 30000,
+    // 禁用Axios缓存
+    cache: false
 });
 
 // 设置请求拦截器
@@ -62,7 +64,7 @@ request.interceptors.request.use((config) => {
     let secondFlip = reversedString(secondEncryption);
 
     let headers = {
-        ...JSON.parse(JSON.stringify(config.headers)),
+        ...(config.headers || {}),
         // 设置验签
         devicetype: 'WEB',
         version: packageJson.version,
@@ -71,7 +73,11 @@ request.interceptors.request.use((config) => {
         signature: secondFlip,
         authorization: `Basic ${btoa('Front:ZBSFront')}`,
         // 设置多语言
-        lang: Vue.prototype.$bus.$i18n.locale
+        lang: Vue.prototype.$bus.$i18n.locale,
+        // 防缓存头部
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
+        Expires: '0'
     };
     // 静默登录
     if (store.state.user.visitToken) {
@@ -83,7 +89,7 @@ request.interceptors.request.use((config) => {
     if (store.state.user && store.state.user.token) {
         headers.Authorization = `Bearer ${store.state.user.token}`;
     }
-    config.headers = JSON.parse(JSON.stringify(headers));
+    config.headers = headers;
     return config;
 }, errorHandler);
 
