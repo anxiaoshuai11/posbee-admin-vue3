@@ -8,6 +8,7 @@ import i18n from '@/libs/i18n';
 import md5 from 'js-md5';
 import { reversedString } from '@/utils/tools';
 import { v4 as uuidv4 } from 'uuid';
+import packageJson from '../../package.json';
 // 设置api前缀
 // axios.defaults.baseURL = process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
 axios.defaults.baseURL = process.env.VUE_APP_BASE_API;
@@ -34,22 +35,6 @@ function errorHandler(error) {
 // 初始化时生成一次（每次页面刷新都会变,用于解决浏览器或 SPA 页面缓存引起 nonce 重复）
 let sessionId = uuidv4();
 
-// 用来存所有生成过的 Nonce
-const generatedNonces = new Set();
-
-//对Nonce进行去重，保证Nonce的唯一性
-function generateSafeNonce() {
-    let nonce;
-    do {
-        nonce = md5(sessionId + uuidv4() + Date.now());
-    } while (generatedNonces.has(nonce));
-    if (generatedNonces.size > 120) {
-        generatedNonces.clear();
-    }
-    generatedNonces.add(nonce);
-    return nonce;
-}
-
 // 创建axio例
 const request = axios.create({
     // 基本URL(纯MOCKJS情况下无效)
@@ -60,15 +45,13 @@ const request = axios.create({
 
 // 设置请求拦截器
 request.interceptors.request.use((config) => {
-    let DeviceType = 'WEB';
     let packageJson = require('../../package.json');
-    let Version = packageJson.version;
-    let Timestamp = new Date().getTime();
-    let Nonce = generateSafeNonce();
+    let timestamp = Date.now();
+    let nonce = md5(sessionId + uuidv4() + timestamp);
     let prefix = 'U2FsdGVkX19VqXnNphGB1nW';
     let suffix = 'oAKh2huu35WlkLYe9M70=';
 
-    let Signature = prefix + Version + Timestamp + Nonce + suffix;
+    let Signature = prefix + packageJson.version + timestamp + nonce + suffix;
     // 第一次加密
     let firstEncryption = md5(Signature);
     // 第一次翻转
@@ -79,12 +62,12 @@ request.interceptors.request.use((config) => {
     let secondFlip = reversedString(secondEncryption);
 
     let headers = {
-        ...config.headers,
+        ...JSON.parse(JSON.stringify(config.headers)),
         // 设置验签
-        devicetype: DeviceType,
-        version: Version,
-        timestamp: Timestamp,
-        nonce: Nonce,
+        devicetype: 'WEB',
+        version: packageJson.version,
+        timestamp,
+        nonce,
         signature: secondFlip,
         authorization: `Basic ${btoa('Front:ZBSFront')}`,
         // 设置多语言
@@ -100,7 +83,7 @@ request.interceptors.request.use((config) => {
     if (store.state.user && store.state.user.token) {
         headers.Authorization = `Bearer ${store.state.user.token}`;
     }
-    config.headers = headers;
+    config.headers = JSON.parse(JSON.stringify(headers));
     return config;
 }, errorHandler);
 
