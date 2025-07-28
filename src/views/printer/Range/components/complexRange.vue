@@ -627,7 +627,10 @@ export default {
                     if (data) {
                         Function();
                     } else {
-                        this.getResult(Function);
+                        // 过2s再调用查询 否则调用太频繁啦
+                        setTimeout(() => {
+                            this.getResult(Function);
+                        }, 2000);
                     }
                 })
                 .catch(() => {
