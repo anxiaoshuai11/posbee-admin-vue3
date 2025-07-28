@@ -151,21 +151,27 @@ export default {
                                 });
                         }
                     } else {
-                        this.getMealStatus();
+                        // 过2s再调用 否则调用太频繁啦
+                        setTimeout(() => {
+                            this.getMealStatus();
+                        }, 2000);
                     }
                 })
                 .catch(() => {
                     this.$emit('load', false);
                 });
         },
-        // 获取状态
+        // 获取modifer的状态
         getResult(Function) {
             get_modifier_printer_status(this.userInfo.merchantId)
                 .then((data) => {
                     if (data) {
                         Function();
                     } else {
-                        this.getResult(Function);
+                        // 过2s再调用 否则调用太频繁啦
+                        setTimeout(() => {
+                            this.getResult(Function);
+                        }, 2000);
                     }
                 })
                 .catch(() => {
