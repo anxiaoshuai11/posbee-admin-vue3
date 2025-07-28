@@ -169,6 +169,8 @@ export function packerTicket() {
             address: true,
             mobile: true,
             mealPickupTime: true,
+            //配送距离
+            deliveryDistance: false,
 
             size_1_0: 20,
             default_size_1_0: 20,

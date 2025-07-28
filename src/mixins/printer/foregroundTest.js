@@ -199,8 +199,71 @@ export const foregroundTest = {
             });
 
             let orderChannel = 1;
-            let customerContentList = null;
-            let orderAmountContentList = null;
+            //联系信息
+            let customerContentList = [];
+            let orderAmountContentList = [];
+            //取餐时间的label
+            let pickUpTime = selectLanguageList[0].code === 'zh_hans' ? '顾客取餐时间' : 'Customer PickUp Time';
+            //餐具
+            let cutleryInfo = null;
+
+            if (config.user?.mealPickupTime) {
+                customerContentList = [
+                    {
+                        content: [pickUpTime],
+                        fontSize: this.fontSizeFun(config.user.size_1_0),
+                        bold: 400
+                    },
+                    {
+                        content: ['12/8/24 7:58 PM'],
+                        fontSize: this.fontSizeFun(config.user.size_2_0),
+                        bold: 700
+                    }
+                ];
+            }
+
+            if (config.user?.userName) {
+                customerContentList.push({
+                    content: [orderMsgType === 3 ? 'Chance Smith (Customer Note)' : 'Chance Smith'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+            }
+            if (config.user?.mobile) {
+                customerContentList.push({
+                    content: [orderMsgType === 3 ? '+1 987-654-3210' : '987-654-3210'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+            }
+            //邮箱
+            if (orderMsgType === 3) {
+                customerContentList.push({
+                    content: ['aimmez@zbspos.com'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+                customerContentList.push({
+                    content: ['(FrontEats)'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+            }
+            if (config.user?.address) {
+                customerContentList.push({
+                    content: [orderMsgType === 3 ? '987 Blessing Dr, Atlanta, GA 98760 (Extra Address Info)' : '987 Blessing Dr, Atlanta, GA 98760'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+            }
+            if (config.user?.deliveryDistance) {
+                customerContentList.push({
+                    content: ['[ 2.15miles ]'],
+                    fontSize: this.fontSizeFun(config.user.size_1_0),
+                    bold: 400
+                });
+            }
+
             let orderNumberContentList = [
                 {
                     content: ['Order Number:', '202212310835001'],
@@ -208,10 +271,6 @@ export const foregroundTest = {
                     bold: 400
                 }
             ];
-            //取餐时间的label
-            let pickUpTime = selectLanguageList[0].code === 'zh_hans' ? '顾客取餐时间' : 'Customer PickUp Time';
-            //餐具
-            let cutleryInfo = null;
             if (orderMsgType === 1) {
                 orderChannel = 55;
                 orderAmountContentList = [
@@ -239,33 +298,6 @@ export const foregroundTest = {
                         content: [total, '$72.38'],
                         fontSize: this.fontSizeFun(expense.size_2_0),
                         bold: 700
-                    }
-                ];
-                customerContentList = [
-                    {
-                        content: [pickUpTime],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['12/8/24 7:58 PM'],
-                        fontSize: this.fontSizeFun(user.size_2_0),
-                        bold: 700
-                    },
-                    {
-                        content: ['Chance Smith'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['987-654-3210'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['987 Blessing Dr, Atlanta, GA 98760'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
                     }
                 ];
             } else if (orderMsgType === 2) {
@@ -321,33 +353,6 @@ export const foregroundTest = {
                         bold: 700
                     }
                 ];
-                customerContentList = [
-                    {
-                        content: [pickUpTime],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['12/8/24 7:58 PM'],
-                        fontSize: this.fontSizeFun(user.size_2_0),
-                        bold: 700
-                    },
-                    {
-                        content: ['Chance Smith'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['987-654-3210'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['987 Blessing Dr, Atlanta, GA 98760'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    }
-                ];
             } else if (orderMsgType === 3) {
                 //三方外卖
                 orderChannel = -1;
@@ -356,43 +361,6 @@ export const foregroundTest = {
                     fontSize: this.fontSizeFun(footer[`size_1_${defaultLangId}`]),
                     bold: 400
                 });
-                customerContentList = [
-                    {
-                        content: [pickUpTime],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['12/8/24 7:58 PM'],
-                        fontSize: this.fontSizeFun(user.size_2_0),
-                        bold: 700
-                    },
-                    {
-                        content: ['Chance Smith (Customer Note)'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['+1 987-654-3210'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['aimmez@zbspos.com'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['(FrontEats)'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: ['987 Blessing Dr, Atlanta, GA 98760 (Extra Address Info)'],
-                        fontSize: this.fontSizeFun(user.size_1_0),
-                        bold: 400
-                    }
-                ];
                 orderAmountContentList = [
                     { content: [subtotal, '$12.00'], fontSize: 24, bold: 400 },
                     { content: [coupon, '-$2.00'], fontSize: 24, bold: 400 },

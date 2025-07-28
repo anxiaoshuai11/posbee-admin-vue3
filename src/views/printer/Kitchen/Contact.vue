@@ -6,7 +6,7 @@
             </template>
             <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
                 <b-col cols="12" class="d-flex p-20 mx-0">
-                    <b-form-checkbox class="mr-40" v-for="(item, index) in userOptions" v-model="userChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                    <b-form-checkbox class="mr-40 pb-20" v-for="(item, index) in userOptions" v-model="userChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
                 </b-col>
             </b-row>
         </AppCollapseItem>
