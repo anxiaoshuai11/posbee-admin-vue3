@@ -1,6 +1,7 @@
 export default [
     {
         path: '/customer',
+        redirect: '/apps/users/list',
         name: 'customer',
         component: () => import('@/views/customer/home/index.vue'),
         meta: {
@@ -61,6 +62,14 @@ export default [
         path: '/integral/detail',
         name: 'integral-detail',
         component: () => import('@/views/customer/integral/index.vue'),
+        meta: {
+            contentClass: 'bg-f5f5f5'
+        }
+    },
+    {
+        path: '/integral/setting',
+        name: 'integral-setting',
+        component: () => import('@/views/customer/integral/points-setting/index.vue'),
         meta: {
             contentClass: 'bg-f5f5f5'
         }

@@ -7,7 +7,7 @@ export function multiply100(num) {
     }
     let hundred = new Big(100);
     let price = new Big(num);
-    return price.times(hundred);
+    return Number(price.times(hundred));
 }
 
 // / 100
@@ -17,7 +17,7 @@ export function divide100(num) {
     }
     let hundred = new Big(100);
     let price = new Big(num);
-    return price.div(hundred);
+    return Number(price.div(hundred));
 }
 
 // 显示金额处理

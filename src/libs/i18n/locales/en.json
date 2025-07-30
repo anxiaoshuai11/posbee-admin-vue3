@@ -592,6 +592,7 @@
     "onlinePayWay": "Online Payment Method",
     "serviceMobile": "Customer Service Phone:",
     "displayName": "Displayed Name",
+    "tipSuggestion": "Tip Suggestion",
     "tipPopover": "Disabling this option will remove the tip option during checkout.",
     "packPopover": "Disabling this option will remove the packaging fee during checkout.",
     "enterPwsVer": "Please enter your password for verification.",
@@ -892,7 +893,7 @@
     "taxTipsSure": "The tax for menu item {item name} is set to inherit from the parent level. If the selected option is inconsistent with the parent level, clicking confirm will adjust the tax settings for the above menu items to independent configuration. Please confirm.",
     "enterPWS": "Please enter your account password.",
     "storePay": "Pay In Store",
-    "cardPoint": "CardPointe",
+    "cardPoint": "Card Processing Fee",
     "iKnow": "Got It",
     "email": "Email",
     "closeBtn": "Cancel",
@@ -1610,6 +1611,7 @@
     "posSettingCloseTips": "After closure, it will no longer take effect. Are you sure?",
     "gratuityInputBefore": "Parties of",
     "gratuityInputAfter": "or more people will be charged",
+    "gratuitys": "Gratuity",
     "gratuity": "Gratuity",
     "gratuityTips": "A set fee determined by the restaurant and added to the bill of a party within the given time range.",
     "positiveInteger": "Please enter a positive integer",
@@ -2296,6 +2298,7 @@
     "ruleStep3": "Step 3: Who can join in tip sharing",
     "selectEmployee": "Select employee",
     "sumMust100": "The sum of all employees' percentages must equal 100%.",
+    "totalProportion": "Total Percentage",
     "sharedFromTipPool": "Shared From Tip Pool",
     "confirmRemoveIt": "Are you sure you want to delete this?",
     "otherRefund": "Other Refunds",
@@ -2306,10 +2309,6 @@
     "moreThan60": "More than 60 days",
     "moreThan90": "More than 90 days",
     "deliveryDistance": "Delivery Distance",
-    "downLoad": "download",
-    "diyQrcode": "DIY QR Code",
-    "registerQrCode": "",
-    "uploadPic": "",
     "loyalty": "Loyalty",
     "memberList": "Customer List",
     "pointsRuleSetting": "Points Rule Setting",
@@ -2328,6 +2327,39 @@
     "comingSoonTips": "We're working hard to bring you this new feature! Target release date: {xxx}",
     "processingFee": "Processing Fee",
     "userLimitNum": "Limit times",
+    "downLoad": "download",
+    "registerQrCode": "Member Registration QR Code",
+    "uploadPic": "Image Upload",
+    "qrCreate": "Create",
+    "downWithout": "QR code without background image",
+    "uploadQrplaceholder": "Please upload the image you want to use, and we will create usable materials for you.",
+    "generateImg": "We have generated images for you in three different sizes.",
+    "landPageDesign": "Landing Page Designing",
+    "freshStyle": "Fresh & Cute",
+    "modernStyle": "Modern & Minimalist",
+    "oldStyle": "Classic Old School",
+    "diyLandingPage": "DIY Landing Page",
+    "editNow": "Edit Now",
+    "bgImg": "Background Image",
+    "imgResolution": "The image will automatically adapt to the user’s phone resolution.",
+    "topText": "Top text",
+    "textColor": "Text color",
+    "buttonText": "Button text",
+    "previewQr": "Preview",
+    "diyQrPage": "DIY QR Page",
+    "reportSeting": "Report Settings",
+    "businessModules": "Module",
+    "setOption": "Option",
+    "housecashCalculate": "House Cash Rule",
+    "housecashCalculateFormula": "House Cash = Cash Collected - Paid Tip",
+    "chooseNeedPayTip": "Choose which tips should be treated as Paid Tips",
+    "payTip": "Paid Tip",
+    "unpaidTip": "Unpaid Tip",
+    "buttonColor": "Button color",
+    "amountCeded": "Tip Out",
+    "currentRules1": "According to working hours",
+    "currentRules2": "According to fixed percentage",
+    "currentRules3": "No tip sharing",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2547,16 +2579,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2566,17 +2591,9 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    },
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2593,11 +2610,5 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": {
-        "mealName": "Items",
-        "groupName": "Category",
-        "menuName": "Menu",
-        "modifier": "Modifier Options",
-        "group": "Category"
-    }
+    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
 }

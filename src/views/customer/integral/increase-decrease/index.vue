@@ -154,7 +154,12 @@ export default {
                     };
                     point_option_post(data).then((res) => {
                         this.$message.success();
-                        this.onFocus();
+                        this.note = '';
+                        this.points = '';
+                        this.mobile = '';
+                        this.addAndSubType = { label: this.$t('increase'), value: 1 };
+                        this.customerInfo = null;
+                        // this.onFocus();
                     });
                 }
             });

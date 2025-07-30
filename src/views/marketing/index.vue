@@ -1,19 +1,15 @@
 <template>
     <section>
-        <h2 class="title">{{ $t('marketing') }}</h2>
-        <div class="menu w-100 d-flex justify-content-between align-items-center" v-for="(item, index) in menuList" :key="index" @click="clickItemFun(item)">
-            <div>
-                <h2 class="title">{{ $t(`${item.label}`) }}</h2>
-                <span class="remark">{{ $t(`${item.remark}`) }}</span>
-            </div>
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" class="iconfill">
-                    <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
-                        d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z"
-                    />
-                </svg>
+        <div class="box">
+            <div class="menu" v-for="(item, index) in menuList" :key="index">
+                <div class="title">{{ $t(`${item.label}`) }}</div>
+                <div class="marketing-card-box">
+                    <div class="marketing-card" v-for="(card, index) in item.list" :key="index" @click="clickItemFun(card)">
+                        <img class="icon" :src="card.icon" alt="" />
+                        <div style="font-size: 16px">{{ $t(`${card.label}`) }}</div>
+                        <div v-if="card.launchDate" class="coming-soon">{{ $t('comingSoon') }}</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -34,37 +30,73 @@ export default {
     mounted() {},
     methods: {
         clickItemFun(item) {
-            this.$router.push({
-                path: item.path
-            });
+            //有即将上线日期
+            if (item.launchDate) {
+                this.$message.show({
+                    title: this.langReplace(this.$t('comingSoonTips'), item.launchDate),
+                    icon: 'none'
+                });
+            }
+            //可跳转
+            if (item.path) {
+                this.$router.push({
+                    path: item.path
+                });
+            }
         }
     }
 };
 </script>
 
 <style lang="scss" scoped>
+.box {
+    padding: 20px 30px;
+    background-color: #fff;
+}
 .title {
     font-weight: bold;
     font-size: 24px;
 }
 .menu {
-    margin-top: 22px;
-    padding: 20px 40px;
-    background: #fff;
+    margin-bottom: 50px;
 
-    &:hover {
-        cursor: pointer;
+    .marketing-card-box {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
 
-        .title,
-        .remark {
-            color: #695aff;
+        .marketing-card {
+            position: relative;
+            padding: 20px;
+            width: 252px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            color: #000000;
+            border: 1px solid #e6e6e6;
+            cursor: pointer;
+            .icon {
+                margin-right: 10px;
+                width: 48px;
+                height: 48px;
+            }
+            .coming-soon {
+                position: absolute;
+                top: 0;
+                right: 0;
+                padding: 3px 6px;
+                font-size: 12px;
+                color: #666666;
+                background-color: #e6e6e6;
+            }
         }
     }
 
     .title {
-        font-weight: 700;
-        font-size: 18px;
-        margin-bottom: 12px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
     }
 
     .remark {

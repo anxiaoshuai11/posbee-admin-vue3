@@ -1,5 +1,8 @@
 <template>
     <div class="base">
+        <div class="w-100">
+            <SubTitle :title="$t('pointsRuleSetting')"></SubTitle>
+        </div>
         <!--积分功能开关-->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <div class="d-flex color333 flex-start">

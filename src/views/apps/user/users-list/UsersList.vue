@@ -1,8 +1,19 @@
 <template>
     <div>
         <div class="w-100 d-flex justify-content-between">
-            <SubTitle :title="$t('customerList')"></SubTitle>
+            <SubTitle :title="$t('memberList')"></SubTitle>
             <div class="d-flex align-items-center justify-content-end">
+                <v-select
+                    class="mr-2 w-184"
+                    style="background: #fff"
+                    v-model="selectPage"
+                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                    :clearable="false"
+                    label="name"
+                    :options="pageList"
+                    :reduce="(option) => option.path"
+                    :placeholder="$t('more')"
+                ></v-select>
                 <b-button class="mr-2" style="background: #fff" variant="outline-primary" @click="$refs.CustomerInfoImportModal.visible = true">
                     <span class="text-nowrap">{{ $t('customerInfoImport') }}</span>
                 </b-button>
@@ -238,6 +249,11 @@ export default {
             { sort: 12, sortBy: 'lastActive', sortDesc: true }
         ];
         return {
+            selectPage: null,
+            pageList: [
+                { name: this.$t('blackList'), path: '/black/list' },
+                { name: this.$t('customerTags'), path: '/tag' }
+            ],
             queryParams: {
                 isOpenSms: this.$t('all'),
                 merchantId: this.$store.state.user.userInfo.merchantId,
@@ -385,6 +401,14 @@ export default {
         }
     },
     watch: {
+        selectPage(newVal) {
+            //跳转黑名单/顾客标签
+            if (newVal) {
+                this.$router.push({
+                    path: newVal
+                });
+            }
+        },
         isOpenSms() {
             this.getCustomerList();
         },

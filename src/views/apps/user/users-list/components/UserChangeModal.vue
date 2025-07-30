@@ -150,14 +150,14 @@
                                     ></el-cascader>
                                 </b-form-group>
                                 <!-- 展示标签 -->
-                                <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
+                                <!--                                <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
                                     <div class="color333 ml-50 mr-1">{{ $t('hasSelectedNum') }}</div>
                                     <draggable v-model="selectedTags" animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass" @end="(val) => onEnd(val)">
                                         <el-tag v-for="(tag, index) in selectedTags" :key="index" closable class="mx-8" @close="deleteTags(tag)">
                                             <span>{{ tag.label }}</span>
                                         </el-tag>
                                     </draggable>
-                                </div>
+                                </div>-->
                             </b-col>
                         </b-row>
                     </b-form>
@@ -260,9 +260,11 @@ export default {
                     this.form.state = res.state;
                     this.form.zip = res.zip;
                     this.form.country = res.country;
-                    this.form.tagList = res.userTagVOList?.map((x) => {
-                        return this.selectLable(x.tag, this.categoryArr);
-                    });
+                    this.form.tagList = res.userTagVOList
+                        ?.map((x) => {
+                            return this.selectLable(x.tag, this.categoryArr);
+                        })
+                        .filter((x) => x);
 
                     setTimeout(() => {
                         let arr = this.$refs.cascaderTag.getCheckedNodes({ leafOnly: true }).map((el) => {
@@ -271,7 +273,7 @@ export default {
                                 label: el.label
                             };
                         });
-                        this.selectedTags = this.form.tagList.map((id) => arr.find((item) => item.value === id));
+                        this.selectedTags = this.form.tagList.map((id) => arr.find((item) => item.value === id)).filter((x) => x);
                     }, 500);
                 })
                 .finally(() => {

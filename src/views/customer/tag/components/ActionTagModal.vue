@@ -72,9 +72,6 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['colorList']),
-        appendVal() {
-            return `${this.name.length}/40`;
-        },
         modalTitle() {
             //编辑标签分类/新建标签分类
             return this.curCategory.categoryName ? this.$t('editTagClassification') : this.$t('addTagClassification');
@@ -102,11 +99,12 @@ export default {
     },
     created() {},
     methods: {
-        submitFun() {
+        submitFun({ showSubmitLoading }) {
             this.$refs['tagRules'].validate().then((success) => {
                 if (!success) {
                     return;
                 }
+                showSubmitLoading(true);
                 let params = {
                     categoryName: this.categoryName,
                     color: this.tagColor,
@@ -122,11 +120,15 @@ export default {
                             return item;
                         })
                     ];
-                    edit_category_tag(params).then(() => {
-                        this.$bus.$emit('updateTagCategoryList');
-                        this.$message.success();
-                        this.visible = false;
-                    });
+                    edit_category_tag(params)
+                        .then(() => {
+                            this.$bus.$emit('updateTagCategoryList');
+                            this.$message.success();
+                            this.visible = false;
+                        })
+                        .finally(() => {
+                            showSubmitLoading(false);
+                        });
                 } else {
                     //添加
                     let tagList = this.tagList.filter((item) => item.tagName.trim());
@@ -134,11 +136,15 @@ export default {
                         return item.tagName;
                     });
 
-                    creat_tag_category(params).then(() => {
-                        this.visible = false;
-                        this.$bus.$emit('updateTagCategoryList');
-                        this.$message.success();
-                    });
+                    creat_tag_category(params)
+                        .then(() => {
+                            this.visible = false;
+                            this.$bus.$emit('updateTagCategoryList');
+                            this.$message.success();
+                        })
+                        .finally(() => {
+                            showSubmitLoading(false);
+                        });
                 }
             });
         },
