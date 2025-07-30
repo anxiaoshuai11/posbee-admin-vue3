@@ -2,24 +2,117 @@ export function getMarketing() {
     const list = [
         {
             id: 1,
-            label: 'couponText',
-            remark: 'setShopMaxout',
-            name: 'couponText',
-            path: '/marketing/coupon'
+            label: 'loyalty',
+            list: [
+                {
+                    //会员明细
+                    id: 1,
+                    label: 'memberList',
+                    icon: require('@/assets/images/marketing/memberList.svg'),
+                    launchDate: '',
+                    path: '/apps/users/list'
+                },
+                {
+                    //积分规则设置
+                    id: 2,
+                    label: 'pointsRuleSetting',
+                    icon: require('@/assets/images/marketing/pointsRuleSetting.svg'),
+                    launchDate: '',
+                    path: '/integral/setting'
+                },
+                {
+                    //积分明细 | 积分增减
+                    id: 3,
+                    label: 'pointsDetails',
+                    icon: require('@/assets/images/marketing/pointsDetails.svg'),
+                    launchDate: '',
+                    path: '/integral/detail'
+                },
+                {
+                    //短信营销
+                    id: 4,
+                    label: 'SMSManagement',
+                    icon: require('@/assets/images/marketing/SMSManagement.svg'),
+                    launchDate: '',
+                    path: '/marketing/groupSending'
+                },
+                {
+                    //注册二维码定制
+                    id: 5,
+                    label: 'registrationQRCode',
+                    icon: require('@/assets/images/marketing/registrationQRCode.svg'),
+                    launchDate: '8/31',
+                    path: ''
+                },
+                {
+                    //注册引导页定制
+                    id: 6,
+                    label: 'landingPageDesign',
+                    icon: require('@/assets/images/marketing/landingPageDesign.svg'),
+                    launchDate: '8/31',
+                    path: ''
+                },
+                {
+                    //积分兑换餐品
+                    id: 7,
+                    label: 'pointsRedeem',
+                    icon: require('@/assets/images/marketing/pointsRedeem.svg'),
+                    launchDate: '9/30',
+                    path: ''
+                }
+            ]
         },
         {
             id: 2,
-            label: 'groupSending',
-            remark: 'SendSMSNotifications',
-            name: 'groupSending',
-            path: '/marketing/groupSending'
+            label: 'giftCard',
+            list: [
+                {
+                    //实体礼品卡
+                    id: 1,
+                    label: 'giftCards',
+                    icon: require('@/assets/images/marketing/giftCards.svg'),
+                    launchDate: '',
+                    path: '/marketing/giftCard'
+                },
+                {
+                    //电子礼品卡管理
+                    id: 2,
+                    label: 'eGiftCardsSetting',
+                    icon: require('@/assets/images/marketing/eGiftCardsSetting.svg'),
+                    launchDate: '9/30',
+                    path: ''
+                }
+            ]
         },
         {
             id: 3,
-            label: 'giftCard',
-            remark: 'giftCardLabel',
-            name: 'giftCard',
-            path: '/marketing/giftCard'
+            label: 'growthTools',
+            list: [
+                {
+                    //优惠券管理
+                    id: 1,
+                    label: 'couponManagement',
+                    icon: require('@/assets/images/marketing/couponManagement.svg'),
+                    launchDate: '',
+                    path: '/marketing/coupon'
+                },
+                {
+                    //买A送B
+                    id: 2,
+                    label: 'buyOneGetOne',
+                    icon: require('@/assets/images/marketing/buyOneGetOne.svg'),
+                    launchDate: '9/30',
+                    path: ''
+                },
+                {
+                    //整单|分类折扣
+                    id: 3,
+                    label: 'happyHour',
+                    icon: require('@/assets/images/marketing/happyHour.svg'),
+                    launchDate: '8/31',
+                    path: ''
+                }
+            ]
         }
     ];
     return list;

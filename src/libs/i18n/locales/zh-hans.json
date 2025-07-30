@@ -592,6 +592,7 @@
     "onlinePayWay": "线上支付方式",
     "serviceMobile": "客服电话",
     "displayName": "展示名称",
+    "tipSuggestion": "小费建议",
     "tipPopover": "关闭后，结算时确认订单界面将不会出现小费。",
     "packPopover": "关闭后，结算时确认订单界面将不会出现打包费。",
     "enterPwsVer": "请输入您的密码进行验证",
@@ -892,7 +893,7 @@
     "taxTipsSure": "餐品{item name}的税设置为继承父级，选择的选项与父级不一致，则点击确认后，会将以上餐品的税设置调整为独立配置，请确认。",
     "enterPWS": "请输入您的账号密码",
     "storePay": "店内支付",
-    "cardPoint": "CardPointe",
+    "cardPoint": "刷卡费率扣除",
     "iKnow": "我知道了",
     "email": "邮箱",
     "closeBtn": "关闭",
@@ -1601,15 +1602,16 @@
     "brandLogo": "品牌logo",
     "designatedStore": "指定门店",
     "brandIntroduce": "品牌介绍",
-    "cardtipSetting": "Card Tip审核设置",
-    "posCardInputBefore": "POS端Card Tip比例超过",
+    "cardtipSetting": "刷卡小费审核设置",
+    "posCardInputBefore": "POS端刷卡时，小费比例超过",
     "posCardInputAfter": "%时，需管理员输入PIN码验证",
     "required": "必填",
     "exceedWarning": "请输入不超过两位小数点的正数",
-    "gratuitySetting": "Gratuity设置",
+    "gratuitySetting": "服务费设置",
     "posSettingCloseTips": "关闭后不再生效，是否确认?",
     "gratuityInputBefore": "POS端堂食用餐人数达到或超过",
     "gratuityInputAfter": "人时，收取",
+    "gratuitys": "服务费",
     "gratuity": "Gratuity",
     "gratuityTips": "在统计时间范围内，由餐厅确定并加到账单上的固定服务费。",
     "positiveInteger": "请输入正整数",
@@ -2296,6 +2298,7 @@
     "ruleStep3": "Step 3 选择参与分配的员工",
     "selectEmployee": "选择员工",
     "sumMust100": "所有员工比例之和需等于100%",
+    "totalProportion": "当前比例总和",
     "sharedFromTipPool": "从小费池获得",
     "confirmRemoveIt": "确定要移除吗？",
     "otherRefund": "其他退款",
@@ -2306,10 +2309,6 @@
     "moreThan60": "超过60天未活跃",
     "moreThan90": "超过90天未活跃",
     "deliveryDistance": "配送距离",
-    "downLoad": "下载",
-    "diyQrcode": "",
-    "registerQrCode": "注册会员二维码",
-    "uploadPic": "上传图片",
     "loyalty": "会员忠诚度",
     "memberList": "会员列表",
     "pointsRuleSetting": "积分规则设置",
@@ -2328,6 +2327,39 @@
     "comingSoonTips": "正在紧锣密鼓开发中，预计{xxx}上线",
     "processingFee": "刷卡费",
     "userLimitNum": "使用次数",
+    "downLoad": "下载",
+    "registerQrCode": "注册会员二维码",
+    "uploadPic": "上传图片",
+    "qrCreate": "开始设计",
+    "downWithout": "仅下载二维码（不含背景图）",
+    "uploadQrplaceholder": "请上传您想使用的图片，我们将自动为您生成可用素材",
+    "generateImg": "我们为您生成了三种尺寸的图片",
+    "landPageDesign": "注册引导页定制",
+    "freshStyle": "清新可爱风",
+    "modernStyle": "时尚简约风",
+    "oldStyle": "经典Old School",
+    "diyLandingPage": "自定义引导页",
+    "editNow": "开始编辑",
+    "bgImg": "背景图片",
+    "imgResolution": "图片会根据用户手机分辨率，自动裁剪适配",
+    "topText": "顶部文案",
+    "textColor": "文案颜色",
+    "buttonText": "按钮文案",
+    "previewQr": "预览效果",
+    "diyQrPage": "自定义二维码",
+    "reportSeting": "报表设置",
+    "businessModules": "业务模块",
+    "setOption": "设置项",
+    "housecashCalculate": "现金余额计算",
+    "housecashCalculateFormula": "现金余额 = 现金实收金额 - 支付小费",
+    "chooseNeedPayTip": "选择要支付的小费",
+    "payTip": "支付小费",
+    "unpaidTip": "不支付小费",
+    "buttonColor": "按钮颜色",
+    "amountCeded": "分出金额",
+    "currentRules1": "当前规则：按出勤工时分配",
+    "currentRules2": "当前规则：按固定比例分配",
+    "currentRules3": "当前规则：不进行分配",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2547,16 +2579,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2566,17 +2591,9 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    },
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2593,11 +2610,5 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": {
-        "mealName": "餐品名称",
-        "groupName": "分组名称",
-        "menuName": "菜单名称",
-        "modifier": "口味加料选项",
-        "group": "分组"
-    }
+    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
 }

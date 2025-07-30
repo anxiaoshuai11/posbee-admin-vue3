@@ -68,13 +68,13 @@ export default {
                 icon: require('../../assets/image/menus/organization.svg'),
                 activeIcon: require('../../assets/image/menus/organization-active.svg')
             },
-            {
-                //客户
-                title: 'customer',
-                icon: require('../../assets/image/menus/customer.svg'),
-                activeIcon: require('../../assets/image/menus/customer-active.svg'),
-                route: 'customer'
-            },
+            // {
+            //     //客户
+            //     title: 'customer',
+            //     icon: require('../../assets/image/menus/customer.svg'),
+            //     activeIcon: require('../../assets/image/menus/customer-active.svg'),
+            //     route: 'customer'
+            // },
             {
                 //报表
                 title: 'reportForm',

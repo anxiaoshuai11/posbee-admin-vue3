@@ -1,15 +1,14 @@
 <template>
     <div>
         <div class="w-100">
-            <SubTitle :title="$t('integrateSystem')"></SubTitle>
+            <SubTitle :title="$t('pointsDetails')"></SubTitle>
         </div>
         <div class="default-card mt-1">
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
         </div>
 
-        <PointDetail v-show="activeIndex === 0"></PointDetail>
-        <PointRuleSetting v-show="activeIndex === 1"></PointRuleSetting>
-        <PointAddAndReduce v-show="activeIndex === 2"></PointAddAndReduce>
+        <PointDetail v-if="activeIndex === 0"></PointDetail>
+        <PointAddAndReduce v-if="activeIndex === 1"></PointAddAndReduce>
     </div>
 </template>
 <script>
@@ -24,7 +23,7 @@ export default {
     },
     data() {
         return {
-            tabArr: [{ text: this.$t('integrateDetail') }, { text: this.$t('ruleSetting') }, { text: this.$t('pointAddAndReduce') }],
+            tabArr: [{ text: this.$t('integrateDetail') }, { text: this.$t('pointAddAndReduce') }],
             activeIndex: 0
         };
     },
