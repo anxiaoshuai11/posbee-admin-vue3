@@ -13,6 +13,8 @@
         <TaxOthers v-show="activeIndex === 1"></TaxOthers>
         <!-- 退款设置 -->
         <RefundSetting v-show="activeIndex === 2"></RefundSetting>
+        <!-- 小费设置 -->
+        <TipSetting v-show="activeIndex === 3"></TipSetting>
     </div>
 </template>
 
@@ -20,17 +22,20 @@
 import PayWay from './payway/index.vue';
 import TaxOthers from './tax-others/index.vue';
 import RefundSetting from './refund-setting/index.vue';
+import TipSetting from './tip-setting/index.vue';
 import Tabs from '@/views/pay/components/Tabs.vue';
 export default {
+    name: 'pay-set',
     components: {
         PayWay,
         TaxOthers,
         RefundSetting,
+        TipSetting,
         Tabs
     },
     data() {
         return {
-            tabArr: [{ text: this.$t('paymentMethods') }, { text: this.$t('taxAndother') }, { text: this.$t('refundSet') }],
+            tabArr: [{ text: this.$t('paymentMethods') }, { text: this.$t('taxAndother') }, { text: this.$t('refundSet') }, { text: this.$t('tipSetting') }],
             activeIndex: 0
         };
     },

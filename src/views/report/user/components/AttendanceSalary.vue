@@ -29,13 +29,21 @@
                             {{ dealPrice(scope.row.tipAmount) }}
                         </template>
                     </el-table-column>
-                    <el-table-column prop="tipOutAmount" :label="$t('earnedTip')" sortable min-width="180">
-                        <template slot="header">
-                            {{ $t('tipSeparate') }}
-                            <span v-show="resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span>
+                    <el-table-column v-for="col in showHiddenList" v-if="col.show" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
+                        <template v-if="col.isCustomHeader" #header>
+                            {{ col.label }}
+                            <span v-if="col.prop === 'tipOutAmount' && resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span>
+                            <el-tooltip v-if="col.prop === 'tipOutAmount' && resData.tipRatioType" effect="dark" :content="tipOutAmountTips" placement="top">
+                                <i class="el-icon-warning"></i>
+                            </el-tooltip>
+
+                            <el-tooltip v-if="col.prop === 'tipPoolInAmount' && resData.tipPoolDistributionType" effect="dark" :content="tipPoolInAmountTips" placement="top">
+                                <i class="el-icon-warning"></i>
+                            </el-tooltip>
                         </template>
-                        <template slot-scope="scope">
-                            {{ dealPrice(scope.row.tipOutAmount) }}
+
+                        <template #default="scope">
+                            {{ col.render(scope.row) }}
                         </template>
                     </el-table-column>
                     <el-table-column prop="earnedTip" :label="$t('earnedTip')" min-width="180" sortable>
@@ -83,6 +91,82 @@ export default {
             contraction: true
         };
     },
+    computed: {
+        //动态显隐列
+        showHiddenList() {
+            return [
+                {
+                    show: !this.resData.totalSaleAmountIsHidden,
+                    prop: 'saleAmount',
+                    label: this.$t('netSales_2'),
+                    minWidth: 150,
+                    render: (row) => this.dealPrice(row.saleAmount)
+                },
+                {
+                    show: !this.resData.totalTaxSaleAmountIsHidden,
+                    prop: 'taxSaleAmount',
+                    label: this.$t('taxNetSales'),
+                    minWidth: 150,
+                    render: (row) => this.dealPrice(row.taxSaleAmount)
+                },
+                {
+                    show: !this.resData.totalCardFeeIsHidden,
+                    prop: 'cardRateAmount',
+                    label: this.$t('cardPoint'),
+                    minWidth: 180,
+                    render: (row) => this.dealPrice(row.cardRateAmount)
+                },
+                {
+                    show: this.resData.tipPoolEnable,
+                    prop: 'tipOutAmount',
+                    label: this.$t('tipSeparate'),
+                    minWidth: 180,
+                    isCustomHeader: true,
+                    render: (row) => this.dealPrice(row.tipOutAmount)
+                },
+                {
+                    show: this.resData.tipPoolEnable,
+                    prop: 'tipPoolInAmount',
+                    label: this.$t('sharedFromTipPool'),
+                    minWidth: 150,
+                    isCustomHeader: true,
+                    render: (row) => this.dealPrice(row.tipPoolInAmount)
+                }
+            ];
+        },
+        //小费分出提示
+        tipOutAmountTips() {
+            let type = '';
+            switch (this.resData.tipRatioType) {
+                case 1:
+                    type = this.$t('tipsGratuity');
+                    break;
+                case 2:
+                    type = this.$t('netSales_2');
+                    break;
+                default:
+                    type = this.$t('grandTotal');
+                    break;
+            }
+            return `${this.$t('amountCeded')} = ${type} * ${this.divide100(this.resData.tipInRate)}%`;
+        },
+        //从小费池获得提示
+        tipPoolInAmountTips() {
+            let text = '';
+            switch (this.resData.tipPoolDistributionType) {
+                case 1:
+                    text = this.$t('currentRules1');
+                    break;
+                case 2:
+                    text = this.$t('currentRules2');
+                    break;
+                default:
+                    text = this.$t('currentRules3');
+                    break;
+            }
+            return text;
+        }
+    },
     methods: {
         dealPrice,
         divide100,
@@ -90,23 +174,22 @@ export default {
             this.contraction = val;
         },
         getSummaries(params) {
-            return [
-                this.$t('total'),
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                this.resData.totalDuration,
-                this.dealPrice(this.resData.totalSubtotal),
-                this.dealPrice(this.resData.totalTipAmount),
-                this.dealPrice(this.resData.totalTipOutAmount),
-                this.dealPrice(this.resData.totalEarnedTip),
-                this.dealPrice(this.resData.total),
-                this.dealPrice(this.resData.totalRTip)
-            ];
+            let columns = [this.$t('total'), '', '', '', '', '', '', '', this.resData.totalDuration, this.dealPrice(this.resData.totalSubtotal), this.dealPrice(this.resData.totalTipAmount)];
+            if (!this.resData.totalSaleAmountIsHidden) {
+                columns.push(this.dealPrice(this.resData.totalSaleAmount));
+            }
+            if (!this.resData.totalTaxSaleAmountIsHidden) {
+                columns.push(this.dealPrice(this.resData.totalTaxSaleAmount));
+            }
+            if (!this.resData.totalCardFeeIsHidden) {
+                columns.push(this.dealPrice(this.resData.totalCardRateAmount));
+            }
+            if (this.resData.tipPoolEnable) {
+                columns.push(this.dealPrice(this.resData.totalTipOutAmount));
+                columns.push(this.dealPrice(this.resData.totalTipPoolInAmount));
+            }
+            columns = columns.concat([this.dealPrice(this.resData.totalEarnedTip), this.dealPrice(this.resData.total), this.dealPrice(this.resData.totalRTip)]);
+            return columns;
         }
     }
 };

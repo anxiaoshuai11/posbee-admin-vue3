@@ -35,6 +35,14 @@ export const payOption = [
                 params: {
                     tabIndex: 2
                 }
+            },
+            {
+                label: 'tipSetting',
+                remark: 'template.tipSetting',
+                name: 'pay-set',
+                params: {
+                    tabIndex: 3
+                }
             }
         ]
     }
