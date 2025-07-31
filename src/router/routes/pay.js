@@ -23,5 +23,14 @@ export default [
             action: 'read',
             contentClass: 'bg-f5f5f5'
         }
+    },
+    {
+        path: '/tip-pool',
+        name: 'tip-pool',
+        component: () => import('@/views/pay/tip-pool/index.vue'),
+        meta: {
+            action: 'read',
+            contentClass: 'bg-f5f5f5'
+        }
     }
 ];

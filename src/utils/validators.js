@@ -70,7 +70,7 @@ export function codeLimit(value) {
  *@param: item:对象；
  *@param: key：item的属性
  */
-export function validatorNum(item, key) {
+export function validatorNum(item, key, precision = 2) {
     setTimeout(() => {
         let value = item[key].trim();
         // 只允许输入数字和小数点，并且保留两位小数
@@ -78,7 +78,7 @@ export function validatorNum(item, key) {
         value = value.replace(/^\./g, ''); // 如果小数点在第一位，则去除
         value = value.replace(/\.{2,}/g, '.'); // 限制只能输入一个小数点
         value = value.replace('.', '$#$').replace(/\./g, '').replace('$#$', '.'); // 防止多个小数点
-        value = value.replace(/^(\-)*(\d+)\.(\d\d).*$/, '$1$2.$3'); // 限制只能输入两位小数
+        value = value.replace(new RegExp(`^(\\-)*(\\d+)\\.(\\d{${precision}}).*`), '$1$2.$3'); // 限制只能输入两位小数
         // 更新输入框对应的数组元素属性值
         item[key] = value;
     }, 0);

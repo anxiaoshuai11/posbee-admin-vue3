@@ -2282,7 +2282,7 @@
     "setItNow": "Set it now",
     "intoPool": "of {xxx} goes into the tip pool.",
     "tipsGratuity": "Tips and Gratuity",
-    "netSales_2": "Net Sales",
+    "netSales_2": "Gross Sales",
     "grandTotal": "Grand Total",
     "basedWorkingHours": "Based on working hours",
     "allocationFormula": "Tips received = Tip Pool Amount * (One's working hours / Total working hours)",
