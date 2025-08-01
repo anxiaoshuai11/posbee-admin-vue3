@@ -893,7 +893,7 @@
     "taxTipsSure": "The tax for menu item {item name} is set to inherit from the parent level. If the selected option is inconsistent with the parent level, clicking confirm will adjust the tax settings for the above menu items to independent configuration. Please confirm.",
     "enterPWS": "Please enter your account password.",
     "storePay": "Pay In Store",
-    "cardPoint": "Card Processing Fee",
+    "cardPoint": "CardPointe",
     "iKnow": "Got It",
     "email": "Email",
     "closeBtn": "Cancel",
@@ -2360,6 +2360,7 @@
     "currentRules1": "According to working hours",
     "currentRules2": "According to fixed percentage",
     "currentRules3": "No tip sharing",
+    "cardCreditRateDeduction": "Card Processing Fee",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
