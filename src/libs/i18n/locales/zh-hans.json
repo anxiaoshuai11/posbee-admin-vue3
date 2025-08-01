@@ -893,7 +893,7 @@
     "taxTipsSure": "餐品{item name}的税设置为继承父级，选择的选项与父级不一致，则点击确认后，会将以上餐品的税设置调整为独立配置，请确认。",
     "enterPWS": "请输入您的账号密码",
     "storePay": "店内支付",
-    "cardPoint": "刷卡费率扣除",
+    "cardPoint": "CardPointe",
     "iKnow": "我知道了",
     "email": "邮箱",
     "closeBtn": "关闭",
@@ -2360,6 +2360,7 @@
     "currentRules1": "当前规则：按出勤工时分配",
     "currentRules2": "当前规则：按固定比例分配",
     "currentRules3": "当前规则：不进行分配",
+    "cardCreditRateDeduction": "刷卡费率扣除",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
