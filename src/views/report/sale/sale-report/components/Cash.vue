@@ -5,7 +5,7 @@
         </div>
         <div class="pc-show">
             <div class="fake-head">
-                <div v-for="(it, index) in titleList" :key="index" class="th-font w-20" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : 'alignCenter'">
+                <div v-for="(it, index) in titleList" :key="index" class="th-font w-25" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : 'alignCenter'">
                     <TextPopper v-if="needTip(it.title)" :direction="'bottom'" :title="it.title">
                         {{ needTip(it.title) }}
                     </TextPopper>
@@ -16,13 +16,14 @@
                 <b-tbody>
                     <!--总销售额-->
                     <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.cashName) ? 'bold-tr' : ''">
-                        <b-td class="col-two w-20">
+                        <b-td class="col-two w-25">
                             {{ item.cashName }}
                         </b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.totalAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.refundAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.tip) }}</b-td>
-                        <b-td class="alignRight w-20">{{ dealPrice(item.cashAmount) }}</b-td>
+                        <b-td class="alignCenter w-25">{{ dealPrice(item.totalAmount) }}</b-td>
+                        <b-td class="alignCenter w-25">{{ dealPrice(item.refundAmount) }}</b-td>
+                        <b-td class="alignRight w-25">{{ dealPrice(item.cashCollected) }}</b-td>
+                        <!-- <b-td class="alignCenter w-20">{{ dealPrice(item.tip) }}</b-td>
+                        <b-td class="alignRight w-20">{{ dealPrice(item.cashAmount) }}</b-td> -->
                     </b-tr>
                 </b-tbody>
             </b-table-simple>
@@ -65,7 +66,14 @@ export default {
     data() {
         return {
             mobileData: [],
-            titleList: [{ title: this.$t('project') }, { title: this.$t('saleAmount') }, { title: this.$t('refundFee') }, { title: this.$t('cashTip') }, { title: this.$t('cashBoxAmount') }],
+            titleList: [
+                { title: this.$t('project') },
+                { title: this.$t('cashSales') },
+                { title: this.$t('cashRefunds') },
+                { title: this.$t('reallyAmount') }
+                // { title: this.$t('cashTip') },
+                // { title: this.$t('cashBoxAmount') }
+            ],
             moduleShow: true
         };
     },
@@ -85,8 +93,9 @@ export default {
                 list[0][`item${index}`] = item.cashName;
                 list[1][`item${index}`] = this.dealPrice(item.totalAmount);
                 list[2][`item${index}`] = this.dealPrice(item.refundAmount);
-                list[3][`item${index}`] = this.dealPrice(item.tip);
-                list[4][`item${index}`] = this.dealPrice(item.cashAmount);
+                list[3][`item${index}`] = this.dealPrice(item.cashCollected);
+                // list[4][`item${index}`] = this.dealPrice(item.tip);
+                // list[5][`item${index}`] = this.dealPrice(item.cashAmount);
             });
             this.mobileData = list;
         },

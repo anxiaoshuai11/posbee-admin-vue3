@@ -20,6 +20,9 @@
                             {{ item.cardType }}
                         </b-td>
                         <b-td class="alignCenter w-20">
+                            {{ item.orderCount }}
+                        </b-td>
+                        <b-td class="alignCenter w-20">
                             {{ item.orderNum }}
                         </b-td>
                         <b-td class="alignCenter w-20">{{ dealPrice(item.totalAmount) }}</b-td>
@@ -68,7 +71,14 @@ export default {
     data() {
         return {
             mobileData: [],
-            titleList: [{ title: this.$t('project') }, { title: this.$t('strokeCount') }, { title: this.$t('payTotalAmount') }, { title: this.$t('refundFee') }, { title: this.$t('reallyAmount') }]
+            titleList: [
+                { title: this.$t('project') },
+                { title: this.$t('orderNums') },
+                { title: this.$t('strokeCount') },
+                { title: this.$t('payTotalAmount') },
+                { title: this.$t('refundFee') },
+                { title: this.$t('reallyAmount') }
+            ]
         };
     },
     methods: {
