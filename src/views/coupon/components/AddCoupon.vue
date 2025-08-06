@@ -277,7 +277,7 @@ export default {
             this.userLimitNum = '';
             this.$store.commit('coupon/SETCOUPONID', '');
         },
-        submitFun() {
+        submitFun({ showSubmitLoading }) {
             this.$refs.couponForm.validate().then((success) => {
                 if (!success) {
                     return;
@@ -315,7 +315,7 @@ export default {
                     userType: this.forTheCrowd.value,
                     userLimitNum: this.userLimitNum
                 };
-                this.$emit('confirm', data);
+                this.$emit('confirm', data, showSubmitLoading);
             });
         },
         priceInputFun(value) {
