@@ -225,14 +225,17 @@ export default {
             return val.discountType === 1 ? str : text;
         },
         // 添加
-        addCouponSubmit(data) {
-            add_coupon(data).then((res) => {
-                this.$message.success();
-                this.$refs.AddCoupon.visible = false;
-                this.orderBy = 'create_time desc';
-                this.getCouponList();
-                this.$refs.AddCoupon.cancelFun();
-            });
+        addCouponSubmit(data, showSubmitLoading) {
+            showSubmitLoading(true);
+            add_coupon(data)
+                .then((res) => {
+                    this.$message.success();
+                    this.$refs.AddCoupon.visible = false;
+                    this.orderBy = 'create_time desc';
+                    this.getCouponList();
+                    this.$refs.AddCoupon.cancelFun();
+                })
+                .finally(() => showSubmitLoading(false));
         },
         // 处理生效时间
         handleLifeTime(item) {
@@ -269,15 +272,18 @@ export default {
                 title: this.langReplace(this.$t('delCouponTips'), [item.code]),
                 content: this.langReplace(this.$t('delCouponTipsText'), [item.code]),
                 confirmText: this.$t('delete'),
-                confirmCallback: ({ hideModal }) => {
-                    del_coupon(item.couponId).then((res) => {
-                        hideModal();
-                        this.$message.success();
-                        if (this.couponList.length === 1 && this.pageVO.pageNum > 1) {
-                            this.pageVO.pageNum--;
-                        }
-                        this.getCouponList();
-                    });
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true);
+                    del_coupon(item.couponId)
+                        .then((res) => {
+                            hideModal();
+                            this.$message.success();
+                            if (this.couponList.length === 1 && this.pageVO.pageNum > 1) {
+                                this.pageVO.pageNum--;
+                            }
+                            this.getCouponList();
+                        })
+                        .finally(() => showSubmitLoading(false));
                 }
             });
         },

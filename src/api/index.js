@@ -49,7 +49,7 @@ const request = axios.create({
 request.interceptors.request.use((config) => {
     let packageJson = require('../../package.json');
     let timestamp = Date.now();
-    let nonce = md5(sessionId + uuidv4() + timestamp);
+    let nonce = md5(sessionId + uuidv4() + timestamp + Math.random());
     let prefix = 'U2FsdGVkX19VqXnNphGB1nW';
     let suffix = 'oAKh2huu35WlkLYe9M70=';
 
