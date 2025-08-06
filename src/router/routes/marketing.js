@@ -32,5 +32,25 @@ export default [
         meta: {
             resource: 'giftCard'
         }
+    },
+    {
+        path: '/marketing/registerQr',
+        name: 'registerQr',
+        component: () => import('@/views/marketing/registerQr/index.vue')
+    },
+    {
+        path: '/marketing/diyQrcode',
+        name: 'diyQrcode',
+        component: () => import('@/views/marketing/diyQrcode/index.vue')
+    },
+    {
+        path: '/marketing/diyRegisterGuide',
+        name: 'diyRegisterGuide',
+        component: () => import('@/views/marketing/diyRegisterGuide/index.vue')
+    },
+    {
+        path: '/marketing/registerGuide',
+        name: 'registerGuide',
+        component: () => import('@/views/marketing/registerGuide/index.vue')
     }
 ];
