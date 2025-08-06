@@ -13,6 +13,7 @@ export function common_upload(file, folder = 'common-files') {
                 region: 'us-east-2',
                 credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken)
             });
+            console.log('file', file);
             const s3 = new AWS.S3();
             const fileSuffix = file.name.substr(file.name.lastIndexOf('.') + 1);
             const key = `${new Date().getTime()}_${Math.random().toFixed(2)}.${fileSuffix}`;

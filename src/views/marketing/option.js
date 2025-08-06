@@ -41,16 +41,14 @@ export function getMarketing() {
                     id: 5,
                     label: 'registrationQRCode',
                     icon: require('@/assets/images/marketing/registrationQRCode.svg'),
-                    launchDate: '8/31',
-                    path: ''
+                    path: '/marketing/registerQr'
                 },
                 {
                     //注册引导页定制
                     id: 6,
                     label: 'landingPageDesign',
                     icon: require('@/assets/images/marketing/landingPageDesign.svg'),
-                    launchDate: '8/31',
-                    path: ''
+                    path: '/marketing/registerGuide'
                 },
                 {
                     //积分兑换餐品

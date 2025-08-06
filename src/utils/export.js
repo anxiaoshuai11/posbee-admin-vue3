@@ -5,13 +5,17 @@
  *@param: response 流
  *       fileName 文件名
  */
-export function exportFileFun(response, fileName) {
-    let blob = new Blob([response], { type: 'application/vnd.ms-excel;charset=utf-8' });
+export function exportFileFun(response, fileName, type = 'xlsx') {
+    const defaultType = {
+        xlsx: 'application/vnd.ms-excel;charset=utf-8',
+        zip: 'application/zip'
+    };
+    let blob = new Blob([response], { type: defaultType[type] });
     let url = window.URL.createObjectURL(blob);
     let downloadElement = document.createElement('a');
 
     downloadElement.href = url;
-    downloadElement.download = fileName;
+    downloadElement.download = fileName.endsWith(`.${type}`) ? fileName : `${fileName}.${type}`;
     document.body.appendChild(downloadElement);
     //点击下载
     downloadElement.click();
