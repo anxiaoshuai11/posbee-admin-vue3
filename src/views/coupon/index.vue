@@ -254,15 +254,18 @@ export default {
                 title: type === 2 ? this.langReplace(this.$t('enableTips'), [item.code]) : this.langReplace(this.$t('stopCouponTips'), [item.code]),
                 content: type === 2 ? this.$t('enableTipsText') : this.$t('stopCouponTipsText'),
                 confirmText: type === 2 ? this.$t('activation') : this.$t('deactivate'),
-                confirmCallback: ({ hideModal }) => {
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true);
                     update_coupon({
                         couponId: item.couponId,
                         status: type
-                    }).then((res) => {
-                        hideModal();
-                        this.$message.success();
-                        this.getCouponList();
-                    });
+                    })
+                        .then((res) => {
+                            hideModal();
+                            this.$message.success();
+                            this.getCouponList();
+                        })
+                        .finally(() => showSubmitLoading(false));
                 }
             });
         },
