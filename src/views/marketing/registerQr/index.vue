@@ -19,11 +19,11 @@
                 <img class="bg-img" src="@/assets/images/banner/qr3.png" />
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="handleDownload('1', 'oldStyle')">{{ $t('downLoad') }}</b-button>
             </div>
-            <div class="qr-card diy">
+            <div class="qr-card diy" @click="handleDownload('4')">
                 <div class="diy-content">
                     <div v-if="!showDiy" class="diy-container">
                         <div class="plus">+</div>
-                        <div class="diy-text">{{ $t('diyQrCode') }}</div>
+                        <div class="diy-text">{{ $t('diyQrPage') }}</div>
                     </div>
                     <img v-else class="bg-img" :src="showDiy" />
                 </div>
@@ -126,9 +126,11 @@ export default {
         padding: 40px;
         flex: 1;
         background-color: #fff;
+        overflow: auto;
         .qr-card {
             border-radius: 16px;
-            width: 247px;
+            width: 307px;
+            min-width: 307px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -137,7 +139,7 @@ export default {
 
             .bg-img {
                 width: 100%;
-                height: 440px;
+                height: 540px;
                 border-radius: 12px;
                 object-fit: cover;
                 margin-bottom: 24px;
@@ -163,9 +165,10 @@ export default {
                 margin-bottom: 24px;
             }
             &.diy {
+                cursor: pointer;
                 .diy-content {
                     width: 100%;
-                    height: 440px;
+                    height: 540px;
 
                     margin-bottom: 24px;
                     border: 1px dashed #c8c8c8;
