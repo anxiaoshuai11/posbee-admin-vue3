@@ -105,7 +105,7 @@ export default {
     font-weight: bold;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    text-transform: uppercase;
+
     letter-spacing: 1px;
     padding: 5px 10px;
     white-space: nowrap;
