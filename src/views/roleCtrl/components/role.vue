@@ -211,9 +211,8 @@ export default {
             });
         },
         handleCheckedChange(array) {
-            this.permissArray.map((item) => {
-                let target = array.filter((tar) => tar == item.value);
-                this.$set(item, 'show', target.length > 0);
+            this.permissArray.forEach((item) => {
+                this.$set(item, 'show', array.includes(item.value));
             });
         },
         checkValue() {
