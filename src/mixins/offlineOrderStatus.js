@@ -50,7 +50,8 @@ export const orderAllStatus = {
                 { label: this.$t('free'), value: '&_&_Free' },
                 { label: this.$t('other'), value: '&_&_Other' },
                 { label: this.$t('multiplePay'), value: '&_&_Combination' },
-                { label: this.$t('giftCard'), value: '&_&_Gift_Card' }
+                { label: this.$t('giftCard'), value: '&_&_Gift_Card' },
+                { label: 'Factor4', value: '&_&_Factor4' }
             ],
             //支付方式
             payTypeListOption: [
@@ -59,7 +60,8 @@ export const orderAllStatus = {
                 { label: this.$t('other'), value: '&_&_Other' },
                 { label: this.$t('free'), value: '&_&_Free' },
                 { label: this.$t('multiplePay'), value: '&_&_Combination' },
-                { label: this.$t('giftCard'), value: '&_&_Gift_Card' }
+                { label: this.$t('giftCard'), value: '&_&_Gift_Card' },
+                { label: 'Factor4', value: '&_&_Factor4' }
             ],
             // 点餐渠道
             orderChanelOptions: [
