@@ -152,53 +152,21 @@
                 <!-- 小费合计 -->
                 <b-tr class="tr-style bold-tr">
                     <b-td class="col-two">
-                        <TextPopper :title="$t('totalTips')">
+                        <TextPopper :title="tipDetail.totalTips ? tipDetail.totalTips.displayName : ''">
                             {{ $t('totalTipTips') }}
                         </TextPopper>
                     </b-td>
                     <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.totalTip) }}</span>
+                        <span>{{ tipDetail.totalTips ? dealPrice(tipDetail.totalTips.amount) : '' }}</span>
                     </b-td>
                 </b-tr>
                 <!-- 小费子级 -->
-                <b-tr class="tr-child-style" v-show="tipDetail.cashTip">
+                <b-tr class="tr-child-style" v-for="(item, index) in tipDetail.children" :key="index + item.key">
                     <b-td class="col-two-child">
-                        <span>{{ $t('cashTips') }}</span>
+                        <span>{{ item.displayName }}</span>
                     </b-td>
                     <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.cashTip) }}</span>
-                    </b-td>
-                </b-tr>
-                <b-tr class="tr-child-style" v-show="tipDetail.cardTip">
-                    <b-td class="col-two-child">
-                        <span>{{ $t('cardTip') }}</span>
-                    </b-td>
-                    <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.cardTip) }}</span>
-                    </b-td>
-                </b-tr>
-                <b-tr class="tr-child-style" v-show="tipDetail.cashTipGPrice">
-                    <b-td class="col-two-child">
-                        <span>{{ $t('cashGratuity') }}</span>
-                    </b-td>
-                    <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.cashTipGPrice) }}</span>
-                    </b-td>
-                </b-tr>
-                <b-tr class="tr-child-style" v-show="tipDetail.cardTipGPrice">
-                    <b-td class="col-two-child">
-                        <span>{{ $t('cardGratuity') }}</span>
-                    </b-td>
-                    <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.cardTipGPrice) }}</span>
-                    </b-td>
-                </b-tr>
-                <b-tr class="tr-child-style" v-show="tipDetail.thirdTip">
-                    <b-td class="col-two-child">
-                        <span>{{ $t('thirdTip') }}</span>
-                    </b-td>
-                    <b-td class="alignRight">
-                        <span>{{ dealPrice(tipDetail.thirdTip) }}</span>
+                        <span>{{ dealPrice(item.amount) }}</span>
                     </b-td>
                 </b-tr>
                 <!--其他费用-->
@@ -285,6 +253,24 @@
                     </b-td>
                     <b-td class="alignRight">
                         <span>{{ dealPrice(saleDatas.amountCollected) }}</span>
+                    </b-td>
+                </b-tr>
+                <!-- 支付小费 -->
+                <b-tr class="tr-style">
+                    <b-td class="col-two">
+                        {{ $t('payTip') }}
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.paidTip) }}</span>
+                    </b-td>
+                </b-tr>
+                <!-- 不支付小费 -->
+                <b-tr class="tr-style">
+                    <b-td class="col-two">
+                        {{ $t('unpaidTip') }}
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.unpaidTip) }}</span>
                     </b-td>
                 </b-tr>
                 <!-- 钱箱金额 -->

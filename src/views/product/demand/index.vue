@@ -19,7 +19,7 @@
                         {{ $t('groupSort') }}
                     </b-button>
                     <!-- <el-input v-trim :placeholder="$t('demandPlaceholder')" style="width: 20vw" v-model="kewords" class="input-with-select">
-                        <el-button type="primary" slot="append" icon="el-icon-search" style="background-color: #8157e9; color: #fff" @click="getList"></el-button>
+                        <el-button type="primary" slot="append" icon="el-icon-search" style="background-color: #7367F0; color: #fff" @click="getList"></el-button>
                     </el-input> -->
                     <b-form @submit="getList">
                         <div class="d-flex">

@@ -89,7 +89,8 @@ export default {
         },
         getClass(key, needIn) {
             // tip子级缩进
-            if (key.includes('Tip') && key != 'TotalTip' && needIn) {
+            let list = ['TotalTip', 'paidTip', 'unpaidTip'];
+            if (key.includes('Tip') && !list.includes(key) && needIn) {
                 return 'left_item item';
             }
             const className = {

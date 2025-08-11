@@ -364,7 +364,7 @@ export default {
     .timeArr {
         display: flex;
         background-color: #f2eefd;
-        color: #8157e9;
+        color: #7367f0;
         padding: 10px;
         .title {
             margin-right: 10px;
@@ -374,7 +374,7 @@ export default {
 
 .closedItem {
     background-color: #f2eefd;
-    color: #8157e9;
+    color: #7367f0;
     padding: 10px;
 }
 .mg-10 {

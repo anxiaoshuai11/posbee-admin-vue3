@@ -348,7 +348,7 @@ export default {
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background-color: #8157e9;
+        background-color: #7367f0;
         display: flex;
         align-items: center;
         justify-content: center;

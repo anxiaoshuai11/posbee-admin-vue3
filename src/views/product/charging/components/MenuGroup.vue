@@ -108,7 +108,7 @@ export default {
             if (selectedCount === 0) {
                 return `<span>(${total})</span>`;
             }
-            return `<span>(<span style="color: #8157e9;">${selectedCount}</span>/${total})</span>`;
+            return `<span>(<span style="color: #7367F0;">${selectedCount}</span>/${total})</span>`;
         },
         countSelectedItems(countItem) {
             return this.selectedList.filter((item) => item.menuId === countItem.menuId).length;
@@ -150,7 +150,7 @@ export default {
 
 <style scoped lang="scss">
 .color {
-    color: #8157e9;
+    color: #7367f0;
 }
 .groups {
     width: 200px;
