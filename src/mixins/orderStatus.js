@@ -44,7 +44,8 @@ export const orderAllStatus = {
                 { label: 'Apple Pay', value: '6' },
                 { label: this.$t('multiplePay'), value: '11' },
                 { label: this.$t('bankCard_2'), value: '12' },
-                { label: this.$t('other'), value: '13' }
+                { label: this.$t('other'), value: '13' },
+                { label: 'Factor4', value: '15' }
             ],
             //POS端的支付方式
             posPayTypeOption: [
@@ -52,7 +53,8 @@ export const orderAllStatus = {
                 { label: this.$t('other'), value: '24' },
                 { label: this.$t('bankCard_2'), value: '26' },
                 { label: this.$t('free'), value: '27' },
-                { label: this.$t('giftCard'), value: '28' }
+                { label: this.$t('giftCard'), value: '28' },
+                { label: 'Factor4', value: '35' }
             ],
             //POS端的退款方式
             posRefundTypeOption: [
