@@ -259,7 +259,7 @@ export default {
 
         .btn {
             margin-left: 15px;
-            color: #8157e9;
+            color: #7367f0;
         }
     }
 }

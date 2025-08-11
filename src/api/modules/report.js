@@ -139,7 +139,7 @@ export function get_refund_detail(data) {
 // 小费详情
 export function get_tip_detail(data) {
     return request({
-        url: 'report/new/revenue/new/tip',
+        url: 'report/total/tips/data',
         method: 'post',
         data
     });

@@ -391,11 +391,11 @@ export default {
     width: 300px;
     height: 40px;
     display: flex;
-    border: 1px solid #8157e9;
+    border: 1px solid #7367f0;
     border-radius: 8px;
     text-align: center;
     line-height: 40px;
-    color: #8157e9;
+    color: #7367f0;
     overflow: hidden;
 
     .bformradio {

@@ -321,7 +321,7 @@ export default {
 .add—tag-btn {
     height: 40px;
     padding: 0 20px;
-    color: #8157e9;
+    color: #7367f0;
     cursor: pointer;
     display: flex;
     align-items: center;

@@ -15,3 +15,21 @@ export function save_merchant_pos_setting_pay_first(data) {
         data
     });
 }
+
+// 获取报表设置
+export function get_report_setting(params) {
+    return request({
+        url: 'report/setting/get/report/setting',
+        method: 'get',
+        params
+    });
+}
+
+// 保存报表设置
+export function save_report_setting(data) {
+    return request({
+        url: 'report/setting/save/report/setting',
+        method: 'post',
+        data
+    });
+}

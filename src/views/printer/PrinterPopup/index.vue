@@ -778,8 +778,8 @@ export default {
     text-overflow: ellipsis;
 }
 .item-scheme-active {
-    background-color: #8157e9;
-    border: 1px solid #8157e9;
+    background-color: #7367f0;
+    border: 1px solid #7367f0;
     color: #ffffff;
 }
 </style>

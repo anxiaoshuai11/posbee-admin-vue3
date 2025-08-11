@@ -72,6 +72,6 @@ export default {
 }
 .item-active {
     background-color: #ece3fe;
-    border: 1px solid #8157e9;
+    border: 1px solid #7367f0;
 }
 </style>
