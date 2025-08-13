@@ -227,6 +227,9 @@ export default {
     watch: {
         visible: {
             handler(newVal) {
+                if (!newVal) {
+                    this.resetForm();
+                }
                 if (newVal && this.userId) {
                     this.getDetail();
                 }
