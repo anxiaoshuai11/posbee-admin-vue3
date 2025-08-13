@@ -2274,8 +2274,9 @@
     "previewDual": "Preview Dual Pricing Menu",
     "downloadCode": "Download QR Code",
     "tipSetting": "Tip Settings",
-    "cardProcessingFee": "Card Processing Fee",
-    "cardSwipeRate": "Card processing fee deducted when calculating employee tips:",
+    "cardProcessingFee": "Card Tip Processing Fee",
+    "cardSwipeRate": "Processing Fee:",
+    "cardProcessingFeeTips": "Percentage taken from card tips to cover the processing fee on the tip amount.",
     "tipPoolingManagement": "Tip Pooling Management",
     "enableTipPooling": "Enable Tip Pooling",
     "setItNow": "Set it now",
@@ -2367,6 +2368,9 @@
     "newCustomerTags": "Customer Tags",
     "deleteSuccess": "Deleted Successfully",
     "sendSmsToast": "Send SMS to customers with {xxx}, who also have tag {xxx}.",
+    "togo": "TO GO",
+    "togoMeal": "Print dine-in items marked as TOGO",
+    "togoMealTips": "When enabled, items in dine-in orders marked as TOGO will be printed using this scheme.",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2586,16 +2590,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2605,17 +2602,9 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    },
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2632,11 +2621,5 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": {
-        "mealName": "Items",
-        "groupName": "Category",
-        "menuName": "Menu",
-        "modifier": "Modifier Options",
-        "group": "Category"
-    }
+    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
 }
