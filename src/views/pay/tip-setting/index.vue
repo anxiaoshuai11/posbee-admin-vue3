@@ -150,8 +150,13 @@
             <b-row>
                 <b-col lg="12" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
-                        <div class="d-flex">
+                        <div class="d-flex align-items-center">
                             <LineTitle :title="$t('cardProcessingFee')"></LineTitle>
+                            <div id="cardProcessingFee-popover" class="popover-icon ml-8"></div>
+                            <b-popover target="cardProcessingFee-popover" triggers="click" placement="top">
+                                <!--刷卡收到的小费，需要扣除掉一定的刷卡费率-->
+                                <span>{{ $t('cardProcessingFeeTips') }}</span>
+                            </b-popover>
                             <b-form-checkbox class="ml-2" v-model="tipCardFeeEnable" name="check-button" switch inline @change="cardFeeSwitchChange"></b-form-checkbox>
                         </div>
                     </div>

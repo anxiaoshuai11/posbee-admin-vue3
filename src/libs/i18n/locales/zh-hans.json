@@ -2275,7 +2275,8 @@
     "downloadCode": "下载二维码",
     "tipSetting": "小费设置",
     "cardProcessingFee": "刷卡费率扣除",
-    "cardSwipeRate": "计算员工小费时，需扣除刷卡费率:",
+    "cardSwipeRate": "刷卡费率:",
+    "cardProcessingFeeTips": "刷卡收到的小费，需要扣除掉一定的刷卡费率",
     "tipPoolingManagement": "小费共享管理",
     "enableTipPooling": "启用小费池",
     "setItNow": "尚未设置，去设置",
@@ -2367,6 +2368,9 @@
     "newCustomerTags": "会员标签",
     "deleteSuccess": "删除成功",
     "sendSmsToast": "给 {xxx}，同时符合{xxx}标签的顾客发送短信",
+    "togo": "等取",
+    "togoMeal": "打印堂食等取餐品",
+    "togoMealTips": "开启后，堂食订单里标记了等取的餐品从该方案打印",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2586,16 +2590,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2605,17 +2602,9 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    },
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2632,11 +2621,5 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": {
-        "mealName": "餐品名称",
-        "groupName": "分组名称",
-        "menuName": "菜单名称",
-        "modifier": "口味加料选项",
-        "group": "分组"
-    }
+    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
 }
