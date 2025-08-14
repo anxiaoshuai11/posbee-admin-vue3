@@ -310,11 +310,10 @@ export default {
                 .then((res) => {
                     console.log('res,res', res);
                     this.downLoading = false;
-                    exportFileFun(res, 'QrCode.zip');
+                    exportFileFun(res, 'QrCode', 'zip');
                 })
                 .catch((error) => {
                     this.downLoading = false;
-                    console.log(error.msg);
                 });
         },
         //切换分页
