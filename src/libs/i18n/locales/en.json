@@ -1208,6 +1208,7 @@
     "validatorUrlValidator": "URL is invalid",
     "validatorPostiveInteger": "Please enter positive integer",
     "validatorOneDigits": "Please enter 1 decimal positive real number",
+    "validatorTwoDigits": "Please enter 2 decimal positive real number",
     "editCustomer": "Edit Customer",
     "checkPriceTips": "Please check the price of the specified time",
     "enterMealPriceTips": "Some food items do not have prices listed. Please enter the prices of the food items.",
