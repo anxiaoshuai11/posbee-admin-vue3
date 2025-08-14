@@ -46,7 +46,13 @@ export const validatorOneDigits = (val) => {
     const validOneDigits = reg.test(val);
     return validOneDigits;
 };
-
+export const validatorTwoDigits = (val) => {
+    /*包含1~2位小数的正实数 */
+    const reg = /^[0-9]+(.[0-9]{1,2})?$/;
+    /* eslint-enable no-useless-escape */
+    const validTwoDigits = reg.test(val);
+    return validTwoDigits;
+};
 export const validatorThreeDigits = (val) => {
     /*包含1~3位小数的正实数 */
     const reg = /^[0-9]+(.[0-9]{1,3})?$/;

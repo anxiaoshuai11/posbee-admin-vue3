@@ -27,7 +27,8 @@ import {
     validatorPostiveDigits,
     validatorPostiveInteger,
     validatorThreeDigits,
-    validatorOneDigits
+    validatorOneDigits,
+    validatorTwoDigits
 } from './validators';
 
 // ////////////////////////////////////////////////////////
@@ -98,6 +99,11 @@ export const threedigits = extend('threedigits', {
 export const onedigits = extend('onedigits', {
     validate: validatorOneDigits,
     message: i18n.t('validatorOneDigits')
+});
+
+export const twodigits = extend('twodigits', {
+    validate: validatorTwoDigits,
+    message: i18n.t('validatorTwoDigits')
 });
 
 // Install English and Arabic localizations.

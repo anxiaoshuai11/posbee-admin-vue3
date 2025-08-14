@@ -55,7 +55,7 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('pointRule')"></LineTitle>
-                <validation-provider #default="{ errors }" name="earnNum" rules="onedigits|positive">
+                <validation-provider #default="{ errors }" name="earnNum" rules="twodigits|positive">
                     <div class="d-flex align-items-center mt-2">
                         <div class="color333 mr-1">{{ $t('orderACQ') }}</div>
                         <b-input-group prepend="$" class="input-group-merge w-220">
