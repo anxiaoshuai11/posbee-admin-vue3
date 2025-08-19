@@ -62,7 +62,7 @@
                             <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
                         </b-input-group>
                         <div class="mx-2">= {{ $t('onePoints') }}</div>
-                        <div class="mx-2" v-show="earnNum > 0">$1 = {{ (1 / earnNum).toFixed(2) }}{{ $t('pts') }}</div>
+                        <div class="mx-2" v-show="earnNum > 0">$1 = {{ formatNumber(earnNum) }}{{ $t('pts') }}</div>
                     </div>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -260,6 +260,13 @@ export default {
                 }
             }
             return false;
+        },
+        formatNumber(val) {
+            let num = Number(1 / val);
+            // 保留两位小数
+            let fixed = num.toFixed(2);
+            // 去掉末尾多余的 0 和小数点
+            return fixed.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
         }
     }
 };
