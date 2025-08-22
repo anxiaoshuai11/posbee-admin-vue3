@@ -428,18 +428,23 @@ export default {
             this.$refs.editSortModal.visible = true;
         },
         //保存批量修改渠道
-        batchUpDown(orderingChannelIds, type) {
+        batchUpDown(orderingChannelIds, type, showSubmitLoading) {
+            showSubmitLoading(true);
             const params = {
                 mealIds: this.mealIds,
                 merchantId: this.merchantDetail.merchantId,
                 orderingChannelIds,
                 type
             };
-            meal_channel_update_batch(params).then(() => {
-                this.$message.success();
-                this.$store.dispatch('mealList/getMealList');
-                this.$refs.modifyChannelsModal.visible = false;
-            });
+            meal_channel_update_batch(params)
+                .then(() => {
+                    this.$message.success();
+                    this.$store.dispatch('mealList/getMealList');
+                    this.$refs.modifyChannelsModal.visible = false;
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         },
         //价格
         setPrice(list) {

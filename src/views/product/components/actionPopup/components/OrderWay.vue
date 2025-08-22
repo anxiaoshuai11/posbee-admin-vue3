@@ -10,11 +10,13 @@
                 :value="item.changeChannelOrderingId"
                 inline
                 :disabled="!item.isChange || index === 0"
+                @change="(val) => selectedChannelsChange(val, item.changeChannelOrderingId)"
             >
                 {{ item.name }}
             </b-form-checkbox>
         </b-form-checkbox-group>
-        <div class="order-way" v-show="hasOnline">
+        <div class="order-way d-flex align-items-center py-20 pl-12" v-if="hasOnline">
+            <span class="mr-10">{{ $t('onlineOrderSupportBusiness') }}</span>
             <b-form-checkbox-group v-model="selectedWays">
                 <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.changeChannelOrderingId" :value="item.changeChannelOrderingId" :disabled="!item.isChange">
                     {{ item.name }}
@@ -43,7 +45,6 @@ export default {
             //服务端返回的渠道数据
             channelArr: [], //点餐渠道
             selectedChannels: [], //点餐渠道id
-
             onlineWays: [], //取餐渠道
             selectedWays: [] //取餐渠道id
         };
@@ -102,6 +103,12 @@ export default {
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data());
+        },
+        selectedChannelsChange(val, id) {
+            if (id === 1 && val.includes(1)) {
+                let list = this.onlineWays.filter((item) => item.isChange);
+                this.selectedWays = list.map((item) => item.changeChannelOrderingId);
+            }
         }
     }
 };
@@ -109,8 +116,6 @@ export default {
 
 <style lang="scss" scoped>
 .order-way {
-    padding: 10px 15px;
-    width: 510px;
-    background-color: #6a59fc2f;
+    background-color: #f6f6f6;
 }
 </style>
