@@ -2373,11 +2373,39 @@
     "togo": "TO GO",
     "togoMeal": "Print dine-in items marked as TOGO",
     "togoMealTips": "When enabled, items in dine-in orders marked as TOGO will be printed using this scheme.",
-    "addPointsExchange": "",
-    "needPoint": "",
+    "addPointsExchange": "Add Redeemed Item",
+    "requiredPoints": "Points",
     "purchaseLimitNumber": "",
     "everyYear": "",
     "forever": "",
+    "addServiceCharge": "Add",
+    "editServiceCharge": "Edit",
+    "editPointMeal": "Edit Redeemed Item",
+    "pointMealStatus": "Status",
+    "pointsRange": "Points",
+    "serviceFeeName": "Service Charge Name",
+    "feeType": "Charge Type",
+    "fixedPercent": "Fixed Percent",
+    "payFeePercent": "Charge Percent",
+    "minCustomNum": "Minimum Guest",
+    "minCustomNumTips": "Apply this fee when the guest count is equal to or greater than this value.",
+    "minPayFeeAmount": "Minimum Order Amount",
+    "minPayFeeAmountTips": "Apply this fee when the pre-discount check amount is equal to or greater than this value.",
+    "isTax": "Taxable",
+    "isTaxTips": "Tax applied at checkout",
+    "chooseTax": "Applicable Taxes",
+    "giveEmployeeOrNot": "Assign to employees？",
+    "giveEmployeeYes": "Yes, Assign the fee to the owner of the check.",
+    "giveEmployeeNot": "No, Assign the fee to the restaurant.",
+    "calculateRule": "Calculation Rule",
+    "discountBeforeCalc": "Subtotal (pre-discount)",
+    "discountAfterCalc": "Total (post-discount)",
+    "confirmDeleteServiceFee": "Confirm Delete Service Charge?",
+    "confirmDeleteServiceFeeTips": "After deletion, the {xxx} service charge will no longer be applied. Are you sure you want to delete it?",
+    "serviceFeeSetItem": "Service Charge（Assign to employees）",
+    "allowPosOrderOffSaleTime": "Allow POS ordering during non-sale hours?",
+    "no": "No",
+    "updateSuccess": "Update Successfully",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2597,9 +2625,16 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-    "recoverbusiness": { "tipText": "Need to resume business manually" },
-    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+    "onlineorder": {
+        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+    },
+    "recoverbusiness": {
+        "tipText": "Need to resume business manually"
+    },
+    "stopbusines": {
+        "halfHour": "Suspended, resumed in half an hour",
+        "nextDay": "Suspended, resumed the next day"
+    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2609,9 +2644,17 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": { "title": "New order notification" },
-    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
-    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
+    "newOrderNotification": {
+        "title": "New order notification"
+    },
+    "input": {
+        "voicePhoneNumber": "Phone Number",
+        "phoneNumber": "Phone Number"
+    },
+    "noticeCancelOrder": {
+        "title": "Order Cancellation Notice",
+        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
+    },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2628,5 +2671,11 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
+    "confirmCheckTable": {
+        "mealName": "Items",
+        "groupName": "Category",
+        "menuName": "Menu",
+        "modifier": "Modifier Options",
+        "group": "Category"
+    }
 }

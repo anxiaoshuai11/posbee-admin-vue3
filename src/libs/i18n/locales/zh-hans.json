@@ -2374,10 +2374,38 @@
     "togoMeal": "打印堂食等取餐品",
     "togoMealTips": "开启后，堂食订单里标记了等取的餐品从该方案打印",
     "addPointsExchange": "添加积分兑换",
-    "needPoint": "所需积分",
+    "requiredPoints": "所需积分",
     "purchaseLimitNumber": "限购次数",
     "everyYear": "每年",
     "forever": "永久",
+    "addServiceCharge": "新增服务费",
+    "editServiceCharge": "编辑服务费",
+    "editPointMeal": "编辑积分商品",
+    "pointMealStatus": "积分商品状态",
+    "pointsRange": "积分范围",
+    "serviceFeeName": "服务费名称",
+    "feeType": "费用类型",
+    "fixedPercent": "固定比例",
+    "payFeePercent": "收费比例",
+    "minCustomNum": "最低顾客人数",
+    "minCustomNumTips": "当顾客人数大于或等于该值时，则收取此费用",
+    "minPayFeeAmount": "最低消费金额",
+    "minPayFeeAmountTips": "当订单的折扣前金额大于或等于此金额，则收取此费用",
+    "isTax": "是否征税",
+    "isTaxTips": "结账时会征收这个费用的税",
+    "chooseTax": "选择税率",
+    "giveEmployeeOrNot": "是否分配给员工？",
+    "giveEmployeeYes": "是，分配给员工",
+    "giveEmployeeNot": "否，归餐厅所有",
+    "calculateRule": "计算规则",
+    "discountBeforeCalc": "按优惠前金额计算",
+    "discountAfterCalc": "按优惠后金额计算",
+    "confirmDeleteServiceFee": "确认删除服务费？",
+    "confirmDeleteServiceFeeTips": "删除后，不再收取{xxx}服务费，请确认是否删除？",
+    "serviceFeeSetItem": "服务费（需分配给员工)",
+    "allowPosOrderOffSaleTime": "当处于非可售时段时，POS端是否可点餐",
+    "no": "否",
+    "updateSuccess": "更新成功",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2597,9 +2625,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2609,9 +2644,17 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2628,5 +2671,11 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
+    "confirmCheckTable": {
+        "mealName": "餐品名称",
+        "groupName": "分组名称",
+        "menuName": "菜单名称",
+        "modifier": "口味加料选项",
+        "group": "分组"
+    }
 }
