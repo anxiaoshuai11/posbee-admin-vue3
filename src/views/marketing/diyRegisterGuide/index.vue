@@ -41,10 +41,10 @@
                         <div class="form-label">{{ $t('topText') }}</div>
                     </div>
                     <div class="textarea-container">
-                        <textarea class="input-text" rows="2" maxlength="30" v-model="previewTitle"></textarea>
+                        <input type="textarea" class="input-text" rows="2" maxlength="30" v-model="previewTitle" />
                         <div class="char-count">{{ previewTitle.length }}/30</div>
                     </div>
-                    <div class="color-row">
+                    <div class="color-row mt-12">
                         <span class="color-label">{{ $t('textColor') }}</span>
                         <div class="color-list">
                             <span class="color-sample" :style="{ background: titleColor }" @click="openColorPicker('title')"></span>
@@ -65,7 +65,7 @@
                         <div class="char-count">{{ previewBtnText.length }}/20</div>
                     </div>
                     <div v-if="btnTextError" class="error-message">{{ btnTextError }}</div>
-                    <div class="color-row">
+                    <div class="color-row mt-12">
                         <span class="color-label">{{ $t('textColor') }}</span>
                         <div class="color-list">
                             <span class="color-sample" :style="{ background: btnTextColor }" @click="openColorPicker('btnText')"></span>
@@ -74,7 +74,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="color-row">
+                    <div class="color-row mt-12">
                         <span class="color-label">{{ $t('buttonColor') }}</span>
                         <div class="color-list">
                             <span class="color-sample" :style="{ background: btnColor }" @click="openColorPicker('btn')"></span>
@@ -85,8 +85,8 @@
                     </div>
                 </div>
                 <div class="form-actions">
-                    <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="back">{{ $t('cancel') }}</b-button>
-                    <SubmitButton :loading="submitLoading" :text="$t('save')" @click="save" />
+                    <b-button class="resetBtn ws-noWrp cancel-btn mr-12" variant="outline-primary" @click="back">{{ $t('cancel') }}</b-button>
+                    <SubmitButton :loading="submitLoading" :text="$t('saveAndPublish')" @click="save" />
                 </div>
             </div>
         </div>
@@ -363,7 +363,6 @@ export default {
             .textarea-container,
             .input-container {
                 position: relative;
-                margin-bottom: 8px;
             }
             .input-text {
                 width: 100%;
@@ -399,7 +398,6 @@ export default {
             .color-row {
                 display: flex;
                 align-items: center;
-                margin-top: 8px;
                 .color-label {
                     font-size: 14px;
                     margin-right: 12px;

@@ -1,9 +1,8 @@
 <template>
     <div class="register-qr-page">
         <div class="w-100 mb-12 d-flex justify-content-between">
-            <div class="d-flex" style="gap: 36px; height: 48px">
-                <SubTitle :title="$t('landingPageDesign')"></SubTitle>
-            </div>
+            <SubTitle :title="$t('landingPageDesign')"></SubTitle>
+            <b-button variant="primary" @click="updateWelcomeMsg">{{ $t('saveAndPublish') }}</b-button>
         </div>
         <div class="card-list">
             <div v-for="card in cardList" :key="card.type" class="qr-card" :class="{ diy: card.diy }">
@@ -13,10 +12,8 @@
                         <diyResult :item="welcomeMsg" />
                     </div>
                     <div class="radio-container">
-                        <b-form-radio v-model="selectedType" plain name="some-radios3" :value="card.type" @change="updateWelcomeMsg">{{ card.diy ? $t('diy') : $t(card.name) }}</b-form-radio>
-                    </div>
-                    <div v-if="card.diy" class="button-container">
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="handleDownload(card.type)">{{ $t('diy') }}</b-button>
+                        <b-form-radio v-model="selectedType" plain name="some-radios3" :value="card.type">{{ card.diy ? $t('diy') : $t(card.name) }}</b-form-radio>
+                        <b-button v-if="card.diy && !selectedType" class="p-0 ml-8" variant="flat-primary" @click="handleDownload(card.type)">{{ $t('edit') }}</b-button>
                     </div>
                 </template>
                 <template v-else>
@@ -27,10 +24,10 @@
                         </div>
                     </div>
                     <div class="radio-container">
-                        <b-form-radio v-model="selectedType" plain name="some-radios3" :value="card.type" @change="updateWelcomeMsg">{{ $t('diy') }}</b-form-radio>
+                        <b-form-radio v-model="selectedType" plain name="some-radios3" :value="card.type">{{ $t('diy') }}</b-form-radio>
                     </div>
                     <div class="button-container">
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="handleDownload(card.type)">{{ $t('diy') }}</b-button>
+                        <b-button v-show="card.diy" v-ripple.400="'rgba(255, 255, 255, 0.15)'" type="text" variant="primary" @click="handleDownload(card.type)">{{ $t('diy') }}</b-button>
                     </div>
                 </template>
             </div>
