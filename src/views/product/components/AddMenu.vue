@@ -1,40 +1,44 @@
 <template>
     <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="lg" @confirm="confirm" @cancel="cancel">
-        <div class="py-32 px-32">
-            <div class="option-title">{{ $t('baseInfo') }}</div>
-            <validation-observer ref="form" tag="form">
-                <b-form-group class="form-group-required" :label="$t('menuName')">
-                    <validation-provider #default="{ errors }" :name="$t('menuName')" vid="classification" rules="required">
-                        <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                            <b-form-input v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
-                        </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                </b-form-group>
-                <div class="ml-12 mr-8 mb-8">{{ $t('menudes') }}</div>
-                <b-form-textarea class="mb-32" v-model="form.description" :placeholder="$t('menudes')" rows="3" maxlength="800" />
-            </validation-observer>
-            <div class="option-title">{{ $t('sellTime') }}</div>
-            <b-form-radio-group class="mb-32" v-model="salesTimeType">
-                <b-form-radio class="mr-40" v-for="item in salesTimeOptions" :key="item.value" :value="item.value" @change="saleTimeChange">
-                    {{ item.text }}
-                </b-form-radio>
-            </b-form-radio-group>
-            <TimeTable :showPrice="false" v-if="salesTimeType === 2 && timeTable.length" :tableData="timeTable" @edit="editTimeFun" @delete="deleteTimeFun"></TimeTable>
-            <!-- 点餐渠道改版 -->
-            <div class="option-title">{{ $t('orderingChannelsDishes') }}</div>
-            <el-select class="mb-16 w-full orderWaySelect" v-model="selectedChannels" multiple :placeholder="$t('selectPlease')">
-                <el-option :disabled="item.id == 5" v-for="item in channelArr" :key="item.id" :label="item.name" :value="item.id"></el-option>
-            </el-select>
-            <div v-show="hasOnline" class="option-title">{{ $t('onlineOrderSupportBusiness') }}</div>
-            <div class="order-way" v-show="hasOnline">
-                <b-form-checkbox-group v-model="selectedWays">
-                    <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id">
+        <b-row>
+            <b-col class="px-32">
+                <div class="option-title">{{ $t('baseInfo') }}</div>
+                <validation-observer ref="form" tag="form">
+                    <b-form-group class="form-group-required" :label="$t('menuName')">
+                        <validation-provider #default="{ errors }" :name="$t('menuName')" vid="classification" rules="required">
+                            <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
+                                <b-form-input v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
+                            </b-input-group>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                    </b-form-group>
+                    <div class="ml-12 mr-8 mb-8">{{ $t('menudes') }}</div>
+                    <b-form-textarea class="mb-32" v-model="form.description" :placeholder="$t('menudes')" rows="3" maxlength="800" />
+                </validation-observer>
+                <div class="option-title">{{ $t('sellTime') }}</div>
+                <b-form-radio-group class="mb-32" v-model="salesTimeType">
+                    <b-form-radio class="mr-40" v-for="item in salesTimeOptions" :key="item.value" :value="item.value" @change="saleTimeChange">
+                        {{ item.text }}
+                    </b-form-radio>
+                </b-form-radio-group>
+                <TimeTable :showPrice="false" v-if="salesTimeType === 2 && timeTable.length" :tableData="timeTable" @edit="editTimeFun" @delete="deleteTimeFun"></TimeTable>
+                <!-- 点餐渠道改版 -->
+                <div class="option-title">{{ $t('orderingChannelsDishes') }}</div>
+                <b-form-checkbox-group v-model="selectedChannels">
+                    <b-form-checkbox class="mr-40" v-for="item in channelArr" :key="item.id" :value="item.id" :disabled="item.id === 5" @change="(val) => selectedChannelsChange(val, item.id)">
                         {{ item.name }}
                     </b-form-checkbox>
                 </b-form-checkbox-group>
-            </div>
-        </div>
+                <div class="d-flex align-items-center py-20 pl-12 mt-20 color-f6f6f6" v-if="hasOnline">
+                    <span class="mr-10">{{ $t('onlineOrderSupportBusiness') }}</span>
+                    <b-form-checkbox-group v-model="selectedWays">
+                        <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id">
+                            {{ item.name }}
+                        </b-form-checkbox>
+                    </b-form-checkbox-group>
+                </div>
+            </b-col>
+        </b-row>
         <AddTimeModal ref="AddTimeModal" :showPrice="false" :availableType.sync="availableType" :modalTitle="modalTitle" @cancel="timeModalCancelFun" :timeTable.sync="timeTable"></AddTimeModal>
     </Modal>
 </template>
@@ -42,10 +46,10 @@
 <script>
 import { menu_creat, menu_update, menu_channel, menu_detail } from '@/api/modules/product.js';
 import TimeTable from '@/views/product/components/TimeTable';
-import SalesTimeModal from '@/views/product/components/SalesTimeModal';
 import AddTimeModal from '@/views/product/components/AddTimeModal';
 import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
+
 export default {
     components: {
         TimeTable,
@@ -260,6 +264,12 @@ export default {
         cancel() {
             this.resetData();
             this.visible = false;
+        },
+        selectedChannelsChange(val, id) {
+            //当勾选线上点餐按钮时，线上点餐支持业务默认全选
+            if (id === 1 && val.includes(1)) {
+                this.selectedWays = this.onlineWays?.map((item) => item.id);
+            }
         }
     }
 };
@@ -270,13 +280,18 @@ export default {
     margin-bottom: 20px;
     font-weight: bold;
 }
+
 .order-way {
     padding: 10px 15px;
     background-color: #6a59fc2f;
 }
+
 .orderWaySelect {
     ::v-deep .el-tag:nth-of-type(1) .el-tag__close {
         display: none;
     }
+}
+.color-f6f6f6 {
+    background-color: #f6f6f6;
 }
 </style>

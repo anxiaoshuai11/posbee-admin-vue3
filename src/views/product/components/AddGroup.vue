@@ -1,44 +1,55 @@
 <template>
     <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="lg" @confirm="confirm" @cancel="cancel">
-        <div class="py-40 px-32" v-loading="loading">
-            <div class="pb-16 font-weight-bolder" v-if="isChild">{{ parentGroupName }}</div>
-            <validation-observer ref="form" tag="form">
-                <b-form-group class="form-group-required" :label="groupTitle">
-                    <validation-provider #default="{ errors }" :name="groupTitle" vid="classification" rules="required">
-                        <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                            <b-form-input v-trim v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
-                        </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                </b-form-group>
-                <b-form-group :label="$t('Alt Name') + `（${firstLanguageName}）`" v-if="menuType === 1">
-                    <b-form-input v-trim v-model="form.altName" :placeholder="$t('Alt Name')" maxlength="100" />
-                </b-form-group>
-                <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696aff; padding-bottom: 16px">
-                    <feather-icon icon="Edit3Icon" size="16" />
-                    <span class="ml-12 mr-8">{{ desTitle }}</span>
-                    <feather-icon icon="ChevronDownIcon" class="down-icon" size="16" :style="{ transform: `rotate(${showDescription ? -180 : 0}deg)` }" />
-                </div>
-                <transition name="des-fade">
-                    <b-form-textarea v-if="showDescription" v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" />
-                </transition>
-            </validation-observer>
-            <!-- 点餐渠道 -->
-            <div v-if="menuType === 1">
-                <div class="option-title">{{ $t('orderWay') }}</div>
-                <el-select class="mb-16 w-full orderWaySelect" v-model="selectedChannels" multiple :placeholder="$t('selectPlease')">
-                    <el-option :disabled="!item.isChange || item.id == 5" v-for="item in channelArr" :key="item.id" :label="item.name" :value="item.id"></el-option>
-                </el-select>
-                <div v-show="hasOnline" class="option-title">{{ $t('onlineOrderSupportBusiness') }}</div>
-                <div class="order-way" v-show="hasOnline">
-                    <b-form-checkbox-group v-model="selectedWays">
-                        <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id" :disabled="!item.isChange">
+        <b-row>
+            <b-col class="py-40 px-32" v-loading="loading">
+                <div class="pb-16 font-weight-bolder" v-if="isChild">{{ parentGroupName }}</div>
+                <validation-observer ref="form" tag="form">
+                    <b-form-group class="form-group-required" :label="groupTitle">
+                        <validation-provider #default="{ errors }" :name="groupTitle" vid="classification" rules="required">
+                            <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
+                                <b-form-input v-trim v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
+                            </b-input-group>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                    </b-form-group>
+                    <b-form-group :label="$t('Alt Name') + `（${firstLanguageName}）`" v-if="menuType === 1">
+                        <b-form-input v-trim v-model="form.altName" :placeholder="$t('Alt Name')" maxlength="100" />
+                    </b-form-group>
+                    <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696aff; padding-bottom: 16px">
+                        <feather-icon icon="Edit3Icon" size="16" />
+                        <span class="ml-12 mr-8">{{ desTitle }}</span>
+                        <feather-icon icon="ChevronDownIcon" class="down-icon" size="16" :style="{ transform: `rotate(${showDescription ? -180 : 0}deg)` }" />
+                    </div>
+                    <transition name="des-fade">
+                        <b-form-textarea v-if="showDescription" v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" />
+                    </transition>
+                </validation-observer>
+                <!-- 点餐渠道 -->
+                <div v-if="menuType === 1">
+                    <div class="option-title">{{ $t('orderWay') }}</div>
+                    <b-form-checkbox-group v-model="selectedChannels">
+                        <b-form-checkbox
+                            class="mr-40"
+                            v-for="item in channelArr"
+                            :disabled="!item.isChange || item.id == 5"
+                            :key="item.id"
+                            :value="item.id"
+                            @change="(val) => selectedChannelsChange(val, item.id)"
+                        >
                             {{ item.name }}
                         </b-form-checkbox>
                     </b-form-checkbox-group>
+                    <div class="d-flex align-items-center py-20 pl-12 mt-20 color-f6f6f6" v-if="hasOnline">
+                        <span class="mr-10">{{ $t('onlineOrderSupportBusiness') }}</span>
+                        <b-form-checkbox-group v-model="selectedWays">
+                            <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id" :disabled="!item.isChange">
+                                {{ item.name }}
+                            </b-form-checkbox>
+                        </b-form-checkbox-group>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </b-col>
+        </b-row>
     </Modal>
 </template>
 
@@ -156,7 +167,6 @@ export default {
                 this.loading = false;
                 let { channelList } = res;
                 this.thirdPatyChannel = channelList.filter((item) => this.third.includes(item.changeChannelOrderingId) && item.isChange).map((item) => item.changeChannelOrderingId);
-                console.log('this.thirdPatyChannel', this.thirdPatyChannel);
                 this.channelArr = channelList
                     .filter((item) => !this.third.includes(item.changeChannelOrderingId))
                     .map((item) => {
@@ -169,6 +179,7 @@ export default {
                     if (!this.isZhLang) item.name = item.enName;
                     return item;
                 });
+
                 if (!this.groupInfo.menuId) {
                     const list1 = this.channelArr.filter((item) => item.isChange);
                     this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
@@ -205,6 +216,13 @@ export default {
         cancel() {
             this.resetData();
             this.visible = false;
+        },
+        selectedChannelsChange(val, id) {
+            //当勾选线上点餐按钮时，线上点餐支持业务默认全选
+            if (id === 1 && val.includes(1)) {
+                let list = this.onlineWays.filter((item) => item.isChange);
+                this.selectedWays = list?.map((item) => item.id);
+            }
         }
     }
 };
@@ -242,5 +260,8 @@ export default {
 }
 ::v-deep .col-form-label {
     font-weight: bold;
+}
+.color-f6f6f6 {
+    background-color: #f6f6f6;
 }
 </style>
