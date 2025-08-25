@@ -181,6 +181,17 @@ export default {
                     mealSpecificationList[0].name = '';
                     mealSpecificationList[0].altName = '';
                 }
+                //称重菜->repertoryNum清0，非称重菜->repertoryWeight清0
+                mealSpecificationList.map((item) => {
+                    item.repertoryNumType = this.weightEnable ? 1 : 0;
+                    if (item.repertoryType == 3) {
+                        if (this.weightEnable) {
+                            item.repertoryWeight = 0;
+                        } else {
+                            item.repertoryNum = 0;
+                        }
+                    }
+                });
 
                 //点餐渠道
                 let channelIds = this.$refs.OrderWay.channelIds;

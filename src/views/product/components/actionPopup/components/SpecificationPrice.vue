@@ -48,12 +48,12 @@
                                 <el-option v-for="it in repertoryOptions" :key="it.value" :label="it.label" :value="it.value"></el-option>
                             </el-select>
                         </template>
-                        <template #cell(repertoryNum)="{ item }">
+                        <template #cell(repertoryWeight)="{ item }">
                             <b-form-input
                                 v-show="item.repertoryType == 2"
                                 type="number"
-                                @input="(val) => repertoryNumFun(val, item)"
-                                v-model="item.repertoryNum"
+                                @input="(val) => repertoryWeightFun(item, 'repertoryWeight')"
+                                v-model="item.repertoryWeight"
                                 :placeholder="$t('quantityInStock')"
                             />
                         </template>
@@ -146,7 +146,7 @@
 <script>
 import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
-import { positiveIntegerFractionalPart, positiveInteger, validatorNum, priceLimit } from '@/utils/validators';
+import { positiveIntegerFractionalPart, positiveInteger, validatorNum } from '@/utils/validators';
 import draggable from 'vuedraggable';
 import { Sortable } from 'sortablejs';
 import Charging from './Charging';
@@ -185,7 +185,7 @@ export default {
                 { key: 'weightUnitId', label: i18n.t('measuringUnit'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
                 { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
                 { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-                { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' }
+                { key: 'repertoryWeight', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' }
             ],
             priceColumns: [...this.defaultColumns],
             repertoryOptions: [
@@ -230,7 +230,7 @@ export default {
                 //选中的库存
                 item.repertoryTypeObj = this.repertoryOptions.find((i) => i.value === item.repertoryType) || null;
                 if (item.price) item.price /= 100;
-                if (item.repertoryNum && this.weightVegetable) item.repertoryNum /= 100;
+                //if (item.repertoryNum && this.weightVegetable) item.repertoryNum /= 100;
                 if (item.weightUnitId == 0) item.weightUnitId = '';
                 item.fid = Math.random() * new Date().getTime(); //生成唯一标识符
                 return item;
@@ -348,16 +348,22 @@ export default {
             this[key] = sizeList.map((obj) => {
                 if (obj.price) obj.price *= 100;
                 // 称重处理
-                if (key == 'specificationList1') {
-                    if (obj.repertoryNum) obj.repertoryNum *= 100;
-                }
+                // if (key == 'specificationList1') {
+                //     if (obj.repertoryNum) obj.repertoryNum *= 100;
+                // }
                 const { repertoryTypeObj, ...rest } = obj; // 使用解构赋值来排除属性
                 return rest; // 返回剩余的属性组成的对象
             });
         },
-        repertoryNumFun(val, item) {
+        repertoryWeightFun(item, key) {
+            if (item[key] > 999999.9999) {
+                setTimeout(() => {
+                    item[key] = 999999.9999;
+                }, 0);
+                return;
+            }
             this.$nextTick(() => {
-                item.repertoryNum = priceLimit(val);
+                validatorNum(item, key, 4);
             });
         }
     }
