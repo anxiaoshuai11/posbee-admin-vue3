@@ -65,6 +65,9 @@
                     <div class="goods-name">
                         <span>{{ setMealName(meal) }}</span>
                         <span v-show="meal.skuName">({{ setSkuName(meal) }})</span>
+                        <div>
+                            <el-tag class="togo">{{ $t('togo') }}</el-tag>
+                        </div>
                     </div>
                     <div v-for="(item, index) in meal.attrItems" :key="index" class="mb-0 color999">{{ `+${item.num} * ${item.name}` }}</div>
                 </div>
@@ -228,8 +231,8 @@ import { mapState } from 'vuex';
 export default {
     props: {
         itemInfos: {
-            type: Object,
-            dafault: () => {}
+            type: Array,
+            dafault: () => []
         },
         orderInfo: {
             type: Object,
@@ -244,8 +247,8 @@ export default {
             dafault: () => []
         },
         paymentInfos: {
-            type: Object,
-            dafault: () => {}
+            type: Array,
+            dafault: () => []
         },
         colsMd: {
             type: [Number, String],
@@ -312,6 +315,13 @@ export default {
 }
 .w-250 {
     width: 250px;
+}
+
+.togo {
+    font-size: 12px;
+    height: 20px;
+    font-weight: 400;
+    line-height: 18px;
 }
 
 .returnedMeal {

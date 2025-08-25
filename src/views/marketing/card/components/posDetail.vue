@@ -65,6 +65,9 @@
                     <div class="goods-name">
                         <span>{{ setMealName(meal) }}</span>
                         <span v-show="meal.skuName">({{ setSkuName(meal) }})</span>
+                        <div>
+                            <el-tag class="togo">{{ $t('togo') }}</el-tag>
+                        </div>
                     </div>
                     <div v-for="(item, index) in meal.attrItems" :key="index" class="mb-0 color999">{{ `+${item.num} * ${item.name}` }}</div>
                 </div>
@@ -328,6 +331,13 @@ export default {
     margin-bottom: 20px;
     font-size: 16px;
     font-weight: 600;
+}
+
+.togo {
+    font-size: 12px;
+    height: 20px;
+    font-weight: 400;
+    line-height: 18px;
 }
 
 .text-right {

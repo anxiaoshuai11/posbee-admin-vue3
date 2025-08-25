@@ -224,7 +224,7 @@ export default {
     background-color: #ffffff;
 }
 .packer-style-scroll {
-    height: calc(100vh - 280px);
+    height: calc(100vh - 265px);
 }
 ::v-deep .ps__rail-x {
     display: none !important;

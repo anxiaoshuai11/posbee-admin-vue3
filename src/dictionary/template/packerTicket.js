@@ -368,7 +368,9 @@ export function packerSettingInit() {
             printed: {
                 printerTime: true,
                 printerName: true
-            }
+            },
+            //打印堂食等取餐品
+            togoStatus: true
         },
         //动态填充
         languageIds: null,
