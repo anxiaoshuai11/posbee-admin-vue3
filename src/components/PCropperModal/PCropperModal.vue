@@ -7,16 +7,16 @@
                         <vueCropper
                             ref="cropper"
                             :img="imgURL"
-                            :outputSize="0.5"
-                            outputType="jpeg"
+                            :outputSize="20"
+                            outputType="png"
                             :fixed="options.fixed"
                             :centerBox="options.centerBox"
                             autoCrop
                             :autoCropWidth="autoCropWidth"
                             :autoCropHeight="autoCropHeight"
                             :fixedNumber="options.fixedNumber"
-                            :full="options.full"
-                            :high="options.high"
+                            full
+                            high
                             @realTime="realPreview"
                             @imgLoad="imgLoad"
                             :infoTrue="options.infoTrue"
@@ -122,7 +122,7 @@ export default {
         },
         getFileFun() {
             this.$refs.cropper.getCropBlob((blob) => {
-                let fileName = `${Date.now()}.jpeg`;
+                let fileName = `${Date.now()}.png`;
                 this.blobToFile(blob, fileName).then((file) => {
                     let obj = {
                         name: fileName,
@@ -182,18 +182,16 @@ export default {
                 ctx.scale(-1, 1);
 
                 ctx.drawImage(img, 0, 0, img.width, img.height);
-                this.$emit('update:imgURL', canvas.toDataURL('image/jpeg'));
+                this.$emit('update:imgURL', canvas.toDataURL('image/png', 1.0));
             };
         },
         //实时预览
         realPreview(data) {
             this.previews = data;
             this.preViewStyle1 = {
-                width: data.w + 'px',
-                height: data.h + 'px',
-                overflow: 'hidden',
-                margin: '0',
-                zoom: 230 / data.w
+                width: 230 + 'px',
+                height: (230 * data.h) / data.w + 'px',
+                overflow: 'hidden'
             };
             this.$refs.cropper.getCropData((img) => {
                 this.copperImg = img;
