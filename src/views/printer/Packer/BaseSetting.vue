@@ -97,6 +97,19 @@
                         </div>
                     </b-col>
                 </b-row>
+                <b-row>
+                    <b-col lg="12" md="12" sm="12">
+                        <!-- 打印堂食等取餐品 -->
+                        <div class="d-flex align-items-center">
+                            <span>{{ $t('togoMeal') }}</span>
+                            <div id="togo-order-tip" class="popover-icon ml-8"></div>
+                            <b-form-checkbox class="ml-12" v-model="togoStatus" switch></b-form-checkbox>
+                            <b-popover target="togo-order-tip" triggers="hover" placement="top">
+                                <div>{{ $t('togoMealTips') }}</div>
+                            </b-popover>
+                        </div>
+                    </b-col>
+                </b-row>
             </b-col>
         </b-row>
     </validation-observer>
@@ -162,7 +175,9 @@ export default {
             //订单小票的退单
             returnOrder: { label: i18n.t('1serving'), value: 1 },
             //是否打印已退餐品(打包单默认true)
-            returnOrderMenuPrint: false
+            returnOrderMenuPrint: false,
+            //打印堂食等取餐品
+            togoStatus: true
         };
     },
     computed: {
@@ -170,9 +185,6 @@ export default {
         ...mapState('printer', ['languageList', 'submitParams', 'schemeDetail']),
         isEdit() {
             return !!this.schemeDetail?.id;
-        },
-        printNumberCopiesText() {
-            return this.schemeType === 2 ? this.$t('kitchenProductionOrder') : this.$t('printNumberCopies');
         },
         schemeType() {
             return this.schemeDetail?.type;
@@ -219,6 +231,13 @@ export default {
                 // 打印时机 回显
                 if (newVal.extendJson?.printMoment) {
                     this.printMoment = momentOption.find((item) => newVal.extendJson.printMoment === item.value);
+                }
+                //是否打印堂食等取餐品
+                if (newVal.extendJson.hasOwnProperty('togoStatus')) {
+                    this.togoStatus = newVal.extendJson.togoStatus;
+                } else {
+                    //历史的打印方案，如果没有togo的配置则默认关闭
+                    this.togoStatus = false;
                 }
                 //获取ticket样式的就餐方式多语言配置
                 this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
@@ -293,6 +312,9 @@ export default {
                 if (extendJson.type !== 1) {
                     extendJson.copies = this.copies;
                 }
+                //是否打印堂食等取餐品
+                extendJson.togoStatus = this.togoStatus;
+
                 //订单小票才有退单和是否打印已退餐品
                 if ([1, 5].includes(extendJson.type)) {
                     extendJson.returnOrder = this.returnOrder?.value;
