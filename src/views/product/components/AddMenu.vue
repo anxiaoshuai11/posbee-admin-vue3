@@ -37,6 +37,12 @@
                         </b-form-checkbox>
                     </b-form-checkbox-group>
                 </div>
+                <!-- 当处于非可售时段时，POS端是否可点餐 -->
+                <div class="option-title mt-20">{{ $t('allowPosOrderOffSaleTime') }}</div>
+                <b-form-radio-group class="mt-20" v-model="allowPosOrderOffSaleTime">
+                    <b-form-radio class="mr-40" :key="1" :value="1">{{ $t('yes') }}</b-form-radio>
+                    <b-form-radio :key="0" :value="0">{{ $t('no') }}</b-form-radio>
+                </b-form-radio-group>
             </b-col>
         </b-row>
         <AddTimeModal ref="AddTimeModal" :showPrice="false" :availableType.sync="availableType" :modalTitle="modalTitle" @cancel="timeModalCancelFun" :timeTable.sync="timeTable"></AddTimeModal>
@@ -81,7 +87,9 @@ export default {
             channelArr: [],
             selectedChannels: [],
             onlineWays: [],
-            selectedWays: [2, 3, 4, 14]
+            selectedWays: [2, 3, 4, 14],
+            //当处于非可售时段时，POS端是否可点餐
+            allowPosOrderOffSaleTime: 1
         };
     },
     computed: {
@@ -143,6 +151,7 @@ export default {
 
                 const list2 = channelList[2].child.filter((item) => item.isChange);
                 this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
+                this.allowPosOrderOffSaleTime = res.allowPosOrderOffSaleTime;
             });
         },
         //提交
@@ -170,6 +179,7 @@ export default {
                 list: this.timeTable
             };
             const params = {
+                allowPosOrderOffSaleTime: this.allowPosOrderOffSaleTime,
                 menuType: this.menuType,
                 assMealMenu: {
                     channelIds: this.channelIds
@@ -203,6 +213,7 @@ export default {
             };
             const params = {
                 id: this.editMenuId,
+                allowPosOrderOffSaleTime: this.allowPosOrderOffSaleTime,
                 menuType: this.menuType,
                 assMealMenu: {
                     channelIds: this.channelIds
