@@ -107,7 +107,7 @@ export function getMarketing() {
                     id: 3,
                     label: 'happyHour',
                     icon: require('@/assets/images/marketing/happyHour.svg'),
-                    launchDate: '8/31',
+                    launchDate: '9/30',
                     path: ''
                 }
             ]
