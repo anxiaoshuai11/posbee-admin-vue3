@@ -65,7 +65,7 @@
                     <div class="goods-name">
                         <span>{{ setMealName(meal) }}</span>
                         <span v-show="meal.skuName">({{ setSkuName(meal) }})</span>
-                        <div>
+                        <div v-show="meal.isTogo">
                             <el-tag class="togo">{{ $t('togo') }}</el-tag>
                         </div>
                     </div>
