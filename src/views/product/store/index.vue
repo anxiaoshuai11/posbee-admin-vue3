@@ -1,7 +1,7 @@
 <template>
     <div class="w-100" v-loading="loading">
-        <div class="w-100 mb-12 d-flex justify-content-between" style="flex-wrap: wrap">
-            <div class="d-flex" style="gap: 18px; height: 48px">
+        <div class="w-100 mb-12 d-flex justify-content-between">
+            <div class="d-flex align-items-center" style="gap: 8px 18px; flex-wrap: wrap">
                 <SubTitle :title="$t('menuManage')"></SubTitle>
                 <div class="menu-preview" @click="showMenuPreview">{{ $t('previewDual') }}</div>
                 <transition name="tax-fade">
@@ -11,14 +11,14 @@
                         <span class="cursor-pointer color695AFF" @click="routerJump">{{ $t('setUpNow') }}</span>
                     </div>
                 </transition>
-            </div>
-            <div class="d-flex align-items-center" style="gap: 16px; height: 40px" v-if="tabList.length">
-                <b-input-group style="width: 200px" class="input-group-merge">
-                    <b-input-group-prepend is-text>
+                <b-input-group style="width: 200px" class="input-group-merge" v-if="tabList.length">
+                    <b-input-group-prepend is-text style="height: 40px">
                         <feather-icon icon="SearchIcon" size="16" style="color: #9a9a9a" />
                     </b-input-group-prepend>
                     <b-form-input v-trim style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
                 </b-input-group>
+            </div>
+            <div class="w-220 d-flex align-items-center" style="gap: 16px; height: 40px; flex-shrink: 0">
                 <b-button variant="outline-primary" style="border: 1px solid #e6e6e6 !important; color: #000000; background-color: #ffffff" @click="ImportExport">
                     {{ $t('importAndExport') }}
                 </b-button>
