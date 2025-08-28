@@ -1,7 +1,7 @@
 <template>
     <div class="w-100" v-loading="loading">
-        <div class="w-100 mb-12 d-flex justify-content-between">
-            <div class="d-flex" style="gap: 36px; height: 48px">
+        <div class="w-100 mb-12 d-flex justify-content-between" style="flex-wrap: wrap">
+            <div class="d-flex" style="gap: 18px; height: 48px">
                 <SubTitle :title="$t('menuManage')"></SubTitle>
                 <div class="menu-preview" @click="showMenuPreview">{{ $t('previewDual') }}</div>
                 <transition name="tax-fade">
@@ -434,17 +434,16 @@ export default {
 
 <style scoped lang="scss">
 .tax-tips {
-    width: 320px;
     height: 48px;
     border-radius: 6px;
     background-color: #fff1e2;
     box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
     display: flex;
     align-items: center;
-    padding: 14px;
+    padding: 8px;
 }
 .alert-icon {
-    margin-right: 14px;
+    margin-right: 8px;
 
     circle {
         stroke: none;
