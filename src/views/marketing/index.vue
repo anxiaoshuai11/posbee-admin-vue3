@@ -6,7 +6,10 @@
                 <div class="marketing-card-box">
                     <div class="marketing-card" v-for="(card, index) in item.list" :key="index" @click="clickItemFun(card)">
                         <img class="icon" :src="card.icon" alt="" />
-                        <div style="font-size: 16px">{{ $t(`${card.label}`) }}</div>
+                        <div>
+                            <div style="font-size: 16px">{{ $t(`${card.label}`) }}</div>
+                            <div class="tip-detail" v-show="card.tips">{{ $t(`${card.tips}`) }}</div>
+                        </div>
                         <div v-if="card.launchDate" class="coming-soon">{{ $t('comingSoon') }}</div>
                     </div>
                 </div>
@@ -64,12 +67,11 @@ export default {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
-
         .marketing-card {
             position: relative;
             padding: 20px;
-            width: 252px;
-            height: 90px;
+            width: 300px;
+            height: 100px;
             display: flex;
             align-items: center;
             color: #000000;
@@ -79,6 +81,10 @@ export default {
                 margin-right: 10px;
                 width: 48px;
                 height: 48px;
+            }
+            .tip-detail {
+                font-size: 12px;
+                color: #666;
             }
             .coming-soon {
                 position: absolute;

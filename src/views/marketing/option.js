@@ -31,7 +31,7 @@ export function getMarketing() {
                 {
                     //短信营销
                     id: 4,
-                    label: 'SMSManagement',
+                    label: 'sendMsgCtrl',
                     icon: require('@/assets/images/marketing/SMSManagement.svg'),
                     launchDate: '',
                     path: '/marketing/groupSending'
@@ -41,6 +41,7 @@ export function getMarketing() {
                     id: 5,
                     label: 'registrationQRCode',
                     icon: require('@/assets/images/marketing/registrationQRCode.svg'),
+                    tips: 'registrationQRCodeTip',
                     path: '/marketing/registerQr'
                 },
                 {
@@ -48,6 +49,7 @@ export function getMarketing() {
                     id: 6,
                     label: 'landingPageDesign',
                     icon: require('@/assets/images/marketing/landingPageDesign.svg'),
+                    tips: 'landingPageDesignTip',
                     path: '/marketing/registerGuide'
                 },
                 {
