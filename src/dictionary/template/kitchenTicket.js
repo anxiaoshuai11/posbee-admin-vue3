@@ -185,6 +185,8 @@ export function kitchenTicket() {
             mealPrice: false,
             note: true,
             partingLine: false,
+            //菜品序号(20250905紧急需求)
+            separatorNumber: false,
             //单品折扣(20241105新增)
             itemDiscount: false,
             //modifier单价

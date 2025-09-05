@@ -195,9 +195,17 @@
                         </div>
                         <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0, meal)">$14.50</div>
                     </div>
-                    <svg v-if="meal.partingLine" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                    </svg>
+                    <template v-if="meal.partingLine">
+                        <svg v-if="!meal.separatorNumber" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
+                        <div v-else class="d-flex align-items-center">
+                            <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                                <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                            </svg>
+                            <div style="font-size: 28px">#1</div>
+                        </div>
+                    </template>
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0, meal)">2</div>
@@ -217,9 +225,18 @@
                         </div>
                         <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                     </div>
-                    <svg v-if="meal.partingLine" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                    </svg>
+                    <template v-if="meal.partingLine">
+                        <svg v-if="!meal.separatorNumber" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
+                        <div v-else class="d-flex align-items-center">
+                            <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                                <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                            </svg>
+                            <div style="font-size: 28px">#2</div>
+                        </div>
+                    </template>
+
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0, meal)">2</div>
@@ -283,9 +300,17 @@
                             </div>
                         </div>
                     </Draggable>
-                    <svg v-if="meal.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                    </svg>
+                    <template v-if="meal.showPart">
+                        <svg v-if="!meal.separatorNumber" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
+                        <div v-else class="d-flex align-items-center">
+                            <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                                <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                            </svg>
+                            <div style="font-size: 28px">#3</div>
+                        </div>
+                    </template>
                 </div>
                 <div v-if="note.orderNote">
                     <div class="canvas-note" :class="activeFun(note)" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">Note：This is a customer note.</div>

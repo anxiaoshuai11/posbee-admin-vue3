@@ -8,7 +8,17 @@
                 <b-col cols="12" class="p-20 mx-0">
                     <b-form-checkbox v-model="isCheckAll" :indeterminate="indeterminate" @change="checkAllChange">{{ $t('mealInformation') }}</b-form-checkbox>
                     <div class="d-flex flex-wrap mb-20">
-                        <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in mealOptions" v-model="mealChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                        <b-form-checkbox
+                            class="ml-40 mt-20"
+                            v-for="(item, index) in mealOptions"
+                            v-model="mealChecked"
+                            :disabled="!mealChecked.includes('partingLine') && item.value === 'separatorNumber'"
+                            :value="item.value"
+                            :key="index"
+                            @change="(val) => mealCheckedChange(val, item)"
+                        >
+                            {{ item.label }}
+                        </b-form-checkbox>
                     </div>
                 </b-col>
             </b-row>
@@ -44,6 +54,8 @@ export default {
             { label: this.$t('itemDiscount'), value: 'itemDiscount' },
             { label: this.$t('itemNotes'), value: 'note' },
             { label: this.$t('divingLine'), value: 'partingLine' },
+            //菜品序号
+            { label: this.$t('separatorNumber'), value: 'separatorNumber' },
             { label: this.$t('orderNotes'), value: 'orderNote' },
             //数量合计
             { label: this.$t('totalItems'), value: 'totalItems' }
@@ -121,7 +133,6 @@ export default {
                 }
 
                 if (ticketConfig.meal?.specialRequirements === 1) {
-                    console.log('ticketConfig.meal?.specialRequirements====', ticketConfig.meal?.specialRequirements);
                     this.specialRequirements = this.specialRequirementsOptions?.find((item) => item.value === ticketConfig.meal.specialRequirements);
                 }
                 if (ticketConfig.meal?.modifierStyles === 1) {
@@ -136,6 +147,7 @@ export default {
         },
         mealChecked(newVal) {
             let obj = {};
+
             this.defaultMeal.map((key) => {
                 obj[key] = newVal.includes(key);
             });
@@ -169,6 +181,17 @@ export default {
         checkAllChange(val) {
             if (!val) {
                 this.mealChecked = [];
+            }
+        },
+        mealCheckedChange(val, obj) {
+            //勾选了分割线, 菜品需要也要勾选上
+            if (obj.value === 'partingLine') {
+                if (val.includes('partingLine')) {
+                    this.mealChecked.push('separatorNumber');
+                } else {
+                    //取消勾选
+                    this.mealChecked = val.filter((key) => key !== 'separatorNumber');
+                }
             }
         }
     }
