@@ -106,8 +106,13 @@ export default {
                     showSubmitLoading(true);
                     //保底策略，防止提交的时候discountCeiling字段为null
                     let rule = JSON.parse(JSON.stringify(this.$refs.roles.permissArray)).map((item) => {
-                        if (item.hasOwnProperty('discountCeiling') && item.discountCeiling === null) {
-                            item.discountCeiling = '';
+                        if (item.hasOwnProperty('discountCeiling')) {
+                            if (item.discountCeiling === null) {
+                                item.discountCeiling = '';
+                            } else {
+                                //兜底，提交的时候一定要为string
+                                item.discountCeiling = String(item.discountCeiling);
+                            }
                         }
                         if (item.value === 'ORDER_DISCOUNT_AMOUNT') {
                             item.inputValue = multiply100(Number(item.inputValue)).toString();
