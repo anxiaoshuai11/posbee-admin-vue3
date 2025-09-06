@@ -117,6 +117,10 @@ export default {
                         if (item.value === 'ORDER_DISCOUNT_AMOUNT') {
                             item.inputValue = multiply100(Number(item.inputValue)).toString();
                         }
+                        //要转成string
+                        if (item.hasOwnProperty('inputValue')) {
+                            item.inputValue = String(item.inputValue);
+                        }
                         return item;
                     });
                     let param = {
