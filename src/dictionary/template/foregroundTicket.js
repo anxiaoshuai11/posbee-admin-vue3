@@ -230,6 +230,7 @@ export function foregroundTicket() {
             transactionFee: true,
             convFee: true,
             boxFee: true,
+            //服务费
             serviceFee: true,
             deliveryFee: true,
             cardCashPrice: true,

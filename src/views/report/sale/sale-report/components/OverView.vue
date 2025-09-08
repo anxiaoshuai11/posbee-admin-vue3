@@ -169,6 +169,15 @@
                         <span>{{ dealPrice(item.amount) }}</span>
                     </b-td>
                 </b-tr>
+                <!-- 服务费 -->
+                <b-tr class="tr-style" v-for="item in saleDatas.serviceFeeList" :key="'serviceFee' + item.serviceFeeId">
+                    <b-td class="col-two">
+                        {{ item.serviceFeeName }}
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(item.serviceFeePrice) }}</span>
+                    </b-td>
+                </b-tr>
                 <!--其他费用-->
                 <b-tr class="tr-style" v-if="saleDatas.feeAmount > 0">
                     <b-td class="col-two">

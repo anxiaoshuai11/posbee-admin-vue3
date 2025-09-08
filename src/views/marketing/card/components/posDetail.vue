@@ -114,6 +114,14 @@
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
                                 </b-tr>
+                                <!-- 服务费 -->
+                                <b-tr v-for="(service, index) in serviceFeeOrderVOList" :key="'service' + index">
+                                    <b-td class="text-right">
+                                        {{ service.serviceFeeName }}
+                                        <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
+                                    </b-td>
+                                    <b-td class="text-right">${{ service.serviceFeePrice }}</b-td>
+                                </b-tr>
                                 <b-tr v-if="subTotalInfo.tipGPrice">
                                     <b-td class="text-right">G-tip</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.tipGPrice }}</b-td>

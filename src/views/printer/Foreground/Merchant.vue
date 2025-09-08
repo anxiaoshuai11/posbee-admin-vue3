@@ -297,9 +297,7 @@ export default {
             });
         },
         orderAllChange(val) {
-            if (!val) {
-                this.otherChecked = [];
-            }
+            this.otherChecked = val ? JSON.parse(JSON.stringify(this.orderInfoOptions)) : [];
             let obj = {};
             this.orderInfoOptions.map((key) => {
                 obj[key] = val;
@@ -308,19 +306,19 @@ export default {
                 showPart: val,
                 ...obj
             });
+            this.stationChangeFun(this.otherChecked);
         },
         onlineOrderAllChange(val) {
-            if (!val) {
-                this.onlineOrderChecked = [];
-            }
+            this.onlineOrderChecked = val ? JSON.parse(JSON.stringify(this.onlineOrderInfoOptions)) : [];
             let obj = {};
-            this.orderInfoOptions.map((key) => {
+            this.onlineOrderInfoOptions.map((key) => {
                 obj[key] = val;
             });
             this.$bus.$emit('updateTicketConfig', 'order', {
                 showPart: val,
                 ...obj
             });
+            this.onlineOrderChangeFun(this.onlineOrderChecked);
         },
         stationChangeFun(newVal) {
             let obj = {};

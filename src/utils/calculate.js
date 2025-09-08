@@ -42,3 +42,43 @@ export function decimalDisplay(num, n) {
     Big.RM = prevRM; // 恢复原来的舍入模式
     return result;
 }
+
+// 2个数字相乘
+export function multiplyNums(num1, num2) {
+    if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return 0;
+    }
+    let price1 = new Big(num1);
+    let price2 = new Big(num2);
+    return Number(price1.times(price2));
+}
+
+// 2个数字相乘（保留n位）
+export function multiplyNumsFixed(num1, num2, n = 2) {
+    if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return 0;
+    }
+    let price1 = new Big(num1);
+    let price2 = new Big(num2);
+    return Number(price1.times(price2)).toFixed(n);
+}
+
+// 2个数字相除
+export function divideNums(num1, num2) {
+    if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return 0;
+    }
+    let price1 = new Big(num1);
+    let price2 = new Big(num2);
+    return Number(price1.div(price2));
+}
+
+// 2个数字相除 （保留n位）
+export function divideNumsFixed(num1, num2, n = 2) {
+    if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return 0;
+    }
+    let price1 = new Big(num1);
+    let price2 = new Big(num2);
+    return Number(price1.div(price2)).toFixed(n);
+}

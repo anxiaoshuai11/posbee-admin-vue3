@@ -135,9 +135,13 @@ export default {
                 {
                     value: 8,
                     label: i18n.t('diyPaymentTip')
+                },
+                {
+                    value: 9,
+                    label: i18n.t('serviceFeeSetItem')
                 }
             ],
-            tipTypes: [1, 2, 3, 4],
+            tipTypes: [1, 2, 3, 4, 9],
             activeName: 'payFirstSetting'
         };
     },

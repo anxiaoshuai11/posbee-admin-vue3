@@ -21,6 +21,7 @@ export default {
             orderInfo: {},
             subTotalInfo: {},
             taxList: [],
+            serviceFeeOrderVOList: [],
             paymentInfos: {}
         };
     },
@@ -42,6 +43,7 @@ export default {
                         this.orderInfo = res.orderInfo;
                         this.subTotalInfo = res.subTotalInfo;
                         this.taxList = res.taxList;
+                        this.serviceFeeOrderVOList = res.serviceFeeOrderVOList;
                         this.paymentInfos = res.paymentInfos;
                     }
                 })

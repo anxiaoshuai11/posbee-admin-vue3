@@ -221,7 +221,7 @@ export default {
             this.$router.replace({
                 name: 'pay-set',
                 params: {
-                    tabIndex: 3
+                    tabIndex: 4
                 }
             });
         }
