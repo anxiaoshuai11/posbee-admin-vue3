@@ -182,21 +182,21 @@
                         <div>
                             <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
                                 <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                    <div class="check-wrp"></div>
+                                    <div class="check-wrp" :style="setCheckBoxStyle(tipInfo.size_1_0)"></div>
                                     <div>18% Tip: $20</div>
                                 </div>
                                 <div class="w-50 pl-8">Total: $60.00</div>
                             </div>
                             <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
                                 <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                    <div class="check-wrp"></div>
+                                    <div class="check-wrp" :style="setCheckBoxStyle(tipInfo.size_1_0)"></div>
                                     <div>20% Tip: $26</div>
                                 </div>
                                 <div class="w-50 pl-8">Total: $66.00</div>
                             </div>
                             <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
                                 <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                    <div class="check-wrp"></div>
+                                    <div class="check-wrp" :style="setCheckBoxStyle(tipInfo.size_1_0)"></div>
                                     <div>22% Tip: $30</div>
                                 </div>
                                 <div class="w-50 pl-8">Total: $70.00</div>
@@ -204,7 +204,7 @@
                             <div class="d-flex justify-content-center mb-20">
                                 <div class="w-50 pr-8 d-flex flex-column align-items-end" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
                                     <div class="d-flex align-items-center">
-                                        <div class="check-wrp"></div>
+                                        <div class="check-wrp" :style="setCheckBoxStyle(tipInfo.size_1_0)"></div>
                                         <div>___________</div>
                                     </div>
                                     <div class="font-weight-bolder pr-32">TIPS</div>
@@ -617,6 +617,9 @@ export default {
                     this.setDefaultSizeFun(type, this.ticketConfig[type]);
                 }
             }
+        },
+        setCheckBoxStyle(size) {
+            return `width: ${size}px;height: ${size}px;`;
         }
     }
 };
@@ -690,8 +693,6 @@ export default {
             font-weight: bolder;
         }
         .check-wrp {
-            width: 16px;
-            height: 16px;
             border: 1px solid #cccccc;
             margin-right: 8px;
         }
