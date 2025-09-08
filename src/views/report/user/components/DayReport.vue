@@ -73,19 +73,20 @@ export default {
                 TotalTip: this.$t('totalTipTips')
             }[key];
         },
+        // 第一列显示根据names【根据names提供的key去比对查询】，第二列是找total里的key与names的key相同的数据，其他循环列是newRevenueReportListVO同找key显示
         getItems(item, obj) {
             for (const key in obj) {
                 // 如果是数组 比如税 小费 tipFee/taxAmount
                 if (Array.isArray(obj[key])) {
                     for (var i = 0; i < obj[key].length; i++) {
-                        if (obj[key][i].key == item.key) return this.dealPrice(obj[key][i].amount);
+                        if (obj[key][i]?.key == item?.key) return this.dealPrice(obj[key][i].amount);
                     }
                     // 否则是对象的话就匹配key是否对应
-                } else if (obj[key].key == item.key) {
+                } else if (obj[key]?.key == item?.key) {
                     return this.dealPrice(obj[key].amount);
                 }
             }
-            return '$0';
+            return '$0.00';
         },
         getClass(key, needIn) {
             // tip子级缩进

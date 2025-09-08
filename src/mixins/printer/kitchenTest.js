@@ -145,6 +145,7 @@ export const kitchenTest = {
             let redeem = '';
             let coupon = '';
             let tip = '';
+            let overallDiscount = '';
             let packaging = '';
             let delivery = '';
             let convenience = '';
@@ -169,6 +170,7 @@ export const kitchenTest = {
                         coupon = coupon + `<span style="${expenseZhHans}">优惠券</span>`;
                     }
                     tip = tip + `<span style="${expenseZhHans}">小费</span>`;
+                    overallDiscount = overallDiscount + `<span style="${expenseZhHans}">折扣</span>`;
                     packaging = packaging + `<span style="${expenseZhHans}">打包费</span>`;
                     service = service + `<span style="${expenseZhHans}">服务费</span>`;
                     delivery = delivery + `<span style="${expenseZhHans}">配送费</span>`;
@@ -186,6 +188,7 @@ export const kitchenTest = {
                         coupon = coupon + `<span style="${expenseDiy}">Coupon Code</span>`;
                     }
                     tip = tip + `<span style="${expenseDiy}">Tip</span>`;
+                    overallDiscount = overallDiscount + `<span style="${expenseZhHans}">Discount</span>`;
                     packaging = packaging + `<span style="${expenseDiy}">Packaging</span>`;
                     service = service + `<span style="${expenseZhHans}">Service Charge</span>`;
                     delivery = delivery + `<span style="${expenseDiy}">Delivery</span>`;
@@ -196,6 +199,30 @@ export const kitchenTest = {
                     totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${expense_diy_id}`])}px;font-weight: 700;">Total Items</span>`;
                 }
             });
+            //门店信息
+            let merchantInfoList = [];
+
+            if (merchant.name) {
+                merchantInfoList.push({
+                    content: [merchantDetail.merchantName],
+                    fontSize: this.fontSizeFun(merchant.size_2_0),
+                    bold: 700
+                });
+            }
+            if (merchant.address) {
+                merchantInfoList.push({
+                    content: [merchantDetail.address],
+                    fontSize: this.fontSizeFun(merchant.size_1_0),
+                    bold: 400
+                });
+            }
+            if (merchant.mobile) {
+                merchantInfoList.push({
+                    content: [merchantDetail.concatMobile],
+                    fontSize: this.fontSizeFun(merchant.size_1_0),
+                    bold: 400
+                });
+            }
             //数量合计
             let totalItemsContentList = null;
             if (totalItems?.showPart) {
@@ -211,7 +238,7 @@ export const kitchenTest = {
             let orderChannel = 1;
             //联系信息
             let customerContentList = [];
-            let orderAmountContentList = null;
+            let orderAmountContentList = [];
             let orderNumberContentList = [
                 {
                     content: ['Order Number:', '202212310835001'],
@@ -277,89 +304,126 @@ export const kitchenTest = {
                     bold: 400
                 });
             }
+            //价格信息
+            //小计
+            if (expense.smallTotal && [1, 2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [subtotal, '$12.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //积分抵现
+            if (expense.discountAmount && [2].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [redeem, '-$2.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //三方外卖的积分抵现是优惠金额
+            if (expense.discountAmount && [3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [coupon, '-$2.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //优惠券
+            if (expense.couponDiscountPrice && [2].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [coupon, '-$2.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //税收
+            if (expense.tax && [2].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [`<span style="${expenseZhHans}">Tax(8%)</span>`, '$1.68'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            if (expense.tax && [1, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [`<span style="${expenseZhHans}">Tax</span>`, '$1.68'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            if (expense.overallDiscount && [1, 2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [overallDiscount, '-$1.20'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            if (expense.tip && [1, 2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [tip, '$2.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //打包费
+            if (expense.boxFee && [2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [packaging, '$1.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            if (expense.serviceFee && [1, 2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [service, '$1.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            if (expense.transactionFee && [1].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [processingFee, '$3.10'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+
+            //配送费
+            if (expense.deliveryFee && [2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [delivery, '$3.00'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //平台费
+            if (expense.convFee && [2].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [convenience, '$3.10'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //信用卡手续费
+            if (expense.transactionFee && [2].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [otherFee, '$3.10'],
+                    fontSize: this.fontSizeFun(expense.size_1_0),
+                    bold: 400
+                });
+            }
+            //总计
+            if (expense.subTotal && [1, 2, 3].includes(orderMsgType)) {
+                orderAmountContentList.push({
+                    content: [total, '$72.38'],
+                    fontSize: this.fontSizeFun(expense.size_2_0),
+                    bold: 700
+                });
+            }
 
             if (orderMsgType === 1) {
                 orderChannel = 55;
-                orderAmountContentList = [
-                    {
-                        content: [subtotal, '$12.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [`<span style="${expenseZhHans}">Tax</span>`, '$1.68'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [tip, '$2.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [processingFee, '$3.10'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [total, '$72.38'],
-                        fontSize: this.fontSizeFun(expense.size_2_0),
-                        bold: 700
-                    }
-                ];
-            } else if (orderMsgType === 2) {
-                orderAmountContentList = [
-                    {
-                        content: [subtotal, '$12.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [redeem, '-$2.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [coupon, '-$2.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [`<span style="${expenseZhHans}">Tax(8%)</span>`, '$1.68'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [tip, '$2.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [packaging, '$1.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [delivery, '$3.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [convenience, '$3.10'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [otherFee, '$3.10'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [total, '$72.38'],
-                        fontSize: this.fontSizeFun(expense.size_2_0),
-                        bold: 700
-                    }
-                ];
             } else if (orderMsgType === 3) {
                 //三方外卖
                 orderChannel = -1;
@@ -368,37 +432,6 @@ export const kitchenTest = {
                     fontSize: this.fontSizeFun(footer[`size_1_${defaultLangId}`]),
                     bold: 400
                 });
-
-                orderAmountContentList = [
-                    { content: [subtotal, '$12.00'], fontSize: 24, bold: 400 },
-                    { content: [coupon, '-$2.00'], fontSize: 24, bold: 400 },
-                    { content: [`<span style="${expenseZhHans}">Tax</span>`, '$1.68'], fontSize: 24, bold: 400 },
-                    {
-                        content: [tip, '$2.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [packaging, '$1.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [service, '$1.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [delivery, '$3.00'],
-                        fontSize: this.fontSizeFun(expense.size_1_0),
-                        bold: 400
-                    },
-                    {
-                        content: [total, '$72.38'],
-                        fontSize: this.fontSizeFun(expense.size_2_0),
-                        bold: 700
-                    }
-                ];
             }
             //商家联顾客联
             let merchantCustomerList = [];
@@ -442,23 +475,7 @@ export const kitchenTest = {
                         lineSpace: merchant.lineSpacing
                     },
                     logo: merchantDetail.logo,
-                    contentList: [
-                        {
-                            content: [merchantDetail.merchantName],
-                            fontSize: this.fontSizeFun(merchant.size_2_0),
-                            bold: 700
-                        },
-                        {
-                            content: [merchantDetail.address],
-                            fontSize: this.fontSizeFun(merchant.size_1_0),
-                            bold: 400
-                        },
-                        {
-                            content: [merchantDetail.concatMobile],
-                            fontSize: this.fontSizeFun(merchant.size_1_0),
-                            bold: 400
-                        }
-                    ]
+                    contentList: merchantInfoList
                 },
                 orderInfo: {
                     block: {

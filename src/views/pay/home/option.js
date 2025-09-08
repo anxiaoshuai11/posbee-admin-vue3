@@ -29,11 +29,19 @@ export const payOption = [
                 }
             },
             {
+                label: 'serviceCharge',
+                remark: 'template.serviceChargeTips',
+                name: 'pay-set',
+                params: {
+                    tabIndex: 2
+                }
+            },
+            {
                 label: 'refundSet',
                 remark: 'template.refundSetting',
                 name: 'pay-set',
                 params: {
-                    tabIndex: 2
+                    tabIndex: 3
                 }
             },
             {
@@ -41,7 +49,7 @@ export const payOption = [
                 remark: 'template.tipSetting',
                 name: 'pay-set',
                 params: {
-                    tabIndex: 3
+                    tabIndex: 4
                 }
             }
         ]

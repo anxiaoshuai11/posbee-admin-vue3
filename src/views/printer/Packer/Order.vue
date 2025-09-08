@@ -12,7 +12,6 @@
                             <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in priceOptions" v-model="priceChecked" :value="item.value" :key="index">
                                 <div class="d-flex">
                                     <span>{{ item.label }}</span>
-                                    <div v-if="item.value === 'serviceFee'" id="service-free-tip" class="popover-icon ml-8" v-on:mouseenter="showTipsPopover" v-on:mouseleave="hideTipsPopover"></div>
                                 </div>
                             </b-form-checkbox>
                         </div>
@@ -70,10 +69,6 @@ export default {
                     this.orderChecked = this.defaultOrder;
                 }
             }
-        },
-        indeterminateOrder() {
-            const { orderChecked, orderOptions } = this;
-            return Boolean(orderChecked.length && orderChecked.length < orderOptions.length);
         },
         isCheckAllPrice: {
             get() {
@@ -174,19 +169,8 @@ export default {
         }
     },
     methods: {
-        showTipsPopover() {
-            this.$root.$emit('bv::show::popover', 'service-free-tip');
-        },
-        hideTipsPopover() {
-            this.$root.$emit('bv::hide::popover', 'service-free-tip');
-        },
         visibleChange(val) {
             this.contraction = val;
-        },
-        checkAllOrderInfo(val) {
-            if (!val) {
-                this.orderChecked = [];
-            }
         },
         checkAllPriceFun(val) {
             if (!val) {

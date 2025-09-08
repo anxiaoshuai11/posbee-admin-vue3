@@ -408,7 +408,7 @@
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0, expense)">$1.00</div>
                     </div>
-                    <div class="canvas--expense--item" v-show="expense.serviceFee && orderMsgType == 3">
+                    <div class="canvas--expense--item" v-show="expense.serviceFee">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`], expense)">服务费</span>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`], expense)">Service Charge</span>

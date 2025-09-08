@@ -183,3 +183,58 @@ export function quick_online_post(data) {
         data
     });
 }
+
+// ==============服务费
+// 查询服务费设置列表
+export function search_service_fee(params) {
+    return request({
+        url: 'merchant/service/fee/list',
+        method: 'get',
+        params
+    });
+}
+
+// 新增服务费设置
+export function add_service_set(data) {
+    return request({
+        url: 'merchant/service/fee/add',
+        method: 'post',
+        data
+    });
+}
+
+// 排序服务费
+export function sort_service_fee(data) {
+    return request({
+        url: 'merchant/service/fee/sort',
+        method: 'post',
+        data
+    });
+}
+
+// 查询服务费设置
+export function get_service_set(params) {
+    return request({
+        url: 'merchant/service/fee/get',
+        method: 'get',
+        params
+    });
+}
+
+// 更新服务费设置
+export function edit_service_set(data) {
+    return request({
+        url: 'merchant/service/fee/update',
+        method: 'post',
+        data
+    });
+}
+
+// 删除服务费设置
+export function delete_service_set(params) {
+    return request({
+        url: 'merchant/service/fee/delete',
+        method: 'get',
+        params
+    });
+}

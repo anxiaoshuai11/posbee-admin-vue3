@@ -161,7 +161,7 @@
                             <h5 class="mt-0" style="word-break: keep-all">{{ row.mealName }}</h5>
                             <span class="mb-0 color999" v-if="row.mealSpecification">{{ row.mealSpecification.name }}</span>
                             <p v-for="(itemVOList, index) in row.orderModifierInfoVOList" :key="index" class="mb-0 color999">
-                                +{{ itemVOList.modifierName }} ({{ itemVOList.quantity / row.quantity }}{{ $t('part') }}) {{ '$' + except100(itemVOList.totalAmount / row.quantity) }}
+                                +{{ itemVOList.modifierName }} ({{ itemVOList.quantity / row.quantity }}{{ $t('part') }}) {{ dealPrice(itemVOList.totalAmount / row.quantity) }}
                             </p>
                             <div v-show="row.note" class="color999 mt-1 word-break">{{ $t('remark') }}: {{ row.note }}</div>
                         </div>
@@ -193,63 +193,71 @@
                             </b-tr>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
-                                <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
+                                <b-td>-{{ dealPrice(formData.discountAmount) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.orderDiscount">
                                 <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
-                                <b-td>-{{ '$' + except100(formData.orderDiscount) }}</b-td>
+                                <b-td>-{{ dealPrice(formData.orderDiscount) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.couponDiscountPrice">
                                 <b-td class="text-right">{{ this.$t('couponText') }}</b-td>
-                                <b-td>-{{ '$' + except100(formData.couponDiscountPrice) }}</b-td>
+                                <b-td>-{{ dealPrice(formData.couponDiscountPrice) }}</b-td>
                             </b-tr>
 
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0 && !formData.thirdChannelName">
                                     <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
                                         <b-td class="text-right">{{ tax.displayName ? tax.displayName : tax.isDiy ? tax.taxName : $t(tax.nameKey) }} ({{ formatBy100(tax.rate) }}%)</b-td>
-                                        <b-td>{{ '$' + except100(tax.taxFee) }}</b-td>
+                                        <b-td>{{ dealPrice(tax.taxFee) }}</b-td>
                                     </b-tr>
                                 </template>
                                 <template v-else>
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
-                                    <b-td>{{ '$' + except100(formData.taxFee) }}</b-td>
+                                    <b-td>{{ dealPrice(formData.taxFee) }}</b-td>
                                 </template>
                             </template>
+                            <!-- 服务费 -->
+                            <b-tr v-for="(service, index) in formData.serviceFeeOrderVOList" :key="'service' + index">
+                                <b-td class="text-right">
+                                    {{ service.serviceFeeName }}
+                                    <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
+                                </b-td>
+                                <b-td>{{ dealPrice(service.serviceFeePrice) }}</b-td>
+                            </b-tr>
                             <b-tr>
                                 <b-td class="text-right">
                                     {{ this.$t('tip') }}
                                     <span v-if="formData.tipPercent">({{ formData.tipPercent }}%)</span>
                                 </b-td>
-                                <b-td>{{ '$' + except100(formData.otherTipFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.otherTipFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
                                 <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.serviceFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.serviceFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="(formData.thirdChannelName && formData.boxFee > 0) || !formData.thirdChannelName">
                                 <b-td class="text-right">{{ this.$t('package') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.boxFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.boxFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.orderType == 2">
                                 <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.deliveryFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.deliveryFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="(formData.thirdChannelName && formData.convFee > 0) || !formData.thirdChannelName">
                                 <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.convFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.convFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="!formData.thirdChannelName && formData.transactionFee > 0">
                                 <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.transactionFee) }}</b-td>
+                                <b-td>{{ dealPrice(formData.transactionFee) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('total') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.subTotal) }}</b-td>
+                                <b-td>{{ dealPrice(formData.subTotal) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.paymentAmount && formData.paymentAmount > 0 && formData.payStatus != 5">
                                 <b-td class="text-right">{{ this.$t('customerPay') }}</b-td>
-                                <b-td>{{ '$' + except100(formData.paymentAmount) }}</b-td>
+                                <b-td>{{ dealPrice(formData.paymentAmount) }}</b-td>
                             </b-tr>
                         </b-table-simple>
                     </b-col>
@@ -267,7 +275,7 @@
                                 <span>{{ payMethod(item) }}</span>
                                 <span v-show="item.cardLastNum">(****{{ item.cardLastNum }})</span>
                             </template>
-                            <div class="mt-half" style="text-align: right; padding-right: 2rem">${{ except100(item.userPaidAmount) }}</div>
+                            <div class="mt-half" style="text-align: right; padding-right: 2rem">{{ dealPrice(item.userPaidAmount) }}</div>
                         </b-form-group>
                     </b-col>
                 </b-row>
@@ -291,7 +299,7 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('refundPrice')" :label-cols-md="colsMd">
-                            <div class="mt-half">${{ except100(refundVo.refundAmount) }}</div>
+                            <div class="mt-half">{{ dealPrice(refundVo.refundAmount) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" v-show="!formData.thirdChannelName">
@@ -321,7 +329,7 @@
 </template>
 <script>
 import { orderAllStatus } from '@/mixins/orderStatus';
-
+import { divideNums } from '@/utils/calculate';
 export default {
     props: {
         formData: {
@@ -346,6 +354,7 @@ export default {
         return {};
     },
     methods: {
+        divideNums,
         smallAmount(formData) {
             let price = Number(formData.mealAmount) + Number(formData.modifierAmount);
             return this.except100(price);
