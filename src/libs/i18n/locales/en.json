@@ -2471,6 +2471,7 @@
     "pointToMealToast": "To use redemption feature, please upgrade the Front Station version to V3.8.18.",
     "noPointMealToast": "No redeemable items available. Please click the button above to add items.",
     "separatorNumber": "Separator (Number)",
+    "happyHourTips": "To use the Happy Hour feature, please upgrade the Front Station version to V3.8.18.",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

@@ -2471,6 +2471,7 @@
     "pointToMealToast": "如果要使用积分兑换餐品功能，请务必将Station版本升级至3.8.18",
     "noPointMealToast": "暂无可兑换的餐品，请点击上方按钮添加",
     "separatorNumber": "菜品序号",
+    "happyHourTips": "如果您需要使用Happy Hour功能，请务必将Front Station版本升级至V3.8.18",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

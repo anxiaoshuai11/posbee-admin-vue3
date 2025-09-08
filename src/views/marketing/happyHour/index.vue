@@ -1,19 +1,20 @@
 <template>
     <div class="market">
-        <div class="w-100 mb-12 d-flex justify-content-between">
+        <div class="w-100 mb-12 d-flex align-items-center">
             <div class="d-flex" style="gap: 36px; height: 48px">
                 <SubTitle :title="$t('happyHour')"></SubTitle>
             </div>
+            <span class="ml-20 color999">{{ $t('happyHourTips') }}</span>
         </div>
         <div class="default-card p-20 d-flex justify-content-between align-items-center">
             <b-row class="align-items-center">
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="4" sm="12">
                     <!--活动名称-->
                     <b-form-group :label="$t('activityName')" label-for="input-default">
                         <b-form-input class="w-200" v-model="keyWord" :placeholder="$t('pleaseEnter')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="4" sm="12">
                     <!--折扣方式-->
                     <b-form-group :label="$t('discountMethods')" label-for="input-default">
                         <v-select
@@ -27,7 +28,7 @@
                         />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="4" sm="12">
                     <div class="d-flex">
                         <!--查询-->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="mr-10 px-md-16 px-lg-24" @click="getList">
