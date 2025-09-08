@@ -52,5 +52,15 @@ export default [
         path: '/marketing/registerGuide',
         name: 'registerGuide',
         component: () => import('@/views/marketing/registerGuide/index.vue')
+    },
+    {
+        path: '/marketing/happyHour',
+        name: 'happyHour',
+        component: () => import('@/views/marketing/happyHour/index.vue')
+    },
+    {
+        path: '/marketing/happyHourCreate',
+        name: 'happyHourCreate',
+        component: () => import('@/views/marketing/happyHourCreate/index.vue')
     }
 ];

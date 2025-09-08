@@ -97,18 +97,18 @@ export function getMarketing() {
                     path: '/marketing/coupon'
                 },
                 {
-                    //买A送B
-                    id: 2,
-                    label: 'buyOneGetOne',
-                    icon: require('@/assets/images/marketing/buyOneGetOne.svg'),
-                    launchDate: '9/30',
-                    path: ''
-                },
-                {
                     //整单|分类折扣
-                    id: 3,
+                    id: 2,
                     label: 'happyHour',
                     icon: require('@/assets/images/marketing/happyHour.svg'),
+                    launchDate: '',
+                    path: '/marketing/happyHour'
+                },
+                {
+                    //买A送B
+                    id: 3,
+                    label: 'buyOneGetOne',
+                    icon: require('@/assets/images/marketing/buyOneGetOne.svg'),
                     launchDate: '9/30',
                     path: ''
                 }

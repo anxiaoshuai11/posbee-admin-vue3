@@ -79,19 +79,6 @@ export default {
             immediate: true,
             deep: true
         },
-        // initData: {
-        //     handler(newVal) {
-        //         console.log('initData', newVal);
-
-        //         const list = JSON.parse(JSON.stringify(newVal));
-        //         this.historyChecked = list.map((item) => item.operatorId);
-        //         console.log('this.historyChecked1', this.historyChecked);
-        //         this.employeeList = this.roleList[0]?.roleUserDetailVOList;
-        //         this.activeRole = this.roleList[0];
-        //     },
-        //     immediate: true,
-        //     deep: true
-        // },
         //监听当前所在员工列表
         employeeList: {
             handler(newVal) {

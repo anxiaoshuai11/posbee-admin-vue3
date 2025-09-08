@@ -82,8 +82,8 @@ export default {
             defaut: ''
         },
         showMealGroupingList: {
-            type: Object,
-            default: []
+            type: Array,
+            default: () => []
         }
     },
     created() {
@@ -212,7 +212,8 @@ export default {
                     isContainDel: this.isContainDel
                 };
                 const res = await meal_others_change_list(data);
-                this.meals = this.handleMeal(res);
+                const realData = res.filter((item) => item.mealSpecificationList);
+                this.meals = this.handleMeal(realData);
                 return res;
             } catch (error) {
                 console.log(error);
@@ -260,7 +261,7 @@ export default {
             // 处理规格拆分
             meal.map((item) => {
                 // 多规格取多规格对应的项
-                if (item.mealSpecificationList && item.mealSpecificationList.length > 1) {
+                if (item.mealSpecificationList && item.mealSpecificationList?.length > 1) {
                     item.mealSpecificationList?.map((spec, index) => {
                         meals.push({ ...item, specification: spec.name, id: spec.id });
                     });
@@ -299,11 +300,11 @@ export default {
         },
         // 处理价格和规格
         handlePriceAndSpecification(item, priceKey) {
-            let specification = item.mealSpecificationList.map((spec) => spec.name).join('');
+            let specification = item.mealSpecificationList?.map((spec) => spec.name).join('');
             // 如果只有一个规格，则直接使用单个规格的价格
-            let price = item.mealSpecificationList.map((item) => `$${Number(item[priceKey]) / 100}`).join('');
+            let price = item.mealSpecificationList?.map((item) => `$${Number(item[priceKey]) / 100}`).join('');
 
-            if (item.mealSpecificationList.length > 1) {
+            if (item.mealSpecificationList?.length > 1) {
                 // 如果有多个规格，则找出最小值和最大值的价格
                 const result = findMinMaxByKey(item.mealSpecificationList, priceKey);
                 const sum = Number(result.min[priceKey]) / 100;
