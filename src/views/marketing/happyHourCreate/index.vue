@@ -303,7 +303,7 @@ export default {
             ],
             //活动渠道
             channelArr: [
-                { id: 5, label: 'POS', preview: require('@/assets/image/svg/preview-pos.svg') },
+                { id: 5, label: 'POS', preview: require('@/assets/images/marketing/preview-pos.png') },
                 { id: 6, label: 'Kiosk', preview: require('@/assets/image/svg/preview-kiosk.svg') },
                 { id: 1, label: this.$t('onlineOrder'), preview: require('@/assets/image/svg/preview-online-order.svg') }
             ],
@@ -568,6 +568,8 @@ export default {
         align-items: center;
     }
     .picture {
+        width: 376px;
+        height: 679px;
         border: 1px solid #e6e6e6;
         border-radius: 10px;
     }

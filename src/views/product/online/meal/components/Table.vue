@@ -1,10 +1,10 @@
 <template>
     <section>
         <div class="w-100 meal-group-title d-flex justify-content-between align-items-center">
-            <span>
+            <div class="d-flex align-items-center">
                 <span class="groupName">{{ selectedMenuName }}</span>
                 <span v-show="mealList.length">({{ mealTotal }})</span>
-            </span>
+            </div>
             <div class="d-flex" style="gap: 12px">
                 <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="batchMove">
                     {{ $t('move') }}
@@ -414,7 +414,6 @@ export default {
 .groupName {
     display: inline-block;
     max-width: 318px;
-    line-height: 16px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
