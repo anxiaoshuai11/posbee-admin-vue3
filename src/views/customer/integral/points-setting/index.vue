@@ -62,7 +62,7 @@
                             <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
                         </b-input-group>
                         <div class="mx-2">= {{ $t('onePoints') }}</div>
-                        <div class="mx-2" v-show="earnNum > 0">$1 = {{ formatNumber(earnNum) }}{{ $t('pts') }}</div>
+                        <div class="mx-2" v-show="earnNum > 0">$1 = {{ formatNumber(earnNum) }} {{ $t('pts') }}</div>
                     </div>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -70,7 +70,7 @@
                 <validation-provider #default="{ errors }" name="redeemNum" rules="onedigits|positive">
                     <div class="d-flex align-items-center mt-2">
                         <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
-                        <b-input-group :append="$t('integral')" class="input-group-merge w-220">
+                        <b-input-group :append="$t('pts')" class="input-group-merge w-220">
                             <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
                         </b-input-group>
                         <div class="mx-2">= $1</div>
