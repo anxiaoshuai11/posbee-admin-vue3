@@ -133,7 +133,15 @@
                                     </template>
                                     <div class="d-flex align-items-center">
                                         <vue-perfect-scrollbar id="group-body" class="tag-box mr-20">
-                                            <el-tag class="mr-1 mb-1" style="color: #4f4f4f" v-for="(item, index) in mealList" :key="index" closable effect="plain" @close="removeMealItem(item)">
+                                            <el-tag
+                                                class="mr-1 mb-1"
+                                                style="color: #4f4f4f"
+                                                v-for="(item, index) in mealList"
+                                                :key="index"
+                                                :closable="!isDisabled"
+                                                effect="plain"
+                                                @close="removeMealItem(item)"
+                                            >
                                                 {{ item.name }}
                                             </el-tag>
                                         </vue-perfect-scrollbar>
