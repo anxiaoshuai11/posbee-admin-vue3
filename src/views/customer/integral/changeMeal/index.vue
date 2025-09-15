@@ -53,7 +53,7 @@
                         </div>
                         <!-- 添加积分兑换 -->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="addPointsExchange">
-                            {{ $t('addPointsExchange') }}
+                            {{ $t('addPointsItem') }}
                         </b-button>
                     </b-col>
                 </b-row>

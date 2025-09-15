@@ -5,7 +5,7 @@
         </div>
         <div class="default-card mt-1 change-meal-container">
             <b-button variant="primary" @click="handleAddUser">
-                <span class="text-nowrap">{{ $t('addMealItem') }}</span>
+                <span class="text-nowrap">{{ $t('addPointsItem') }}</span>
             </b-button>
             <div class="meal-list">
                 <el-table :data="mealList" border class="meal-table" height="500px">
