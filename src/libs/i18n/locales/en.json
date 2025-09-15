@@ -549,7 +549,7 @@
     "onlineOrderSet": "Online Ordering Settings",
     "takeWaySetting": "Delivery(Self-Operated) Settings",
     "thirdTakeAwaySetting": "Third Party Delivery Platform Settings",
-    "undefined": "Order details",
+    "undefined": "",
     "pointDes": "Loyalty Points description",
     "estimatedPickupTime": "Estimated Pickup Time (pickup/curbside)",
     "merchantsTakeOrdersMethods": "Merchant Order Acceptance Method",
@@ -864,7 +864,7 @@
     "selectNumMenu": "<span class='text-danger'>{xx}</span> menus selected",
     "jumped": "Skip",
     "extendParent": "Inherit parent",
-    "group": "group",
+    "group": "Group",
     "linkCase": "Association",
     "menuGroupNameRequire": "Menu category name is required",
     "leavePageSure": "Confirm if you want to leave this page",
@@ -2318,7 +2318,7 @@
     "pointsDetails": "Points Details",
     "registrationQRCode": "Registration QR Code",
     "landingPageDesign": "Design Registration Page",
-    "pointsRedeem": "Redeem points for items",
+    "pointsRedeem": "Rewards Redemption",
     "giftCards": "Gift Card",
     "eGiftCardsSetting": "E-Gift Card",
     "growthTools": "Growth Tools",
@@ -2373,7 +2373,9 @@
     "togo": "TO GO",
     "togoMeal": "Print dine-in items marked as TOGO",
     "togoMealTips": "When enabled, items in dine-in orders marked as TOGO will be printed using this scheme.",
-    "addPointsExchange": "Add Redeemed Item",
+    "addPointsExchange": "Add Reward Item",
+    "addPointsItem": "Add Reward Item",
+    "pointsRedeemTip": "Set up items redeemable with points",
     "requiredPoints": "Points",
     "purchaseLimitNumber": "",
     "everyYear": "",
@@ -2497,6 +2499,60 @@
     "pleaseUploadImg": "Please upload an image.",
     "canUsePointsName": "Points",
     "memberRegistrationGifts": "",
+    "rating": "",
+    "searchKeywords": "",
+    "searchKeywordsPlaceholder": "",
+    "tipToolName": "",
+    "reviewTime": "",
+    "reviewContent": "",
+    "statisticalTime": "",
+    "customerPhone_2": "",
+    "orderDate": "",
+    "relatedOrderNumber": "",
+    "totalReviews": "",
+    "star_5": "",
+    "star_4": "",
+    "star_3": "",
+    "star_2": "",
+    "star_1": "",
+    "inviteCustomersReview": "",
+    "inviteCustomersReviewTips": "",
+    "reviewBasicSettings": "",
+    "reviewQrCode": "",
+    "copyLink": "",
+    "receiptReviewGuide": "",
+    "showQrOnReceipt": "",
+    "clickToConfigure": "",
+    "platformTrafficSettings": "",
+    "trafficToPlatform": "",
+    "selectDesiredPlatform": "",
+    "enterGooglePlaceId": "",
+    "preview": "",
+    "enterYelpBizId": "",
+    "enterFacebookReviewLink": "",
+    "trafficScore": "",
+    "redirectCustomersWithRating_1": "",
+    "redirectCustomersWithRating_2": "",
+    "customerReviewNotification": "",
+    "notifyManagerAfterReview": "",
+    "notifyOnlyNegativeReviews": "",
+    "notifyAllReviews": "",
+    "doNotNotify": "",
+    "unsavedChangesConfirm": "",
+    "discardAndLeave": "",
+    "addPhone": "",
+    "sms_1": "",
+    "enterEmailPlaceholder": "",
+    "addPhoneNumber": "",
+    "getShareLink": "",
+    "scanToReview": "",
+    "goToReviewSettings": "",
+    "starStyle": "",
+    "reviewText": "",
+    "upToStars_5": "",
+    "upToStars_4": "",
+    "upToStars_3": "",
+    "upToStars_2": "",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2717,16 +2773,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2736,17 +2785,9 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    },
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2763,11 +2804,5 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": {
-        "mealName": "Items",
-        "groupName": "Category",
-        "menuName": "Menu",
-        "modifier": "Modifier Options",
-        "group": "Category"
-    }
+    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
 }

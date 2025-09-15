@@ -549,7 +549,7 @@
     "onlineOrderSet": "线上点餐设置",
     "takeWaySetting": "自营外卖设置",
     "thirdTakeAwaySetting": "三方外卖平台设置",
-    "undefined": "点餐订单详情页",
+    "undefined": "小费池贡献者",
     "pointDes": "积分说明",
     "estimatedPickupTime": "预计取餐时间（自提/车道自提）",
     "merchantsTakeOrdersMethods": "商家接单方式",
@@ -2374,6 +2374,8 @@
     "togoMeal": "打印堂食等取餐品",
     "togoMealTips": "开启后，堂食订单里标记了等取的餐品从该方案打印",
     "addPointsExchange": "添加积分兑换",
+    "addPointsItem": "添加积分餐品",
+    "pointsRedeemTip": "管理可使用积分兑换的餐品",
     "requiredPoints": "所需积分",
     "purchaseLimitNumber": "限购次数",
     "everyYear": "每年",
@@ -2497,6 +2499,60 @@
     "pleaseUploadImg": "上传图片",
     "canUsePointsName": "积分",
     "memberRegistrationGifts": "会员注册礼品",
+    "rating": "评分",
+    "searchKeywords": "关键词搜索",
+    "searchKeywordsPlaceholder": "评论内容/单号/顾客姓名/手机号",
+    "tipToolName": "小费池名称",
+    "reviewTime": "评价时间",
+    "reviewContent": "评价内容",
+    "statisticalTime": "统计时间",
+    "customerPhone_2": "顾客手机号",
+    "orderDate": "下单日期",
+    "relatedOrderNumber": "关联单号",
+    "totalReviews": "评价总数",
+    "star_5": "5星",
+    "star_4": "4星",
+    "star_3": "3星",
+    "star_2": "2星",
+    "star_1": "1星",
+    "inviteCustomersReview": "邀请顾客评价",
+    "inviteCustomersReviewTips": "通过短信、小票二维码等形式获取顾客的用餐反馈；还可引导顾客到平台上给予餐厅评价。",
+    "reviewBasicSettings": "评价基础设置",
+    "reviewQrCode": "评价二维码",
+    "copyLink": "复制链接",
+    "receiptReviewGuide": "小票引导评价",
+    "showQrOnReceipt": "在收据小票上显示评价二维码，",
+    "clickToConfigure": "点击去配置",
+    "platformTrafficSettings": "平台引流设置",
+    "trafficToPlatform": "向平台引流",
+    "selectDesiredPlatform": "选择期望引流的平台，引流评分高的顾客前往平台评价，促进餐厅获取更多好评！",
+    "enterGooglePlaceId": "请输入Google place ID",
+    "preview": "预览",
+    "enterYelpBizId": "请输入Yelp Biz ID",
+    "enterFacebookReviewLink": "请输入Facebook评价链接",
+    "trafficScore": "引流分值",
+    "redirectCustomersWithRating_1": "将评价为",
+    "redirectCustomersWithRating_2": "及以上评分的顾客引流到平台",
+    "customerReviewNotification": "顾客评价通知",
+    "notifyManagerAfterReview": "客人评价后通过短信或电子邮件通知管理人员",
+    "notifyOnlyNegativeReviews": "仅通知差评",
+    "notifyAllReviews": "通知所有评论",
+    "doNotNotify": "不通知",
+    "unsavedChangesConfirm": "当前操作未保存，是否在离开前保存修改？",
+    "discardAndLeave": "不保存，立即跳转",
+    "addPhone": "添加手机",
+    "sms_1": "短信",
+    "enterEmailPlaceholder": "请输入邮箱",
+    "addPhoneNumber": "添加手机号",
+    "getShareLink": "获取分享链接",
+    "scanToReview": "扫码评价",
+    "goToReviewSettings": "跳转至评价设置",
+    "starStyle": "星级样式",
+    "reviewText": "评价文案",
+    "upToStars_5": "5星及以下",
+    "upToStars_4": "4星及以下",
+    "upToStars_3": "3星及以下",
+    "upToStars_2": "2星及以下",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2717,16 +2773,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2736,17 +2785,9 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    },
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2763,11 +2804,5 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": {
-        "mealName": "餐品名称",
-        "groupName": "分组名称",
-        "menuName": "菜单名称",
-        "modifier": "口味加料选项",
-        "group": "分组"
-    }
+    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
 }
