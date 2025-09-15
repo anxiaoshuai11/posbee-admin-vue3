@@ -41,6 +41,12 @@ export default {
         SelectableMealGrid,
         SelectedItemsDisplay
     },
+    props: {
+        noWeight: {
+            type: Boolean,
+            default: false
+        }
+    },
     data() {
         return {
             visible: false,
@@ -187,7 +193,8 @@ export default {
                 const data = {
                     menuType: this.menuType,
                     merchantId: this.merchantDetail.merchantId,
-                    isContainDel: this.isContainDel
+                    isContainDel: this.isContainDel,
+                    showWeight: this.noWeight ? 0 : 1
                 };
                 return await menu_others_list(data);
             } catch (error) {
@@ -202,7 +209,8 @@ export default {
                     mealName: this.searchText,
                     menuType: this.menuType,
                     merchantId: this.merchantDetail.merchantId,
-                    isContainDel: this.isContainDel
+                    isContainDel: this.isContainDel,
+                    showWeight: this.noWeight ? 0 : 1
                 };
                 const res = await meal_others_change_list(data);
                 return res;

@@ -549,7 +549,7 @@
     "onlineOrderSet": "线上点餐设置",
     "takeWaySetting": "自营外卖设置",
     "thirdTakeAwaySetting": "三方外卖平台设置",
-    "undefined": "注册会员成功，本单获得X积分",
+    "undefined": "点餐订单详情页",
     "pointDes": "积分说明",
     "estimatedPickupTime": "预计取餐时间（自提/车道自提）",
     "merchantsTakeOrdersMethods": "商家接单方式",
@@ -2277,9 +2277,9 @@
     "previewDual": "Dual Pricing 菜单预览",
     "downloadCode": "下载二维码",
     "tipSetting": "小费设置",
-    "cardProcessingFee": "刷卡费率扣除",
-    "cardSwipeRate": "刷卡费率:",
-    "cardProcessingFeeTips": "刷卡收到的小费，需要扣除掉一定的刷卡费率",
+    "cardProcessingFee": "小费预扣",
+    "cardSwipeRate": "预扣比例:",
+    "cardProcessingFeeTips": "在小费分出前，先按比例从信用卡小费中预扣，以抵扣刷卡手续费。",
     "tipPoolingManagement": "小费共享管理",
     "enableTipPooling": "启用小费池",
     "setItNow": "尚未设置，去设置",
@@ -2305,7 +2305,7 @@
     "sharedFromTipPool": "从小费池获得",
     "confirmRemoveIt": "确定要移除吗？",
     "otherRefund": "其他退款",
-    "activeState": "活跃状态",
+    "activeStatus": "活跃状态",
     "lessThan7": "7天内活跃",
     "lessThan30": "30天内活跃",
     "moreThan30": "超过30天未活跃",
@@ -2449,8 +2449,8 @@
     "startsEndTimeVerif": "结束时间必须大于开始时间",
     "posSystemPaymentDetail": "在POS系统中用户使用银行卡支付订单并完成签字后，首次绑定会员时增加加分。订单号【{xxx}】",
     "cancelPointItem": "取消积分兑换餐品",
-    "onlineListForPoint": "在线点餐订单中，兑换餐品【{name}】{num}份。订单号:#{orderId}",
-    "refuseListForPoint": "因POS点餐订单产生退款，取消兑换餐品【{name}】{num}份。订单号:#{orderId}",
+    "onlineListForPoint": "在线点餐订单中，兑换餐品{body} 订单号:#{orderId}",
+    "refuseListForPoint": "因POS点餐订单产生退款，取消兑换餐品{body} 订单号:#{orderId}",
     "isAllowBeforeEnd": "允许提前结束",
     "mobileError": "手机号格式错误",
     "registrationQRCodeTip": "设计会员注册的二维码素材",
@@ -2471,7 +2471,32 @@
     "pointToMealToast": "如果要使用积分兑换餐品功能，请务必将Station版本升级至3.8.18",
     "noPointMealToast": "暂无可兑换的餐品，请点击上方按钮添加",
     "separatorNumber": "菜品序号",
+    "enableUpsell": "启用Upsell",
+    "enableUpsellTip": "在顾客结账前为之推荐餐品，从而提升餐品销量。",
+    "upsellMode": "Upsell推荐模式",
+    "useSmartDefault": "智能模式",
+    "useSmartDefaultTip": "按照店内近期销量，自动显示推荐的餐品",
+    "customizeMode": "自定义模式",
+    "customizeModeTip": "手动配置规则，当顾客点了A菜时，推荐B菜",
+    "review": "评价",
+    "reviewList": "评价列表",
+    "reviewSetting": "评价配置",
+    "smartModePre1": "被推荐的餐品，售卖价格需大于等于",
+    "smartModePre2": "推荐页面中最多显示的商品数",
+    "customizeModePre": "当被推荐的餐品数量小于",
+    "customizeModeAfter": "时，全屏推荐页不会弹出",
+    "lookExample": "查看示例",
+    "pageShowStyle": "页面显示样式",
+    "upsellAllPage": "在Checkout前，弹出全屏推荐页",
+    "upsellEnterPage": "在Checkout页面嵌入推荐模块",
+    "addAnother": "继续添加",
     "happyHourTips": "如果您需要使用Happy Hour功能，请务必将Front Station版本升级至V3.8.18",
+    "recommendThisItem": "推荐该餐品",
+    "whenCustomerHaveMoreMeals": "当顾客的购物车里有以下1个或多个餐品",
+    "itemChooseCount": "已选择{xx}个",
+    "pleaseUploadImg": "上传图片",
+    "canUsePointsName": "积分",
+    "memberRegistrationGifts": "会员注册礼品",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2702,16 +2727,6 @@
         "halfHour": "暂停营业，半小时恢复",
         "nextDay": "暂停营业，第二天恢复"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2720,17 +2735,6 @@
         "out_of_time": "优惠券不在可用时间内，请检查",
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
-    },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
     },
     "newOrderNotification": {
         "title": "新订单通知"

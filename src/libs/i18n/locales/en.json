@@ -549,7 +549,7 @@
     "onlineOrderSet": "Online Ordering Settings",
     "takeWaySetting": "Delivery(Self-Operated) Settings",
     "thirdTakeAwaySetting": "Third Party Delivery Platform Settings",
-    "undefined": "Member registration successful. This order earned X points.",
+    "undefined": "Order details",
     "pointDes": "Loyalty Points description",
     "estimatedPickupTime": "Estimated Pickup Time (pickup/curbside)",
     "merchantsTakeOrdersMethods": "Merchant Order Acceptance Method",
@@ -1199,7 +1199,7 @@
     "startTime": "Start Time",
     "endTime": "End Time",
     "unopenTips": "The relevant functions have not been activated yet. If you have any questions, please contact customer service.",
-    "selectPlease": "Please Select",
+    "selectPlease": "Please select",
     "writePlease": "Please enter",
     "send": "Send",
     "threedigitsTips": "Support 3 decimal places; Negative numbers cannot be filled",
@@ -2277,9 +2277,9 @@
     "previewDual": "Preview Dual Pricing Menu",
     "downloadCode": "Download QR Code",
     "tipSetting": "Tip Settings",
-    "cardProcessingFee": "Card Tip Processing Fee",
-    "cardSwipeRate": "Processing Fee:",
-    "cardProcessingFeeTips": "Percentage taken from card tips to cover the processing fee on the tip amount.",
+    "cardProcessingFee": "Tip withholding",
+    "cardSwipeRate": "Rate:",
+    "cardProcessingFeeTips": "A percentage of credit card tips is withheld before tip distribution to cover processing fees.",
     "tipPoolingManagement": "Tip Pooling Management",
     "enableTipPooling": "Enable Tip Pooling",
     "setItNow": "Set it now",
@@ -2305,7 +2305,7 @@
     "sharedFromTipPool": "Shared From Tip Pool",
     "confirmRemoveIt": "Are you sure you want to delete this?",
     "otherRefund": "Other Refunds",
-    "activeState": "Status",
+    "activeStatus": "Status",
     "lessThan7": "Less than 7 days",
     "lessThan30": "Less than 30 days",
     "moreThan30": "More than 30 days",
@@ -2318,7 +2318,7 @@
     "pointsDetails": "Points Details",
     "registrationQRCode": "Registration QR Code",
     "landingPageDesign": "Design Registration Page",
-    "pointsRedeem": "Points Redeem",
+    "pointsRedeem": "Redeem points for items",
     "giftCards": "Gift Card",
     "eGiftCardsSetting": "E-Gift Card",
     "growthTools": "Growth Tools",
@@ -2449,8 +2449,8 @@
     "startsEndTimeVerif": "The end time must be after the start time.",
     "posSystemPaymentDetail": "After a user pays an order with a bank card in the POS system and completes the signature, points are automatically added upon the first membership binding. Order No.: [{xxx}]",
     "cancelPointItem": "Cancel points redemption for items",
-    "onlineListForPoint": "Redeem {num} 【{name}】 through online order. Order number: {orderId}.",
-    "refuseListForPoint": "Due to a refund from POS order, the redemption of {num} {name}was cancelled. Order number: {orderId}.",
+    "onlineListForPoint": "Redeem {body} through online order. Order number: {orderId}.",
+    "refuseListForPoint": "Due to a refund from POS order, the redemption of {body}was cancelled. Order number: {orderId}.",
     "isAllowBeforeEnd": "End Break Early",
     "mobileError": "Invalid phone number format",
     "registrationQRCodeTip": "Generate QR code for sign-up",
@@ -2471,7 +2471,32 @@
     "pointToMealToast": "To use redemption feature, please upgrade the Front Station version to V3.8.18.",
     "noPointMealToast": "No redeemable items available. Please click the button above to add items.",
     "separatorNumber": "Separator (Number)",
+    "enableUpsell": "Enable Upsell",
+    "enableUpsellTip": "Suggest additional items for guests to purchase before checkout.",
+    "upsellMode": "Upsell Mode",
+    "useSmartDefault": "Use Smart Default",
+    "useSmartDefaultTip": "Automatically select menu items based on sales",
+    "customizeMode": "Customize",
+    "customizeModeTip": "Set the rules manually. When ordering item A, item B is automatically recommended.",
+    "review": "",
+    "reviewList": "",
+    "reviewSetting": "",
+    "smartModePre1": "The price of recommended items must be no less than",
+    "smartModePre2": "Maximum number of items displayed on the upsell page",
+    "customizeModePre": "When number of recommended items less than",
+    "customizeModeAfter": "the upsell pop-up page will not show.",
+    "lookExample": "Example",
+    "pageShowStyle": "Page Display Settings",
+    "upsellAllPage": "Show upsell pop-up before checkout",
+    "upsellEnterPage": "Embed upsell module on the checkout page",
+    "addAnother": "Add another",
     "happyHourTips": "To use the Happy Hour feature, please upgrade the Front Station version to V3.8.18.",
+    "recommendThisItem": "Recommend this item",
+    "whenCustomerHaveMoreMeals": "When a customer has something from these menus or groups in their cart",
+    "itemChooseCount": "{xxx} items selected",
+    "pleaseUploadImg": "Please upload an image.",
+    "canUsePointsName": "Points",
+    "memberRegistrationGifts": "",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2702,16 +2727,6 @@
         "halfHour": "Suspended, resumed in half an hour",
         "nextDay": "Suspended, resumed the next day"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2720,17 +2735,6 @@
         "out_of_time": "The discount code is not within the available time period.",
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
-    },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
     },
     "newOrderNotification": {
         "title": "New order notification"

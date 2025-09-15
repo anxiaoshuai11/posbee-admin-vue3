@@ -215,3 +215,46 @@ export function user_export(data) {
         data
     });
 }
+
+//保存积分兑换餐品配置
+export function add_points_exchange(data) {
+    return request({
+        url: 'meal/ptm/save',
+        method: 'post',
+        data
+    });
+}
+
+//获取积分兑换餐品配置
+export function get_points_exchange(data) {
+    return request({
+        url: 'meal/ptm/list',
+        method: 'post',
+        data
+    });
+}
+
+//删除积分兑换餐品配置
+export function delete_points_exchange(data) {
+    return request({
+        url: `meal/ptm/delete?id=${data.id}&merchantId=${data.merchantId}`,
+        method: 'delete'
+    });
+}
+
+//获取有换餐的menu列表
+export function get_points_exchange_menu(params) {
+    return request({
+        url: '/meal/ptm/menu',
+        method: 'get',
+        params
+    });
+}
+
+//发布积分兑换餐品
+export function publish_points_exchange(merchantId) {
+    return request({
+        url: `/meal/ptm/publish/${merchantId}`,
+        method: 'post'
+    });
+}

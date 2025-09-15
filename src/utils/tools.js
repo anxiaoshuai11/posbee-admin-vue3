@@ -11,6 +11,17 @@ export function langReplace(text, variable) {
         });
         return str;
     }
+
+    if (typeof variable === 'object') {
+        let str = text;
+        // 遍历对象的所有键值对
+        Object.keys(variable).forEach((key) => {
+            // 使用正则表达式替换对应的占位符
+            const regex = new RegExp(`{${key}}`, 'g');
+            str = str.replace(regex, variable[key]);
+        });
+        return str;
+    }
 }
 
 //多语言替换{xxx}，例如：确认取消{customer_name}的预约？  ==>加颜色标注

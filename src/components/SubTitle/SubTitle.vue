@@ -26,16 +26,24 @@ export default {
         backRouter: {
             type: String,
             default: ''
+        },
+        isSelfBack: {
+            type: Boolean,
+            default: false
         }
     },
     methods: {
         goBackFun() {
-            if (this.backRouter !== '') {
-                this.$router.push({
-                    name: this.backRouter
-                });
+            if (this.isSelfBack) {
+                this.$emit('selfBack');
             } else {
-                this.$router.go(-1);
+                if (this.backRouter !== '') {
+                    this.$router.push({
+                        name: this.backRouter
+                    });
+                } else {
+                    this.$router.go(-1);
+                }
             }
         }
     }
