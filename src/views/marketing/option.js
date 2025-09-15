@@ -57,8 +57,7 @@ export function getMarketing() {
                     id: 7,
                     label: 'pointsRedeem',
                     icon: require('@/assets/images/marketing/pointsRedeem.svg'),
-                    launchDate: '9/30',
-                    path: ''
+                    path: '/integral/changeMeal'
                 }
             ]
         },

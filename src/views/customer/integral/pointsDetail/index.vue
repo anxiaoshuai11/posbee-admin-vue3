@@ -109,6 +109,8 @@
                 <div v-else-if="item.earnType === 9">{{ langReplace($t('pos_deductedAmountRedemption'), [item.operatorName]) }}</div>
                 <div v-else-if="item.earnType === 10">{{ langReplace($t('pos_backRefundUsing'), [item.operatorName]) }}</div>
                 <div v-else-if="item.earnType === 11">{{ langReplace($t('pos_inceasedDue'), [item.operatorName]) }}</div>
+                <div v-else-if="item.earnType === 12">{{ setItemAction(item, 'onlineListForPoint') }}</div>
+                <div v-else-if="item.earnType === 13">{{ setItemAction(item, 'refuseListForPoint') }}</div>
             </template>
         </b-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
@@ -175,7 +177,9 @@ export default {
                 //POS获得积分因退款减少的积分value-5
                 { label: this.$t('pos_refundIncreasedUsingPoints'), value: 10 },
                 //POS取消抵扣积分增加value-6
-                { label: this.$t('pos_deductionPointsIncrease'), value: 11 }
+                { label: this.$t('pos_deductionPointsIncrease'), value: 11 },
+                //积分兑换餐品
+                { label: this.$t('pointsRedeem'), value: 12 }
             ]
         };
     },
@@ -259,6 +263,21 @@ export default {
         paginationFun(val) {
             this.pageVO = val;
             this.getPointList();
+        },
+        setItemAction(item, name) {
+            try {
+                let format = JSON.parse(item.extInfo);
+                let str = '';
+                format.map((tar) => {
+                    str += `【${tar.specificationNameLang ? `${tar.mealNameLang}(${tar.specificationNameLang})` : tar.mealNameLang}】${tar.quantity}${this.$t('part')}，`;
+                });
+                return this.langReplace(this.$t(name), {
+                    body: str,
+                    orderId: item.operatorName
+                });
+            } catch (error) {
+                console.log('报错');
+            }
         }
     }
 };

@@ -12,13 +12,11 @@
     </div>
 </template>
 <script>
-import PointDetail from './points-detail/index.vue';
-import PointRuleSetting from './points-setting/index.vue';
-import PointAddAndReduce from './increase-decrease/index.vue';
+import PointDetail from './pointsDetail/index.vue';
+import PointAddAndReduce from './increaseDecrease/index.vue';
 export default {
     components: {
         PointDetail,
-        PointRuleSetting,
         PointAddAndReduce
     },
     data() {

@@ -69,7 +69,23 @@ export default [
     {
         path: '/integral/setting',
         name: 'integral-setting',
-        component: () => import('@/views/customer/integral/points-setting/index.vue'),
+        component: () => import('@/views/customer/integral/pointsSetting/index.vue'),
+        meta: {
+            contentClass: 'bg-f5f5f5'
+        }
+    },
+    {
+        path: '/integral/changeMeal',
+        name: 'integral-changeMeal',
+        component: () => import('@/views/customer/integral/changeMeal/index.vue'),
+        meta: {
+            contentClass: 'bg-f5f5f5'
+        }
+    },
+    {
+        path: '/integral/changeMeal/add',
+        name: 'integral-changeMeal-add',
+        component: () => import('@/views/customer/integral/changeMeal/add.vue'),
         meta: {
             contentClass: 'bg-f5f5f5'
         }
