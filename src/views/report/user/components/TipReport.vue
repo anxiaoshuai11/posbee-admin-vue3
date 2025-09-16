@@ -96,7 +96,7 @@ export default {
                 {
                     show: !this.resData.totalCardFeeIsHidden,
                     prop: 'cardRateAmount',
-                    label: this.$t('cardCreditRateDeduction'),
+                    label: this.$t('cardProcessingFee'),
                     minWidth: 180,
                     render: (row) => this.dealPrice(row.cardRateAmount)
                 },
