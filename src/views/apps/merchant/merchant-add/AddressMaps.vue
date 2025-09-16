@@ -177,6 +177,10 @@ export default {
                             zipCode = component.long_name;
                         }
                     }
+                    //如果locality没有值，就取sublocality_level_1，administrative_area_level_2
+                    if (!city) {
+                        city = this.getCity(results[0].address_components);
+                    }
                     // 打印获取到的信息
                     obj.city = city;
                     obj.state = state;
@@ -189,6 +193,10 @@ export default {
                     latitude: this.lnglat.lat
                 });
             });
+        },
+        getCity(components) {
+            const find = (type) => components.find((item) => item.types.includes(type))?.long_name;
+            return find('sublocality_level_1') || find('administrative_area_level_2');
         },
         onKeyup(val) {
             this.initMap();

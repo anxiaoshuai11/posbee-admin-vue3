@@ -13,25 +13,25 @@
             <!-- 搜索栏 -->
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col cols="12" md="2">
+                    <b-col lg="2" md="3" sm="12">
                         <!-- 餐品名称 -->
                         <b-form-group :label="$t('mealName')" label-for="meal-name">
                             <b-form-input v-model="searchForm.mealName" :placeholder="$t('pleaseEnter')" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="2">
+                    <b-col lg="2" md="2" sm="12">
                         <!-- 分组 -->
                         <b-form-group :label="$t('group')" label-for="group">
                             <v-select v-model="searchForm.group" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="groupOptions" :clearable="false" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="2">
+                    <b-col lg="2" md="2" sm="12">
                         <!-- 状态 -->
                         <b-form-group :label="$t('status')" label-for="status">
                             <v-select v-model="searchForm.status" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="statusOptions" :clearable="false" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="2">
+                    <b-col lg="4" md="5" sm="12">
                         <b-form-group :label="$t('pointsRange')" label-for="points-range">
                             <div class="d-flex align-items-center">
                                 <b-form-input v-model="searchForm.minPoints" :placeholder="$t('pleaseEnter')" class="mr-2" />
@@ -40,28 +40,30 @@
                             </div>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="4" class="d-flex justify-content-between" style="align-items: center">
-                        <div class="d-flex">
-                            <!-- 重置 -->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="outline-primary" class="mr-2" @click="resetSearch">
-                                {{ $t('reset') }}
-                            </b-button>
-                            <!-- 查询 -->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="mr-2" @click="queryList">
-                                {{ $t('query') }}
-                            </b-button>
-                        </div>
+                    <b-col lg="2" md="3" sm="6" class="d-flex justify-content-lg-end align-items-center">
                         <!-- 添加积分兑换 -->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" @click="addPointsExchange">
                             {{ $t('addPointsItem') }}
                         </b-button>
+                    </b-col>
+                    <b-col lg="4" md="4" sm="6" class="d-flex justify-content-between" style="align-items: center">
+                        <div class="d-flex">
+                            <!-- 查询 -->
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94 mr-2" @click="queryList">
+                                {{ $t('query') }}
+                            </b-button>
+                            <!-- 重置 -->
+                            <b-button class="w-94 cancel-btn" v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="outline-primary" @click="resetSearch">
+                                {{ $t('reset') }}
+                            </b-button>
+                        </div>
                     </b-col>
                 </b-row>
             </b-form>
 
             <!-- 表格 -->
             <div class="table-container">
-                <b-table :items="tableData" :fields="tableFields" hover show-empty :empty-text="$t('tableNoData')" class="mt-3 my-table">
+                <b-table :items="tableData" :fields="tableFields" hover show-empty responsive :empty-text="$t('tableNoData')" class="my-table">
                     <template #empty>
                         <div class="meal-empty-area">
                             <div class="content-box">
@@ -84,9 +86,8 @@
                             </div>
                         </div>
                     </template>
-
                     <template #cell(mealName)="data">
-                        {{ data.item.speName ? `${data.item.mealName}(${data.item.speName})` : data.item.mealName }}
+                        <div>{{ data.item.speName ? `${data.item.mealName}(${data.item.speName})` : data.item.mealName }}</div>
                     </template>
                     <template #cell(groupName)="data">
                         {{ data.item.menuName }}
@@ -97,17 +98,14 @@
                     <template #cell(status)="data">
                         {{ data.item.status === 1 ? $t('enable') : $t('deactivate') }}
                     </template>
-                    <!-- <template #cell(purchaseLimit)="data">
-                    {{ data.item.purchaseLimit }}
-                </template> -->
                     <template #cell(actions)="data">
-                        <b-button size="sm" variant="flat-primary" class="mr-1" @click="editItem(data.item)">
+                        <b-button size="sm" variant="flat-primary" class="mr-1 p-0" @click="editItem(data.item)">
                             {{ $t('edit') }}
                         </b-button>
-                        <b-button size="sm" variant="flat-primary" class="mr-1" @click="toggleStatus(data.item)">
+                        <b-button size="sm" variant="flat-primary" class="mr-1 p-0" @click="toggleStatus(data.item)">
                             {{ data.item.status === 1 ? $t('deactivate') : $t('enable') }}
                         </b-button>
-                        <b-button size="sm" variant="flat-primary" @click="deleteItem(data.item)">
+                        <b-button size="sm" variant="flat-primary" class="p-0" @click="deleteItem(data.item)">
                             {{ $t('delete') }}
                         </b-button>
                     </template>
@@ -200,12 +198,12 @@ export default {
         ...mapState('user', ['merchantDetail']),
         tableFields() {
             return [
-                { key: 'mealName', label: this.$t('mealName'), thStyle: { width: '30%' }, tdStyle: { width: '30%' } },
-                { key: 'menuName', label: this.$t('group'), thStyle: { width: '30%' }, tdStyle: { width: '30%' } },
+                { key: 'mealName', label: this.$t('mealName') },
+                { key: 'menuName', label: this.$t('group') },
                 { key: 'requiredPoints', label: this.$t('requiredPoints') },
                 { key: 'status', label: this.$t('status') },
                 // { key: 'purchaseLimit', label: this.$t('purchaseLimitSettings') },
-                { key: 'actions', label: this.$t('operation') }
+                { key: 'actions', label: this.$t('operation'), thStyle: { width: '240px' }, tdStyle: { width: '240px' } }
             ];
         }
     },
