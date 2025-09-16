@@ -152,24 +152,20 @@
                     <div class="d-flex algin-items-center justify-content-between">
                         <div class="d-flex align-items-center">
                             <LineTitle :title="$t('cardProcessingFee')"></LineTitle>
-                            <div id="cardProcessingFee-popover" class="popover-icon ml-8"></div>
-                            <b-popover target="cardProcessingFee-popover" triggers="click" placement="top">
-                                <!--刷卡收到的小费，需要扣除掉一定的刷卡费率-->
-                                <span>{{ $t('cardProcessingFeeTips') }}</span>
-                            </b-popover>
                             <b-form-checkbox class="ml-2" v-model="tipCardFeeEnable" name="check-button" switch inline @change="cardFeeSwitchChange"></b-form-checkbox>
                         </div>
                     </div>
                 </b-col>
             </b-row>
-            <div class="d-flex align-items-center mt-20 mb-20">
+            <div class="d-flex align-items-center mt-20 mb-8">
                 <span class="mr-12">{{ $t('cardSwipeRate') }}</span>
                 <b-input-group style="width: 200px">
                     <b-form-input v-model="tipCardFeeRate" type="text" @input="handleInput(tipCardFeeRate, 'tipCardFeeRate')" />
                     <b-input-group-append is-text>%</b-input-group-append>
                 </b-input-group>
+                <b-button class="ml-12" variant="primary" @click="cardFeeSave">{{ $t('save') }}</b-button>
             </div>
-            <b-button variant="primary" @click="cardFeeSave">{{ $t('save') }}</b-button>
+            <small class="color666">{{ $t('cardProcessingFeeTips') }}</small>
         </div>
         <!-- 小费共享管理 -->
         <div class="default-card p-40 p-xs-28 mt-1 w-100">
