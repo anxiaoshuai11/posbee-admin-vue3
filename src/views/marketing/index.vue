@@ -70,8 +70,8 @@ export default {
         .marketing-card {
             position: relative;
             padding: 20px;
-            width: 300px;
-            height: 100px;
+            width: 290px;
+            height: 95px;
             display: flex;
             align-items: center;
             color: #000000;
