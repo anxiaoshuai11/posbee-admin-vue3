@@ -1,4 +1,4 @@
-import { get_msg_list, get_msg_detail, add_msg, get_member_ship_Scope, send_again, fail_send, get_month_send_num } from '@/api/modules/message';
+import { get_msg_list, get_msg_detail, add_msg, send_again, fail_send, get_month_send_num } from '@/api/modules/message';
 export default {
     namespaced: true,
     state: {
@@ -16,8 +16,10 @@ export default {
     },
     getters: {},
     mutations: {
-        SET_MESSAGE_INFO(state, infoData) {
-            state.info = infoData;
+        SET_MESSAGE_INFO(state, info) {
+            for (let key in info) {
+                state.info[key] = info[key];
+            }
         },
         SET_MESSAGE_LIST(state, list) {
             state.list = list;
@@ -73,12 +75,6 @@ export default {
             return new Promise(async (resolve, reject) => {
                 const data = await add_msg(param);
                 resolve();
-            });
-        },
-        getMemberShipScope({ commit }, param) {
-            return new Promise(async (resolve, reject) => {
-                const data = await get_member_ship_Scope(param);
-                resolve(data);
             });
         }
     }

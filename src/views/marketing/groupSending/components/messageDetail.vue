@@ -46,7 +46,8 @@
                     <template slot="label">
                         {{ $t('membershipScope') }}
                     </template>
-                    {{ msgDetail.sendType == 1 ? $t('all') : msgDetail.sendType == 2 ? $t('havePoint') : $t('noPoint') }}({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
+                    {{ selectDictLabel(sendTypeList, msgDetail.sendType) }}
+                    ({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
                 </el-descriptions-item>
                 <!-- <el-descriptions-item>
                     <template slot="label">
@@ -74,7 +75,17 @@ export default {
     },
     data() {
         return {
-            total: 0
+            total: 0,
+            sendTypeList: [
+                { value: 1, label: this.$t('all') },
+                { value: 2, label: this.$t('havePoint') },
+                { value: 3, label: this.$t('noPoint') },
+                { value: 4, label: this.$t('lessThan7') },
+                { value: 5, label: this.$t('lessThan30') },
+                { value: 6, label: this.$t('moreThan30') },
+                { value: 7, label: this.$t('moreThan60') },
+                { value: 8, label: this.$t('moreThan90') }
+            ]
         };
     },
     created() {

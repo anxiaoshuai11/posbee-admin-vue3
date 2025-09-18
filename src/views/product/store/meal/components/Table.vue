@@ -36,6 +36,7 @@
                 </b-button>
             </div>
         </div>
+
         <div class="store-table-container" @scroll="handleScroll" ref="tableContainer">
             <b-table
                 class="my-table"
@@ -299,10 +300,12 @@ export default {
         addMealFun() {
             this.closePopup();
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 offline: true
+            });
+            this.$nextTick(() => {
+                this.showTooltip = false;
             });
         },
         // 全选复选框的选中事件
@@ -385,24 +388,28 @@ export default {
         editFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
-            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,
                 copy: false,
                 offline: true
             });
+            this.$nextTick(() => {
+                this.showTooltip = false;
+            });
         },
         //复制
         copyFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.closePopup();
-            this.showTooltip = false;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,
                 copy: true,
                 offline: true
+            });
+            this.$nextTick(() => {
+                this.showTooltip = false;
             });
         },
         //移动

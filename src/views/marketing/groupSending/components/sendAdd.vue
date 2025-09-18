@@ -4,12 +4,12 @@
             <h2>{{ $t('groupSending') }}</h2>
             <div>
                 <el-button type="default" @click="closeDrawer">{{ $t('cancel') }}</el-button>
-                <el-button type="primary" :loading="loading" @click="openSubmits">{{ $t('submit') }}</el-button>
+                <el-button type="primary" :disabled="info.sendNum <= 0" :loading="loading" @click="openSubmits">{{ $t('submit') }}</el-button>
             </div>
         </div>
         <div class="sendAdd-body">
             <div class="sendAdd-body-content default-card">
-                <Forms ref="forms" />
+                <Forms ref="forms" :memberSmsList="memberSmsList" />
             </div>
             <div class="sendAdd-body-message default-card">
                 <Message />
@@ -19,6 +19,7 @@
     </div>
 </template>
 <script>
+import { get_member_sms_list } from '@/api/modules/message.js';
 import Message from './message';
 import Forms from './form';
 import SendLimitRemind from './sendLimitRemind';
@@ -57,13 +58,27 @@ export default {
     },
     data() {
         return {
-            loading: false
+            loading: false,
+            memberSmsList: []
         };
     },
-
+    mounted() {
+        this.getMemberNum();
+    },
     methods: {
         closeDrawer() {
             this.$emit('update:drawer', false);
+        },
+        //获取会员范围人数
+        async getMemberNum() {
+            const res = await get_member_sms_list({
+                merchantId: this.merchantDetail.merchantId
+            });
+            this.memberSmsList = res;
+            const memberNum = this.memberSmsList.find((item) => item.type == 1)?.num || 0;
+            this.$store.commit('message/SET_MESSAGE_INFO', {
+                sendNum: memberNum //本次发送条数
+            });
         },
         openSubmits() {
             if (this.$refs.forms.createForm()) {
@@ -84,7 +99,8 @@ export default {
                 contentHtml: this.remarkHtml(content),
                 merchantId: this.merchantDetail.merchantId,
                 sendTime: this.info.sendTime,
-                sendType: this.info.sendType
+                sendType: this.info.sendType,
+                pointFilter: 0
             };
             await this.$store.dispatch('message/addMsg', param);
             this.loading = false;

@@ -30,8 +30,8 @@
             </el-form-item>
         </div>
         <el-form-item :label="$t('membershipScope')">
-            <el-select v-model="form.sendType">
-                <el-option v-for="(item, key) in sendTypeList" :key="key" :value="item.id" :label="`${item.label}(${item.memberNum}${$t('peopleunit')})`"></el-option>
+            <el-select v-model="form.sendType" @change="handlerChange">
+                <el-option v-for="(item, key) in sendTypeList" :key="key" :value="item.value" :label="`${item.label}(${item.memberNum}${$t('peopleunit')})`"></el-option>
             </el-select>
         </el-form-item>
     </el-form>
@@ -42,6 +42,12 @@ import { get_short_url } from '@/api/modules/message.js';
 import { domainNameList } from '@/dictionary/domain';
 import { timeStamp } from '@/utils/time';
 export default {
+    props: {
+        memberSmsList: {
+            type: Array,
+            default: () => []
+        }
+    },
     computed: {
         ...mapState('message', ['info']),
         ...mapState('user', ['merchantDetail']),
@@ -58,6 +64,18 @@ export default {
         },
         num() {
             return this.form.content && this.form.content.length ? Math.floor((this.form.content.length + 24) / 160) + 1 : 0;
+        }
+    },
+    watch: {
+        memberSmsList: {
+            handler(newVal) {
+                this.sendTypeList.forEach((item1) => {
+                    const match = newVal.find((item2) => item2.type === item1.value);
+                    if (match) {
+                        item1.memberNum = match.num;
+                    }
+                });
+            }
         }
     },
     data() {
@@ -79,9 +97,14 @@ export default {
             url: '',
             sendState: 1,
             sendTypeList: [
-                { id: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
-                { id: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
-                { id: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 }
+                { value: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
+                { value: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
+                { value: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 },
+                { value: 4, label: this.$t('lessThan7'), name: this.$t('lessThan7'), memberNum: 0 },
+                { value: 5, label: this.$t('lessThan30'), name: this.$t('lessThan30'), memberNum: 0 },
+                { value: 6, label: this.$t('moreThan30'), name: this.$t('moreThan30'), memberNum: 0 },
+                { value: 7, label: this.$t('moreThan60'), name: this.$t('moreThan60'), memberNum: 0 },
+                { value: 8, label: this.$t('moreThan90'), name: this.$t('moreThan90'), memberNum: 0 }
             ],
             rules: {
                 content: [{ required: true, message: this.$t('contentWarn'), trigger: 'change' }],
@@ -103,7 +126,6 @@ export default {
     },
     mounted() {
         this.getUrl();
-        this.getMemberNum();
     },
     methods: {
         async getUrl() {
@@ -127,20 +149,7 @@ export default {
             input.value = input.value.slice(0, start) + this.url + input.value.slice(end);
             this.form.content = input.value;
         },
-        //获取会员范围人数
-        async getMemberNum() {
-            const type = [1, 2, 3].map((item) => {
-                return this.$store.dispatch('message/getMemberShipScope', {
-                    merchantId: this.merchantDetail.merchantId,
-                    type: item
-                });
-            });
-            Promise.all(type).then((res) => {
-                this.sendTypeList[0].memberNum = res[0];
-                this.sendTypeList[1].memberNum = res[1];
-                this.sendTypeList[2].memberNum = res[2];
-            });
-        },
+
         changeSendState() {
             if (this.sendState != 1) {
                 this.form.sendTime = null;
@@ -153,7 +162,7 @@ export default {
             this.$refs.form.validate((valid) => {
                 const time = timeStamp(Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') + ' ' + Date.localTimeFormat(this.form.startTime, 'HH:mm:ss'));
                 this.form.sendTime = this.sendState == 1 ? new Date().getTime() : Date.localTimestampToTimezone({ timestamp: time });
-                this.form.sendNum = this.sendTypeList.find((item) => item.id == this.form.sendType).memberNum;
+                this.form.sendNum = this.sendTypeList.find((item) => item.value == this.form.sendType).memberNum;
                 if (valid) {
                     result = true;
                 } else {
@@ -169,6 +178,12 @@ export default {
             const nowTime = Date.localTimeFormat(Date.zoneDate().valueOf(), 'HH:mm:ss');
             this.timePickerOption.selectableRange =
                 Date.localTimeFormat(this.form.startDate, 'YYYY-MM-DD') === Date.localTimeFormat(Date.zoneDate().valueOf(), 'YYYY-MM-DD') ? `${nowTime}-23:59:59` : '00:00:00-23:59:59';
+        },
+        handlerChange(val) {
+            const memberNum = this.memberSmsList.find((item) => item.type == val)?.num || 0;
+            this.$store.commit('message/SET_MESSAGE_INFO', {
+                sendNum: memberNum //本次发送条数
+            });
         }
     }
 };
