@@ -31,17 +31,18 @@
             <b-form class="px-40 pt-20">
                 <b-row>
                     <b-col cols="12" md="3">
-                        <!--客户信息-->
+                        <!--顾客信息-->
                         <b-form-group :label="$t('customerInfo')" label-for="input-default">
                             <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.integralInput')" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
-                        <!--客户类型-->
+                        <!--顾客类型-->
                         <b-form-group :label="$t('customerType')" label-for="input-default">
                             <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="typeOPtions" :clearable="false" :placeholder="$t('all')" />
                         </b-form-group>
                     </b-col>
+
                     <b-col cols="12" md="3">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--首次活跃时间-->
@@ -56,6 +57,20 @@
                                 format="yyyy-MM-dd hh:mm:ss A"
                                 :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="3">
+                        <!--活跃状态-->
+                        <b-form-group :label="$t('activeStatus')" label-for="input-default">
+                            <v-select
+                                v-model="activeStatus"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label"
+                                :options="activeStateOptions"
+                                :reduce="(option) => option.value"
+                                :clearable="false"
+                                :placeholder="$t('all')"
+                            />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
@@ -187,6 +202,11 @@
                         {{ utc2currTime(data.item.createTime) }}
                     </div>
                 </template>
+                <template #cell(activeStatus)="{ item }">
+                    <div style="min-width: 70px">
+                        {{ selectDictLabel(activeStateOptions, item.activeStatus) }}
+                    </div>
+                </template>
                 <template #cell(firstOrderTime)="data">
                     <div style="width: 70px">
                         {{ utc2currTime(data.item.firstOrderTime) }}
@@ -278,6 +298,16 @@ export default {
                 { label: this.$t('commomCust'), value: 1 },
                 { label: this.$t('registerMember'), value: 2 }
             ],
+            //活跃状态
+            activeStatus: '',
+            activeStateOptions: [
+                { label: this.$t('all'), value: '' },
+                { label: this.$t('lessThan7'), value: 1 },
+                { label: this.$t('lessThan30'), value: 2 },
+                { label: this.$t('moreThan30'), value: 3 },
+                { label: this.$t('moreThan60'), value: 4 },
+                { label: this.$t('moreThan90'), value: 5 }
+            ],
             tableChecked: [],
             tableColumns: [
                 { key: 'num', label: '#', width: '50px' },
@@ -289,6 +319,7 @@ export default {
                 { key: 'mobile', label: this.$t('mobile') },
                 { key: 'email', label: this.$t('email') },
                 { key: 'type', label: this.$t('customerType') },
+                { key: 'activeStatus', label: this.$t('activeStatus'), sortable: false },
                 { key: 'totalPoints', label: this.$t('integral'), sortable: true },
                 //Visit Nums
                 { key: 'orderNum', label: this.$t('orderNums'), sortable: false },
@@ -376,6 +407,7 @@ export default {
                 isOpenSms = 0;
             }
             return {
+                activeStatus: this.activeStatus,
                 firstActBegin: this.firstActStart,
                 firstActEnd: this.firstActEnd,
                 lastActBegin: this.lastActStart,

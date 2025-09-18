@@ -43,6 +43,15 @@ export function get_member_ship_Scope(params) {
     });
 }
 
+//获取会员类型列表根据type分组
+export function get_member_sms_list(params) {
+    return request({
+        url: 'user/member/sms/list',
+        method: 'get',
+        params
+    });
+}
+
 //再次发送
 export function send_again(taskId) {
     return request({

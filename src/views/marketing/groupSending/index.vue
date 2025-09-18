@@ -68,15 +68,7 @@
         <Modal :title="$t('sendAgain')" v-model="sendAgainDialog" size="md">
             <div class="sendAgainContent">
                 <div class="sendAgainContent-header">
-                    {{
-                        langReplace($t('sendMsgContent'), [
-                            itemObj.sendType == 1
-                                ? $t('all') + '(' + sendTypeList[0].memberNum + $t('peopleunit') + ')'
-                                : itemObj.sendType == 2
-                                ? $t('havePoint') + '(' + sendTypeList[1].memberNum + $t('peopleunit') + ')'
-                                : $t('noPoint') + '(' + sendTypeList[2].memberNum + $t('peopleunit') + ')'
-                        ])
-                    }}
+                    {{ langReplace($t('sendMsgContent'), [selectDictLabel(sendTypeList, itemObj.sendType) + '(' + itemObj.sendNum + $t('peopleunit') + ')']) }}
                 </div>
                 <div class="sendAgainContent-body">
                     <div class="msgTitle">{{ $t('SMSContent') }}:</div>
@@ -95,6 +87,7 @@
     </div>
 </template>
 <script>
+import { get_member_sms_list } from '@/api/modules/message';
 import SendAdd from './components/sendAdd.vue';
 import MessageDetail from './components/messageDetail.vue';
 import SendLimitRemind from './components/sendLimitRemind.vue';
@@ -125,9 +118,14 @@ export default {
             loading: false,
             dialogKey: 'dialogKey',
             sendTypeList: [
-                { id: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
-                { id: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
-                { id: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 }
+                { value: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
+                { value: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
+                { value: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 },
+                { value: 4, label: this.$t('lessThan7'), name: this.$t('lessThan7'), memberNum: 0 },
+                { value: 5, label: this.$t('lessThan30'), name: this.$t('lessThan30'), memberNum: 0 },
+                { value: 6, label: this.$t('moreThan30'), name: this.$t('moreThan30'), memberNum: 0 },
+                { value: 7, label: this.$t('moreThan60'), name: this.$t('moreThan60'), memberNum: 0 },
+                { value: 8, label: this.$t('moreThan90'), name: this.$t('moreThan90'), memberNum: 0 }
             ],
             submitLoading: false
         };
@@ -187,16 +185,14 @@ export default {
         },
         //获取会员范围人数
         async getMemberNum() {
-            const type = [1, 2, 3].map((item) => {
-                return this.$store.dispatch('message/getMemberShipScope', {
-                    merchantId: this.merchantDetail.merchantId,
-                    type: item
-                });
+            const res = await get_member_sms_list({
+                merchantId: this.merchantDetail.merchantId
             });
-            Promise.all(type).then((res) => {
-                this.sendTypeList[0].memberNum = res[0];
-                this.sendTypeList[1].memberNum = res[1];
-                this.sendTypeList[2].memberNum = res[2];
+            this.sendTypeList.forEach((item1) => {
+                const match = res.find((item2) => item2.type === item1.value);
+                if (match) {
+                    item1.memberNum = match.num;
+                }
             });
         },
         addMsg() {
