@@ -326,7 +326,7 @@ export default {
 }
 
 .tables {
-    flex: 1;
+    width: calc(100% - 200px);
     .custom-table {
         font-size: 15px;
         background: #fff;

@@ -288,7 +288,8 @@ export default {
                 let startTime = Date.localTimeFormat(this.startTime, 'hh:mm A');
                 let STimeZone = Date.convertToTimeStringInTimezone({ timeString: `${startDate} ${startTime}`, format: 'MM/DD/YYYY hh:mm A' });
                 let ETimeZone = null;
-                if (this.endTime) {
+                //永久有效 不设置结束时间
+                if (this.endTime && !this.isForever) {
                     let endDate = Date.localTimeFormat(this.endDate, 'MM/DD/YYYY');
                     let endTime = Date.localTimeFormat(this.endTime, 'hh:mm A');
                     ETimeZone = Date.convertToTimeStringInTimezone({ timeString: `${endDate} ${endTime}`, format: 'MM/DD/YYYY hh:mm A' });
