@@ -252,6 +252,13 @@
             <LineTitle :title="$t('takeWaySetting')"></LineTitle>
             <SelfTakeaway />
         </div>
+        <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
+            <LineTitle :title="$t('qrCodeOrdering')"></LineTitle>
+            <div class="d-flex mt-2">
+                <span class="mr-12">{{ $t('requireSmsVerification') }}</span>
+                <b-form-checkbox v-model="qrSmsVerEnable" name="check-button" switch inline @change="qrSmsVerEnableChange"></b-form-checkbox>
+            </div>
+        </div>
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
@@ -414,7 +421,9 @@ export default {
             recoverBusinessTime: 0,
             touristOrderEnable: 1,
             packFeeEnable: true,
-            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')]
+            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
+            //qr扫码点餐下单时是否需要短信验证
+            qrSmsVerEnable: true
         };
     },
     computed: {
@@ -502,7 +511,9 @@ export default {
                     this.dayAvailableTimeVO = dayAvailableTimeVO;
                     this.weekAvailableTimeVO = this.deepClone(weekAvailableTimeVO);
                     this.recoverBusinessTime = recoverBusinessTime;
-
+                    if (res.onlineOrderBaseSettingVO) {
+                        this.qrSmsVerEnable = res.onlineOrderBaseSettingVO.qrSmsVerEnable === 1;
+                    }
                     //按天
                     if (availableType === 1) {
                         this.setDayAvailableTimeVO(dayAvailableTimeVO);
@@ -1017,6 +1028,19 @@ export default {
                 showSubmitLoading(false);
                 this.getPaySetting();
             });
+        },
+        qrSmsVerEnableChange(val) {
+            let data = {
+                merchantId: this.merchantDetail.merchantId,
+                qrSmsVerEnable: val ? 1 : 0
+            };
+            order_online_base_post(data)
+                .then(() => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.qrSmsVerEnable = !val;
+                });
         }
     }
 };
