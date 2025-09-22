@@ -4,7 +4,6 @@
             <SubTitle :title="$t('pay')"></SubTitle>
         </div>
         <div class="default-card mt-1 mb-16 pl-40">
-            <!--<Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>-->
             <Tabs :tabs="tabArr" :activeIndex.sync="activeIndex"></Tabs>
         </div>
         <!-- 支付方式 -->

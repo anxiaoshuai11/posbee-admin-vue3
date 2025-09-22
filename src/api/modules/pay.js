@@ -238,3 +238,19 @@ export function delete_service_set(params) {
         params
     });
 }
+//保存商家支付设置( 免税号是否必填)
+export function payment_setting_save(data) {
+    return request({
+        url: 'payment/setting/save',
+        method: 'put',
+        data
+    });
+}
+//获取商家支付设置详情
+export function payment_setting_detail(params) {
+    return request({
+        url: 'payment/setting/detail',
+        method: 'get',
+        params
+    });
+}
