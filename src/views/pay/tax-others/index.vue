@@ -23,6 +23,13 @@
                 </b-button>
             </validation-observer>
         </div>
+        <div class="default-card p-40 p-xs-28 mt-1">
+            <LineTitle :title="$t('taxExemptSetting')"></LineTitle>
+            <div class="d-sm-flex align-items-center mt-24">
+                <span class="mr-24">{{ $t('taxExemptionNumberRequired') }}</span>
+                <b-form-checkbox v-model="taxExemptNumberEnable" @change="taxExemptNumberEnableFun" switch inline />
+            </div>
+        </div>
         <!-- 税 -->
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
@@ -56,7 +63,7 @@
     </div>
 </template>
 <script>
-import { payment_transaction_name } from '@/api/modules/pay';
+import { payment_setting_detail, payment_setting_save, payment_transaction_name } from '@/api/modules/pay';
 import { mapState, mapActions } from 'vuex';
 import TaxPopup from './components/TaxPopup.vue';
 import TaxTable from '@/views/pay/tax-others/components/TaxTable.vue';
@@ -92,7 +99,9 @@ export default {
             password: '',
             //税名称
             name: 'Other Fee',
-            taxTable: []
+            taxTable: [],
+            //免税号是否必填
+            taxExemptNumberEnable: false
         };
     },
     computed: {
@@ -109,6 +118,9 @@ export default {
         this.getList({ merchantId: this.merchantDetail.merchantId });
         this.$bus.$on('getList', () => {
             this.getList({ merchantId: this.merchantDetail.merchantId });
+        });
+        payment_setting_detail({ merchantId: this.merchantDetail.merchantId }).then((res) => {
+            this.taxExemptNumberEnable = res.taxExemptNumberEnable === 1;
         });
     },
     beforeDestroy() {
@@ -163,6 +175,15 @@ export default {
         },
         checkPswErrorFun(error) {
             this.$refs.PswAuthModal.visible = false;
+        },
+        taxExemptNumberEnableFun() {
+            let params = {
+                merchantId: this.merchantDetail.merchantId,
+                taxExemptNumberEnable: this.taxExemptNumberEnable ? 1 : 0
+            };
+            payment_setting_save(params).then(() => {
+                this.$message.success();
+            });
         }
     }
 };
