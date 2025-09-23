@@ -64,8 +64,9 @@ export default {
             }
             let data = {
                 merchantId: this.userInfo.merchantId,
-                content: val.submitText || ''
+                content: val.submitText?.replace(/[\u200B-\u200D\uFEFF]/g, '') || ''
             };
+
             if (type === 'orderSuccess') {
                 //客户下单成功
                 online_sms_content(data).then((res) => {

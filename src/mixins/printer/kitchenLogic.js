@@ -85,6 +85,9 @@ export const kitchenLogic = {
         footer() {
             return this.ticketConfig.footer;
         },
+        review() {
+            return this.ticketConfig.review;
+        },
         printName() {
             return this.ticketConfig.printName || {};
         },

@@ -110,8 +110,6 @@ export default {
             //   route: 'apps-checkin-list',
             //   icon: 'MapPinIcon',
             // },
-
-            //系统
             {
                 title: 'interdevice',
                 icon: require('../../assets/image/menus/milk-tea.svg'),
@@ -119,6 +117,14 @@ export default {
                 route: 'milk-tea'
             },
             {
+                //评论管理
+                title: 'review',
+                icon: require('../../assets/image/menus/review.svg'),
+                activeIcon: require('../../assets/image/menus/review-active.svg'),
+                route: 'review'
+            },
+            {
+                //系统
                 title: 'system',
                 icon: require('../../assets/image/menus/setting.svg'),
                 activeIcon: require('../../assets/image/menus/setting-active.svg'),

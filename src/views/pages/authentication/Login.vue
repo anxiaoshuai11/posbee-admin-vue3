@@ -297,11 +297,18 @@ export default {
                             .then(async (userData) => {
                                 this.$store.commit('user/UPDATE_USERINFO', userData);
                                 this.getMerchantStoreList(userData);
-                                let curr = store.state.user.preRoute;
-                                if (!curr) {
-                                    this.$router.replace('/');
+
+                                //先判断是否需要跳转到指定页面(比如跳转到评价列表页面)
+                                let path = this.$route.query.path;
+                                if (path) {
+                                    this.$router.push({ path: `/${path}`, replace: true });
                                 } else {
-                                    this.$router.push({ path: curr, replace: true });
+                                    let curr = store.state.user.preRoute;
+                                    if (!curr) {
+                                        this.$router.replace('/');
+                                    } else {
+                                        this.$router.push({ path: curr, replace: true });
+                                    }
                                 }
                             })
                             .catch((err) => {

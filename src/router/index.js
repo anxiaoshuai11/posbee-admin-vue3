@@ -27,6 +27,7 @@ import coupon from './routes/coupon';
 import marketing from './routes/marketing';
 import organization from './routes/organization';
 import milkTea from './routes/milkTea';
+import review from './routes/review';
 Vue.use(VueRouter);
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password'];
@@ -56,6 +57,7 @@ const routes = [
     ...coupon,
     ...organization,
     ...milkTea,
+    ...review,
     {
         path: '*',
         redirect: 'error-404'

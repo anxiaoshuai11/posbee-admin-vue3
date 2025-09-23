@@ -248,3 +248,14 @@ export function labelSizeOptions() {
         }
     ];
 }
+//星星的样式
+export function starStyleOptions() {
+    return [
+        { label: 'Stars', value: 1 },
+        { label: 'Star border', value: 2 },
+        { label: 'Heart', value: 3 },
+        { label: 'Star Corner', value: 4 }
+        // { label: 'Double line', value: 5 },
+        // { label: 'Square', value: 6 }
+    ];
+}

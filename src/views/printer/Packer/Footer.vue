@@ -6,6 +6,30 @@
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
+                    <div class="d-flex justify-content-between">
+                        <b-form-checkbox v-model="review.checked" value="review" :disabled="!featureEnabled">
+                            <div>{{ $t('scanToReview') }}</div>
+                        </b-form-checkbox>
+                        <a href="javascript:void(0)" class="text-primary" @click="toReviewSettingPage">{{ $t('goToReviewSettings') }} ></a>
+                    </div>
+                    <b-row class="mb-20 mt-20">
+                        <b-col lg="3" md="3" sm="12">
+                            <label class="font-small-4">{{ $t('starStyle') }}</label>
+                            <v-select
+                                :disabled="!featureEnabled"
+                                style="background-color: #ffffff"
+                                v-model="review.starStyle"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label"
+                                :options="starOptions"
+                                :clearable="false"
+                            />
+                        </b-col>
+                        <b-col lg="9" md="9" sm="12">
+                            <label class="font-small-4">{{ $t('reviewText') }}</label>
+                            <b-form-input :disabled="!featureEnabled" maxlength="200" v-model="review.text" :placeholder="$t('reviewText')"></b-form-input>
+                        </b-col>
+                    </b-row>
                     <b-form-checkbox v-model="receiptImageObj.checked">
                         <div>{{ $t('receiptImg') }}</div>
                         <div class="color999">{{ $t('pagefooterImgSize') }}</div>
@@ -49,7 +73,7 @@
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
-import { orderOptions, barCodeOptions, blankOptions } from '@/dictionary/printer';
+import { orderOptions, barCodeOptions, blankOptions, starStyleOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 export default {
     components: {
@@ -93,11 +117,19 @@ export default {
             cropperOptions: {
                 fixed: false,
                 fixedNumber: [1, 1]
-            }
+            },
+            //扫码评价
+            review: {
+                checked: [],
+                starStyle: starStyleOptions()[0],
+                text: 'Scan and Review us Online'
+            },
+            starOptions: starStyleOptions()
         };
     },
     computed: {
-        ...mapState('printer', ['submitParams', 'schemeDetail'])
+        ...mapState('printer', ['submitParams', 'schemeDetail']),
+        ...mapState('review', ['featureEnabled'])
     },
     watch: {
         schemeDetail: {
@@ -186,6 +218,14 @@ export default {
                 } else {
                     this.footerChecked = this.footerChecked.filter((val) => val !== 'checkOut');
                 }
+                //扫码评价
+                if (ticketConfig.review) {
+                    if (ticketConfig.review.showPart) {
+                        this.review.checked.push('review');
+                    }
+                    this.review.starStyle = starStyleOptions().find((item) => Number(item.value) === Number(ticketConfig.review.starStyle));
+                    this.review.text = ticketConfig.review.text;
+                }
             },
             immediate: true
         },
@@ -250,11 +290,26 @@ export default {
             this.$bus.$emit('updateTicketConfig', 'footer', {
                 bottomBlank: newVal.value
             });
+        },
+        review: {
+            handler(newVal) {
+                this.$bus.$emit('updateTicketConfig', 'review', {
+                    showPart: !!newVal.checked.length,
+                    starStyle: newVal.starStyle.value,
+                    text: newVal.text
+                });
+            },
+            deep: true
         }
     },
     methods: {
         visibleChange(val) {
             this.contraction = val;
+        },
+        toReviewSettingPage() {
+            this.$router.push({
+                path: '/review'
+            });
         }
     }
 };

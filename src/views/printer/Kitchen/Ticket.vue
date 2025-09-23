@@ -535,6 +535,19 @@
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
                 </div>
+                <div class="canvas--rating mt-32 mb-24" v-if="review && review.showPart">
+                    <img class="star_1" v-if="review.starStyle === 1" src="../../../assets/image/ticket/star_1.png" alt="" />
+                    <img class="star_2_1" v-if="review.starStyle === 2" src="../../../assets/image/ticket/star_2.png" alt="" />
+                    <img class="star_2_2" v-if="review.starStyle === 2" src="../../../assets/image/ticket/star_2.png" alt="" />
+                    <img class="star_3_1" v-if="review.starStyle === 3" src="../../../assets/image/ticket/star_3.png" alt="" />
+                    <img class="star_3_2" v-if="review.starStyle === 3" src="../../../assets/image/ticket/star_3.png" alt="" />
+                    <img class="star_4_1" v-if="review.starStyle === 4" src="../../../assets/image/ticket/star_4_1.png" alt="" />
+                    <img class="star_4_2" v-if="review.starStyle === 4" src="../../../assets/image/ticket/star_4_2.png" alt="" />
+                    <img class="code" src="../../../assets/image/ticket/qr_code.png" alt="" />
+                    <div class="font-weight-bold mt-20 text-center code-text" :class="activeFun(review)" :style="setFontSize(review.size_1_0, review)" @click="selectPartFun('review')">
+                        {{ review.text }}
+                    </div>
+                </div>
                 <div class="canvas--footer" :class="activeFun(footer)" @click="selectPartFun('footer')">
                     <svg v-if="footer.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74" viewBox="0 0 380 74" fill="none">
                         <path
@@ -935,7 +948,84 @@ export default {
         display: flex;
         justify-content: center;
     }
-
+    &--rating {
+        width: 100%;
+        border: 1px solid #b1b1b1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 24px;
+        .star_1 {
+            width: 230px;
+            height: 36px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fafafa;
+        }
+        .star_2_1 {
+            width: 323px;
+            height: 26px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fafafa;
+        }
+        .star_2_2 {
+            width: 323px;
+            height: 26px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            background-color: #fafafa;
+        }
+        .star_3_1 {
+            width: 323px;
+            height: 26px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fafafa;
+        }
+        .star_3_2 {
+            width: 318px;
+            height: 23px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            background-color: #fafafa;
+        }
+        .star_4_1 {
+            width: 72px;
+            height: 50px;
+            position: absolute;
+            top: 0;
+            left: 10%;
+            transform: translateY(-50%);
+            background-color: #fafafa;
+        }
+        .star_4_2 {
+            width: 72px;
+            height: 50px;
+            position: absolute;
+            bottom: 0;
+            right: 10%;
+            background-color: #fafafa;
+            transform: translateY(50%);
+        }
+        .code {
+            width: 200px;
+            height: 200px;
+            margin-top: 40px;
+        }
+    }
     &--footer {
         width: 100%;
         border: 2px solid #fafafa;
