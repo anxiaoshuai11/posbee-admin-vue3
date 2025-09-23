@@ -284,6 +284,7 @@ export default {
                 this.$router.replace({ name: 'apps-merchant-add' });
             }
         },
+        //登录
         login() {
             this.$refs.loginForm.validate().then((success) => {
                 if (success) {

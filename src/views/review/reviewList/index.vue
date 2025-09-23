@@ -124,12 +124,15 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'userInfo']),
         startTime() {
             return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[0], format: 'MM/DD/YYYY hh:mm:ss A' });
         },
         endTime() {
             return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[1], format: 'MM/DD/YYYY hh:mm:ss A' });
+        },
+        merchantId() {
+            return this.merchantDetail.merchantId || this.userInfo.merchantId;
         }
     },
     created() {
@@ -140,7 +143,7 @@ export default {
         getAccountEmployeeList() {
             //获取服务生
             account_employee_list({
-                merchantId: this.merchantDetail.merchantId,
+                merchantId: this.merchantId,
                 status: '1,2,4',
                 leaveMonth: 3
             }).then((res) => {

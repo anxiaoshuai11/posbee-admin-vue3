@@ -156,13 +156,16 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'userInfo']),
         // 检测数据是否发生变化
         hasDataChanged() {
             if (!this.originalData) return false;
 
             const currentData = this.getCurrentFormData();
             return JSON.stringify(currentData) !== JSON.stringify(this.originalData);
+        },
+        merchantId() {
+            return this.merchantDetail.merchantId || this.userInfo.merchantId;
         }
     },
     created() {
@@ -175,7 +178,7 @@ export default {
     methods: {
         merchantReviewConfigDetail(callback) {
             //获取详情
-            merchant_review_config_detail(this.merchantDetail.merchantId)
+            merchant_review_config_detail(this.merchantId)
                 .then((res) => {
                     this.id = res.id;
                     this.featureEnabled = res.featureEnabled;
