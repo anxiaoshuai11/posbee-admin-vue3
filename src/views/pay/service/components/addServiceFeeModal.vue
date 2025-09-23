@@ -204,7 +204,8 @@ export default {
                                 minCustomersNum: !data.minCustomersNum ? '' : data.minCustomersNum,
                                 minAmount: data.minAmount ? divideNums(Number(data.minAmount), 100) : '',
                                 feeRatio: data.feeType == 1 ? divideNums(Number(data.feeRatio), 1000) : '',
-                                feeAmount: data.feeType == 2 ? divideNums(Number(data.feeAmount), 100) : ''
+                                feeAmount: data.feeType == 2 ? divideNums(Number(data.feeAmount), 100) : '',
+                                calculationRule: data.calculationRule ? data.calculationRule : 1
                             };
                             // 刷新channel
                             this.selectedOrderChannel(data.orderChannel, true);
@@ -320,7 +321,7 @@ export default {
                         ...this.form,
                         feeRatio: this.form.feeType == 1 ? multiplyNums(Number(this.form.feeRatio), 1000) : '',
                         feeAmount: this.form.feeType == 2 ? multiplyNums(Number(this.form.feeAmount), 100) : '',
-                        calculationRule: this.form.feeType == 1 ? this.form.calculationRule : null,
+                        calculationRule: this.form.feeType == 1 ? this.form.calculationRule : 1,
                         minAmount: !this.form.minAmount ? 0 : multiplyNums(Number(this.form.minAmount), 100),
                         minCustomersNum: !this.form.minCustomersNum ? 0 : this.form.minCustomersNum,
                         serviceId: this.id,
