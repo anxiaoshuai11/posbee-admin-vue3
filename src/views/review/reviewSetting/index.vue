@@ -160,7 +160,6 @@ export default {
         // 检测数据是否发生变化
         hasDataChanged() {
             if (!this.originalData) return false;
-
             const currentData = this.getCurrentFormData();
             return JSON.stringify(currentData) !== JSON.stringify(this.originalData);
         },
@@ -168,7 +167,15 @@ export default {
             return this.merchantDetail.merchantId || this.userInfo.merchantId;
         }
     },
+    watch: {
+        hasDataChanged(newVal) {
+            //检测数据是否发生变化，告诉父组件
+            this.$emit('dataChange', newVal);
+        }
+    },
     created() {
+        //初始化
+        this.$emit('dataChange', false);
         this.merchantReviewConfigDetail();
         //过滤掉'全部'
         let options = ratingOptionsFun().filter((item) => item.value !== '');
@@ -326,10 +333,6 @@ export default {
         // 保存原始数据
         saveOriginalData() {
             this.originalData = this.getCurrentFormData();
-        },
-        // 获取数据变化状态
-        getHasDataChanged() {
-            return this.hasDataChanged;
         }
     }
 };

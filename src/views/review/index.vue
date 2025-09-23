@@ -10,7 +10,7 @@
         <div class="default-card mt-8">
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
             <ReviewList v-show="activeIndex === 0"></ReviewList>
-            <ReviewSetting v-show="activeIndex === 1" ref="reviewSetting" :submitLoading.sync="submitLoading"></ReviewSetting>
+            <ReviewSetting v-if="activeIndex === 1" ref="reviewSetting" @dataChange="dataChangeFun" :submitLoading.sync="submitLoading"></ReviewSetting>
         </div>
     </div>
 </template>
@@ -26,14 +26,9 @@ export default {
         return {
             tabArr: [{ text: this.$t('reviewList') }, { text: this.$t('reviewSetting') }],
             activeIndex: 0,
-            submitLoading: false
+            submitLoading: false,
+            hasDataChanged: false
         };
-    },
-    computed: {
-        // 获取子组件的数据变化状态
-        hasDataChanged() {
-            return this.$refs.reviewSetting?.getHasDataChanged() || false;
-        }
     },
     created() {
         this.activeIndex = Number(this.$route.query.tab || 0);
@@ -41,6 +36,9 @@ export default {
     methods: {
         cancelBtn() {
             return this.$refs.reviewSetting?.merchantReviewConfigDetail();
+        },
+        dataChangeFun(val) {
+            this.hasDataChanged = val;
         }
     }
 };
