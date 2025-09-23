@@ -26,6 +26,7 @@ import coupon from './coupon/coupon';
 // import statement from './statement'
 import taxList from './pay/taxList';
 import report from './report';
+import review from './review/index';
 import StoreHelper from '../utils/storeHelper';
 import { $wrapStore } from '../utils/storeHelper';
 import demand from './demand/index';
@@ -62,6 +63,7 @@ export default $wrapStore(
             taxList,
             report,
             message,
+            review,
             'app-ecommerce': ecommerceStoreModule
         },
         strict: process.env.DEV,

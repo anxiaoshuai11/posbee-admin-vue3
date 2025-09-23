@@ -282,7 +282,6 @@ export default {
                 if (!success) {
                     return;
                 }
-
                 // 转为时间戳
                 let startDate = Date.localTimeFormat(this.startDate, 'MM/DD/YYYY');
                 let startTime = Date.localTimeFormat(this.startTime, 'hh:mm A');

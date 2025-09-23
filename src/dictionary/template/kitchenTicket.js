@@ -288,6 +288,19 @@ export function kitchenTicket() {
             slider_0: 50,
             lineSpacing: 3
         },
+        //扫码评价
+        review: {
+            type: 'review',
+            showPart: false,
+            size_1_0: 28,
+            default_size_1_0: 28,
+            slider_0: 50,
+            lineSpacing: 3,
+            //星星的样式
+            starStyle: 1,
+            //评价文案
+            text: 'Scan and Review us Online'
+        },
         footer: {
             type: 'footer',
             //底部图片

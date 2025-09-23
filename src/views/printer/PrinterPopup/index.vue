@@ -75,6 +75,7 @@ import { printing_create, printing_remove, printing_update, printing_printer_det
 import EditModal from '../EditModal';
 import SaveModal from '../components/SaveModal';
 import { get_milk_tea_setting_status } from '@/api/modules/bubble';
+import { merchant_review_config_detail } from '@/api/modules/review';
 
 export default {
     props: {
@@ -174,6 +175,10 @@ export default {
                         // this.$refs['BaseSetting'].resetData();
                     });
                 }
+            });
+            //获取评价配置
+            merchant_review_config_detail(this.merchantDetail.merchantId).then((res) => {
+                this.$store.commit('review/UPDATE_FEATURE_ENABLED', res.featureEnabled);
             });
         }
     },

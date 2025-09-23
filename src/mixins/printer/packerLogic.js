@@ -86,6 +86,9 @@ export const packerLogic = {
         trading() {
             return this.ticketConfig.trading;
         },
+        review() {
+            return this.ticketConfig.review;
+        },
         footer() {
             return this.ticketConfig.footer;
         },
