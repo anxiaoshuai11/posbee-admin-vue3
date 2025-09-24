@@ -46,3 +46,21 @@ export function marketing_welcomeUrl(merchantId) {
         method: 'get'
     });
 }
+
+// 保存upsell设置
+export function upsell_setting(data) {
+    return request({
+        url: 'upsell/setting',
+        method: 'post',
+        data
+    });
+}
+
+// 获取upsell设置
+export function get_upsell(params) {
+    return request({
+        url: 'upsell/setting/merchant',
+        method: 'get',
+        params
+    });
+}
