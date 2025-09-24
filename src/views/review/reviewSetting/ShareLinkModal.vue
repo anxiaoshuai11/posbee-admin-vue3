@@ -2,9 +2,8 @@
     <Modal size="lg" :title="$t('getShareLink')" v-model="visible">
         <b-row>
             <b-col class="py-24">
-                <div class="text-center font-weight-bold font-medium-2">Google review Link</div>
-                <div class="text-center">Find your store on Google Maps,then copy and paste the review link.</div>
-                <div class="text-primary text-center">https://www.google.com/maps/</div>
+                <div class="text-center font-weight-bold font-medium-2">Google place ID</div>
+                <div class="text-center">Visit https://developers.google.com/places/place-id to find out</div>
                 <div class="text-center mt-24 font-weight-bold font-medium-2">Yelp review Link</div>
                 <div class="text-center text-center">Find the yelp review page,and copy the review link.</div>
                 <div class="text-primary text-center">https://www.yelp.com/</div>
