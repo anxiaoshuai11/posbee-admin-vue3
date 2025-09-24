@@ -82,8 +82,8 @@
                             </b-popover>
                         </b-col>
                     </b-row>
-                    <!--绑定收银设备, 如果只有一台收银设备，不需要绑定，隐藏绑定界面-->
-                    <b-row class="mt-32" v-show="printerType.value === 1 && connectionMethod.value === 1 && deviceAppVersionOption.length > 1">
+                    <!--绑定收银设备-->
+                    <b-row class="mt-32" v-show="printerType.value === 1 && connectionMethod.value === 1">
                         <b-col lg="12" md="12" sm="12">
                             <div class="mb-8">{{ $t('bindCashRegisterDevice') }}</div>
                             <div class="device-wrp py-20 px-12">
@@ -251,10 +251,7 @@ export default {
                             return item;
                         });
                         this.hasInnerPrintOption = this.deviceAppVersionOption.filter((item) => item.hasInnerPrint === 1);
-                        //如果绑定收银设备只有一台，则进行默认绑定
-                        if (this.deviceAppVersionOption?.length === 1) {
-                            this.deviceAppVersionIds.push(res[0].id);
-                        }
+
                         //打印机详情和获取绑定设备是异步的接口，
                         if (this.printerDetail && !this.deviceAppVersion && this.connectionMethod?.value === 2) {
                             //内置打印机
