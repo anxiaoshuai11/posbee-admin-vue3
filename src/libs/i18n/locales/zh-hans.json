@@ -549,7 +549,7 @@
     "onlineOrderSet": "线上点餐设置",
     "takeWaySetting": "自营外卖设置",
     "thirdTakeAwaySetting": "三方外卖平台设置",
-    "undefined": "",
+    "undefined": "点餐订单详情页",
     "pointDes": "积分说明",
     "estimatedPickupTime": "预计取餐时间（自提/车道自提）",
     "merchantsTakeOrdersMethods": "商家接单方式",
@@ -2613,6 +2613,7 @@
     "haveMoreSameUpsell": "有多条相同的Upsell推荐商品，将为您自动合并",
     "requireSmsVerification": "下单时是否需要短信验证",
     "qrCodeOrdering": "QR扫码点餐",
+    "bogoMax": "相同餐品最多赠送份数",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
