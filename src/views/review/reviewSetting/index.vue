@@ -37,13 +37,13 @@
                     <b-row class="mx-0 p-0 mt-8">
                         <b-col lg="4" md="4" sm="12">
                             <div class="d-flex align-items-center">
-                                <label class="font-small-4">Google review Link</label>
+                                <label class="font-small-4">Google place ID</label>
                                 <div class="popover-icon ml-8" @click="shareLinkModalFun"></div>
                             </div>
                             <b-input-group>
                                 <b-form-input v-model="googleLink" :placeholder="$t('enterGooglePlaceId')" />
                                 <b-input-group-append>
-                                    <b-button variant="outline-primary" @click="previewLink(googleLink)">{{ $t('preview') }}</b-button>
+                                    <b-button variant="outline-primary" @click="previewLink(googleReviewLink)">{{ $t('preview') }}</b-button>
                                 </b-input-group-append>
                             </b-input-group>
                         </b-col>
@@ -165,6 +165,9 @@ export default {
         },
         merchantId() {
             return this.merchantDetail.merchantId || this.userInfo.merchantId;
+        },
+        googleReviewLink() {
+            return this.googleLink ? `https://search.google.com/local/writereview?placeid=${this.googleLink}` : '';
         }
     },
     watch: {

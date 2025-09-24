@@ -2526,7 +2526,7 @@
     "platformTrafficSettings": "平台引流设置",
     "trafficToPlatform": "向平台引流",
     "selectDesiredPlatform": "选择期望引流的平台，引流评分高的顾客前往平台评价，促进餐厅获取更多好评！",
-    "enterGooglePlaceId": "请输入Google 评价链接",
+    "enterGooglePlaceId": "请输入Google place ID",
     "preview": "预览",
     "enterYelpBizId": "请输入Yelp 评价链接",
     "enterFacebookReviewLink": "请输入Facebook评价链接",
@@ -2614,6 +2614,7 @@
     "requireSmsVerification": "下单时是否需要短信验证",
     "qrCodeOrdering": "QR扫码点餐",
     "bogoMax": "相同餐品最多赠送份数",
+    "notAllowedCodeTips": "该折扣代码暂不可用，请修改",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
