@@ -62,5 +62,13 @@ export default [
         path: '/marketing/happyHourCreate',
         name: 'happyHourCreate',
         component: () => import('@/views/marketing/happyHourCreate/index.vue')
+    },
+    {
+        path: '/marketing/upsell',
+        name: 'upSell',
+        component: () => import('@/views/marketing/upSell/index.vue'),
+        meta: {
+            resource: 'coupon'
+        }
     }
 ];

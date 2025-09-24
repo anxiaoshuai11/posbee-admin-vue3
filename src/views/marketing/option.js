@@ -105,8 +105,16 @@ export function getMarketing() {
                     path: '/marketing/happyHour'
                 },
                 {
-                    //买A送B
+                    //Upsell菜品推荐
                     id: 3,
+                    label: 'upsellDishRecommend',
+                    icon: require('@/assets/images/marketing/upsellDishRecommend.svg'),
+                    launchDate: '',
+                    path: '/marketing/upSell'
+                },
+                {
+                    //买A送B
+                    id: 4,
                     label: 'buyOneGetOne',
                     icon: require('@/assets/images/marketing/buyOneGetOne.svg'),
                     launchDate: '9/30',
