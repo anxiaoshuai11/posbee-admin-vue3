@@ -43,12 +43,16 @@
 import { mapState, mapActions } from 'vuex';
 import { validatorNum, intergerNum } from '@/utils/validators';
 import { multiply100 } from '@/utils/calculate.js';
+import draggable from 'vuedraggable';
 export default {
     props: {
         tipsDatas: {
             type: Object,
             default: () => {}
         }
+    },
+    components: {
+        draggable
     },
     data() {
         return {
