@@ -10,6 +10,15 @@ export function coupon_list(params) {
     });
 }
 
+//获取新会员优惠券
+export function coupon_list_member(params) {
+    return request({
+        url: 'coupon/list/member',
+        method: 'get',
+        params
+    });
+}
+
 // 新增优惠券
 export function add_coupon(data) {
     return request({
