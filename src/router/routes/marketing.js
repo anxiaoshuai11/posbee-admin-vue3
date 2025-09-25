@@ -49,6 +49,11 @@ export default [
         component: () => import('@/views/marketing/diyRegisterGuide/index.vue')
     },
     {
+        path: '/marketing/registerGift',
+        name: 'registerGuide',
+        component: () => import('@/views/marketing/registerGift/index.vue')
+    },
+    {
         path: '/marketing/registerGuide',
         name: 'registerGuide',
         component: () => import('@/views/marketing/registerGuide/index.vue')

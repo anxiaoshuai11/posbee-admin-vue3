@@ -53,8 +53,16 @@ export function getMarketing() {
                     path: '/marketing/registerGuide'
                 },
                 {
-                    //积分兑换餐品
+                    //会员注册礼品
                     id: 7,
+                    label: 'welcomeGift',
+                    icon: require('@/assets/images/marketing/pointsRuleSetting.svg'),
+                    tips: 'welcomeGiftTip',
+                    path: '/marketing/registerGift'
+                },
+                {
+                    //积分兑换餐品
+                    id: 8,
                     label: 'pointsRedeem',
                     icon: require('@/assets/images/marketing/pointsRedeem.svg'),
                     tips: 'pointsRedeemTip',
