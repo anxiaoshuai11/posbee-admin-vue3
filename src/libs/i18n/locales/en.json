@@ -2616,6 +2616,7 @@
     "bogoMax": "Limit of free items per identical purchased item",
     "notAllowedCodeTips": "This code is not available. Please change it.",
     "clockNum": "",
+    "employeeRole": "Employee Role",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
