@@ -101,7 +101,7 @@
                                 <b-td>{{ $t('reportSeting') }}</b-td>
                                 <b-td>{{ $t('housecashCalculate') }}</b-td>
                                 <b-td>
-                                    <div class="mb-12">{{ $t('housecashCalculateFormula') }}</div>
+                                    <div class="mb-12">{{ $t('cashReceivedMinusTip') }}</div>
                                     <div class="mb-12">{{ $t('chooseNeedPayTip') }}</div>
                                     <div>
                                         <el-select style="width: 100%" v-model="tipTypes" multiple :placeholder="$t('chooseNeedPayTip')">

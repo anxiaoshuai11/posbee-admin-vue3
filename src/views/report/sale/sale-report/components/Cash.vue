@@ -16,14 +16,15 @@
                 <b-tbody>
                     <!--总销售额-->
                     <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.cashName) ? 'bold-tr' : ''">
-                        <b-td class="col-two w-25">
+                        <b-td class="col-two w-20">
                             {{ item.cashName }}
                         </b-td>
-                        <b-td class="alignCenter w-25">{{ dealPrice(item.totalAmount) }}</b-td>
-                        <b-td class="alignCenter w-25">{{ dealPrice(item.refundAmount) }}</b-td>
-                        <b-td class="alignRight w-25">{{ dealPrice(item.cashCollected) }}</b-td>
-                        <!-- <b-td class="alignCenter w-20">{{ dealPrice(item.tip) }}</b-td>
-                        <b-td class="alignRight w-20">{{ dealPrice(item.cashAmount) }}</b-td> -->
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.totalAmount) }}</b-td>
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.refundAmount) }}</b-td>
+                        <!--现金支出-->
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.cashPayoutAmount) }}</b-td>
+                        <b-td class="alignRight w-20">{{ dealPrice(item.cashCollected) }}</b-td>
+                        <!--<b-td class="alignRight w-20">{{ dealPrice(item.cashAmount) }}</b-td> -->
                     </b-tr>
                 </b-tbody>
             </b-table-simple>
@@ -70,8 +71,8 @@ export default {
                 { title: this.$t('project') },
                 { title: this.$t('cashSales') },
                 { title: this.$t('cashRefunds') },
+                { title: this.$t('cashExpenditure') },
                 { title: this.$t('reallyAmount') }
-                // { title: this.$t('cashTip') },
                 // { title: this.$t('cashBoxAmount') }
             ],
             moduleShow: true
@@ -79,7 +80,7 @@ export default {
     },
     watch: {
         tableData: {
-            handler(newVal) {
+            handler() {
                 this.transChange();
             }
         }

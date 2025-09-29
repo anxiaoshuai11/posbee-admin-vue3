@@ -26,7 +26,8 @@ export default {
         this.frontOptions = [
             { label: this.$t('orderTicket'), value: 1 },
             { label: this.$t('transactionPrinter'), value: 4 },
-            { label: this.$t('reportPrinter'), value: 6 }
+            { label: this.$t('reportPrinter'), value: 6 },
+            { label: this.$t('cashExpenditureReceipt'), value: 10 }
         ];
         this.kitchenOptions = [
             { label: this.$t('kitchenTicket'), value: 2 },

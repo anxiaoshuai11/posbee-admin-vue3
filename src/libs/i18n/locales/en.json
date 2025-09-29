@@ -1779,7 +1779,7 @@
     "cashTip": "Tips Total",
     "cashTipTips": "Total Tips Collected During Reporting Period. \nTotal Tips = Cash tips + G-tip + Card Tips",
     "cashBoxAmount": "House Cash",
-    "cashBoxAmountTips": "Cash remaining after tips are paid. House Cash = Cash Sales - Cash Refunds - Paid Tip.",
+    "cashBoxAmountTips": "Cash remaining after tips are paid. House Cash = Cash Collected - Paid Tip.",
     "unPaidReport": "Unfinished Orders",
     "onlineUnComplete": "Online Order Customer Paid, Pending Processing",
     "thirdUnComplete": "Third-Party Delivery Paid, Pending Processing",
@@ -2605,8 +2605,8 @@
     "bogoPreview": "Preview",
     "taxExemptionNumberRequired": "Tax exemption number is required",
     "taxExemptSetting": "Tax exempt setting",
-    "cashExpenditureReceipt": "Cash Payout Receipt",
-    "cashExpenditure": "Cash Payout",
+    "cashExpenditureReceipt": "Cash Out Printer",
+    "cashExpenditure": "Cash Out",
     "cashReceivedMinusTip": "House Cash = Cash Collected - Paid Tip",
     "welcomeGiftTip": "Welcome gift for new members",
     "repeatTipPoolTimeTip": "",
@@ -2837,9 +2837,16 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-    "recoverbusiness": { "tipText": "Need to resume business manually" },
-    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+    "onlineorder": {
+        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+    },
+    "recoverbusiness": {
+        "tipText": "Need to resume business manually"
+    },
+    "stopbusines": {
+        "halfHour": "Suspended, resumed in half an hour",
+        "nextDay": "Suspended, resumed the next day"
+    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2849,9 +2856,17 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": { "title": "New order notification" },
-    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
-    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." },
+    "newOrderNotification": {
+        "title": "New order notification"
+    },
+    "input": {
+        "voicePhoneNumber": "Phone Number",
+        "phoneNumber": "Phone Number"
+    },
+    "noticeCancelOrder": {
+        "title": "Order Cancellation Notice",
+        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
+    },
     "mealSaleReport": {
         "saledMeal": "Item with Sales",
         "saledMealTips": "Number of unique items sold (e.g., Burger + Fries = 2).",
@@ -2868,5 +2883,11 @@
         "menuSaleTitleTips": "Quickly view sales by items, modifiers, and sales categories",
         "modifier": "Modifier Option"
     },
-    "confirmCheckTable": { "mealName": "Items", "groupName": "Category", "menuName": "Menu", "modifier": "Modifier Options", "group": "Category" }
+    "confirmCheckTable": {
+        "mealName": "Items",
+        "groupName": "Category",
+        "menuName": "Menu",
+        "modifier": "Modifier Options",
+        "group": "Category"
+    }
 }

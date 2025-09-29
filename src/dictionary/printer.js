@@ -20,7 +20,11 @@ export const typeOption = [
     { label: i18n.t('labelReceipt'), value: 3 },
     { label: i18n.t('transactionPrinter'), value: 4 },
     { label: i18n.t('packagePrinter'), value: 5 },
-    { label: i18n.t('reportPrinter'), value: 6 }
+    { label: i18n.t('reportPrinter'), value: 6 },
+    // { label: '礼品卡充值小票', value: 7 },
+    // { label: '礼品卡详情小票', value: 8 },
+    // { label: '员工报表', value: 9 },
+    { label: i18n.t('cashExpenditureReceipt'), value: 10 }
 ];
 
 //就餐方式
