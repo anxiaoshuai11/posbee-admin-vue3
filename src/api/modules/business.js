@@ -33,3 +33,21 @@ export function save_report_setting(data) {
         data
     });
 }
+
+// 组织查询积分设置
+export function get_points_setting(params) {
+    return request({
+        url: 'point/setting/by/organization',
+        method: 'post',
+        params
+    });
+}
+
+// 组织保存积分设置
+export function save_points_setting(data) {
+    return request({
+        url: 'point/setting/update/by/organization',
+        method: 'post',
+        data
+    });
+}
