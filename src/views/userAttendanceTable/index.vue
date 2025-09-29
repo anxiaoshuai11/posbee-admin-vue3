@@ -230,10 +230,11 @@ export default {
         // 休息打卡设置
         addOrEditSet(params, showSubmitLoading) {
             showSubmitLoading(true);
-            const param = params.map((item) => ({ ...item, isEnable: item.isEnable ? 1 : 0, merchantId: this.merchantDetail.merchantId }));
+            const param = params.map((item) => ({ ...item, merchantId: this.merchantDetail.merchantId }));
             save_break_setting(param).then((res) => {
                 showSubmitLoading(false);
                 this.$refs.restTimeModal.visible = false;
+                this.$message.success();
             });
         },
         //导出

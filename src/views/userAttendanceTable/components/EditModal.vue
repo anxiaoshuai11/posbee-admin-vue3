@@ -67,7 +67,12 @@
                         <template #selected-option="{ breakName, isPaid }">{{ breakName }} - {{ isPaid ? $t('hasMoney') : $t('unMoney') }}</template>
                     </v-select>
                     <div>
-                        <validation-provider #default="{ errors }" :name="$t('restTime')" :vid="$t('restTime') + index" :rules="`required|editLimitStart|editLimitEnd|editRepeatTime:${index}`">
+                        <validation-provider
+                            #default="{ errors }"
+                            :name="$t('restTime')"
+                            :vid="$t('restTime') + index"
+                            :rules="item.isDel ? '' : `required|editLimitStart|editLimitEnd|editRepeatTime:${index}`"
+                        >
                             <el-date-picker
                                 v-model="item.time"
                                 type="datetimerange"
@@ -90,7 +95,7 @@
                     </div>
                 </div>
             </div>
-            <b-button v-show="restList.length < 10 && salaryList.length > 0" class="p-0 mt-20 mb-20" variant="flat-primary" @click="addBtn">+ {{ $t('addRest') }}</b-button>
+            <b-button v-show="restList.filter((it) => !it.isDel).length < 10 && salaryList.length > 0" class="p-0 mt-20 mb-20" variant="flat-primary" @click="addBtn">+ {{ $t('addRest') }}</b-button>
         </validation-observer>
     </Modal>
 </template>
