@@ -22,7 +22,7 @@
                     </template>
                     <template #cell(breakName)="{ item, index }">
                         <validation-provider #default="{ errors }" :name="$t('restName')" :vid="$t('restName') + index" rules="required|max:20">
-                            <b-form-input style="width: 300px" v-trim maxlength="50" v-model="item.breakName" :placeholder="$t('restName')" />
+                            <b-form-input style="width: 250px" v-trim maxlength="50" v-model="item.breakName" :placeholder="$t('restName')" />
                             <div v-show="errors[0]" class="danger-box">
                                 <span class="danger-text">{{ errors[0] }}</span>
                             </div>
@@ -30,7 +30,7 @@
                     </template>
                     <template #cell(breakDuration)="{ item, index }">
                         <validation-provider #default="{ errors }" :name="$t('restTimeLongerMin')" :vid="$t('restTimeLongerMin') + index" rules="required|integerNumber|max:6">
-                            <b-form-input v-trim maxlength="50" v-model="item.breakDuration" :placeholder="$t('restTimeLongerMin')" />
+                            <b-form-input style="width: 120px" v-trim maxlength="50" v-model="item.breakDuration" :placeholder="$t('restTimeLongerMin')" />
                             <div v-show="errors[0]" class="danger-box">
                                 <span class="danger-text">{{ errors[0] }}</span>
                             </div>
@@ -39,8 +39,11 @@
                     <template #cell(isPaid)="{ item }">
                         <v-select v-model="item.isPaid" :options="salaryList" :reduce="(val) => val.id" :clearable="false" />
                     </template>
+                    <template #cell(isEndEarly)="{ item }">
+                        <b-form-checkbox v-model="item.isEndEarly" class="mr-0 mt-50" name="is-rtl" :value="1" :unchecked-value="0" switch inline />
+                    </template>
                     <template #cell(isEnable)="{ item }">
-                        <b-form-checkbox v-model="item.isEnable" class="mr-0 mt-50" name="is-rtl" switch inline />
+                        <b-form-checkbox v-model="item.isEnable" class="mr-0 mt-50" name="is-rtl" :value="1" :unchecked-value="0" switch inline />
                     </template>
                     <template #cell(operation)="{ item }">
                         <div>
@@ -81,6 +84,7 @@ export default {
                 { key: 'breakName', label: i18n.t('restName'), thClass: 'custom-table-th', tdClass: 'custom-table-td' },
                 { key: 'breakDuration', label: i18n.t('restTimeLongerMin'), thClass: 'custom-table-th', tdClass: 'custom-table-td' },
                 { key: 'isPaid', label: i18n.t('moneyOrNot'), thClass: 'custom-table-th', tdClass: 'custom-table-td' },
+                { key: 'isEndEarly', label: i18n.t('isAllowBeforeEnd'), thClass: 'custom-table-th', tdClass: 'custom-table-td' },
                 { key: 'isEnable', label: i18n.t('openOrNot'), thClass: 'custom-table-th', tdClass: 'custom-table-td' },
                 { key: 'operation', label: i18n.t('actions'), thClass: 'custom-table-th', tdClass: 'custom-table-td' }
             ],
@@ -118,8 +122,10 @@ export default {
                 {
                     breakName: '',
                     breakDuration: '',
-                    isEnable: false,
+                    isEnable: 0,
+                    isEndEarly: 1,
                     isPaid: 0,
+                    merchantId: this.merchantDetail.merchantId,
                     falseId: `rest-${this.restList.length}`
                 }
             ];
@@ -145,7 +151,7 @@ export default {
                 if (newVal) {
                     get_break_setting({ merchantId: this.merchantDetail.merchantId }).then((data) => {
                         if (data.length > 0) {
-                            this.restList = data.map((item) => ({ ...item, isEnable: Boolean(item.isEnable) }));
+                            this.restList = data;
                         } else {
                             this.restList = [];
                         }
@@ -172,9 +178,6 @@ export default {
     content: '*';
     position: absolute;
     margin-left: -12px;
-}
-.b-table-custom-td {
-    padding: 10px !important;
 }
 .danger-text {
     color: red;
