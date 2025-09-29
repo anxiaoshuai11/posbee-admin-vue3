@@ -38,7 +38,6 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="8" md="4" class="d-flex align-items-center flex-wrap">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange"></MobileDatePicker>
                     <!--积分变动时间-->
                     <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none w-100">
                         <!--开始日期 / 结束日期-->
@@ -94,7 +93,7 @@
                 {{ selectDictLabel(earnTypeOPtions, item.earnType) }}
             </template>
             <template #cell(points)="{ item }">
-                <div v-if="[1, 3, 6, 8, 11].includes(item.earnType)">{{ item.points > 0 ? '+' + item.points : item.points }}</div>
+                <div v-if="[1, 3, 6, 8, 11, 13].includes(item.earnType)">{{ item.points > 0 ? '+' + item.points : item.points }}</div>
                 <div v-else>{{ item.points > 0 ? '-' + item.points : item.points }}</div>
             </template>
             <template #cell(operationDetails)="{ item }">
@@ -110,7 +109,8 @@
                 <div v-else-if="item.earnType === 10">{{ langReplace($t('pos_backRefundUsing'), [item.operatorName]) }}</div>
                 <div v-else-if="item.earnType === 11">{{ langReplace($t('pos_inceasedDue'), [item.operatorName]) }}</div>
                 <div v-else-if="item.earnType === 12">{{ setItemAction(item, 'onlineListForPoint') }}</div>
-                <div v-else-if="item.earnType === 13">{{ setItemAction(item, 'refuseListForPoint') }}</div>
+                <div v-else-if="item.earnType === 13">{{ langReplace($t('posSystemPaymentDetail'), [item.operatorName]) }}</div>
+                <!-- <div v-else-if="item.earnType === 14">{{ setItemAction(item, 'refuseListForPoint') }}</div> -->
             </template>
         </b-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
@@ -179,7 +179,9 @@ export default {
                 //POS取消抵扣积分增加value-6
                 { label: this.$t('pos_deductionPointsIncrease'), value: 11 },
                 //积分兑换餐品
-                { label: this.$t('pointsRedeem'), value: 12 }
+                { label: this.$t('pointsRedeem'), value: 12 },
+                // 首次绑定银行卡赠送积分
+                { label: this.$t('firstBindSendPoints'), value: 13 }
             ]
         };
     },
@@ -259,7 +261,6 @@ export default {
             };
             this.getPointList();
         },
-        mobileDateChange() {},
         paginationFun(val) {
             this.pageVO = val;
             this.getPointList();

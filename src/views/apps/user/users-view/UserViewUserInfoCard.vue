@@ -56,6 +56,12 @@
                             <div class="font-weight-bolder">{{ $t('birthday') }}</div>
                             <div class="ml-20">{{ userData.birthday }}</div>
                         </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('bankCardNumber') }}</div>
+                            <div class="ml-20">
+                                <div v-for="(item, index) in userData.posOrganizationUserCardDetailVOList" :key="index">{{ item.cardType }} ****{{ item.cardLastNum }}</div>
+                            </div>
+                        </div>
                         <!-- <div class="pb-50">
                             <span class="font-weight-bolder">{{ $t('tags') }}</span>
                             <span class="ml-20">
