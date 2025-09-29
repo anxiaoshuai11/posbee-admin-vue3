@@ -4,6 +4,9 @@
             <SubTitle :title="$t('addPointsExchange')" :isSelfBack="true" @selfBack="handleCancel"></SubTitle>
         </div>
         <div class="default-card mt-1 change-meal-container">
+            <div class="tips">
+                {{ $t('mealConfigurationTips') }}
+            </div>
             <b-button variant="primary" @click="handleAddUser">
                 <span class="text-nowrap">{{ $t('addPointsItem') }}</span>
             </b-button>
@@ -265,6 +268,12 @@ export default {
 .change-meal-container {
     padding: 20px;
     height: 80vh;
+
+    .tips {
+        margin-bottom: 20px;
+        color: #666;
+        font-size: 14px;
+    }
 
     .meal-list {
         margin-top: 20px;

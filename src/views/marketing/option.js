@@ -125,8 +125,8 @@ export function getMarketing() {
                     id: 4,
                     label: 'buyOneGetOne',
                     icon: require('@/assets/images/marketing/buyOneGetOne.svg'),
-                    launchDate: '9/30',
-                    path: ''
+                    launchDate: '',
+                    path: '/marketing/bogo'
                 }
             ]
         }

@@ -142,9 +142,13 @@ export default {
         },
         saveIntervalBtn() {
             let data = this.channelList;
-            payment_channel_Enable(data).then((res) => {
-                this.$message.success();
-            });
+            payment_channel_Enable(data)
+                .then((res) => {
+                    this.$message.success();
+                })
+                .finally(() => {
+                    this.getPaymentChannel();
+                });
         }
     }
 };

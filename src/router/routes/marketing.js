@@ -75,5 +75,15 @@ export default [
         meta: {
             resource: 'coupon'
         }
+    },
+    {
+        path: '/marketing/bogo',
+        name: 'bogo',
+        component: () => import('@/views/marketing/bogo/index.vue')
+    },
+    {
+        path: '/marketing/bogoCreate',
+        name: 'bogoCreate',
+        component: () => import('@/views/marketing/bogoCreate/index.vue')
     }
 ];
