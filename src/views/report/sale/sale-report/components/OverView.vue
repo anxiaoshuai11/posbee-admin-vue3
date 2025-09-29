@@ -282,6 +282,15 @@
                         <span>{{ dealPrice(saleDatas.unpaidTip) }}</span>
                     </b-td>
                 </b-tr>
+                <!-- 现金支出 -->
+                <b-tr class="tr-style" v-if="saleDatas && saleDatas.cashPayoutAmount > 0">
+                    <b-td class="col-two">
+                        {{ $t('cashExpenditure') }}
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.cashPayoutAmount) }}</span>
+                    </b-td>
+                </b-tr>
                 <!-- 钱箱金额 -->
                 <b-tr class="tr-style bold-tr">
                     <b-td class="col-two">

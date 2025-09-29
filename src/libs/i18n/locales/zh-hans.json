@@ -1779,7 +1779,7 @@
     "cashTip": "小费合计",
     "cashTipTips": "统计时间内，实际收取的小费总额。 小费合计 = 现金小费 + 刷卡小费 + Gratuity",
     "cashBoxAmount": "现金余额",
-    "cashBoxAmountTips": "统计时间内，扣除支付给员工的小费后剩余的现金金额； 现金余额 = 现金收款 - 现金退款 - 支付小费",
+    "cashBoxAmountTips": "统计时间内，扣除支付给员工的小费后剩余的现金金额； 现金余额 = 现金实收金额 - 支付小费",
     "unPaidReport": "未完成订单",
     "onlineUnComplete": "OO顾客已完成支付，但是还未处理完成的订单",
     "thirdUnComplete": "三方外卖已完成支付，但是还未处理完成的订单",
@@ -2837,9 +2837,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2849,9 +2856,17 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2868,5 +2883,11 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
+    "confirmCheckTable": {
+        "mealName": "餐品名称",
+        "groupName": "分组名称",
+        "menuName": "菜单名称",
+        "modifier": "口味加料选项",
+        "group": "分组"
+    }
 }

@@ -38,6 +38,7 @@
             <Transaction ref="Transaction" v-if="currentScheme && currentScheme.type === 4"></Transaction>
             <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5"></Packer>
             <Report ref="Report" v-if="currentScheme && currentScheme.type === 6"></Report>
+            <Cash ref="Cash" v-if="currentScheme && currentScheme.type === 10"></Cash>
         </div>
         <!--保存方案的弹窗-->
         <SaveModal
@@ -64,6 +65,7 @@ import Packer from '../Packer';
 import Transaction from '../Transaction';
 import Report from '../Report';
 import Label from '../Label';
+import Cash from '../Cash';
 import { mapState } from 'vuex';
 import { foregroundSettingInit } from '@/dictionary/template/foregroundTicket';
 import { kitchenSettingInit } from '@/dictionary/template/kitchenTicket';
@@ -71,6 +73,7 @@ import { labelSettingInit, labelTicket } from '@/dictionary/template/labelTicket
 import { packerSettingInit } from '@/dictionary/template/packerTicket';
 import { transactionSettingInit } from '@/dictionary/template/transactionTicket';
 import { reportSettingInit } from '@/dictionary/template/reportTicket';
+import { cashSettingInit } from '@/dictionary/template/cashTicket';
 import { printing_create, printing_remove, printing_update, printing_printer_detail, device_app_names_by_types } from '@/api/modules/printer';
 import EditModal from '../EditModal';
 import SaveModal from '../components/SaveModal';
@@ -91,6 +94,7 @@ export default {
         Packer,
         Transaction,
         Report,
+        Cash,
         EditModal,
         Label,
         SaveModal
@@ -331,10 +335,13 @@ export default {
                     params.ticketConfig.ooChannel.type = 'ooChannel';
                 }
             }
-
-            if (params.ticketConfig && typeof params.ticketConfig !== 'string') {
+            //报表小票和现金小票不需要ticketConfig
+            if ([6, 10].includes(params.type)) {
+                params.ticketConfig = JSON.stringify({});
+            } else if (params.ticketConfig && typeof params.ticketConfig !== 'string') {
                 params.ticketConfig = JSON.stringify(params.ticketConfig);
             }
+
             if (params.printerRange) {
                 // 获取菜单下分组的id集合
                 const menuIds = params.printerRange?.mealGroupingList?.flatMap((item) => {
@@ -509,6 +516,8 @@ export default {
                 };
             } else if (type === 6) {
                 initSetting = reportSettingInit();
+            } else if (type === 10) {
+                initSetting = cashSettingInit();
             }
             initSetting = {
                 ...initSetting,
@@ -516,7 +525,8 @@ export default {
                 //自定义本地id
                 localId: this.schemeList.length + 1
             };
-            if (![3, 6].includes(type)) {
+            if (![3, 6, 10].includes(type)) {
+                //除了标签，报表，现金小票，其他小票需要初始化多语言字号大小
                 initSetting.ticketConfig = this.initTicketConfigLanguageSize(type, languageIds, initSetting.ticketConfig);
             }
 
@@ -538,7 +548,6 @@ export default {
                         this.$message.error(this.$t('pleaseSetCurrentScheme'));
                         return;
                     }
-
                     let data = {
                         ...params,
                         ticketConfig: this.submitParams.ticketConfig

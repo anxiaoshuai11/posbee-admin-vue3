@@ -67,11 +67,8 @@
 <script>
 import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
-import { receiptList } from '@/dictionary/printer';
 import i18n from '@/libs/i18n';
-import { orderChannelOption, copiesOption, printMethod, printerSizeOptions, kitchenPageSizeOptions, printMethodOptionFun } from '@/dictionary/printer';
-import { forPrintedOptions } from '@/dictionary/template/foregroundTicket';
-import { kitPrintedOptions } from '@/dictionary/template/kitchenTicket';
+import { orderChannelOption, copiesOption, printMethod, printMethodOptionFun } from '@/dictionary/printer';
 
 export default {
     components: {
