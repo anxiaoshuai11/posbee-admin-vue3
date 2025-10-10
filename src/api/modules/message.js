@@ -52,6 +52,14 @@ export function get_member_sms_list(params) {
     });
 }
 
+//获取会员范围
+export function new_get_member_ship_Scope(url) {
+    return request({
+        url: `user/member/type/num?${url}`,
+        method: 'get'
+    });
+}
+
 //再次发送
 export function send_again(taskId) {
     return request({
@@ -77,3 +85,14 @@ export function get_month_send_num(params) {
         params
     });
 }
+
+//获取商家已有标签列表
+export function get_merchant_tag_list(params) {
+    return request({
+        url: '/merchant/tag/list',
+        method: 'get',
+        params
+    });
+}
+
+//获取商家已有标签列表

@@ -113,3 +113,12 @@ export function check_role_name(params) {
         params
     });
 }
+
+//获取用户积分列表
+export function get_point_user_list(params) {
+    return request({
+        url: `/point/group/list`,
+        method: 'get',
+        params
+    });
+}

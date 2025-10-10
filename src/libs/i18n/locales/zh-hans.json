@@ -2445,7 +2445,7 @@
     "MMSContent": "彩信内容",
     "successSent": "发送成功",
     "failSent": "发送失败",
-    "mobilePlaceHolder": "多个手机号用半角逗号+空格隔开\n例如：1234567890, 1234567891, 1234567892",
+    "mobilePlaceHolder": "多个手机号用半角逗号+空格隔开，最多可同时发送给100位用户\n例如：1234567890, 1234567891, 1234567892",
     "startsEndDayVerif": "结束日期不能早于开始日期",
     "startsEndTimeVerif": "结束时间必须大于开始时间",
     "posSystemPaymentDetail": "在POS系统中用户使用银行卡支付订单后，首次绑定会员时增加积分。订单号【{xxx}】",
@@ -2630,6 +2630,8 @@
     "earnCashServiceCharge": "获得的现金服务费",
     "earnNoCashServiceCharge": "获得的非现金服务费",
     "mealConfigurationTips": "注意：相同餐品无法同时参加「积分兑换」和「买一送一」活动，如果您为某餐品同时配置了这两个活动，Online Order中会优先显示买一送一活动，积分兑换暂时不会显示。",
+    "MMSdetail": "彩信详情",
+    "mobileMax100": "最多100个手机号",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
