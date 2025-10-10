@@ -50,12 +50,6 @@
                     <el-button type="primary" @click="dialogConfirm">{{ $t('confirmBtn') }}</el-button>
                 </span>
             </el-dialog>
-            <!-- <div class="marketFooter">
-                <el-pagination background layout=" prev, pager, next,sizes" :total="tableData.total"
-                    :page-sizes="[10, 25, 50, 100]" :current-page.sync="searchParam.pageNum"
-                    :page-size.sync="searchParam.pageSize" @current-change="search"
-                    @size-change="search"></el-pagination>
-            </div> -->
             <!-- 查看权限 -->
             <el-dialog :title="selectedRoleName + ' ' + $t('Permissions')" :visible.sync="roleDialog" width="800px">
                 <Role disabled :roleList="selectedList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />

@@ -67,6 +67,14 @@ export function getMarketing() {
                     icon: require('@/assets/images/marketing/pointsRedeem.svg'),
                     tips: 'pointsRedeemTip',
                     path: '/integral/changeMeal'
+                },
+                {
+                    //彩信营销
+                    id: 9,
+                    label: 'mmsCtrl',
+                    icon: require('@/assets/images/marketing/mmsManagement.svg'),
+                    launchDate: '',
+                    path: '/marketing/mmsSending'
                 }
             ]
         },

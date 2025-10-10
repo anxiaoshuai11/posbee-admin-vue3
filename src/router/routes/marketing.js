@@ -85,5 +85,10 @@ export default [
         path: '/marketing/bogoCreate',
         name: 'bogoCreate',
         component: () => import('@/views/marketing/bogoCreate/index.vue')
+    },
+    {
+        path: '/marketing/mmsSending',
+        name: 'mmsSending',
+        component: () => import('@/views/marketing/mmsSending/index.vue')
     }
 ];

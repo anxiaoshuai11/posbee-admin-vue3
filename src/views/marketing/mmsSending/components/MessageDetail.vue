@@ -1,8 +1,9 @@
 <template>
     <div class="msgDetail">
         <div class="msg">
-            <div class="header">{{ $t('SMSContent') }}</div>
+            <div class="header">{{ $t('MMSContent') }}</div>
             <div class="body" v-html="msgDetail.contentHtml"></div>
+            <el-image style="width: 100px" fit="contain" :src="msgDetail.picStr" :preview-src-list="[msgDetail.picStr]"></el-image>
         </div>
         <div class="msgItem">
             <el-descriptions class="margin-top" :column="2" size="medium" border>
@@ -42,25 +43,18 @@
                     </template>
                     {{ msgDetail.successNum }}
                 </el-descriptions-item>
-                <el-descriptions-item>
+                <el-descriptions-item :span="2">
                     <template slot="label">
-                        {{ $t('membershipScope') }}
+                        {{ $t('successSent') }}
                     </template>
-                    {{ selectDictLabel(sendTypeList, msgDetail.sendType) }}
-                    ({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
+                    <div class="failItem">{{ msgDetail.successList.join(', ') }}</div>
                 </el-descriptions-item>
-                <!-- <el-descriptions-item>
+                <el-descriptions-item :span="2">
                     <template slot="label">
-                        {{ $t('failNum') }}
+                        {{ $t('failSent') }}
                     </template>
-                    <div class="failItem">
-                        <span>ces1</span>
-                        <el-popconfirm :title="$t('是否进行失败补发')">
-                            <el-button type="text"  slot="reference">{{$t('failedPart')}}</el-button>
-                        </el-popconfirm>
-
-                    </div>
-                </el-descriptions-item> -->
+                    <div class="failItem">{{ msgDetail.failList.join(', ') }}</div>
+                </el-descriptions-item>
             </el-descriptions>
         </div>
     </div>
@@ -75,31 +69,47 @@ export default {
     },
     data() {
         return {
-            total: 0,
-            sendTypeList: [
-                { value: 1, label: this.$t('all') },
-                { value: 2, label: this.$t('havePoint') },
-                { value: 3, label: this.$t('noPoint') },
-                { value: 4, label: this.$t('lessThan7') },
-                { value: 5, label: this.$t('lessThan30') },
-                { value: 6, label: this.$t('moreThan30') },
-                { value: 7, label: this.$t('moreThan60') },
-                { value: 8, label: this.$t('moreThan90') }
-            ]
+            total: 0
         };
     },
     created() {
         // this.getTotal()
     },
     methods: {
-        // getTotal() {
-        //     get_member_ship_Scope({
-        //             merchantId: this.userInfo.merchantId,
-        //             type: this.msgDetail.sendType
-        //         }).then(res=>{
-        //            this.total = res
-        //         })
-        // }
+        getMsgType() {
+            const sendTypeList = [
+                {
+                    id: 1,
+                    name: this.$t('all')
+                },
+                {
+                    id: 2,
+                    name: this.$t('havePoint')
+                },
+                {
+                    id: 3,
+                    name: this.$t('noPoint')
+                },
+                {
+                    id: 4,
+                    name: `${this.$t('integral')} ≥ ${this.msgDetail.pointFilter}`
+                }
+            ];
+            const name = sendTypeList.find((item) => item.id == this.msgDetail.sendType).name;
+            return `${name}(${this.msgDetail.sendNum}${this.$t('peopleunit')})`;
+        },
+        getMsgTag() {
+            try {
+                const tag = JSON.parse(this.msgDetail.tag);
+                let str = '';
+                tag.forEach((item, index) => {
+                    str += `[${item.tag}]${index == tag.length - 1 ? '' : ','}`;
+                });
+                return str;
+            } catch (error) {
+                return '';
+            }
+        }
     }
 };
 </script>

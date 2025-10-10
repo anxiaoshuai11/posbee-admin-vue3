@@ -13,7 +13,14 @@
                         <div v-if="pSideBarType === 'default' && !$slots.footer">
                             <div class="d-flex">
                                 <slot name="customBtn"></slot>
-                                <SubmitButton style="min-width: 6.42rem" class="mr-20" :loading="submitLoading" :text="confirmButtonText" @click="$emit('confirm', { showSubmitLoading })" />
+                                <SubmitButton
+                                    style="min-width: 6.42rem"
+                                    class="mr-20"
+                                    :disabled="submitBtnDisable"
+                                    :loading="submitLoading"
+                                    :text="confirmButtonText"
+                                    @click="$emit('confirm', { showSubmitLoading })"
+                                />
                                 <b-button class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger" @click="cancelBtn">{{ $t('closeBtn') }}</b-button>
                             </div>
                         </div>
@@ -56,6 +63,7 @@ export default {
         },
         pSideBarType: {
             type: String,
+            //closeSave 关闭并保存,close 关闭,default 默认
             default: 'default'
         },
         // 保存按钮文字
@@ -64,6 +72,11 @@ export default {
             default: function () {
                 return this.$t('save');
             }
+        },
+        // 保存按钮是否禁用
+        submitBtnDisable: {
+            type: Boolean,
+            default: false
         }
     },
     data() {
