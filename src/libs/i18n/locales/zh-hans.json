@@ -2446,7 +2446,7 @@
     "MMSContent": "彩信内容",
     "successSent": "发送成功",
     "failSent": "发送失败",
-    "mobilePlaceHolder": "多个手机号用半角逗号+空格隔开，最多可同时发送给100位用户\n例如：1234567890, 1234567891, 1234567892",
+    "mobilePlaceHolder": "多个手机号用半角逗号+空格隔开\n最多可同时发送给100位用户\n例如：1234567890, 1234567891, 1234567892",
     "startsEndDayVerif": "结束日期不能早于开始日期",
     "startsEndTimeVerif": "结束时间必须大于开始时间",
     "posSystemPaymentDetail": "在POS系统中用户使用银行卡支付订单后，首次绑定会员时增加积分。订单号【{xxx}】",
