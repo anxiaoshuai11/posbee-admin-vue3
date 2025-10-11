@@ -66,6 +66,11 @@ export const positive = extend('positive', {
     message: i18n.t('validatorPositive')
 });
 
+export const positiveNumber = extend('positiveNumber', {
+    validate: validatorPositive,
+    message: i18n.t('validatorPositiveNumber')
+});
+
 export const credit = extend('credit-card', {
     validate: validatorCreditCard,
     message: i18n.t('validatorCreditCard')

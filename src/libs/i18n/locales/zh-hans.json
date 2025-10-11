@@ -1204,6 +1204,7 @@
     "send": "发送",
     "threedigitsTips": "支持3位小数点；不能填写负数",
     "validatorPositive": "请输入正整数。不能为0",
+    "validatorPositiveNumber": "请输入正数",
     "validatorCreditCard": "这不是有效的信用卡！",
     "validatorPostiveDigits": "支持2位小数点；不能填写负数",
     "validatorUrlValidator": "URL无效",
@@ -2852,16 +2853,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2871,17 +2865,9 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    },
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" },
     "mealSaleReport": {
         "saledMeal": "已售餐品",
         "saledMealTips": "售出的菜品种类数（如汉堡+薯条=2种）",
@@ -2898,11 +2884,5 @@
         "menuSaleTitleTips": "支持快速查看餐品、口味加料、销售分类的销售情况",
         "modifier": "口味加料项"
     },
-    "confirmCheckTable": {
-        "mealName": "餐品名称",
-        "groupName": "分组名称",
-        "menuName": "菜单名称",
-        "modifier": "口味加料选项",
-        "group": "分组"
-    }
+    "confirmCheckTable": { "mealName": "餐品名称", "groupName": "分组名称", "menuName": "菜单名称", "modifier": "口味加料选项", "group": "分组" }
 }
