@@ -55,7 +55,7 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('pointRule')"></LineTitle>
-                <validation-provider #default="{ errors }" name="earnNum" rules="twodigits|positive">
+                <validation-provider #default="{ errors }" name="earnNum" rules="twodigits|positiveNumber">
                     <div class="d-flex align-items-center mt-2">
                         <div class="color333 mr-1">{{ $t('orderACQ') }}</div>
                         <b-input-group prepend="$" class="input-group-merge w-220">
@@ -67,7 +67,7 @@
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
                 <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}</div>
-                <validation-provider #default="{ errors }" name="redeemNum" rules="onedigits|positive">
+                <validation-provider #default="{ errors }" name="redeemNum" rules="onedigits|positiveNumber">
                     <div class="d-flex align-items-center mt-2">
                         <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
                         <b-input-group :append="$t('pts')" class="input-group-merge w-220">
