@@ -2446,7 +2446,7 @@
     "MMSContent": "MMS content",
     "successSent": "Sent",
     "failSent": "Failed",
-    "mobilePlaceHolder": "Multiple phone numbers should be separated by a comma and a space Up to 100 messages can be sent.\nFor example: 1234567890, 1234567891, 1234567892",
+    "mobilePlaceHolder": "Multiple phone numbers should be separated by a comma and a space.\nUp to 100 messages can be sent.\nFor example: 1234567890, 1234567891, 1234567892",
     "startsEndDayVerif": "The end date cannot be earlier than the start date.",
     "startsEndTimeVerif": "The end time must be after the start time.",
     "posSystemPaymentDetail": "Points are added when a user makes a payment with a bank card in the POS system and binds membership for the first time. Order No.: [{xxx}]",
