@@ -2633,6 +2633,12 @@
     "mealConfigurationTips": "注意：相同餐品无法同时参加「积分兑换」和「买一送一」活动，如果您为某餐品同时配置了这两个活动，Online Order中会优先显示买一送一活动，积分兑换暂时不会显示。",
     "MMSdetail": "彩信详情",
     "mobileMax100": "最多100个手机号",
+    "accountLogin": "账号登录",
+    "FullPlatformLogin": "全平台登录",
+    "onlyLoginStation": "仅登录Station",
+    "onlyLoginStationTips": "该账号仅可登录POS，可使用PIN码快速登录",
+    "FullPlatformLoginTips": "使用手机号可登录Front Manager等产品",
+    "pinCodeTips": "员工可通过PIN码快速登录门店POS",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

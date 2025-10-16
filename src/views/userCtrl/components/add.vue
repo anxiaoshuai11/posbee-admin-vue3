@@ -16,12 +16,23 @@
                 <el-form-item :label="$t('nickName')" prop="nickName">
                     <el-input v-model="form.nickName" style="width: 30%" maxLength="50"></el-input>
                 </el-form-item>
-
-                <el-form-item :label="$t('employeeRole')" prop="roleId">
-                    <el-select v-model="form.roleId" style="width: 30%" @change="getPermission">
-                        <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId"></el-option>
-                    </el-select>
-                    <Role disabled :key="roleKey" :roleList="selectedList" :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }" />
+                <el-form-item :label="$t('accountLogin')" prop="loginType">
+                    <div class="bformgroup">
+                        <div
+                            class="bformradio"
+                            :class="{
+                                active: form.loginType === item.value
+                            }"
+                            v-for="(item, index) in loginTypeOptions"
+                            :key="index"
+                            @click="changeLoginType(item)"
+                        >
+                            {{ item.text }}
+                        </div>
+                    </div>
+                    <div class="color999">
+                        {{ form.loginType === 1 ? $t('onlyLoginStationTips') : $t('FullPlatformLoginTips') }}
+                    </div>
                 </el-form-item>
                 <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
                     <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
@@ -33,6 +44,29 @@
                         </div>
                         <el-button type="text" class="btn" @click="randomPin">{{ $t('randomAppead') }}</el-button>
                     </div>
+                    <div class="color999">{{ $t('pinCodeTips') }}</div>
+                </el-form-item>
+
+                <el-form-item :label="$t('employeeRole')" prop="roleId">
+                    <el-select v-model="form.roleId" style="width: 30%" @change="getPermission">
+                        <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId"></el-option>
+                    </el-select>
+                    <Role
+                        disabled
+                        title="FrontStation"
+                        :permissionList="permissionList"
+                        :key="roleKey"
+                        :roleList="selectedList"
+                        :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
+                    />
+                    <Role
+                        v-show="form.loginType == 2"
+                        disabled
+                        title="Front Manager APP"
+                        :permissionList="frontManagerPermissionList"
+                        :roleList="selectedList"
+                        :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
+                    />
                 </el-form-item>
                 <el-form-item :label="$t('hourlyWage')" prop="hourlyWage">
                     <b-input-group style="width: 30%">
@@ -66,7 +100,8 @@ export default {
                 nickName: '',
                 roleId: '',
                 pinCode: '',
-                mobile: ''
+                mobile: '',
+                loginType: 1
             },
             pinKey: 'pinKey',
             rules: {
@@ -118,6 +153,10 @@ export default {
                     }
                 ]
             },
+            loginTypeOptions: [
+                { text: this.$t('FullPlatformLogin'), value: 2 },
+                { text: this.$t('onlyLoginStation'), value: 1 }
+            ],
             pinValue: 0,
             loading: false,
             pinCodeDefault: [],
@@ -126,14 +165,15 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail', 'roleList', 'permissionList']),
+        ...mapState('user', ['merchantDetail', 'roleList', 'permissionList', 'frontManagerPermissionList']),
         noOwerRoleList() {
             return this.roleList.filter((item) => item.level != 1);
         }
     },
     async created() {
         const data = await this.$store.dispatch('user/getPinValue');
-        this.$store.dispatch('user/getPermissionList');
+        this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
+        this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
         this.pinValue = data?.pinCodeLength;
         this.pinKey = Math.random();
     },
@@ -145,6 +185,9 @@ export default {
         },
         goBackFun() {
             this.$router.go(-1);
+        },
+        changeLoginType(item) {
+            this.form.loginType = item.value;
         },
         onSubmit() {
             this.$refs.form.validate((valid) => {
@@ -202,7 +245,7 @@ export default {
             this.form.pinCode = randomNum;
             this.pinCodeDefault = Array.from(randomNum);
         },
-        getPermission() {
+        getPermission(val) {
             const target = this.roleList.filter((item) => {
                 return item.roleId == this.form.roleId;
             })[0];
@@ -211,6 +254,11 @@ export default {
             } catch (e) {
                 this.selectedList = [];
             }
+            const selected = this.noOwerRoleList.find((item) => item.roleId === val);
+            if (selected) {
+                this.form.loginType = selected.name === 'Manager' ? 2 : 1;
+            }
+
             this.roleKey = 'roleKey' + Math.random();
         },
         handleInput(item, key) {
@@ -244,7 +292,26 @@ export default {
 
 .marketBody {
     margin-top: 100px;
+    .bformgroup {
+        width: 300px;
+        height: 40px;
+        display: flex;
+        border: 1px solid #7367f0;
+        border-radius: 8px;
+        text-align: center;
+        line-height: 40px;
+        color: #7367f0;
+        overflow: hidden;
 
+        .bformradio {
+            width: 150px;
+        }
+
+        .active {
+            color: #fff;
+            background-color: #695aff;
+        }
+    }
     .pinCode {
         display: flex;
 

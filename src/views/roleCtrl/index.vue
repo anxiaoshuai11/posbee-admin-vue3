@@ -37,7 +37,8 @@
             </el-table-column>
         </el-table>
         <el-dialog :title="detail.name + ' ' + $t('Permissions')" :visible.sync="dialogVisible" width="800px">
-            <Role disabled ref="diaRoles" key="dialogKey" :roleList="roleList" :boxStyle="boxStyle" />
+            <Role disabled ref="diaRoles" key="dialogKey" title="FrontStation" :roleList="roleList" :permissionList="permissionList" :boxStyle="boxStyle" />
+            <Role disabled title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="roleList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
             <span slot="footer" class="dialog-footer">
                 <el-button type="primary" @click="closeDialog">{{ $t('gotIt') }}</el-button>
             </span>
@@ -68,6 +69,7 @@ export default {
                 margin: '0'
             },
             permissionList: [],
+            frontManagerPermissionList: [],
             dialogKey: 'dialogKey',
             roleList: [],
             errordialogVisible: false,
@@ -79,7 +81,8 @@ export default {
     },
     async mounted() {
         this.getList();
-        this.permissionList = await this.$store.dispatch('user/getPermissionList');
+        this.permissionList = await this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
+        this.frontManagerPermissionList = await this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
     },
     computed: {
         ...mapState('user', ['userInfo'])

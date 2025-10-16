@@ -52,7 +52,14 @@
             </el-dialog>
             <!-- 查看权限 -->
             <el-dialog :title="selectedRoleName + ' ' + $t('Permissions')" :visible.sync="roleDialog" width="800px">
-                <Role disabled :roleList="selectedList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+                <Role disabled title="FrontStation" :permissionList="permissionList" :roleList="selectedList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+                <Role
+                    disabled
+                    title="Front Manager APP"
+                    :permissionList="frontManagerPermissionList"
+                    :roleList="selectedList"
+                    :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"
+                />
                 <span slot="footer" class="dialog-footer">
                     <el-button type="primary" @click="roleDialog = false">{{ $t('gotIt') }}</el-button>
                 </span>
@@ -88,10 +95,11 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'permissionList', 'roleList'])
+        ...mapState('user', ['userInfo', 'permissionList', 'frontManagerPermissionList', 'roleList'])
     },
     mounted() {
-        this.$store.dispatch('user/getPermissionList');
+        this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
+        this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
         this.getList();
 
         this.$store.dispatch('user/getRoleList');

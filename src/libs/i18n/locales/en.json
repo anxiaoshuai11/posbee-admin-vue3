@@ -2633,6 +2633,12 @@
     "mealConfigurationTips": "Important: A menu item cannot be enrolled in both \"Points Redemption\" and \"Buy One Get One Free\" at the same time. If both are configured, the \"Buy One Get One Free\" promotion will be shown in Online Order, the \"Points Redemption\" will not be displayed.",
     "MMSdetail": "Details",
     "mobileMax100": "Up to 100 phone numbers",
+    "accountLogin": "Login account",
+    "FullPlatformLogin": "All Platforms Login",
+    "onlyLoginStation": "Station Only",
+    "onlyLoginStationTips": "This account can only log in to the POS and allows quick access using a PIN.",
+    "FullPlatformLoginTips": "Use a phone number to log in to Front Manager and other Front products.",
+    "pinCodeTips": "This is the numeric code your employee uses to quickly log into your POS.",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

@@ -36,7 +36,8 @@ export default {
         //获取pin值
         pinValue: 4,
         roleList: [],
-        permissionList: []
+        permissionList: [],
+        frontManagerPermissionList: []
     },
     getters: {
         merchantName(state) {
@@ -114,6 +115,9 @@ export default {
         },
         SET_PERMISSION_LIST(state, permissionList) {
             state.permissionList = permissionList;
+        },
+        SET_FRONT_MANAGER_PERMISSION_LIST(state, frontManagerPermissionList) {
+            state.frontManagerPermissionList = frontManagerPermissionList;
         }
     },
     actions: {
@@ -212,12 +216,16 @@ export default {
                 });
             });
         },
-        getPermissionList({ state, commit }) {
+        getPermissionList({ state, commit }, code) {
             return new Promise(async (resolve, reject) => {
                 get_dict({
-                    code: 'MERCHANT_POWER'
+                    code
                 }).then((res) => {
-                    commit('SET_PERMISSION_LIST', res.codeValue);
+                    if (code === 'MERCHANT_POWER') {
+                        commit('SET_PERMISSION_LIST', res.codeValue);
+                    } else if (code === 'MANAGE_APP_POWER') {
+                        commit('SET_FRONT_MANAGER_PERMISSION_LIST', res.codeValue);
+                    }
                     resolve(res.codeValue);
                 });
             });
