@@ -17,7 +17,8 @@
                     <el-input v-model="form.note" style="width: 30%" maxLength="50"></el-input>
                 </el-form-item>
                 <el-form-item :label="$t('Permissions')">
-                    <Role ref="roles" :boxStyle="boxStyle" :roleList="selectedList" />
+                    <Role ref="roles1" title="FrontStation" :permissionList="permissionList" :roleList="frontStationSelectedList" :boxStyle="boxStyle" />
+                    <Role ref="roles2" title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="frontManagerAPPSelectedList" :boxStyle="boxStyle" />
                 </el-form-item>
 
                 <el-form-item v-if="form.status != 2">
@@ -75,22 +76,25 @@ export default {
             },
             target: null,
             name: '',
-            selectedList: [],
+            frontStationSelectedList: [],
+            frontManagerAPPSelectedList: [],
             submitLoading: false
         };
     },
 
     computed: {
-        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList'])
+        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList', 'frontManagerPermissionList'])
     },
     created() {},
     async mounted() {
-        await this.$store.dispatch('user/getPermissionList');
+        await this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
+        await this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
         let data = this.$route.query.target ? JSON.parse(this.$route.query.target) : null;
         if (data) {
             this.name = data.name;
             this.form = data;
-            this.selectedList = JSON.parse(data.rule);
+            this.frontStationSelectedList = JSON.parse(data.rule).filter((ruleItem) => this.permissionList.some((item) => item.value == ruleItem.value));
+            this.frontManagerAPPSelectedList = JSON.parse(data.rule).filter((ruleItem) => this.frontManagerPermissionList.some((item) => item.value == ruleItem.value));
         }
     },
     methods: {
@@ -100,12 +104,12 @@ export default {
         onSubmit({ showSubmitLoading }) {
             this.$refs.form.validate((valid) => {
                 if (valid) {
-                    if (!this.$refs.roles.checkValue()) {
+                    if (!this.$refs.roles1.checkValue()) {
                         return;
                     }
                     showSubmitLoading(true);
                     //保底策略，防止提交的时候discountCeiling字段为null
-                    let rule = JSON.parse(JSON.stringify(this.$refs.roles.permissArray)).map((item) => {
+                    let rule1 = JSON.parse(JSON.stringify(this.$refs.roles1.permissArray)).map((item) => {
                         if (item.hasOwnProperty('discountCeiling')) {
                             if (item.discountCeiling === null) {
                                 item.discountCeiling = '';
@@ -123,11 +127,12 @@ export default {
                         }
                         return item;
                     });
+                    let rule2 = JSON.parse(JSON.stringify(this.$refs.roles2.permissArray));
                     let param = {
                         note: this.form.note,
                         merchantId: this.userInfo.merchantId,
                         name: this.form.name,
-                        rule: JSON.stringify(rule),
+                        rule: JSON.stringify(rule1.concat(rule2)),
                         id: this.form.roleId ? this.form.roleId : null
                     };
                     add_role(param)

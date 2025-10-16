@@ -1,70 +1,81 @@
 <template>
-    <div class="check-box" :style="boxStyle">
-        <div class="manage-role">
-            <b-form-checkbox v-if="!disabled" :indeterminate="isIndeterminate" v-model="checkAll" @change="handleCheckAllChange"><h5>FrontStation</h5></b-form-checkbox>
-            <h5 v-else>FrontStation</h5>
-        </div>
-        <!-- <el-checkbox-group v-model="checkedValues" @change="handleCheckedChange">
+    <div>
+        <div class="check-box" :style="boxStyle">
+            <div class="manage-role">
+                <b-form-checkbox v-if="!disabled" :indeterminate="isIndeterminate" v-model="checkAll" @change="handleCheckAllChange">
+                    <h5 class="fw-700">{{ title }}</h5>
+                </b-form-checkbox>
+                <h5 class="fw-700" v-else>{{ title }}</h5>
+            </div>
+            <!-- <el-checkbox-group v-model="checkedValues" @change="handleCheckedChange">
             <el-checkbox :disabled="disabled" v-for="role in permissionList" :label="role.label" v-model="role.value"></el-checkbox>
         </el-checkbox-group> -->
-        <b-form-group>
-            <b-form-checkbox-group v-model="checkedValues" name="event-filter" @change="handleCheckedChange" class="checkboxGroup" stacked>
-                <b-form-checkbox class="checkboxItem" v-for="role in permissArray" :disabled="disabled" :key="role.label" name="event-filter" :value="role.value">
-                    <div class="checkboxContent">
-                        <div class="d-flex">
-                            <div class="labels">{{ role.label }}</div>
-                            <template v-if="role.value === 'MAXIMUM_DISCOUNT' && !disabled">
-                                <div id="discount-popover-tip" class="popover-icon ml-8"></div>
-                                <b-popover target="discount-popover-tip" triggers="hover" placement="top">
-                                    <span>{{ $t('maximumTip') }}</span>
-                                </b-popover>
-                            </template>
+            <b-form-group>
+                <b-form-checkbox-group v-model="checkedValues" name="event-filter" @change="handleCheckedChange" class="checkboxGroup" stacked>
+                    <b-form-checkbox class="checkboxItem" v-for="role in permissArray" :disabled="disabled" :key="role.label" name="event-filter" :value="role.value">
+                        <div class="checkboxContent">
+                            <div class="d-flex">
+                                <div class="labels">{{ role.label }}</div>
+                                <template v-if="role.value === 'MAXIMUM_DISCOUNT' && !disabled">
+                                    <div id="discount-popover-tip" class="popover-icon ml-8"></div>
+                                    <b-popover target="discount-popover-tip" triggers="hover" placement="top">
+                                        <span>{{ $t('maximumTip') }}</span>
+                                    </b-popover>
+                                </template>
+                            </div>
+                            <!-- 折扣上限-->
+                            <PercentageInput
+                                :ref="'input_' + role.value"
+                                v-if="role.value === 'MAXIMUM_DISCOUNT' && checkedValues.includes('MAXIMUM_DISCOUNT')"
+                                :inputVal.sync="discountCeiling"
+                                :disabled="disabled"
+                                @change="(val) => setValue(role, val)"
+                            ></PercentageInput>
+                            <!-- 整单折扣按百分比-->
+                            <PercentageInput
+                                :ref="'input_' + role.value"
+                                v-if="role.value === 'ORDER_DISCOUNT' && checkedValues.includes('ORDER_DISCOUNT')"
+                                :inputVal.sync="orderDiscountPercentage"
+                                :disabled="disabled"
+                                @change="(val) => setValue(role, val)"
+                            ></PercentageInput>
+                            <!-- 整单折扣按金额-->
+                            <PriceInput
+                                :ref="'input_' + role.value"
+                                v-if="role.value === 'ORDER_DISCOUNT_AMOUNT' && checkedValues.includes('ORDER_DISCOUNT_AMOUNT')"
+                                :inputVal.sync="orderDiscountAmount"
+                                :disabled="disabled"
+                                @change="(val) => setValue(role, val)"
+                            ></PriceInput>
+                            <!-- 单品折扣-->
+                            <PercentageInput
+                                :ref="'input_' + role.value"
+                                v-if="role.value === 'ITEM_DISCOUNT' && checkedValues.includes('ITEM_DISCOUNT')"
+                                :inputVal.sync="itemDiscount"
+                                :disabled="disabled"
+                                @change="(val) => setValue(role, val)"
+                            ></PercentageInput>
                         </div>
-                        <!-- 折扣上限-->
-                        <PercentageInput
-                            :ref="'input_' + role.value"
-                            v-if="role.value === 'MAXIMUM_DISCOUNT' && checkedValues.includes('MAXIMUM_DISCOUNT')"
-                            :inputVal.sync="discountCeiling"
-                            :disabled="disabled"
-                            @change="(val) => setValue(role, val)"
-                        ></PercentageInput>
-                        <!-- 整单折扣按百分比-->
-                        <PercentageInput
-                            :ref="'input_' + role.value"
-                            v-if="role.value === 'ORDER_DISCOUNT' && checkedValues.includes('ORDER_DISCOUNT')"
-                            :inputVal.sync="orderDiscountPercentage"
-                            :disabled="disabled"
-                            @change="(val) => setValue(role, val)"
-                        ></PercentageInput>
-                        <!-- 整单折扣按金额-->
-                        <PriceInput
-                            :ref="'input_' + role.value"
-                            v-if="role.value === 'ORDER_DISCOUNT_AMOUNT' && checkedValues.includes('ORDER_DISCOUNT_AMOUNT')"
-                            :inputVal.sync="orderDiscountAmount"
-                            :disabled="disabled"
-                            @change="(val) => setValue(role, val)"
-                        ></PriceInput>
-                        <!-- 单品折扣-->
-                        <PercentageInput
-                            :ref="'input_' + role.value"
-                            v-if="role.value === 'ITEM_DISCOUNT' && checkedValues.includes('ITEM_DISCOUNT')"
-                            :inputVal.sync="itemDiscount"
-                            :disabled="disabled"
-                            @change="(val) => setValue(role, val)"
-                        ></PercentageInput>
-                    </div>
-                </b-form-checkbox>
-            </b-form-checkbox-group>
-        </b-form-group>
+                    </b-form-checkbox>
+                </b-form-checkbox-group>
+            </b-form-group>
+        </div>
     </div>
 </template>
 <script>
-import { mapState } from 'vuex';
 import PercentageInput from './PercentageInput.vue';
 import PriceInput from './PriceInput.vue';
 import { divide100 } from '@/utils/calculate';
 export default {
     props: {
+        title: {
+            type: String,
+            default: ''
+        },
+        permissionList: {
+            type: Array,
+            default: []
+        },
         disabled: {
             type: Boolean,
             default: false
@@ -99,9 +110,6 @@ export default {
             permissArray: [],
             checkboxKey: 'checkboxKey'
         };
-    },
-    computed: {
-        ...mapState('user', ['permissionList'])
     },
     watch: {
         permissionList() {
@@ -138,6 +146,7 @@ export default {
                         item.inputValue = '';
                     }
                 });
+
                 if (val.length === this.permissArray.length) {
                     this.isIndeterminate = false;
                     this.checkAll = true;
