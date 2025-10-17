@@ -260,7 +260,7 @@ export default {
                     if (item.value === 360) {
                         item.active = autoRemindSettingVO.advanceSixHour === 1;
                     }
-                    if (item.active === 1440) {
+                    if (item.value === 1440) {
                         item.active = autoRemindSettingVO.advanceOneDay === 1;
                     }
                     return item;
