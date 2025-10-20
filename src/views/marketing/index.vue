@@ -10,7 +10,7 @@
                             <div style="font-size: 16px">{{ $t(`${card.label}`) }}</div>
                             <div class="tip-detail" v-show="card.tips">{{ $t(`${card.tips}`) }}</div>
                         </div>
-                        <div v-if="card.launchDate" class="coming-soon">{{ $t('comingSoon') }}</div>
+                        <div v-if="card.launchDate || !card.path" class="coming-soon">{{ $t('comingSoon') }}</div>
                     </div>
                 </div>
             </div>
@@ -33,17 +33,19 @@ export default {
     mounted() {},
     methods: {
         clickItemFun(item) {
-            //有即将上线日期
-            if (item.launchDate) {
-                this.$message.show({
-                    title: this.langReplace(this.$t('comingSoonTips'), item.launchDate),
-                    icon: 'none'
-                });
-            }
             //可跳转
             if (item.path) {
                 this.$router.push({
                     path: item.path
+                });
+                return;
+            }
+            //有即将上线日期
+            if (item.launchDate !== undefined) {
+                const title = this.$t('comingSoonTips1') + (item.launchDate ? this.langReplace(this.$t('comingSoonTips2'), item.launchDate) : '');
+                this.$message.show({
+                    title: title,
+                    icon: 'none'
                 });
             }
         }

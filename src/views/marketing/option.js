@@ -95,7 +95,7 @@ export function getMarketing() {
                     id: 2,
                     label: 'eGiftCardsSetting',
                     icon: require('@/assets/images/marketing/eGiftCardsSetting.svg'),
-                    launchDate: '10/31',
+                    launchDate: '',
                     path: ''
                 }
             ]
