@@ -263,3 +263,10 @@ export function starStyleOptions() {
         // { label: 'Square', value: 6 }
     ];
 }
+//税的设置
+export function taxRateOptions() {
+    return [
+        { label: i18n.t('showTaxRate'), value: 1 },
+        { label: i18n.t('hideTaxRate'), value: 0 }
+    ];
+}

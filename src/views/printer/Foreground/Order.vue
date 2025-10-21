@@ -6,14 +6,21 @@
             </template>
             <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
                 <b-col cols="12" class="p-20 mx-0">
-                    <div>
-                        <b-form-checkbox v-model="isCheckAllPrice" :indeterminate="indeterminatePrice" @change="checkAllPriceFun">{{ $t('priceInformation') }}</b-form-checkbox>
-                        <div class="d-flex flex-wrap mb-40">
-                            <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in priceOptions" v-model="priceChecked" :value="item.value" :key="index">
-                                <div class="d-flex">
-                                    <span>{{ item.label }}</span>
-                                </div>
+                    <b-form-checkbox v-model="isCheckAllPrice" :indeterminate="indeterminatePrice" @change="checkAllPriceFun">{{ $t('priceInformation') }}</b-form-checkbox>
+                    <div class="d-flex flex-wrap mb-40">
+                        <div v-for="(item, index) in priceOptions" :key="index" class="d-flex align-items-center mt-20 ml-40">
+                            <b-form-checkbox v-model="priceChecked" :value="item.value">
+                                <span>{{ item.label }}</span>
                             </b-form-checkbox>
+                            <v-select
+                                v-if="item.value === 'tax'"
+                                v-model="taxRate"
+                                :clearable="false"
+                                :options="taxRateOptions"
+                                :disabled="!priceChecked.includes('tax')"
+                                class="ml-20 bg-white"
+                                :class="systemLanguage.locale === 'en' ? 'w-280' : 'w-160'"
+                            />
                         </div>
                     </div>
                     <div class="d-flex">
@@ -31,7 +38,7 @@
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
-import { orderOptions, priceOptions } from '@/dictionary/printer';
+import { orderOptions, priceOptions, taxRateOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 
 export default {
@@ -54,11 +61,15 @@ export default {
             // 交易
             trading: [],
             //小费信息
-            tipSuggestions: []
+            tipSuggestions: [],
+            //是否显示税率
+            taxRate: taxRateOptions()[0],
+            taxRateOptions: taxRateOptions()
         };
     },
     computed: {
         ...mapState('printer', ['schemeDetail', 'submitParams']),
+        ...mapState('app', ['systemLanguage']),
         isCheckAllOrder: {
             get() {
                 const { orderChecked, orderOptions } = this;
@@ -69,10 +80,6 @@ export default {
                     this.orderChecked = this.defaultOrder;
                 }
             }
-        },
-        indeterminateOrder() {
-            const { orderChecked, orderOptions } = this;
-            return Boolean(orderChecked.length && orderChecked.length < orderOptions.length);
         },
         isCheckAllPrice: {
             get() {
@@ -129,6 +136,9 @@ export default {
                         }
                     }
                     this.priceChecked = check;
+                    if (ticketConfig.expense.hasOwnProperty('taxRate')) {
+                        this.taxRate = taxRateOptions().find((item) => item.value === ticketConfig.expense.taxRate);
+                    }
                 }
 
                 if (!this.orderChecked.length && !this.priceChecked.length) {
@@ -169,6 +179,14 @@ export default {
             this.$bus.$emit('updateTicketConfig', 'tipSuggestions', {
                 showPart: newVal.length > 0
             });
+        },
+        //是否显示税率
+        taxRate(newVal) {
+            if (newVal) {
+                this.$bus.$emit('updateTicketConfig', 'expense', {
+                    taxRate: newVal.value
+                });
+            }
         }
     },
     methods: {

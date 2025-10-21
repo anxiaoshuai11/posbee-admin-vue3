@@ -245,6 +245,8 @@ export function packerTicket() {
             cardCashPrice: true,
             //整单折扣(20241105新增)
             overallDiscount: true,
+            //是否显示税率，默认为1，显示税率
+            taxRate: 1,
             size_1_0: 16,
             size_2_0: 20,
 
