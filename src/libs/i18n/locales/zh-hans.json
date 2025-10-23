@@ -1086,7 +1086,7 @@
     "shippingAddress": "收货地址",
     "mealsNumber": "餐品数量",
     "mealsPrices": "餐品价格",
-    "divingLine": "分割线",
+    "divingLine": "餐品分割线",
     "orderNotes": "整单备注",
     "orderBarcode": "订单条形码",
     "notHideMeals": "不隐藏餐品",
