@@ -156,7 +156,7 @@ export default {
                 }
                 showSubmitLoading(true);
                 let baseForm = this.$refs.BaseSetting.baseForm;
-                let optionList = this.$refs.FeedOptions.optionList;
+                let optionList = this.$refs.FeedOptions.optionList ?? [];
                 let optionForm = this.$refs.OptionSetting.optionForm;
                 let mealList = this.$refs.AssociatedMeal.mealList;
                 let channelIds = this.chargingDetail.channelList ? this.handleChannelId(this.chargingDetail.channelList) : this.channelIds;
@@ -165,14 +165,17 @@ export default {
                 let specificationIds = this.handlespecificationIds(mealList);
                 let assMaterialDTO = {};
 
+                // 计算未删除的选项数量
+                const availableOptions = optionList.filter((item) => item.isDelete === 0);
+
                 // 没有开启支持单个多选 并且 选项小于最小选择数量 提示用户开启支持单个多选或增加选项
-                if (!Boolean(optionForm.multipleEnable) && optionForm.minNum > optionList.length) {
+                if (!Boolean(optionForm.multipleEnable) && optionForm.minNum > availableOptions.length) {
                     this.$message.error(this.$t('flavorToppingRequirement'));
                     showSubmitLoading(false);
                     return;
                 }
 
-                if (optionForm.minNum >= 1 && optionList.length === 0) {
+                if (optionForm.minNum >= 1 && availableOptions.length === 0) {
                     this.$message.error(this.$t('multiSelectEnabled'));
                     showSubmitLoading(false);
                     return;

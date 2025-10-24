@@ -310,7 +310,7 @@ export default {
                     [this.discountType == 1 ? 'discountAmount' : 'discountPercent']:
                         this.discountType == 1 ? this.formatBy100(Number(this.discountAmount)) : this.except100(Number(this.discountPercent)),
                     purchaseType: this.purchaseType,
-                    minAmount: this.formatBy100(Number(this.minAmount)),
+                    minAmount: this.purchaseType == 2 ? this.formatBy100(Number(this.minAmount)) : 0,
                     pointsShareEnable: this.pointsShareEnable ? 1 : 0,
                     repertoryNum: this.repertoryNum,
                     startTime: STimeZone,
