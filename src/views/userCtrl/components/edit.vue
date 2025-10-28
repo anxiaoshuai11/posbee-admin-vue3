@@ -84,7 +84,7 @@
                     </b-input-group>
                 </el-form-item>
                 <el-form-item :label="$t('dateOfEntry')" v-if="form.status != 0">
-                    <el-date-picker type="date" v-model="form.entryTime" style="width: 30%" value-format="timestamp" format="MM/dd/yyyy" :disabled="form.status == 2"></el-date-picker>
+                    <el-date-picker type="date" v-model="form.entryTime" style="width: 30%" value-format="MM/dd/yyyy hh:mm:ss A" format="MM/dd/yyyy" :disabled="form.status == 2"></el-date-picker>
                 </el-form-item>
                 <el-form-item :label="$t('resignationDate')" v-if="form.status == 2">
                     <el-date-picker type="date" v-model="form.leaveTime" style="width: 30%" value-format="timestamp" format="MM/dd/yyyy" disabled></el-date-picker>
@@ -104,6 +104,7 @@ import { divide100, multiply100 } from '@/utils/calculate.js';
 import { validatorNum } from '@/utils/validators';
 import { mapState } from 'vuex';
 import Role from './role.vue';
+import { convertToTimeStringInTimezone, intlDateTimeFormat } from '@/utils/time';
 export default {
     data() {
         return {
@@ -196,6 +197,9 @@ export default {
                 accountId: id
             }).then((res) => {
                 this.form = res;
+                if (this.form.entryTime) {
+                    this.form.entryTime = Date.intlDateTimeFormat({ timestamp: this.form.entryTime, format: 'MM/DD/YYYY hh:mm:ss A' });
+                }
                 this.form.hourlyWage = divide100(this.form.hourlyWage).toString();
                 this.pinCodeDefault = Array.from(res.pinCode);
                 this.getPermission();
@@ -208,7 +212,9 @@ export default {
             this.$refs.form.validate((valid) => {
                 if (valid) {
                     let param = this.deepClone(this.form);
-                    param.entryTime = this.form.entryTime ? Date.localTimestampToTimezone({ timestamp: this.form.entryTime }) : null;
+                    if (param.entryTime) {
+                        param.entryTime = Date.convertToTimeStringInTimezone({ timeString: param.entryTime, format: 'MM/DD/YYYY hh:mm:ss A' });
+                    }
                     param.leaveTime = this.form.leaveTime ? Date.localTimestampToTimezone({ timestamp: this.form.leaveTime }) : null;
                     param.hourlyWage = this.form.hourlyWage ? multiply100(Number(this.form.hourlyWage)) : null;
                     const { email, leaveTime, name, roleName, statusName, ...newParam } = param;
