@@ -300,6 +300,9 @@ export default {
         handleSpecification(meal) {
             const newMeal = [];
             meal.forEach((item) => {
+                if (!Array.isArray(item.mealSpecificationList) || item.mealSpecificationList.length === 0) {
+                    return;
+                }
                 item.mealSpecificationList.forEach((spec) => {
                     let price = spec.name ? Number(spec.price) / 100 + '/' + spec.name : Number(spec.price) / 100;
                     newMeal.push({
