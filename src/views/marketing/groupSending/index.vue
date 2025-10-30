@@ -230,7 +230,7 @@ export default {
         },
         openSend({ showSubmitLoading }) {
             const monthSmsTotal = this.monthSendNum + this.itemObj.sendNum;
-            if (monthSmsTotal > 100) {
+            if (monthSmsTotal > 500) {
                 this.$refs.sendLimitRemind.visible = true;
             } else {
                 this.confirmSend({ showSubmitLoading });

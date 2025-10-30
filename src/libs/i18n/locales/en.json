@@ -2143,7 +2143,7 @@
     "noCompleteTip": "Allow Clock-Out with Pending Orders",
     "agreeSend": "I Agree, Continue Sending",
     "sendSMSReminder": "SMS Sending Reminder",
-    "SMSChargingRules": "First 100 SMS messages free every month! $0.06 per extra message",
+    "SMSChargingRules": "First 500 SMS messages free every month! $0.06 per extra message",
     "SentThisMonth": "This month sent",
     "thisSending": "Current sending",
     "agreeCharged": "I agree this payment will be charged by Front system",
