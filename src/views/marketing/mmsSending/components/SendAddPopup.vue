@@ -67,7 +67,7 @@ export default {
                     return;
                 }
                 const monthSmsTotal = this.monthSendNum + this.info.sendNum;
-                if (monthSmsTotal > 100) {
+                if (monthSmsTotal > 500) {
                     this.$refs.sendLimitRemind.visible = true;
                 } else {
                     showSubmitLoading && showSubmitLoading(true);

@@ -2143,7 +2143,7 @@
     "noCompleteTip": "有未完成订单时允许员工打卡下班",
     "agreeSend": "我同意，继续发送",
     "sendSMSReminder": "短信发送提醒",
-    "SMSChargingRules": "每月可免费发送100条短信，超出按$0.06/条收费",
+    "SMSChargingRules": "每月可免费发送500条短信，超出按$0.06/条收费",
     "SentThisMonth": "本月已发送",
     "thisSending": "本次发送",
     "agreeCharged": "我同意该付款将通过Front系统扣除",
