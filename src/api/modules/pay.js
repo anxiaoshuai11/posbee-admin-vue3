@@ -254,3 +254,84 @@ export function payment_setting_detail(params) {
         params
     });
 }
+
+// 小费池------
+
+// 创建小费池
+export function create_tip_pool(data) {
+    return request({
+        url: 'merchant/tip/pool/create',
+        method: 'post',
+        data
+    });
+}
+
+// 小费池列表
+export function tip_pool_list(params) {
+    return request({
+        url: 'merchant/tip/pool/list',
+        method: 'get',
+        params
+    });
+}
+
+// 更新小费池
+export function update_tip_pool(data) {
+    return request({
+        url: 'merchant/tip/pool/update',
+        method: 'post',
+        data
+    });
+}
+
+// 获取小费池
+export function get_tip_pool(id) {
+    return request({
+        url: `merchant/tip/pool/${id}`,
+        method: 'get'
+    });
+}
+
+// 获取来源
+export function get_tip_pool_resource(params) {
+    return request({
+        url: 'merchant/tip/pool/merchant/source',
+        method: 'get',
+        params
+    });
+}
+
+// 删除小费池
+export function delete_tip_pool(id) {
+    return request({
+        url: `merchant/tip/pool/${id}`,
+        method: 'delete'
+    });
+}
+
+// 小费池排序
+export function sort_tip_pool(data) {
+    return request({
+        url: 'merchant/tip/pool/merchant/sort',
+        method: 'post',
+        data
+    });
+}
+
+// 更新小费池状态
+export function update_tip_pool_status(id, status) {
+    return request({
+        url: `merchant/tip/pool/${id}/status`,
+        method: 'get',
+        params: { status }
+    });
+}
+
+// 预览小费池
+export function get_preview_tip_pool_detail(data) {
+    return request({
+        url: `merchant/tip/pool/preview`,
+        method: 'post',
+        data
+    });
+}
