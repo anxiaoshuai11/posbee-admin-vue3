@@ -167,70 +167,19 @@
             </div>
             <small class="color666">{{ $t('cardProcessingFeeTips') }}</small>
         </div>
-        <!-- 小费共享管理 -->
-        <div class="default-card p-40 p-xs-28 mt-1 w-100">
-            <div class="d-flex algin-items-center justify-content-between">
-                <div class="d-flex align-items-center">
-                    <LineTitle :title="$t('tipPoolingManagement')"></LineTitle>
-
-                    <el-popover trigger="click" placement="right">
-                        <img class="tip-sharing" src="@/assets/image/svg/tip-sharing.svg" />
-
-                        <div class="popover-icon ml-8" style="margin-top: 2px" slot="reference"></div>
-                    </el-popover>
-                </div>
-            </div>
-            <div class="d-flex mt-20">
-                <div class="color333 font-weight-bolder font-medium-1 fs-14">{{ $t('enableTipPooling') }}</div>
-                <b-form-checkbox class="ml-2" v-model="tipPoolEnable" name="check-button" switch inline @change="tipPoolSwitchChange"></b-form-checkbox>
-            </div>
-            <div class="not-set-box mt-20 fs-14">
-                <!-- 未设置 -->
-                <div v-if="!tipPoolConfiguredEnable">
-                    <span class="color695AFF" style="cursor: pointer" @click="setTipPool">{{ $t('setItNow') }}</span>
-                </div>
-                <!-- 按工时分配 -->
-                <div v-else-if="tipPoolConfiguredEnable && tipPoolDistributionType == 1" class="d-flex justify-content-between w-100">
-                    <div class="work-hour-left">
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <span class="percentage">{{ tipRatio }}%</span>
-                                <span class="ml-8">{{ langReplace($t('intoPool'), setTipType(tipPoolSetting.tipRatioType)) }}</span>
-                            </div>
-                            <span class="color695AFF" style="cursor: pointer" @click="setTipPool">{{ $t('edit') }}</span>
-                        </div>
-                        <div class="mt-20 fw-600 color333">{{ $t('basedWorkingHours') }}</div>
-                        <div class="mt-10">{{ $t('allocationFormula') }}</div>
-                    </div>
-                    <img class="work-hour-img" src="@/assets/image/svg/allocation-example.svg" alt="" />
-                </div>
-                <!-- 按固定比例分配 -->
-                <div v-else-if="tipPoolConfiguredEnable && tipPoolDistributionType == 2" class="w-100">
-                    <div class="d-flex justify-content-between">
+        <div class="default-card p-40 p-xs-28 mt-1">
+            <b-row class="mb-20">
+                <b-col lg="12" md="12" sm="12">
+                    <div class="d-flex algin-items-center justify-content-between">
+                        <LineTitle :title="$t('tipPoolingManagement')"></LineTitle>
                         <div>
-                            <span class="percentage">{{ tipRatio }}%</span>
-                            <span class="ml-8">{{ langReplace($t('intoPool'), setTipType(tipPoolSetting.tipRatioType)) }}</span>
+                            <!-- <b-button variant="outline-primary" class="mr-12" @click="$router.push({ name: 'preview-tip-pool' })">{{ $t('preview') }}</b-button> -->
+                            <b-button variant="primary" @click="$router.push({ name: 'change-tip-pool' })">+ {{ $t('createTipPool') }}</b-button>
                         </div>
-                        <span class="color695AFF" style="cursor: pointer" @click="setTipPool">{{ $t('edit') }}</span>
                     </div>
-                    <div class="d-flex justify-content-center">
-                        <Echarts :data="employeeTipsList" />
-                    </div>
-                </div>
-                <!-- 不进行二次分配 -->
-                <div v-else-if="tipPoolConfiguredEnable && tipPoolDistributionType == 3" class="w-100 h-100">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <span class="percentage">{{ tipRatio }}%</span>
-                            <span class="ml-8">{{ langReplace($t('intoPool'), setTipType(tipPoolSetting.tipRatioType)) }}</span>
-                        </div>
-                        <span class="color695AFF" style="cursor: pointer" @click="setTipPool">{{ $t('edit') }}</span>
-                    </div>
-                    <div class="mt-20">
-                        {{ $t('justTipOut') }}
-                    </div>
-                </div>
-            </div>
+                </b-col>
+            </b-row>
+            <TipList></TipList>
         </div>
         <!-- 编辑小费 -->
         <TipModal ref="tipModal" :tipsDatas="tipsDatas" @confirm="tipModalConfirm"></TipModal>
@@ -242,12 +191,12 @@ import { validatorNum } from '@/utils/validators';
 import { divide100 } from '@/utils/calculate.js';
 import { mapState, mapActions } from 'vuex';
 import TipModal from './components/TipModal.vue';
-import Echarts from './components/echarts.vue';
+import TipList from './components/TipList.vue';
 
 export default {
     components: {
         TipModal,
-        Echarts
+        TipList
     },
     data() {
         const overNumber = (rule, value, callback) => {
@@ -275,6 +224,7 @@ export default {
             password: '',
             tipTable: [],
             tipEnable: true,
+            tipPoolList: [],
             ruleForm: {
                 cardTipEnable: false,
                 gratuityEnable: 0,
@@ -362,11 +312,6 @@ export default {
     },
     methods: {
         ...mapActions('pay', ['getList']),
-        //打开设置小费池
-        setTipPool() {
-            // this.$refs.setTipPoolModal.visible = true;
-            this.$router.push({ path: '/tip-pool' });
-        },
         toTipModal(item) {
             this.tipsDatas = { ...item };
             this.$refs.tipModal.visible = true;
@@ -537,36 +482,6 @@ export default {
                 this.$message.success();
             });
         },
-        //启用小费池 开关
-        tipPoolSwitchChange(val) {
-            if (!val) {
-                this.$confirm(this.$t('posSettingCloseTips'), this.$t('tips'), {
-                    confirmButtonText: this.$t('sure'),
-                    cancelButtonText: this.$t('cancel'),
-                    type: 'warning'
-                })
-                    .then(() => {
-                        payment_tip({ merchantId: this.merchantDetail.merchantId, tipPoolEnable: this.tipPoolEnable ? 1 : 0 })
-                            .then((res) => {
-                                this.$message.success();
-                            })
-                            .catch((err) => {
-                                this.tipPoolEnable = !val;
-                            });
-                    })
-                    .catch(() => {
-                        this.tipPoolEnable = !val;
-                    });
-            } else {
-                payment_tip({ merchantId: this.merchantDetail.merchantId, tipPoolEnable: this.tipPoolEnable ? 1 : 0 })
-                    .then((res) => {
-                        this.$message.success();
-                    })
-                    .catch((err) => {
-                        this.tipPoolEnable = !val;
-                    });
-            }
-        },
         //小费
         tipModalConfirm({ hideModal, showSubmitLoading }, data) {
             showSubmitLoading(true);
@@ -580,7 +495,6 @@ export default {
                     hideModal();
                 });
         },
-
         validCardTip() {
             this.$refs['ruleForm'].validateField('cardTipPercent', (valid) => {
                 if (!valid) {

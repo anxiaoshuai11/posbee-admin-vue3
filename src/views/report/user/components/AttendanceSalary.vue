@@ -29,17 +29,18 @@
                             {{ dealPrice(scope.row.tipAmount) }}
                         </template>
                     </el-table-column>
-                    <el-table-column v-for="col in showHiddenList" v-if="col.show" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
+                    <!--  v-if="col.show" -->
+                    <el-table-column v-for="col in showHiddenList" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
                         <template v-if="col.isCustomHeader" #header>
                             {{ col.label }}
-                            <span v-if="col.prop === 'tipOutAmount' && resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span>
-                            <el-tooltip v-if="col.prop === 'tipOutAmount' && resData.tipRatioType" effect="dark" :content="tipOutAmountTips" placement="top">
+                            <!-- <span v-if="col.prop === 'tipOutAmount' && resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span> -->
+                            <!-- <el-tooltip v-if="col.prop === 'tipOutAmount' && resData.tipRatioType" effect="dark" :content="tipOutAmountTips" placement="top">
                                 <i class="el-icon-warning"></i>
                             </el-tooltip>
 
                             <el-tooltip v-if="col.prop === 'tipPoolInAmount' && resData.tipPoolDistributionType" effect="dark" :content="tipPoolInAmountTips" placement="top">
                                 <i class="el-icon-warning"></i>
-                            </el-tooltip>
+                            </el-tooltip> -->
                         </template>
 
                         <template #default="scope">
@@ -175,19 +176,19 @@ export default {
         },
         getSummaries(params) {
             let columns = [this.$t('total'), '', '', '', '', '', '', '', this.resData.totalDuration, this.dealPrice(this.resData.totalSubtotal), this.dealPrice(this.resData.totalTipAmount)];
-            if (!this.resData.totalSaleAmountIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalSaleAmount));
-            }
-            if (!this.resData.totalTaxSaleAmountIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalTaxSaleAmount));
-            }
-            if (!this.resData.totalCardFeeIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalCardRateAmount));
-            }
-            if (this.resData.tipPoolEnable) {
-                columns.push(this.dealPrice(this.resData.totalTipOutAmount));
-                columns.push(this.dealPrice(this.resData.totalTipPoolInAmount));
-            }
+            // if (!this.resData.totalSaleAmountIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalSaleAmount));
+            // }
+            // if (!this.resData.totalTaxSaleAmountIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalTaxSaleAmount));
+            // }
+            // if (!this.resData.totalCardFeeIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalCardRateAmount));
+            // }
+            // if (this.resData.tipPoolEnable) {
+            columns.push(this.dealPrice(this.resData.totalTipOutAmount));
+            columns.push(this.dealPrice(this.resData.totalTipPoolInAmount));
+            // }
             columns = columns.concat([this.dealPrice(this.resData.totalEarnedTip), this.dealPrice(this.resData.total), this.dealPrice(this.resData.totalRTip)]);
             return columns;
         }

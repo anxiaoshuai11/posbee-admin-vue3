@@ -260,3 +260,38 @@
     color: #8c8c8c;
     font-size: 0.85rem;
 }
+
+.custom-cascader .el-input__inner,
+.custom-cascader .el-input.is-disabled .el-input__inner,
+.el-cascader.is-disabled .el-input__inner,
+.el-input.is-disabled .el-input__inner,
+.custom-cascader .el-input__inner[disabled] {
+  background-color: #fff;
+  cursor: not-allowed;
+  border-color: #fff;
+}
+
+.custom-cascader .el-input__suffix {
+    display: none;
+}
+
+
+.purple-multiple-select{
+    .el-tag.el-tag--info{
+        background-color: #695aff;
+        border-color: #695aff;
+    }
+
+    .el-select__tags-text {
+        color: #fff;
+    }
+
+    .el-select .el-tag__close.el-icon-close {
+        background-color: #695aff !important;
+    }
+
+    .el-tag.el-tag--info .el-tag__close{
+        color: #fff;
+        background-color: #695aff
+    }
+}

@@ -24,7 +24,8 @@
                             {{ scope.row.tipRate }}
                         </template>
                     </el-table-column>
-                    <el-table-column v-for="col in showHiddenList" v-if="col.show" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
+                    <!-- v-if="col.show"  -->
+                    <el-table-column v-for="col in showHiddenList" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
                         <template v-if="col.isCustomHeader" #header>
                             {{ col.label }}
                             <span v-if="col.prop === 'tipOutAmount' && resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span>
@@ -156,19 +157,19 @@ export default {
         divide100,
         getSummaries(params) {
             let columns = [this.$t('total'), this.resData.totalOrderNum, this.dealPrice(this.resData.totalOrderAmount), this.dealPrice(this.resData.totalTipAmount), this.resData.totalTipRate];
-            if (!this.resData.totalSaleAmountIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalSaleAmount));
-            }
-            if (!this.resData.totalTaxSaleAmountIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalTaxSaleAmount));
-            }
-            if (!this.resData.totalCardFeeIsHidden) {
-                columns.push(this.dealPrice(this.resData.totalCardRateAmount));
-            }
-            if (this.resData.tipPoolEnable) {
-                columns.push(this.dealPrice(this.resData.totalTipOutAmount));
-                columns.push(this.dealPrice(this.resData.totalTipPoolInAmount));
-            }
+            // if (!this.resData.totalSaleAmountIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalSaleAmount));
+            // }
+            // if (!this.resData.totalTaxSaleAmountIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalTaxSaleAmount));
+            // }
+            // if (!this.resData.totalCardFeeIsHidden) {
+            columns.push(this.dealPrice(this.resData.totalCardRateAmount));
+            // }
+            // if (this.resData.tipPoolEnable) {
+            columns.push(this.dealPrice(this.resData.totalTipOutAmount));
+            columns.push(this.dealPrice(this.resData.totalTipPoolInAmount));
+            // }
             columns.push(this.dealPrice(this.resData.totalTipInAmount));
             return columns;
         },
