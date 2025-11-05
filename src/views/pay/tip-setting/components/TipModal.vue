@@ -2,7 +2,7 @@
     <Modal v-model="visible" :title="stringJoint($t('editTip'), `(${tipsDatas.eatWay})`)" @confirm="confirm" @cancel="visible = false">
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="0" class="tips-ruleForm">
             <div v-if="ruleForm.options.length == 2">
-                <b-button variant="primary" class="w-25 mb-20" @click="spliceOptions(-1, 0, true)">{{ $t('add') }}{{ $t('tip') }}</b-button>
+                <b-button variant="primary" class="w-25 mb-20" @click="spliceOptions(-1, 0, true)">{{ $t('addTipOption') }}</b-button>
             </div>
             <draggable handle=".dragTips" v-model="ruleForm.options" group="site" animation="300">
                 <div class="flex-box" v-for="(item, index) in ruleForm.options" :key="index">
@@ -25,7 +25,8 @@
                             </el-input>
                         </el-form-item>
                         <el-form-item>
-                            <i v-if="ruleForm.options.length > 3" class="el-icon-remove-outline icon-operation" @click="spliceOptions(index, 1)"></i>
+                            <i class="el-icon-remove-outline icon-operation" @click="spliceOptions(index, 1)"></i>
+
                             <i v-if="showAddBtn" class="el-icon-circle-plus-outline icon-operation" @click="spliceOptions(index, 0, true)"></i>
                         </el-form-item>
                     </div>
@@ -82,7 +83,13 @@ export default {
     watch: {
         'tipsDatas.tipOP': {
             handler(newVal) {
-                this.ruleForm.options = Object.values(JSON.parse(JSON.stringify(newVal)));
+                const options = Object.values(JSON.parse(JSON.stringify(newVal)));
+                options.forEach((item) => {
+                    if (item.open && typeof item.open === 'string') {
+                        item.open = item.open === 'true';
+                    }
+                });
+                this.ruleForm.options = options;
             },
             deep: true
         },
@@ -90,6 +97,7 @@ export default {
             handler(newVal) {
                 const noTip = newVal.find((it) => it.value == 'noTip').open;
                 // 多了个diy 所以长度+1 用于判断显示+号
+
                 this.showAddBtn = (noTip && newVal.length < 5) || (!noTip && newVal.length < 6);
                 // 用于隐藏显示开关error
                 if (newVal.length < 6) {
