@@ -52,6 +52,7 @@
                     :accountList="accountList"
                     :orderBy.sync="orderBy"
                     :sortBy.sync="sortBy"
+                    :showDateColumn="showDateColumn"
                     @updatePagination="updatePagination"
                     @updateList="getClockList"
                 ></AllistTable>
@@ -105,8 +106,8 @@ export default {
                 pageSize: 10,
                 pageNum: 1
             },
-            orderBy: null,
-            sortBy: null,
+            orderBy: false,
+            sortBy: 1,
             roleId: '',
             accountId: '',
             roleList: [],
@@ -126,6 +127,20 @@ export default {
         endTime() {
             this.pagination.pageNum = 1;
             return Date.convertToTimeStringInTimezone({ timeString: this.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' });
+        },
+        // 判断查询时间是否超过一天
+        showDateColumn() {
+            if (!this.datePicker || this.datePicker.length !== 2) {
+                return false;
+            }
+            const start = new Date(this.datePicker[0]);
+            const end = new Date(this.datePicker[1]);
+            // 计算时间差（毫秒）
+            const diffTime = end.getTime() - start.getTime();
+            // 转换为天数
+            const diffDays = diffTime / (1000 * 60 * 60 * 24);
+            // 如果超过1天（包含1天），显示日期列
+            return diffDays >= 1;
         }
     },
     mounted() {
@@ -165,13 +180,22 @@ export default {
                 endTime: this.endTime,
                 orderBy: this.orderBy,
                 sortBy: this.sortBy,
-                ...this.pagination
+                ...this.pagination,
+                isMerge: true
             };
             get_account_clock_list(params).then((res) => {
                 const { totalClockTimeHours, totalPaidBreakHoursHours, totalUnpaidBreakHoursHours, totalWorkHoursHours } = res;
                 this.totalMinutes = { totalClockTimeHours, totalPaidBreakHoursHours, totalUnpaidBreakHoursHours, totalWorkHoursHours };
-                if (res.userAttendanceListVOCommonPage.list) {
-                    this.tableData = res.userAttendanceListVOCommonPage.list;
+                if (res.userAttendanceListVOCommonPage && res.userAttendanceListVOCommonPage.list) {
+                    // 将userAttendanceList转换为children，用于树形表格
+                    const list = res.userAttendanceListVOCommonPage.list.map((item, index) => {
+                        const children = item.userAttendanceList && Array.isArray(item.userAttendanceList) && item.userAttendanceList.length > 0 ? item.userAttendanceList : [];
+                        return {
+                            ...item,
+                            children: children
+                        };
+                    });
+                    this.tableData = list;
                     this.totalRows = res.userAttendanceListVOCommonPage.total || 0;
                 }
             });
@@ -247,7 +271,8 @@ export default {
                 roleId: this.roleId,
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderBy: this.orderBy
+                orderBy: this.orderBy,
+                sortBy: this.sortBy
             };
             clock_export(params)
                 .then((response) => {
