@@ -243,8 +243,8 @@
                         </b-form-radio-group>
                     </div>
                     <SubmitButton :loading="formC.submitLoading" :text="$t('saveAndPublish')" @click="submitBanner('formC')" />
-                    <div class="preview-box" v-show="showPreview">
-                        <div class="preview-bg">
+                    <div class="preview-box" v-show="showPreview" @click="showPreview = false">
+                        <div class="preview-bg" @click.stop>
                             <img class="preview-banner" :src="previewImg" alt="" />
                             <img class="preview-cancel" src="@/assets/images/marketing/cancel-icon.svg" alt="" />
                         </div>
@@ -558,9 +558,14 @@ export default {
 
 .preview-box {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1100;
     .preview-bg {
         display: flex;
         flex-direction: column;
