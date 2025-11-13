@@ -131,11 +131,11 @@ export default {
                 if (ticketConfig.totalItems?.showPart && !this.mealChecked.includes('totalItems')) {
                     this.mealChecked.push('totalItems');
                 }
-
-                if (ticketConfig.meal?.specialRequirements === 1) {
+                //特殊要求
+                if (ticketConfig.meal?.hasOwnProperty('specialRequirements')) {
                     this.specialRequirements = this.specialRequirementsOptions?.find((item) => item.value === ticketConfig.meal.specialRequirements);
                 }
-                if (ticketConfig.meal?.modifierStyles === 1) {
+                if (ticketConfig.meal?.hasOwnProperty('modifierStyles')) {
                     this.modifierStyles = this.modifierStylesOptions?.find((item) => item.value === ticketConfig.meal?.modifierStyles);
                 }
                 if (!this.mealChecked.length) {
