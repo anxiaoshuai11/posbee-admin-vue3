@@ -6,7 +6,15 @@
                 <el-button type="success" @click="exportSaleClassAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
-            <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            <FilterSearch
+                class="default-card"
+                ref="filterSearch"
+                :key="'filterSearch' + searchRandom"
+                :searchParams="searchParams"
+                :search-loading="searchLoading"
+                @search="searchBtnFun"
+                @reset="resetSearchBtn"
+            />
             <div class="default-card p-40 w-full">
                 <div class="flex-row pb-16">
                     <div>
@@ -127,7 +135,8 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            total: 0
+            total: 0,
+            searchLoading: false
         };
     },
     methods: {
@@ -172,7 +181,7 @@ export default {
                 exportFileFun(response, `${this.$t('analysisSaleClass')}.xlsx`);
             });
         },
-        getSaleClass() {
+        async getSaleClass() {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -184,11 +193,15 @@ export default {
                 orderBy: this.orderBy,
                 pageVO: this.pagination
             };
-            report_sale_class_list(data).then((res) => {
+            this.searchLoading = true;
+            try {
+                const res = await report_sale_class_list(data);
                 this.resultData = res;
                 this.tableData = res.reportSaleClassAnalysisList.list;
                 this.total = res.reportSaleClassAnalysisList.total;
-            });
+            } finally {
+                this.searchLoading = false;
+            }
         },
         paginationFun(val) {
             this.pagination = val;

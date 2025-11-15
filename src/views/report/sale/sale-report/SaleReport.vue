@@ -29,6 +29,7 @@
                     :key="'filterSearch' + random"
                     typeName="SaleReport"
                     :searchParams="searchParams"
+                    :search-loading="searchLoading"
                     @search="updateTableData"
                     @export="exportData"
                     @reset="resetSearchBtn"
@@ -149,7 +150,8 @@ export default {
             popData: {},
             giftCardList: [], // 礼品卡列表
             fromRouter: '',
-            exportLoad: false
+            exportLoad: false,
+            searchLoading: false
         };
     },
     created() {
@@ -202,11 +204,15 @@ export default {
                 operatorId: this.searchParams.operatorId
             };
             // 报表实收金额&&有效订单&&配送费用
+            this.searchLoading = true;
             get_sale_counts(params)
                 .then((res) => {
                     if (res) {
                         this.saleCounts = res;
                     }
+                })
+                .catch(() => {
+                    this.searchLoading = false;
                 })
                 .finally(() => {
                     // 销售概览 ---这个页面接口太多了 我挪进去
@@ -216,39 +222,28 @@ export default {
                 });
         },
         async getOtherDatas(params) {
-            // 非pos kiosk隐藏现金、刷卡设备报表
-            get_order_report(params).then((orderReport) => {
+            try {
+                const [orderReport, dineWay, payMethods, cardType, cardEquipMsg, cashReport, giftCard, unpaidList] = await Promise.all([
+                    get_order_report(params),
+                    report_sale_order_type(params),
+                    report_sale_pay(params),
+                    report_sale_card(params),
+                    get_card_equip_msg(params),
+                    get_revenue_cash(params),
+                    report_sale_giftcard(params),
+                    get_unpaid_list(params)
+                ]);
                 this.orderReport = orderReport ?? [];
-            }); // 订单报表
-
-            report_sale_order_type(params).then((dineWay) => {
                 this.dineWay = dineWay ?? [];
-            }); // 就餐方式
-
-            report_sale_pay(params).then((payMethods) => {
                 this.payMethods = payMethods ?? [];
-            }); // 支付方式
-
-            report_sale_card(params).then((cardType) => {
                 this.cardType = cardType ?? [];
-            }); // 信用卡类型
-
-            // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
-            get_card_equip_msg(params).then((CardEquipMsg) => {
-                this.CardEquipMsg = CardEquipMsg ?? [];
-            }); // 刷卡设备信息
-
-            get_revenue_cash(params).then((CashReport) => {
-                this.CashReport = CashReport ?? [];
-            }); // 现金金额报表
-
-            report_sale_giftcard(params).then((giftCard) => {
+                this.CardEquipMsg = cardEquipMsg ?? [];
+                this.CashReport = cashReport ?? [];
                 this.giftCardList = giftCard ?? [];
-            }); // 礼品卡
-
-            get_unpaid_list(params).then((UnpaidList) => {
-                this.UnpaidList = UnpaidList ?? [];
-            }); // 获取未付报表
+                this.UnpaidList = unpaidList ?? [];
+            } finally {
+                this.searchLoading = false;
+            }
         },
         resetSearchBtn(from) {
             this.searchParams = {

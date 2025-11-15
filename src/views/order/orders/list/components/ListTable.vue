@@ -300,8 +300,8 @@ export default {
         },
         //取消订单
         cancelOrderBtn(val) {
-            this.$refs.cancelOrderModal.visible = true;
-            this.$refs.cancelOrderModal.orderInfo = val;
+            this.$refs.CancelOrderModal.visible = true;
+            this.$refs.CancelOrderModal.orderInfo = val;
         },
         //退款
         refundBtn(item) {

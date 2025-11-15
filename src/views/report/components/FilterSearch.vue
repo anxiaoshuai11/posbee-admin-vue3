@@ -28,16 +28,12 @@
                     <el-option v-for="(item, index) in waiterList" :key="index" :label="item.nickName" :value="item.accountId"></el-option>
                 </el-select>
             </el-form-item>
-            <template v-for="(item, idx) in searchParams.normalInputList">
-                <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
-                    <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
-                </el-form-item>
-            </template>
+            <el-form-item v-for="(item, idx) in searchParams.normalInputList" :key="idx" :label="$t(item.label)" class="formItemNone">
+                <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
+            </el-form-item>
             <el-form-item class="search-box">
                 <!--查询-->
-                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24" @click="$emit('search')">
-                    {{ $t('query') }}
-                </b-button>
+                <SubmitButton class="px-24" variant="primary" :loading="searchLoading" :text="$t('query')" :loadingText="$t('query')" @click="handleSearchClick" />
                 <!--重置-->
                 <b-button class="resetBtn cancel-btn ml-16 px-24" @click="$emit('reset')" variant="outline-primary">
                     {{ $t('reset') }}
@@ -79,11 +75,9 @@
                     <el-form label-position="left" label-width="140px">
                         <!-- 移动端时间组件 -->
                         <ShortcutDatePoickerMobile ref="pickerMobile" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" @updateTime="updateDatePicker" />
-                        <template v-for="(item, idx) in searchParams.normalInputList">
-                            <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
-                                <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
-                            </el-form-item>
-                        </template>
+                        <el-form-item v-for="(item, idx) in searchParams.normalInputList" :key="idx" :label="$t(item.label)" class="formItemNone">
+                            <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
+                        </el-form-item>
                         <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
                             <SelectMobile v-model="searchParams.orderWay" multiple :list="orderWayList" valueKey="value" />
                         </el-form-item>
@@ -101,16 +95,7 @@
                 </div>
                 <div class="footer-btn">
                     <div @click="showContent ? (showContent = false) : $emit('reset')" class="btns">{{ showContent ? $t('cancel') : $t('reset') }}</div>
-                    <div
-                        style="background-color: #695aff"
-                        @click="
-                            $refs.pickerMobile.updateTime();
-                            selectionShow ? $emit('search') : $emit('export');
-                            selectionShow = false;
-                            showContent = false;
-                        "
-                        class="btns"
-                    >
+                    <div style="background-color: #695aff" :class="['btns', { disabled: searchLoading }]" @click="handleMobileSubmit">
                         {{ showContent ? $t('export') : $t('query') }}
                     </div>
                 </div>
@@ -124,6 +109,7 @@
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
+import SubmitButton from '@/components/SubmitButton/SubmitButton.vue';
 import { mapState } from 'vuex';
 import { get_filte_methods } from '@/api/modules/order';
 import { account_employee_list } from '@/api/modules/report';
@@ -143,12 +129,17 @@ export default {
         searchParams: {
             type: Object,
             default: {}
+        },
+        searchLoading: {
+            type: Boolean,
+            default: false
         }
     },
     components: {
         ShortcutDatePicker,
         ShortcutDatePoickerMobile,
-        SelectMobile
+        SelectMobile,
+        SubmitButton
     },
     computed: {
         ...mapState('user', ['userInfo'])
@@ -227,6 +218,21 @@ export default {
         closeDialog() {
             this.selectionShow = false;
             this.showContent = false;
+        },
+        handleSearchClick() {
+            if (this.searchLoading) return;
+            this.$emit('search');
+        },
+        handleMobileSubmit() {
+            if (this.searchLoading) return;
+            if (this.selectionShow) {
+                this.$refs.pickerMobile.updateTime();
+                this.$emit('search');
+            } else {
+                this.$emit('export');
+            }
+            this.selectionShow = false;
+            this.showContent = false;
         }
     }
 };
@@ -303,6 +309,10 @@ export default {
             display: flex;
             justify-content: center;
             align-items: center;
+            &.disabled {
+                opacity: 0.6;
+                pointer-events: none;
+            }
         }
     }
     .mask {

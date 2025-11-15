@@ -32,6 +32,7 @@
                     :key="'filterSearch' + random"
                     typeName="SaleReport"
                     :searchParams="searchParams"
+                    :search-loading="searchLoading"
                     @search="updateTableData"
                     @export="exportData"
                     @reset="resetSearchBtn"
@@ -113,7 +114,8 @@ export default {
             tipReport: {}, // 小费报表
             attendanceReport: {}, // 考勤薪资
             saleReport: {}, // 销售明细
-            exportLoad: false
+            exportLoad: false,
+            searchLoading: false
         };
     },
     created() {
@@ -152,7 +154,7 @@ export default {
             });
         },
         // 报表数据
-        updateTableData() {
+        async updateTableData() {
             const params = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -161,30 +163,28 @@ export default {
                 orderChannel: this.searchParams.orderWay.join(','),
                 operatorId: this.searchParams.operatorId
             };
-
             this.saleLoading = true;
-            report_user_sale_day(params)
-                .then((dayReport) => {
-                    this.dayReport = dayReport;
-                })
-                .finally(() => {
-                    this.saleLoading = false;
-                }); // 员工每日报表
-
-            report_user_tip(params).then((tipReport) => {
-                this.tipReport = tipReport;
-            }); // 小费报表
-
-            report_user_attendance(params).then((attendanceReport) => {
-                this.attendanceReport = attendanceReport;
-            }); // 考勤薪资
+            this.searchLoading = true;
             this.pageVO.pageNum = 1;
-            this.getSaleDetails(params); // 销售明细
-        },
-        getSaleDetails(params) {
-            report_user_sale({ ...params, pageVO: this.pageVO }).then((saleReport) => {
+            try {
+                const [dayReport, tipReport, attendanceReport, saleReport] = await Promise.all([
+                    report_user_sale_day(params),
+                    report_user_tip(params),
+                    report_user_attendance(params),
+                    report_user_sale({ ...params, pageVO: this.pageVO })
+                ]);
+                this.dayReport = dayReport;
+                this.tipReport = tipReport;
+                this.attendanceReport = attendanceReport;
                 this.saleReport = saleReport;
-            }); // 销售明细
+            } finally {
+                this.saleLoading = false;
+                this.searchLoading = false;
+            }
+        },
+        async getSaleDetails(params) {
+            const saleReport = await report_user_sale({ ...params, pageVO: this.pageVO });
+            this.saleReport = saleReport; // 销售明细
         },
         paginationFun(pagination) {
             this.pageVO = pagination;

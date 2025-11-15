@@ -8,7 +8,16 @@
         </div>
         <div class="line"></div>
 
-        <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+        <FilterSearch
+            class="default-card"
+            ref="filterSearch"
+            :key="'filterSearch' + searchRandom"
+            typeName="SaleReport"
+            :searchParams="searchParams"
+            :search-loading="searchLoading"
+            @search="searchBtnFun"
+            @reset="resetSearchBtn"
+        />
         <div class="default-card min-h-420 mt-16 p-40">
             <div>
                 <span class="table-title">
@@ -221,7 +230,8 @@ export default {
                 mealType: [''],
                 shortValue: 0
             },
-            searchRandom: 0
+            searchRandom: 0,
+            searchLoading: false
         };
     },
     methods: {
@@ -251,7 +261,7 @@ export default {
             this.pagination.pageNum = 1;
             this.getSaleChart();
         },
-        getSaleChart() {
+        async getSaleChart() {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -260,8 +270,10 @@ export default {
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
             // 不分页获取全部数据渲染图表
-            report_sale_chart(data).then((res) => {
-                this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
+            this.searchLoading = true;
+            try {
+                const [chartRes, tableRes] = await Promise.all([report_sale_chart(data), report_sale_chart({ ...data, pageVO: this.pagination })]);
+                this.chartData = chartRes.saleChartInfoVOList?.list.map((item) => ({
                     ...item,
                     time: Date.localTimeFormat(item.orderDay, 'YYYY-MM-DD'),
                     totalAmount: (item.totalAmount / 100).toFixed(2),
@@ -270,12 +282,12 @@ export default {
                 }));
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
                 this.random = Math.random();
-            });
-            report_sale_chart({ ...data, pageVO: this.pagination }).then((res) => {
-                this.resultData = res;
+                this.resultData = tableRes;
                 this.getTableData();
-                this.total = res.saleChartInfoVOList.total;
-            });
+                this.total = tableRes.saleChartInfoVOList.total;
+            } finally {
+                this.searchLoading = false;
+            }
         },
         searchBtnFun() {
             this.pagination.pageNum = 1;
