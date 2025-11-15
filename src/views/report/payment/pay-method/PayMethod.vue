@@ -7,7 +7,15 @@
             </div>
             <div class="line"></div>
             <div class="bg-ffffff">
-                <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+                <FilterSearch
+                    ref="filterSearch"
+                    :key="'filterSearch' + searchRandom"
+                    typeName="SaleReport"
+                    :searchParams="searchParams"
+                    :search-loading="searchLoading"
+                    @search="searchBtnFun"
+                    @reset="resetSearchBtn"
+                />
             </div>
             <div class="default-card p-40 w-full mt-16">
                 <div class="flex-row align-items-end">
@@ -146,7 +154,8 @@ export default {
                 mealType: [''],
                 shortValue: 5
             },
-            searchRandom: 0
+            searchRandom: 0,
+            searchLoading: false
         };
     },
     methods: {
@@ -183,7 +192,7 @@ export default {
                 exportFileFun(response, `${this.$t('paymentMethods')}.xlsx`);
             });
         },
-        getPaymentData() {
+        async getPaymentData() {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -191,7 +200,9 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
-            report_pay(data).then((res) => {
+            this.searchLoading = true;
+            try {
+                const res = await report_pay(data);
                 this.getBeforeTime([localTimeFormat(this.searchParams.datePicker[0], 'YYYY-MM-DD'), localTimeFormat(this.searchParams.datePicker[1], 'YYYY-MM-DD')]);
                 this.resultData = res.payTypeByDayReport ?? {};
                 if (JSON.stringify(this.resultData) != '{}') {
@@ -205,7 +216,9 @@ export default {
                     totalAmount: (item.orderAmount / 100).toFixed(2)
                 }));
                 this.random = Math.random();
-            });
+            } finally {
+                this.searchLoading = false;
+            }
         },
         rowClass(item, type) {
             if (!item || type !== 'row') return;

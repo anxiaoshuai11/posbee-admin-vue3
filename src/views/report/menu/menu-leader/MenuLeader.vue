@@ -6,7 +6,16 @@
                 <el-button type="success" @click="exportMenuRank">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
-            <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="search" @reset="resetSearchBtn" />
+            <FilterSearch
+                class="default-card"
+                ref="filterSearch"
+                :key="'filterSearch' + searchRandom"
+                typeName="SaleReport"
+                :searchParams="searchParams"
+                :search-loading="searchLoading"
+                @search="search"
+                @reset="resetSearchBtn"
+            />
             <HeaderCount :saleCounts="saleCounts" />
             <div class="default-card p-40 w-full mt-16">
                 <MealSaleTop :tableData="mealSaleTopData" :searchParams="searchParams" />
@@ -98,15 +107,21 @@ export default {
             saleClassStatisticsData: [], // 销售分类统计
             classStatisticsData: [],
             menuStatisticsData: [],
-            unSaleMealSearchParams: null
+            unSaleMealSearchParams: null,
+            searchLoading: false
         };
     },
     methods: {
-        search() {
+        async search() {
             this.unSaleMealSearchParams = { ...this.params };
-            this.getDatas();
+            this.searchLoading = true;
+            try {
+                await this.getDatas();
+            } finally {
+                this.searchLoading = false;
+            }
         },
-        getDatas() {
+        async getDatas() {
             const params = { ...this.params };
             const p1 = meal_sale_overview(params);
             const p2 = report_sale_meal(params);
@@ -118,17 +133,21 @@ export default {
             const p4 = sale_class_statistics(params);
             const p5 = class_statistics(params);
             const p6 = menu_statistics(params);
-            Promise.all([p1, p2, p3, p4, p5, p6]).then((data) => {
-                this.saleCounts = data[0];
-                this.mealSaleTopData = data[1];
-                this.modifierSaleTopData = data[2];
-                this.saleClassStatisticsData = data[3];
-                this.classStatisticsData = data[4];
-                this.menuStatisticsData = data[5];
-            });
-            this.$nextTick(() => {
-                this.$refs.unSaleMeal.getSaleClass();
-            });
+            const [counts, mealTop, modifierTop, saleClassStats, classStats, menuStats] = await Promise.all([p1, p2, p3, p4, p5, p6]);
+            this.saleCounts = counts;
+            this.mealSaleTopData = mealTop;
+            this.modifierSaleTopData = modifierTop;
+            this.saleClassStatisticsData = saleClassStats;
+            this.classStatisticsData = classStats;
+            this.menuStatisticsData = menuStats;
+            await this.$nextTick();
+            const unSaleRef = this.$refs.unSaleMeal;
+            if (unSaleRef && typeof unSaleRef.getSaleClass === 'function') {
+                const maybePromise = unSaleRef.getSaleClass();
+                if (maybePromise && typeof maybePromise.then === 'function') {
+                    await maybePromise;
+                }
+            }
         },
         resetSearchBtn() {
             this.searchParams = {

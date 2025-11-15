@@ -12,6 +12,7 @@
                 :key="'filterSearch' + searchRandom"
                 typeName="SaleReport"
                 :searchParams="searchParams"
+                :search-loading="searchLoading"
                 @search="searchBtnFun"
                 @reset="resetSearchBtn"
             />
@@ -185,7 +186,8 @@ export default {
                     { key: 'groupName', label: 'chargeName', value: '', placeholder: 'placeholder.inputchargeName' }
                 ]
             },
-            searchRandom: 0
+            searchRandom: 0,
+            searchLoading: false
         };
     },
     methods: {
@@ -238,7 +240,7 @@ export default {
                 exportFileFun(response, `${this.$t('analysisTaste')}.xlsx`);
             });
         },
-        getTasteList() {
+        async getTasteList() {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -251,11 +253,15 @@ export default {
                 operatorId: this.searchParams.operatorId,
                 optionName: this.optionName
             };
-            report_sale_taste_list(data).then((res) => {
+            this.searchLoading = true;
+            try {
+                const res = await report_sale_taste_list(data);
                 this.resultData = res;
                 this.tableData = res.reportModifierAnalysisList.list;
                 this.total = res.reportModifierAnalysisList.total;
-            });
+            } finally {
+                this.searchLoading = false;
+            }
         },
         paginationFun(val, a) {
             this.pagination.pageNum = 1;

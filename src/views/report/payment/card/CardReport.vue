@@ -24,7 +24,15 @@
                     </template>
                 </Tab>
             </div>
-            <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            <FilterSearch
+                class="default-card"
+                ref="filterSearch"
+                :key="'filterSearch' + searchRandom"
+                :searchParams="searchParams"
+                :search-loading="searchLoading"
+                @search="searchBtnFun"
+                @reset="resetSearchBtn"
+            />
             <div class="default-card p-40 w-full">
                 <template v-if="activeIndex === 0">
                     <Overview v-if="isMounted" :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData" />
@@ -131,7 +139,8 @@ export default {
                 }
             },
             orderBy: 'totalAmount desc',
-            isMounted: false
+            isMounted: false,
+            searchLoading: false
         };
     },
     methods: {
@@ -190,30 +199,41 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
+            const requests = [];
+            this.searchLoading = true;
             if (this.activeIndex === 0) {
-                report_card(data).then((res) => {
-                    this.resultData = {
-                        ...res,
-                        refundAmount: (res.refundAmount / 100).toFixed(2),
-                        actualAmount: (res.actualAmount / 100).toFixed(2)
-                    };
-                    this.chartData = res.cardTypeDetailVOList.map((item) => ({
-                        ...item,
-                        processAmount: (item.processAmount / 100).toFixed(2),
-                        refundAmount: (item.refundAmount / 100).toFixed(2),
-                        actualAmount: (item.actualAmount / 100).toFixed(2)
-                    }));
-                });
+                requests.push(
+                    report_card(data).then((res) => {
+                        this.resultData = {
+                            ...res,
+                            refundAmount: (res.refundAmount / 100).toFixed(2),
+                            actualAmount: (res.actualAmount / 100).toFixed(2)
+                        };
+                        this.chartData = res.cardTypeDetailVOList.map((item) => ({
+                            ...item,
+                            processAmount: (item.processAmount / 100).toFixed(2),
+                            refundAmount: (item.refundAmount / 100).toFixed(2),
+                            actualAmount: (item.actualAmount / 100).toFixed(2)
+                        }));
+                    })
+                );
             }
             if (this.activeIndex === 1) {
                 data = {
                     ...data,
                     orderBy: this.orderBy
                 };
-                report_customer_card(data).then((res) => {
-                    this.customData = res;
-                });
+                requests.push(
+                    report_customer_card(data).then((res) => {
+                        this.customData = res;
+                    })
+                );
             }
+            Promise.all(requests)
+                .catch(() => {})
+                .finally(() => {
+                    this.searchLoading = false;
+                });
         },
         sendEmail() {
             this.$refs.email.validate().then((result) => {

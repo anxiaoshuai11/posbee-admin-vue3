@@ -6,7 +6,15 @@
                 <el-button type="success" @click="exportMealAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
-            <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            <FilterSearch
+                class="default-card"
+                ref="filterSearch"
+                :key="'filterSearch' + searchRandom"
+                :searchParams="searchParams"
+                :search-loading="searchLoading"
+                @search="searchBtnFun"
+                @reset="resetSearchBtn"
+            />
             <div class="default-card p-40 w-full">
                 <div class="flex-bt pb-16">
                     <div class="flex-row">
@@ -225,7 +233,8 @@ export default {
                 normalInputList: [{ key: 'keyword', label: 'mealModifierPlaceholder', value: '', placeholder: 'mealModifierPlaceholder' }]
             },
             searchRandom: 0,
-            collapseStatus: true
+            collapseStatus: true,
+            searchLoading: false
         };
     },
     computed: {
@@ -294,7 +303,7 @@ export default {
                 exportFileFun(response, `${this.$t('mealAnalysis')}.xlsx`);
             });
         },
-        getSaleMeal() {
+        async getSaleMeal() {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -306,11 +315,15 @@ export default {
                 operatorId: this.searchParams.operatorId,
                 ...this.pagination
             };
-            report_sale_meal_list(data).then((res) => {
+            this.searchLoading = true;
+            try {
+                const res = await report_sale_meal_list(data);
                 this.resultData = res;
                 this.tableData = res.page.list.map((item) => ({ ...item, open: this.collapseStatus }));
                 this.total = res.page.total;
-            });
+            } finally {
+                this.searchLoading = false;
+            }
         },
         paginationFun(val, a) {
             this.pagination.pageNum = 1;
