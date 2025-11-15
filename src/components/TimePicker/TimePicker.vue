@@ -105,39 +105,37 @@ export default {
         hourUp() {
             if (Number(this.hour) === 12) {
                 this.hour = '01';
-                return;
+            } else {
+                let hour = String(Number(this.hour) + 1);
+                this.hour = hour.length === 2 ? hour : `0${hour}`;
             }
-            let hour = String(Number(this.hour) + 1);
-            this.hour = hour.length === 2 ? hour : `0${hour}`;
             this.dateChange();
         },
         hourDown() {
             if (Number(this.hour) === 1) {
                 this.hour = '12';
-                return;
+            } else {
+                let hour = String(Number(this.hour) - 1);
+                this.hour = hour.length === 2 ? hour : `0${hour}`;
             }
-            let hour = String(Number(this.hour) - 1);
-            this.hour = hour.length === 2 ? hour : `0${hour}`;
             this.dateChange();
         },
         minuteUp() {
             if (Number(this.minute) === 55) {
                 this.minute = '00';
-                this.dateChange();
-                return;
+            } else {
+                let minute = String(Number(this.minute) + this.minuteStep > 59 ? (Number(this.minute) + this.minuteStep) % 60 : Number(this.minute) + this.minuteStep);
+                this.minute = minute.length === 2 ? minute : `0${minute}`;
             }
-            let minute = String(Number(this.minute) + this.minuteStep > 59 ? (Number(this.minute) + this.minuteStep) % 60 : Number(this.minute) + this.minuteStep);
-            this.minute = minute.length === 2 ? minute : `0${minute}`;
             this.dateChange();
         },
         minuteDown() {
             if (Number(this.minute) === 0) {
                 this.minute = '55';
-                this.dateChange();
-                return;
+            } else {
+                let minute = String(Number(this.minute) - this.minuteStep < 0 ? Number(this.minute) + 60 - this.minuteStep : Number(this.minute) - this.minuteStep);
+                this.minute = minute.length === 2 ? minute : `0${minute}`;
             }
-            let minute = String(Number(this.minute) - this.minuteStep < 0 ? Number(this.minute) + 60 - this.minuteStep : Number(this.minute) - this.minuteStep);
-            this.minute = minute.length === 2 ? minute : `0${minute}`;
             this.dateChange();
         },
         inputBlur() {
