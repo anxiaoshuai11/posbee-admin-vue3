@@ -104,7 +104,14 @@
             </b-form>
 
             <div class="orderList mt-20">
-                <AllistTable :tableData.sync="tableData" @addChildren="getSplitOrderList" :totalRows="totalRows"></AllistTable>
+                <AllistTable
+                    :tableData.sync="tableData"
+                    @addChildren="getSplitOrderList"
+                    :totalRows="totalRows"
+                    :page-num="pagination.pageNum"
+                    :page-size="pagination.pageSize"
+                    :fetch-page="fetchOrderPage"
+                ></AllistTable>
             </div>
         </div>
     </div>
@@ -283,15 +290,13 @@ export default {
             this.pagination.pageNum = 1;
             this.getOrderList();
         },
-        //获取列表
-        getOrderList() {
-            let params = {
+        buildListParams(pageNum = this.pagination.pageNum, pageSize = this.pagination.pageSize) {
+            return {
                 orderChannels: this.orderChannels,
                 statuses: this.statuses,
                 paymentStatuses: this.paymentStatuses,
                 types: this.types,
                 payMethodTitles: this.payMethodTitles,
-
                 endTime: this.endTime,
                 orderNo: this.orderNo,
                 keyword: this.keyword,
@@ -300,18 +305,44 @@ export default {
                 startTime: this.startTime,
                 minPrice: this.minPrice,
                 maxPrice: this.maxPrice,
-                ...this.pagination
+                pageNum,
+                pageSize
             };
+        },
+        //获取列表
+        async getOrderList(forcePageNum, forcePageSize) {
+            const pageNum = forcePageNum || this.pagination.pageNum;
+            const pageSize = forcePageSize || this.pagination.pageSize;
+            const params = this.buildListParams(pageNum, pageSize);
             this.tableData = [];
-            offline_order_list(params).then((res) => {
-                if (res.list) {
-                    res.list.map((item) => {
-                        item.id = item.orderId;
-                    });
-                    this.tableData = res.list;
-                    this.totalRows = res.total || 0;
-                }
-            });
+            const res = await offline_order_list(params);
+            if (res?.list) {
+                res.list.map((item) => {
+                    item.id = item.orderId;
+                });
+                this.tableData = res.list;
+                this.totalRows = res.total || 0;
+            }
+            this.pagination.pageNum = pageNum;
+            this.pagination.pageSize = pageSize;
+            return this.tableData;
+        },
+        async fetchOrderPage(pageNum, pageSize = this.pagination.pageSize) {
+            const params = this.buildListParams(pageNum, pageSize);
+            const res = await offline_order_list(params);
+            if (res?.total !== undefined) {
+                this.totalRows = res.total;
+            }
+            const list = Array.isArray(res?.list) ? res.list.map((item) => ({ ...item, id: item.orderId })) : [];
+            if (pageNum !== this.pagination.pageNum || pageSize !== this.pagination.pageSize) {
+                this.tableData = list;
+                this.pagination.pageNum = pageNum;
+                this.pagination.pageSize = pageSize;
+            }
+            return {
+                list,
+                total: res?.total || 0
+            };
         },
         getSplitOrderList(tree, resolve) {
             let params = {

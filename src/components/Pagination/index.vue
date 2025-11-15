@@ -36,6 +36,10 @@ export default {
         pageSize: {
             type: [String, Number],
             default: 10
+        },
+        pageNum: {
+            type: [String, Number],
+            default: 1
         }
     },
     components: {
@@ -44,9 +48,10 @@ export default {
     data() {
         return {
             pagination: {
-                pageNum: 1,
-                pageSize: 10
+                pageNum: Number(this.pageNum) || 1,
+                pageSize: Number(this.pageSize) || 10
             },
+            suppressEmit: false,
             //10条/页
             curPageSize: this.$t('10pieces'),
             pageOptions: [
@@ -75,6 +80,9 @@ export default {
     watch: {
         pagination: {
             handler(newVal) {
+                if (this.suppressEmit) {
+                    return;
+                }
                 if (newVal.pageNum) {
                     this.$emit('pagination', this.pagination);
                 }
@@ -89,17 +97,48 @@ export default {
                     pageSize: obj.value
                 };
             }
+        },
+        pageNum(newVal) {
+            const num = Number(newVal) || 1;
+            if (num !== this.pagination.pageNum) {
+                this.suppressEmit = true;
+                this.pagination.pageNum = num;
+                this.$nextTick(() => {
+                    this.suppressEmit = false;
+                });
+            }
+        },
+        pageSize(newVal) {
+            const size = Number(newVal) || 10;
+            if (size !== this.pagination.pageSize) {
+                this.suppressEmit = true;
+                this.pagination.pageSize = size;
+                const foundItem = this.pageOptions.find((item) => item.value === size);
+                if (foundItem) {
+                    this.curPageSize = foundItem.text;
+                }
+                this.$nextTick(() => {
+                    this.suppressEmit = false;
+                });
+            }
         }
     },
     created() {
         // 如果传入的每页个数与默认值不一致就将默认值替换为传入的值
-        if (this.pagination.pageSize !== this.pageSize) {
+        if (this.pagination.pageSize !== Number(this.pageSize)) {
             // 找到与传入值相同的选项
-            const foundItem = this.pageOptions.find((item) => item.value === this.pageSize);
+            const foundItem = this.pageOptions.find((item) => item.value === Number(this.pageSize));
 
             // 赋值替换
-            this.curPageSize = foundItem.text;
-            this.pagination.pageSize = foundItem.value;
+            if (foundItem) {
+                this.curPageSize = foundItem.text;
+                this.pagination.pageSize = foundItem.value;
+            }
+        } else {
+            const foundItem = this.pageOptions.find((item) => item.value === this.pagination.pageSize);
+            if (foundItem) {
+                this.curPageSize = foundItem.text;
+            }
         }
     },
     mounted() {

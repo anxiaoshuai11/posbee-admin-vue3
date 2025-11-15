@@ -1,51 +1,11 @@
 <template>
     <div class="position-relative">
         <el-table :data="tableData" style="width: 100%" row-key="id" lazy :header-cell-style="headerStyle" :load="load" :tree-props="{ children: 'children', hasChildren: 'splitOrderShow' }">
-            <el-table-column v-for="item in columnList" :label="$t(item.label)" :width="item.width ? item.width : 'auto'" v-if="item.active" align="left">
+            <el-table-column v-for="item in displayColumnList" :key="item.key" :label="$t(item.label)" :width="item.width ? item.width : 'auto'" align="left">
                 <template slot-scope="{ row }">
                     <div v-if="item.keyHtml" v-html="item.keyHtml(row)"></div>
                 </template>
             </el-table-column>
-            <!-- <el-table-column prop="orderNo" :label="$t('number')" width="120" align="left">
-                <template slot-scope="{ row }">#{{ row.orderNo }}</template>
-            </el-table-column>
-            <el-table-column prop="type" :label="$t('eatWay')" width="90" align="center">
-                <template slot-scope="{ row }">{{ selectDictLabel(returMmealTypeOPtions, row.type) }}</template>
-            </el-table-column>
-            <el-table-column prop="terminalCreatedAt" :label="$t('timeofOrder')" width="110" align="center">
-                <template slot-scope="{ row }">
-                    <div class="color333">{{ setCreatTime(row).hhss }}</div>
-                    <div class="color999">{{ setCreatTime(row).year }}</div>
-                </template>
-            </el-table-column>
-            <el-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
-                <template slot-scope="{ row }">{{ row.cardNum ? row.cardNum : '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="customerName" :label="$t('customerInfo')" width="140" align="center">
-                <template slot-scope="{ row }">
-                    <span>
-                        {{ row.customerName ? row.customerName : '-' }}
-                    </span>
-                    <span>
-                        {{ row.customerMobile ? ` +1 ${row.customerMobile}` : '-' }}
-                    </span>
-                </template>
-            </el-table-column>
-            <el-table-column prop="username" :label="$t('waiter')" width="140" align="center">
-                <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
-                <template slot-scope="{ row }">{{ showTip(row) }}</template>
-            </el-table-column>
-            <el-table-column :label="$t('total')" width="140" align="center">
-                <template slot-scope="{ row }">{{ showTotal(row) }}</template>
-            </el-table-column>
-            <el-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
-                <template slot-scope="{ row }">{{ selectDictLabel(payTypeListOption, row.payMethodTitle) || '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
-                <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
-            </el-table-column> -->
             <el-table-column :label="$t('actions')" align="left">
                 <template slot-scope="{ row }">
                     <div class="ws-noWrp">
@@ -54,7 +14,7 @@
                 </template>
             </el-table-column>
         </el-table>
-        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+        <Pagination :tableData="tableData" :totalRows="totalRows" :page-num="pagination.pageNum" :page-size="pagination.pageSize" @pagination="paginationFun" />
         <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top: 1px solid #ebe9f1; background-color: #f3f2f7; height: 38.5px">
             <TableSet :headerType="12" :defaultColumns="defaultColumns" @change="changeHeader"></TableSet>
         </div>
@@ -65,6 +25,7 @@
 
 <script>
 import DetailModal from './DetailModal.vue';
+import Pagination from '@/components/Pagination/index.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
@@ -72,7 +33,8 @@ import { deepClone } from '@/utils/tools';
 import { get_table_header } from '@/api/modules/tableSet';
 export default {
     components: {
-        DetailModal
+        DetailModal,
+        Pagination
     },
     props: {
         tableData: {
@@ -82,6 +44,18 @@ export default {
         totalRows: {
             type: [Number, String],
             default: 0
+        },
+        pageNum: {
+            type: Number,
+            default: 1
+        },
+        pageSize: {
+            type: Number,
+            default: 10
+        },
+        fetchPage: {
+            type: Function,
+            default: null
         }
     },
     mixins: [orderAllStatus, tableCheck],
@@ -96,7 +70,6 @@ export default {
                 'border-top': '1px solid #ebe9f1',
                 'word-wrap': 'break-word' /* 允许长单词换行 */,
                 'overflow-wrap': 'break-word' /* 对应的现代属性 */
-                // 'white-space': 'normal', /* 保持正常的空白处理 */
             },
             columnList: [
                 {
@@ -150,7 +123,6 @@ export default {
                     sortable: true,
                     active: true
                 },
-
                 {
                     key: 'tip',
                     label: 'tip',
@@ -187,7 +159,6 @@ export default {
                     sortable: true,
                     active: true
                 },
-
                 {
                     key: 'orderStatus',
                     label: 'orderStatus',
@@ -202,10 +173,22 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        displayColumnList() {
+            return this.columnList.filter((item) => item.active);
+        }
     },
-    watch: {},
+    watch: {
+        pageNum(val) {
+            this.pagination.pageNum = val;
+        },
+        pageSize(val) {
+            this.pagination.pageSize = val;
+        }
+    },
     mounted() {
+        this.pagination.pageNum = this.pageNum;
+        this.pagination.pageSize = this.pageSize;
         this.defaultColumns = deepClone(this.columnList);
         this.getColumnList();
     },
@@ -270,7 +253,6 @@ export default {
                         return `<div>${row.username ? row.username : '-'}</div>`;
                     }
                 },
-
                 {
                     key: 'tip',
                     keyHtml: function (row) {
@@ -321,10 +303,21 @@ export default {
         },
         // 详情
         detailBtn(item) {
-            this.$refs.detailModal.getForm(item);
-            setTimeout(() => {
-                this.$refs.detailModal.visible = true;
-            }, 1000);
+            const index = this.tableData.findIndex((target) => target.orderId === item.orderId);
+            this.$refs.detailModal.open({
+                list: this.tableData,
+                item,
+                index: index >= 0 ? index : 0,
+                pageNum: this.pageNum,
+                pageSize: this.pageSize,
+                total: Number(this.totalRows) || 0,
+                fetchPage: this.fetchPage,
+                onPageChange: (pageNum, pageSize, list) => {
+                    this.pagination.pageNum = pageNum;
+                    this.pagination.pageSize = pageSize;
+                    this.$emit('update:tableData', list);
+                }
+            });
         },
         paginationFun(val) {
             this.pagination = val;

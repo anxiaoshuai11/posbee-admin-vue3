@@ -75,44 +75,44 @@
                 </div>
                 <div v-else>-</div>
             </template>
-            <template #cell(actions)="{ item }">
+            <template #cell(actions)="scope">
                 <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
-                    <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="showMoreAction(item)">
+                    <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(scope.item, scope.index)">{{ $t('details') }}</b-button>
+                    <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="showMoreAction(scope.item)">
                         <!-- 接单 -->
-                        <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">
+                        <b-dropdown-item v-if="scope.item.orderStatus === 1" @click="receiveOrderBtn(scope.item.orderId)">
                             {{ $t('received') }}
                         </b-dropdown-item>
                         <!-- 退款-->
-                        <b-dropdown-item v-if="showRefundFun(item)" @click="refundBtn(item)">
+                        <b-dropdown-item v-if="showRefundFun(scope.item)" @click="refundBtn(scope.item)">
                             {{ $t('refunded') }}
                         </b-dropdown-item>
                         <!-- 退款-->
-                        <b-dropdown-item v-if="showMarkRefundFun(item)" @click="markRefundFun(item)">
+                        <b-dropdown-item v-if="showMarkRefundFun(scope.item)" @click="markRefundFun(scope.item)">
                             {{ $t('markRefund') }}
                         </b-dropdown-item>
                         <!-- 退款重试 -> 退款失败才会显示 -->
-                        <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">
+                        <b-dropdown-item v-if="scope.item.refundStatus == 3" @click="refundRetry(scope.item)">
                             {{ $t('refundRetry') }}
                         </b-dropdown-item>
                         <!-- 取消接单 -->
-                        <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(item.orderStatus)" @click="cancelOrderBtn(item)">
-                            {{ item.thirdChannelName ? $t('cancelReceiveThird') : $t('cancelReceive') }}
+                        <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(scope.item.orderStatus)" @click="cancelOrderBtn(scope.item)">
+                            {{ scope.item.thirdChannelName ? $t('cancelReceiveThird') : $t('cancelReceive') }}
                         </b-dropdown-item>
                     </b-dropdown>
                 </div>
             </template>
         </b-table>
-        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+        <Pagination :tableData="tableData" :totalRows="totalRows" :page-num="pagination.pageNum" :page-size="pagination.pageSize" @pagination="paginationFun" />
 
         <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top: 1px solid #ebe9f1; background-color: #f3f2f7; height: 38.5px">
             <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => (tableColumns = val)"></TableSet>
         </div>
 
         <!-- 详情弹层 -->
-        <DetailModal ref="detailModal" :formData="list"></DetailModal>
+        <DetailModal ref="detailModal" :formData="list" @switch-modal="handleDetailSwitch"></DetailModal>
         <!-- pos详情弹层 -->
-        <POSDetailModal ref="posDetailModal"></POSDetailModal>
+        <POSDetailModal ref="posDetailModal" @switch-modal="handleDetailSwitch"></POSDetailModal>
         <!-- 退款 和 详情 -->
         <RefundModal ref="refundModal" :formData="list" :refundtype.sync="refundtype" :orderId.sync="orderId"></RefundModal>
 
@@ -133,17 +133,18 @@
         <CancelOrderModal ref="CancelOrderModal"></CancelOrderModal>
     </div>
 </template>
-
 <script>
-import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, mark_refund } from '@/api/modules/order';
 import DetailModal from './DetailModal.vue';
 import POSDetailModal from '../../offlineList/components/DetailModal.vue';
 import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
 import showTipCallBack from '../../refundList/components/RefundToolTip.vue';
+import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import CancelOrderModal from './CancelOrderModal.vue';
+import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, mark_refund } from '@/api/modules/order';
+import Pagination from '@/components/Pagination/index.vue';
 import { priceLimit } from '@/utils/validators';
 import { dealPrice } from '@/utils/calculate';
 export default {
@@ -152,7 +153,9 @@ export default {
         POSDetailModal,
         RefundModal,
         showTipCallBack,
-        CancelOrderModal
+        CancelOrderModal,
+        TableSet,
+        Pagination
     },
     props: {
         tableData: {
@@ -162,11 +165,25 @@ export default {
         totalRows: {
             type: [Number, String],
             default: 0
+        },
+        pageNum: {
+            type: Number,
+            default: 1
+        },
+        pageSize: {
+            type: Number,
+            default: 10
+        },
+        fetchPage: {
+            type: Function,
+            default: null
         }
     },
     mixins: [orderAllStatus, tableCheck],
     data() {
         return {
+            sortBy: 'createTime',
+            sortDesc: true,
             tableColumns: [
                 { key: 'check', label: '', i18Label: '' },
                 { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
@@ -200,21 +217,30 @@ export default {
             refundCallBackInfo: {},
             orderID: '',
             //排序类型
-            sortBy: 'createTime',
-            //默认降序
-            sortDesc: true,
             preDesc: true,
             markRefundShow: false,
             refundAmount: '',
             canRefundAmount: '',
             currentItem: {},
-            save: false
+            save: false,
+            pendingProgrammaticPagination: null,
+            currentDetailType: null
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
+    created() {
+        this.pagination.pageNum = this.pageNum;
+        this.pagination.pageSize = this.pageSize;
+    },
     watch: {
+        pageNum(val) {
+            this.pagination.pageNum = val;
+        },
+        pageSize(val) {
+            this.pagination.pageSize = val;
+        },
         sortBy(newVal) {
             // 处理不同排序名称 同升序或降序时不触发调用
             if (this.preDesc == this.sortDesc) {
@@ -233,7 +259,7 @@ export default {
     },
     mounted() {
         if (this.$route.params?.orderId) {
-            this.detailBtn(this.$route.params);
+            this.detailBtn(this.$route.params, this.$route.params.index);
         }
         this.defaultColumns = this.tableColumns;
         this.$store.commit('order/SET_infoData_POPUP', { visible: false });
@@ -241,18 +267,12 @@ export default {
     methods: {
         dealPrice,
         // 详情
-        detailBtn(item) {
-            if (item.originType == 0) {
-                this.$refs.posDetailModal.getForm(item);
-                setTimeout(() => {
-                    this.$refs.posDetailModal.visible = true;
-                }, 1000);
-            } else {
-                this.$refs.detailModal.getForm(item);
-                setTimeout(() => {
-                    this.$refs.detailModal.visible = true;
-                }, 1000);
-            }
+        detailBtn(item, index) {
+            const context = this.buildDetailContext({
+                item,
+                index
+            });
+            this.openDetailByType(context);
         },
 
         //接单
@@ -280,8 +300,8 @@ export default {
         },
         //取消订单
         cancelOrderBtn(val) {
-            this.$refs.CancelOrderModal.visible = true;
-            this.$refs.CancelOrderModal.orderInfo = val;
+            this.$refs.cancelOrderModal.visible = true;
+            this.$refs.cancelOrderModal.orderInfo = val;
         },
         //退款
         refundBtn(item) {
@@ -313,8 +333,90 @@ export default {
                 });
         },
         paginationFun(val) {
-            this.pagination = val;
-            this.$bus.$emit('updateOrderList', val);
+            const normalize = (value = {}) => ({
+                pageNum: Number(value.pageNum) || 1,
+                pageSize: Number(value.pageSize) || this.pagination.pageSize
+            });
+            const pending = this.pendingProgrammaticPagination;
+            const normalizedVal = normalize(val);
+            if (pending && pending.pageNum === normalizedVal.pageNum && pending.pageSize === normalizedVal.pageSize) {
+                this.pendingProgrammaticPagination = null;
+                return;
+            }
+            this.pendingProgrammaticPagination = null;
+            this.pagination = {
+                ...this.pagination,
+                ...normalizedVal
+            };
+            this.$bus.$emit('updateOrderList', normalizedVal);
+        },
+        buildDetailContext({
+            item,
+            index,
+            list = this.tableData,
+            pageNum = this.pagination.pageNum,
+            pageSize = this.pagination.pageSize,
+            total = Number(this.totalRows) || 0,
+            fetchPage = this.fetchPage
+        } = {}) {
+            if (!Array.isArray(list)) {
+                list = [];
+            }
+            return {
+                list,
+                item,
+                index,
+                pageNum,
+                pageSize,
+                total,
+                fetchPage,
+                onPageChange: this.createDetailPageChangeHandler()
+            };
+        },
+        createDetailPageChangeHandler() {
+            return (pageNum, pageSize, list) => {
+                this.pendingProgrammaticPagination = {
+                    pageNum: Number(pageNum),
+                    pageSize: Number(pageSize)
+                };
+                this.pagination = {
+                    ...this.pagination,
+                    pageNum,
+                    pageSize
+                };
+                this.$emit('update:tableData', list);
+            };
+        },
+        openDetailByType(context = {}) {
+            const list = context.list || this.tableData || [];
+            const index = typeof context.index === 'number' ? context.index : 0;
+            const item = context.item || list[index];
+            if (!item) return;
+            context.list = list;
+            context.index = index;
+            if (!context.fetchPage) {
+                context.fetchPage = this.fetchPage;
+            }
+            if (context.total === undefined) {
+                context.total = Number(this.totalRows) || 0;
+            }
+            if (typeof context.onPageChange !== 'function') {
+                context.onPageChange = this.createDetailPageChangeHandler();
+            }
+            const targetType = item?.originType == 0 ? 'pos' : 'default';
+            this.currentDetailType = targetType;
+            const modalRef = targetType === 'pos' ? 'posDetailModal' : 'detailModal';
+            this.$nextTick(() => {
+                this.$refs[modalRef]?.open(context);
+            });
+        },
+        handleDetailSwitch({ context } = {}) {
+            if (!context) return;
+            const nextContext = {
+                ...context,
+                onPageChange: this.createDetailPageChangeHandler()
+            };
+            this.openDetailByType(nextContext);
         },
         markRefundFun(item) {
             this.currentItem = item;
