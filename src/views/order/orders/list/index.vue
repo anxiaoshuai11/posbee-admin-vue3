@@ -109,7 +109,14 @@
             </b-form>
 
             <div class="orderList mt-20">
-                <AllistTable :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
+                <AllistTable
+                    ref="orderTable"
+                    :tableData.sync="tableData"
+                    :totalRows="totalRows"
+                    :page-num="pagination.pageNum"
+                    :page-size="pagination.pageSize"
+                    :fetch-page="fetchOrderPage"
+                ></AllistTable>
             </div>
         </div>
     </div>
@@ -279,9 +286,8 @@ export default {
                 this.datePicker = [val.beginDate, val.endDate];
             }
         },
-        //获取列表
-        getOrderList() {
-            let params = {
+        buildListParams(pageNum = this.pagination.pageNum, pageSize = this.pagination.pageSize) {
+            return {
                 endTime: this.endTime,
                 orderSn: this.orderSn,
                 address: this.address,
@@ -296,22 +302,49 @@ export default {
                 orderChannel: this.payWay.join(','),
                 minPrice: this.minPrice ? multiply100(Number(this.minPrice)) : this.minPrice,
                 maxPrice: this.maxPrice ? multiply100(Number(this.maxPrice)) : this.maxPrice,
-                //服务生id
                 serverId: this.serverId,
                 pageVO: {
-                    ...this.pagination
+                    pageNum,
+                    pageSize
                 }
             };
+        },
+        async getOrderList(forcePageNum, forcePageSize) {
+            const pageNum = forcePageNum || this.pagination.pageNum;
+            const pageSize = forcePageSize || this.pagination.pageSize;
+            const params = this.buildListParams(pageNum, pageSize);
             this.tableData = [];
-            order_list(params).then((res) => {
-                if (res.list) {
-                    this.tableData = res.list;
-                    this.totalRows = res.total || 0;
-                }
-            });
+            const res = await order_list(params);
+            if (res.list) {
+                this.tableData = res.list;
+                this.totalRows = res.total || 0;
+            }
+            this.pagination.pageNum = pageNum;
+            this.pagination.pageSize = pageSize;
+            return this.tableData;
+        },
+        async fetchOrderPage(pageNum, pageSize = this.pagination.pageSize) {
+            const params = this.buildListParams(pageNum, pageSize);
+            const res = await order_list(params);
+            if (res?.total !== undefined) {
+                this.totalRows = res.total;
+            }
+            const list = res.list || [];
+            if (pageNum !== this.pagination.pageNum || pageSize !== this.pagination.pageSize) {
+                this.tableData = list;
+                this.pagination.pageNum = pageNum;
+                this.pagination.pageSize = pageSize;
+            }
+            return {
+                list,
+                total: res.total || 0
+            };
         },
         search() {
             this.pagination.pageNum = 1;
+            this.getOrderList(1, this.pagination.pageSize);
+        },
+        getOrderListInit() {
             this.getOrderList();
         },
         //重置

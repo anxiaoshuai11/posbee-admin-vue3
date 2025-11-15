@@ -42,14 +42,14 @@
                 <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
             </el-table-column>
             <el-table-column :label="$t('actions')" align="center">
-                <template slot-scope="{ row }">
+                <template slot-scope="scope">
                     <div class="ws-noWrp">
-                        <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(row)">{{ $t('details') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(scope.row, scope.$index)">{{ $t('details') }}</b-button>
                     </div>
                 </template>
             </el-table-column>
         </el-table>
-        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+        <Pagination :tableData="tableData" :totalRows="totalRows" :page-num="pagination.pageNum" :page-size="pagination.pageSize" @pagination="paginationFun" />
 
         <!-- 详情弹层 -->
         <DetailModal ref="detailModal"></DetailModal>
@@ -58,12 +58,14 @@
 
 <script>
 import DetailModal from './DetailModal.vue';
+import Pagination from '@/components/Pagination/index.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 export default {
     components: {
-        DetailModal
+        DetailModal,
+        Pagination
     },
     props: {
         tableData: {
@@ -73,6 +75,18 @@ export default {
         totalRows: {
             type: [Number, String],
             default: 0
+        },
+        pageNum: {
+            type: Number,
+            default: 1
+        },
+        pageSize: {
+            type: Number,
+            default: 10
+        },
+        fetchPage: {
+            type: Function,
+            default: null
         }
     },
     mixins: [orderAllStatus, tableCheck],
@@ -85,18 +99,26 @@ export default {
             headerStyle: {
                 background: '#f3f2f7',
                 'border-top': '1px solid #ebe9f1',
-                'word-wrap': 'break-word' /* 允许长单词换行 */,
-                'overflow-wrap': 'break-word' /* 对应的现代属性 */
-                // 'white-space': 'normal', /* 保持正常的空白处理 */
-            }
+                'word-wrap': 'break-word',
+                'overflow-wrap': 'break-word'
+            },
+            pendingProgrammaticPagination: null
         };
     },
     computed: {
         ...mapState('user', ['userInfo'])
     },
-    watch: {},
-    mounted() {
-        // this.$store.commit("order/SET_infoData_POPUP", { visible: false });
+    created() {
+        this.pagination.pageNum = this.pageNum;
+        this.pagination.pageSize = this.pageSize;
+    },
+    watch: {
+        pageNum(val) {
+            this.pagination.pageNum = val;
+        },
+        pageSize(val) {
+            this.pagination.pageSize = val;
+        }
     },
     methods: {
         setCreatTime(item) {
@@ -107,15 +129,30 @@ export default {
             };
         },
         // 详情
-        detailBtn(item) {
-            this.$refs.detailModal.getForm(item);
-            setTimeout(() => {
-                this.$refs.detailModal.visible = true;
-            }, 1000);
+        detailBtn(item, index) {
+            const context = this.buildDetailContext({
+                item,
+                index
+            });
+            this.$refs.detailModal.open(context);
         },
         paginationFun(val) {
-            this.pagination = val;
-            this.$bus.$emit('updateOfflineOrderList', val);
+            const normalize = (value = {}) => ({
+                pageNum: Number(value.pageNum) || 1,
+                pageSize: Number(value.pageSize) || this.pagination.pageSize
+            });
+            const pending = this.pendingProgrammaticPagination;
+            const normalizedVal = normalize(val);
+            if (pending && pending.pageNum === normalizedVal.pageNum && pending.pageSize === normalizedVal.pageSize) {
+                this.pendingProgrammaticPagination = null;
+                return;
+            }
+            this.pendingProgrammaticPagination = null;
+            this.pagination = {
+                ...this.pagination,
+                ...normalizedVal
+            };
+            this.$bus.$emit('updateOfflineOrderList', normalizedVal);
         },
         load(tree, treeNode, resolve) {
             this.$emit('addChildren', tree, resolve);
@@ -131,6 +168,43 @@ export default {
             } else {
                 return `$${row.price}`;
             }
+        },
+        buildDetailContext({
+            item,
+            index,
+            list = this.tableData,
+            pageNum = this.pagination.pageNum,
+            pageSize = this.pagination.pageSize,
+            total = Number(this.totalRows) || 0,
+            fetchPage = this.fetchPage
+        } = {}) {
+            if (!Array.isArray(list)) {
+                list = [];
+            }
+            return {
+                list,
+                item,
+                index,
+                pageNum,
+                pageSize,
+                total,
+                fetchPage,
+                onPageChange: this.createDetailPageChangeHandler()
+            };
+        },
+        createDetailPageChangeHandler() {
+            return (pageNum, pageSize, list) => {
+                this.pendingProgrammaticPagination = {
+                    pageNum: Number(pageNum),
+                    pageSize: Number(pageSize)
+                };
+                this.pagination = {
+                    ...this.pagination,
+                    pageNum,
+                    pageSize
+                };
+                this.$emit('update:tableData', list);
+            };
         }
     }
 };
