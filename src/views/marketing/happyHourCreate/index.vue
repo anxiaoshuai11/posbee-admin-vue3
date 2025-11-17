@@ -49,7 +49,7 @@
                                 </b-form-group>
                             </b-col>
                         </b-row>
-                        <!-- <b-row>
+                        <b-row>
                             <b-col lg="12" md="12" sm="12">
                                 <b-form-group label-cols="2">
                                     <template #label>
@@ -59,13 +59,29 @@
                                     </template>
                                     <validation-provider #default="{ errors }" :name="$t('activityChannels')" rules="required">
                                         <b-form-checkbox-group v-model="activityChannels">
-                                            <b-form-checkbox v-for="(item, index) in channelArr" :key="index" :value="item.id">{{ item.label }}</b-form-checkbox>
+                                            <b-form-checkbox v-for="(item, index) in channelArr" :disabled="(index == 0 && form.activityCrowd == 2) || isDisabled" :key="index" :value="item.id">
+                                                {{ item.label }}
+                                            </b-form-checkbox>
                                         </b-form-checkbox-group>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
                                 </b-form-group>
                             </b-col>
-                        </b-row> -->
+                        </b-row>
+                        <b-row>
+                            <b-col lg="12" md="12" sm="12">
+                                <b-form-group label-cols="2">
+                                    <template #label>
+                                        <div class="label-required">
+                                            <span>{{ $t('eligibleCustomers') }}</span>
+                                        </div>
+                                    </template>
+                                    <b-form-group>
+                                        <b-form-radio-group v-model="form.activityCrowd" :disabled="isDisabled" :options="options" class="demo-inline-spacing" name="radio-inline" />
+                                    </b-form-group>
+                                </b-form-group>
+                            </b-col>
+                        </b-row>
                         <div class="line"></div>
                         <div class="mt-40 fw-700">{{ $t('discountManage') }}</div>
                         <b-row>
@@ -245,14 +261,14 @@
                 <div class="right-part w-50">
                     <div class="mb-20 fw-700">{{ $t('happyHourPreview') }}</div>
                     <div class="right-content">
-                        <!-- <Tabs
+                        <Tabs
                             :tabs="channelArr"
                             @switchTab="
-                                (index) => {
-                                    previewTabIndex = index;
+                                (item) => {
+                                    this.previewTabIndex = item.id;
                                 }
                             "
-                        /> -->
+                        />
                         <div class="mt-20">
                             <img class="picture" :src="previewImg" alt="" />
                         </div>
@@ -281,13 +297,18 @@ import { mapState } from 'vuex';
 export default {
     components: { Tabs, SelectMealModal, SelectGroupModal },
     data() {
+        this.options = [
+            { text: this.$t('allCustomers'), value: 1 },
+            { text: this.$t('membersOnly'), value: 2 }
+        ];
         return {
             submitLoading: false,
             form: {
                 activitySceneType: 1,
                 enName: '',
                 zhName: '',
-                discountRate: ''
+                discountRate: '',
+                activityCrowd: 1
             },
             initData: {},
             activityEnable: true,
@@ -331,8 +352,18 @@ export default {
             //选择的分组
             groupList: [],
             menuList: [],
-            previewTabIndex: 0
+            previewTabIndex: 5
         };
+    },
+    watch: {
+        'form.activityCrowd': {
+            handler(newVal) {
+                if (newVal == 2) {
+                    this.activityChannels = this.activityChannels.filter((item) => item !== 5);
+                }
+            },
+            deep: true
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -347,8 +378,8 @@ export default {
             }
         },
         previewImg() {
-            const preview = this.channelArr[this.previewTabIndex].preview;
-            return preview;
+            const channel = this.channelArr.find((item) => item.id === this.previewTabIndex);
+            return channel ? channel.preview : this.channelArr[0].preview;
         },
         title() {
             if (this.$route.query.id && !this.$route.query.copy) {
@@ -384,10 +415,12 @@ export default {
                 this.form.enName = res.enName;
                 this.form.zhName = res.zhName;
                 this.form.discountRate = res.discountRate;
+                this.form.activityCrowd = res.activityCrowd;
                 this.startDay = Date.intlDateTimeFormat({ timestamp: res.startDay, format: 'MM/DD/YYYY' });
                 this.endDay = Date.intlDateTimeFormat({ timestamp: res.endDay, format: 'MM/DD/YYYY' });
                 this.activityEnable = res.activityEnable ? true : false;
                 this.alwaysEnable = res.alwaysEnable ? true : false;
+                this.activityChannels = JSON.parse(res.activityChannels);
                 this.activityWeeks = JSON.parse(res.activityWeeks);
                 const startTime = this.combineDateAndTime(Date.now(), JSON.parse(res.activityTimes)[0].startTime);
                 const endTime = this.combineDateAndTime(Date.now(), JSON.parse(res.activityTimes)[0].endTime);
@@ -467,7 +500,8 @@ export default {
                     activityChannels: JSON.stringify(this.activityChannels),
                     activityWeeks: JSON.stringify(this.activityWeeks),
                     activityTimes: JSON.stringify([{ startTime: startTime, endTime: endTime }]),
-                    chosenIds: this.chosenIds
+                    chosenIds: this.chosenIds,
+                    activityCrowd: this.form.activityCrowd
                 };
                 if (this.$route.query.id) {
                     //复制
@@ -555,11 +589,13 @@ export default {
     border-radius: 4px;
     border: 1px solid #7367f0;
     cursor: pointer;
+
     &.active {
         color: #fff;
         background-color: #7367f0;
     }
 }
+
 .tag-box {
     padding: 5px;
     width: 100%;
@@ -567,14 +603,17 @@ export default {
     border: 1px solid #e6e6e6;
     border-radius: 4px;
 }
+
 .right-part {
     padding: 3vw;
     border-left: 1px solid #e6e6e6;
+
     .right-content {
         display: flex;
         flex-direction: column;
         align-items: center;
     }
+
     .picture {
         width: 376px;
         height: 679px;
