@@ -3,7 +3,7 @@
     <div class="default-card p-40 mt-12" id="OtherSettings">
         <div class="color333 font-weight-bolder font-medium-4 mb-24">{{ $t('otherSettings') }}</div>
         <div class="d-flex" style="gap: 20px">
-            {{ $t('mealDiscount') }}
+            {{ $t('promotionSettings') }}
             <div class="flex-column" style="gap: 16px">
                 <b-form-radio class="mr-40" v-for="item in discountOptions" v-model="setForm.discountType" name="discount-radios" :value="item.value" :key="item.value">
                     {{ item.text }}
@@ -134,8 +134,8 @@ export default {
             { text: i18n.t('outOfStock'), value: 3 }
         ];
         this.discountOptions = [
-            { text: i18n.t('canDiscount'), value: 1 },
-            { text: i18n.t('noDiscount'), value: 0 }
+            { text: i18n.t('supportCoupon'), value: 1 },
+            { text: i18n.t('noSupportCoupon'), value: 0 }
         ];
         this.options = [
             { text: i18n.t('yes'), value: 1 },
