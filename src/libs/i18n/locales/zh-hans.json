@@ -2671,7 +2671,7 @@
     "eligibleCustomers": "活动人群",
     "serviceFeeWithTax": "服务费（需征税）",
     "taxableServiceFeeBeforeTax": "需征税的服务费在小票上会显示在税前",
-    "nonTaxableServiceFeeAfterTax": "无需征税的服务非在小票上会显示在税后",
+    "nonTaxableServiceFeeAfterTax": "无需征税的服务费在小票上会显示在税后",
     "distributionRatioMustBe100": "所有分配比例之和必须等于 100%",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",

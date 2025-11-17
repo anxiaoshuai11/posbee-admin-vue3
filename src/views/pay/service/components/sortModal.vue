@@ -2,12 +2,16 @@
     <Modal :title="$t('sort')" v-model="visible" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="p-20">
             <b-col>
-                <div class="mb-12">{{ $t('sortServiceChargeTip') }}</div>
+                <div class="mb-20">{{ $t('sortServiceChargeTip') }}</div>
                 <div class="table-container">
+                    <div class="d-flex justify-content-between">
+                        <LineTitle :title="$t('serviceFeeWithTax')"></LineTitle>
+                        <span class="color999">{{ $t('taxableServiceFeeBeforeTax') }}</span>
+                    </div>
                     <b-table
-                        ref="dragTable"
-                        class="border-e6e6e6 w-100"
-                        :items="sortList"
+                        ref="dragTable1"
+                        class="border-e6e6e6 w-100 mt-12"
+                        :items="taxList"
                         responsive="lg"
                         :fields="tableColumns"
                         show-empty
@@ -25,8 +29,38 @@
                                 type="number"
                                 @keydown="(event) => positiveInteger(event)"
                                 v-model="item.sort"
-                                @keyup.enter="(event) => inputBlur(event, item.index)"
-                                @blur="(event) => inputBlur(event, item.index)"
+                                @keyup.enter="(event) => inputBlur(event, item.index, 'taxList', taxList.length)"
+                                @blur="(event) => inputBlur(event, item.index, 'taxList', taxList.length)"
+                            />
+                        </template>
+                    </b-table>
+                    <div class="d-flex justify-content-between">
+                        <LineTitle :title="$t('serviceCharge')"></LineTitle>
+                        <span class="color999">{{ $t('nonTaxableServiceFeeAfterTax') }}</span>
+                    </div>
+                    <b-table
+                        ref="dragTable2"
+                        class="border-e6e6e6 w-100 mt-12"
+                        :items="noTaxList"
+                        responsive="lg"
+                        :fields="tableColumns"
+                        show-empty
+                        primary-key="id"
+                        no-sort-reset
+                        no-local-sorting
+                        hover
+                        :empty-text="$t('tableNoData')"
+                    >
+                        <template #cell(sort)="{ item }">
+                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
+                        </template>
+                        <template #cell(sortNum)="{ item, index }">
+                            <b-form-input
+                                type="number"
+                                @keydown="(event) => positiveInteger(event)"
+                                v-model="item.sort"
+                                @keyup.enter="(event) => inputBlur(event, item.index, 'noTaxList', noTaxList.length)"
+                                @blur="(event) => inputBlur(event, item.index, 'noTaxList', noTaxList.length)"
                             />
                         </template>
                     </b-table>
@@ -55,8 +89,8 @@ export default {
     },
     data() {
         return {
-            sortList: [],
-            mealTotal: 0,
+            taxList: [],
+            noTaxList: [],
             tableColumns: [
                 {
                     key: 'sort',
@@ -82,15 +116,19 @@ export default {
     watch: {
         visible(newVal) {
             if (newVal) {
-                this.sortList = JSON.parse(JSON.stringify(this.list)) || [];
-                this.sortList.sort((a, b) => a.sort - b.sort);
-                this.sortList.map((item, index) => {
-                    item.sort = index + 1;
-                    item.index = index + 1;
-                });
-                this.mealTotal = this.sortList.length;
+                // 按 isTax 分组
+                this.taxList = this.list
+                    .filter((item) => item.isTax === 1)
+                    .sort((a, b) => a.sort - b.sort)
+                    .map((item, index) => ({ ...item, sort: index + 1, index: index + 1 }));
+
+                this.noTaxList = this.list
+                    .filter((item) => item.isTax !== 1)
+                    .sort((a, b) => a.sort - b.sort)
+                    .map((item, index) => ({ ...item, sort: index + 1, index: index + 1 }));
                 this.$nextTick(() => {
-                    this.initSort(this.$refs.dragTable);
+                    this.initSort(this.$refs.dragTable1, 'taxList');
+                    this.initSort(this.$refs.dragTable2, 'noTaxList');
                 });
             }
         }
@@ -98,20 +136,20 @@ export default {
     methods: {
         positiveInteger,
         //初始化排序方法
-        initSort(element) {
+        initSort(element, listName) {
             const el = element.$el.querySelectorAll('.table > tbody')[0];
             this.sortable = Sortable.create(el, {
                 ghostClass: 'sortable-ghost', // Class name for the drop placeholder,
                 onEnd: ({ newIndex, oldIndex }) => {
-                    let newList = [...this.sortList];
-                    this.sortList = [];
+                    let newList = [...this[listName]];
+                    this[listName] = [];
                     let temp = newList[oldIndex];
                     newList.splice(oldIndex, 1);
                     newList.splice(newIndex, 0, temp);
                     this.$nextTick(() => {
                         const sorts = newList.map((item, index) => index + 1);
                         sorts.sort((a, b) => a - b);
-                        this.sortList = newList.map((item, sort) => {
+                        this[listName] = newList.map((item, sort) => {
                             item.sort = sorts[sort];
                             item.index = sorts[sort];
                             return item;
@@ -124,7 +162,7 @@ export default {
         //提交保存
         submitFun({ hideModal, showSubmitLoading }) {
             showSubmitLoading(true);
-            const sorts = this.sortList.map((item) => ({ serviceId: item.id, sort: item.sort }));
+            const sorts = this.taxList.concat(this.noTaxList).map((item) => ({ serviceId: item.id, sort: item.sort }));
             sort_service_fee(sorts)
                 .then((res) => {
                     this.$message.success();
@@ -135,7 +173,7 @@ export default {
                     showSubmitLoading(false);
                 });
         },
-        inputBlur(e, oldSort) {
+        inputBlur(e, oldSort, listName, listLength) {
             const oldIndex = oldSort - 1;
             if (e.target.value === '') {
                 e.target.value = oldIndex + 1;
@@ -143,20 +181,20 @@ export default {
             if (e.target.value === '0') {
                 e.target.value = 1;
             }
+
             // 当输入数字超出最大餐品数量，更改为最后一个
-            if (Number(e.target.value) > this.mealTotal) {
-                e.target.value = this.mealTotal;
+            if (Number(e.target.value) > listLength) {
+                e.target.value = listLength;
             }
             let newIndex = Number(e.target.value) - 1;
-            let newList = [...this.sortList];
-            // this.sortList = [];
+            let newList = [...this[listName]];
             let temp = newList[oldIndex];
             newList.splice(oldIndex, 1);
             newList.splice(newIndex, 0, temp);
             this.$nextTick(() => {
                 let sorts = newList.map((item, index) => index + 1);
                 sorts.sort((a, b) => a - b);
-                this.sortList = newList.map((item, sort) => {
+                this[listName] = newList.map((item, sort) => {
                     item.sort = sorts[sort];
                     item.index = sorts[sort];
                     return item;

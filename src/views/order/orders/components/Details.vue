@@ -203,7 +203,15 @@
                                 <b-td class="text-right">{{ this.$t('couponText') }}</b-td>
                                 <b-td>-{{ dealPrice(formData.couponDiscountPrice) }}</b-td>
                             </b-tr>
-
+                            <!-- 服务费（需征税） -->
+                            <b-tr v-for="(service, index) in formData.taxServiceFeeList" :key="'service' + index">
+                                <b-td class="text-right">
+                                    {{ service.serviceFeeName }}
+                                    <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
+                                </b-td>
+                                <b-td>{{ dealPrice(service.serviceFeePrice) }}</b-td>
+                            </b-tr>
+                            <!-- 税 -->
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0 && !formData.thirdChannelName">
                                     <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
@@ -217,7 +225,7 @@
                                 </template>
                             </template>
                             <!-- 服务费 -->
-                            <b-tr v-for="(service, index) in formData.serviceFeeOrderVOList" :key="'service' + index">
+                            <b-tr v-for="(service, index) in formData.noTaxServiceFeeList" :key="'service' + index">
                                 <b-td class="text-right">
                                     {{ service.serviceFeeName }}
                                     <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>

@@ -100,7 +100,10 @@ export default {
             try {
                 const res = await order_list_detail(data, headers);
                 this.formData = res;
-                if (res?.orderStatus === 9) {
+                this.formData.taxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => fee.isTax);
+                this.formData.noTaxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => !fee.isTax);
+
+                if (res.orderStatus === 9) {
                     this.orderCancelReasonDetail(res.orderId);
                 } else {
                     this.cancelDetail = {};

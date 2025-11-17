@@ -105,6 +105,14 @@
                                     <b-td class="text-right">{{ $t('discountMoney') }}</b-td>
                                     <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
                                 </b-tr>
+                                <!-- 服务费（需征税） -->
+                                <b-tr v-for="(service, index) in taxServiceFeeList" :key="'service' + index">
+                                    <b-td class="text-right">
+                                        {{ service.serviceFeeName }}
+                                        <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
+                                    </b-td>
+                                    <b-td class="text-right">${{ service.serviceFeePrice }}</b-td>
+                                </b-tr>
                                 <div v-if="taxList.length">
                                     <b-tr v-for="(tax, index) in taxList" :key="index">
                                         <b-td class="text-right">{{ setTax(tax) }}({{ formatBy100(tax.taxRate) }}%)</b-td>
@@ -116,7 +124,7 @@
                                     <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
                                 </b-tr>
                                 <!-- 服务费 -->
-                                <b-tr v-for="(service, index) in serviceFeeOrderVOList" :key="'service' + index">
+                                <b-tr v-for="(service, index) in noTaxServiceFeeList" :key="'service' + index">
                                     <b-td class="text-right">
                                         {{ service.serviceFeeName }}
                                         <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
@@ -247,7 +255,11 @@ export default {
             type: Object,
             dafault: () => {}
         },
-        serviceFeeOrderVOList: {
+        taxServiceFeeList: {
+            type: Array,
+            dafault: () => []
+        },
+        noTaxServiceFeeList: {
             type: Array,
             dafault: () => []
         },
