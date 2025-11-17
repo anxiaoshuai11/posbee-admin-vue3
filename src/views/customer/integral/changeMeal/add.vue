@@ -231,9 +231,11 @@ export default {
                 param.pointToMealDTOS.push({
                     status: 1,
                     speId: tar.specId,
+                    speName: tar.name,
                     point: tar.point,
                     merchantId: this.merchantDetail.merchantId,
                     mealId: tar.mealId,
+                    mealName: tar.mealName,
                     limitType: 0,
                     limitNum: 0,
                     isDel: 0
