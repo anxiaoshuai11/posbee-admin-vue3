@@ -7,7 +7,8 @@
             <Details
                 v-if="Object.keys(orderInfo).length"
                 :itemInfos="itemInfos"
-                :serviceFeeOrderVOList="serviceFeeOrderVOList"
+                :taxServiceFeeList="taxServiceFeeList"
+                :noTaxServiceFeeList="noTaxServiceFeeList"
                 :orderInfo="orderInfo"
                 :subTotalInfo="subTotalInfo"
                 :taxList="taxList"
@@ -37,6 +38,8 @@ export default {
             orderInfo: {},
             subTotalInfo: {},
             taxList: [],
+            taxServiceFeeList: [],
+            noTaxServiceFeeList: [],
             paymentInfos: {},
             navContext: {
                 list: [],
@@ -110,7 +113,8 @@ export default {
                 if (res) {
                     this.itemInfos = res.itemInfos;
                     this.orderInfo = res.orderInfo;
-                    this.serviceFeeOrderVOList = res.serviceFeeOrderVOList;
+                    this.taxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => fee.isTax);
+                    this.noTaxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => !fee.isTax);
                     this.subTotalInfo = res.subTotalInfo;
                     this.taxList = res.taxList;
                     this.paymentInfos = res.paymentInfos;
@@ -124,6 +128,8 @@ export default {
             this.orderInfo = {};
             this.subTotalInfo = {};
             this.taxList = [];
+            this.taxServiceFeeList = [];
+            this.noTaxServiceFeeList = [];
             this.paymentInfos = {};
             this.visible = false;
             this.navContext = {
