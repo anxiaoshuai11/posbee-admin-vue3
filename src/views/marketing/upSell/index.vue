@@ -78,7 +78,7 @@
                 <div class="fs-14">Online Order</div>
                 <b-form-checkbox class="ml-12" v-model="params.ooEnable" name="is-rtl" switch inline :value="1" :unchecked-value="0" />
                 <el-popover placement="right" trigger="click">
-                    <img style="width: 600px" src="@/assets/image/marketing/upsellOO.png" alt="" />
+                    <img style="width: 600px" src="../../../assets/image/marketing/upsell-OO.png" alt="" />
                     <div class="color695AFF look-example" slot="reference">{{ $t('lookExample') }}</div>
                 </el-popover>
             </div>
@@ -94,7 +94,7 @@
                 <div class="fs-14">Kiosk</div>
                 <b-form-checkbox class="ml-12" v-model="params.kioskEnable" name="is-rtl" switch inline :value="1" :unchecked-value="0" />
                 <el-popover placement="right" trigger="click">
-                    <img style="width: 600px" src="@/assets/image/marketing/upsellKiosk.png" alt="" />
+                    <img style="width: 600px" src="../../../assets/image/marketing/upsell-kiosk.png" alt="" />
                     <div class="color695AFF look-example" slot="reference">{{ $t('lookExample') }}</div>
                 </el-popover>
             </div>
