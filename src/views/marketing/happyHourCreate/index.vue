@@ -332,9 +332,9 @@ export default {
             ],
             //活动渠道
             channelArr: [
-                { id: 5, label: 'POS', preview: require('@/assets/images/marketing/preview-pos.png') },
-                { id: 6, label: 'Kiosk', preview: require('@/assets/image/svg/preview-kiosk.svg') },
-                { id: 1, label: this.$t('onlineOrder'), preview: require('@/assets/image/svg/preview-online-order.svg') }
+                { id: 5, label: 'POS', preview: require('@/assets/image/marketing/preview-pos.png') },
+                { id: 6, label: 'Kiosk', preview: require('@/assets/image/common/preview-kiosk.png') },
+                { id: 1, label: this.$t('onlineOrder'), preview: require('@/assets/image/common/preview-online-order.png') }
             ],
             //推荐折扣率
             recommendArr: [20, 30, 50],
