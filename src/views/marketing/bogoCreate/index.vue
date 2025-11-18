@@ -257,7 +257,7 @@
                     <div class="mb-20 fw-700">{{ $t('bogoPreview') }}</div>
                     <div class="right-content">
                         <div class="mt-20">
-                            <img class="picture" src="@/assets/images/marketing/preview-bogo.png" alt="" />
+                            <img class="picture" src="@/assets/image/marketing/preview-bogo.png" alt="" />
                         </div>
                     </div>
                     <div class="mt-40 w-100 d-flex justify-content-end">

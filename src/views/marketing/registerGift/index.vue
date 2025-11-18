@@ -246,7 +246,7 @@
                     <div class="preview-box" v-show="showPreview" @click="showPreview = false">
                         <div class="preview-bg" @click.stop>
                             <img class="preview-banner" :src="previewImg" alt="" />
-                            <img class="preview-cancel" src="@/assets/images/marketing/cancel-icon.svg" alt="" />
+                            <img class="preview-cancel" src="@/assets/image/marketing/cancel-icon.svg" alt="" />
                         </div>
                     </div>
                 </div>
@@ -318,7 +318,7 @@ export default {
                 { id: 3, label: this.$t('bothAbove') }
             ],
             showPreview: false,
-            previewImg: require('@/assets/images/marketing/preview-banner.svg'),
+            previewImg: require('@/assets/image/marketing/preview-banner.svg'),
             uploadLoading: false,
             fileList: [],
             cropperOptions: {
@@ -335,7 +335,7 @@ export default {
     },
     watch: {
         fileList(newVal) {
-            this.previewImg = newVal[0]?.url || require('@/assets/images/marketing/preview-banner.svg');
+            this.previewImg = newVal[0]?.url || require('@/assets/image/marketing/preview-banner.svg');
         }
     },
     mounted() {
@@ -573,7 +573,7 @@ export default {
         align-items: center;
         width: 280px;
         height: 498px;
-        background-image: url('~@/assets/images/marketing/preview-bg.svg');
+        background-image: url('~@/assets/image/marketing/preview-bg.svg');
         background-repeat: no-repeat; /* 不平铺 */
         background-size: cover; /* 填满容器，保持比例，多余部分裁剪 */
         background-position: center; /* 居中显示 */
