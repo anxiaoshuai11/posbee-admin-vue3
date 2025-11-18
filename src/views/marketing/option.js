@@ -8,7 +8,7 @@ export function getMarketing() {
                     //会员明细
                     id: 1,
                     label: 'memberList',
-                    icon: require('@/assets/image/marketing/memberList.svg'),
+                    icon: require('@/assets/image/marketing/member-list.svg'),
                     launchDate: '',
                     path: '/apps/users/list'
                 },
@@ -16,7 +16,7 @@ export function getMarketing() {
                     //积分规则设置
                     id: 2,
                     label: 'pointsRuleSetting',
-                    icon: require('@/assets/image/marketing/pointsRuleSetting.svg'),
+                    icon: require('@/assets/image/marketing/points-rule-setting.svg'),
                     launchDate: '',
                     path: '/integral/setting'
                 },
@@ -24,7 +24,7 @@ export function getMarketing() {
                     //积分明细 | 积分增减
                     id: 3,
                     label: 'pointsDetails',
-                    icon: require('@/assets/image/marketing/pointsDetails.svg'),
+                    icon: require('@/assets/image/marketing/points-details.svg'),
                     launchDate: '',
                     path: '/integral/detail'
                 },
@@ -32,7 +32,7 @@ export function getMarketing() {
                     //短信营销
                     id: 4,
                     label: 'sendMsgCtrl',
-                    icon: require('@/assets/image/marketing/SMSManagement.svg'),
+                    icon: require('@/assets/image/marketing/sms-management.svg'),
                     launchDate: '',
                     path: '/marketing/groupSending'
                 },
@@ -40,7 +40,7 @@ export function getMarketing() {
                     //注册二维码定制
                     id: 5,
                     label: 'registrationQRCode',
-                    icon: require('@/assets/image/marketing/registrationQRCode.svg'),
+                    icon: require('@/assets/image/marketing/registration-qr-code.svg'),
                     tips: 'registrationQRCodeTip',
                     path: '/marketing/registerQr'
                 },
@@ -48,7 +48,7 @@ export function getMarketing() {
                     //注册引导页定制
                     id: 6,
                     label: 'landingPageDesign',
-                    icon: require('@/assets/image/marketing/landingPageDesign.svg'),
+                    icon: require('@/assets/image/marketing/landing-page-design.svg'),
                     tips: 'landingPageDesignTip',
                     path: '/marketing/registerGuide'
                 },
@@ -56,7 +56,7 @@ export function getMarketing() {
                     //会员注册礼品
                     id: 7,
                     label: 'welcomeGift',
-                    icon: require('@/assets/image/marketing/pointsRuleSetting.svg'),
+                    icon: require('@/assets/image/marketing/points-rule-setting.svg'),
                     tips: 'welcomeGiftTip',
                     path: '/marketing/registerGift'
                 },
@@ -64,7 +64,7 @@ export function getMarketing() {
                     //积分兑换餐品
                     id: 8,
                     label: 'pointsRedeem',
-                    icon: require('@/assets/image/marketing/pointsRedeem.svg'),
+                    icon: require('@/assets/image/marketing/points-redeem.svg'),
                     tips: 'pointsRedeemTip',
                     path: '/integral/changeMeal'
                 },
@@ -72,7 +72,7 @@ export function getMarketing() {
                     //彩信营销
                     id: 9,
                     label: 'mmsCtrl',
-                    icon: require('@/assets/image/marketing/mmsManagement.svg'),
+                    icon: require('@/assets/image/marketing/mms-management.svg'),
                     launchDate: '',
                     path: '/marketing/mmsSending'
                 }
@@ -86,7 +86,7 @@ export function getMarketing() {
                     //实体礼品卡
                     id: 1,
                     label: 'giftCards',
-                    icon: require('@/assets/image/marketing/giftCards.svg'),
+                    icon: require('@/assets/image/marketing/gift-cards.svg'),
                     launchDate: '',
                     path: '/marketing/giftCard'
                 },
@@ -94,7 +94,7 @@ export function getMarketing() {
                     //电子礼品卡管理
                     id: 2,
                     label: 'eGiftCardsSetting',
-                    icon: require('@/assets/image/marketing/eGiftCardsSetting.svg'),
+                    icon: require('@/assets/image/marketing/e-gift-cards-setting.svg'),
                     launchDate: '',
                     path: ''
                 }
@@ -108,7 +108,7 @@ export function getMarketing() {
                     //优惠券管理
                     id: 1,
                     label: 'couponManagement',
-                    icon: require('@/assets/image/marketing/couponManagement.svg'),
+                    icon: require('@/assets/image/marketing/coupon-management.svg'),
                     launchDate: '',
                     path: '/marketing/coupon'
                 },
@@ -116,7 +116,7 @@ export function getMarketing() {
                     //整单|分类折扣
                     id: 2,
                     label: 'happyHour',
-                    icon: require('@/assets/image/marketing/happyHour.svg'),
+                    icon: require('@/assets/image/marketing/happy-hour.svg'),
                     launchDate: '',
                     path: '/marketing/happyHour'
                 },
@@ -124,7 +124,7 @@ export function getMarketing() {
                     //Upsell菜品推荐
                     id: 3,
                     label: 'upsellDishRecommend',
-                    icon: require('@/assets/image/marketing/upsellDishRecommend.svg'),
+                    icon: require('@/assets/image/marketing/upsell-dish-recommend.svg'),
                     launchDate: '',
                     path: '/marketing/upSell'
                 },
@@ -132,7 +132,7 @@ export function getMarketing() {
                     //买A送B
                     id: 4,
                     label: 'buyOneGetOne',
-                    icon: require('@/assets/image/marketing/buyOneGetOne.svg'),
+                    icon: require('@/assets/image/marketing/buy-one-get-one.svg'),
                     launchDate: '',
                     path: '/marketing/bogo'
                 }
