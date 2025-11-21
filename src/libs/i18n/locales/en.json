@@ -2643,7 +2643,7 @@
     "earnNoCashGratuity": "Non-Cash Gratuity Received",
     "earnCashServiceCharge": "Cash Service Charge Received",
     "earnNoCashServiceCharge": "Non-Cash Service Charge Received",
-    "mealConfigurationTips": "Important: A menu item cannot be enrolled in both \"Points Redemption\" and \"Buy One Get One Free\" at the same time. If both are configured, the \"Buy One Get One Free\" promotion will be shown in Online Order, the \"Points Redemption\" will not be displayed.",
+    "mealConfigurationTips":"Important: A menu item cannot be enrolled in both 'Points Redemption' and 'Buy One Get One Free' at the same time.",
     "MMSdetail": "Details",
     "mobileMax100": "Up to 100 phone numbers",
     "accountLogin": "Login account",
