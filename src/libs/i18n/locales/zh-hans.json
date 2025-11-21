@@ -2643,7 +2643,7 @@
     "earnNoCashGratuity": "获得的非现金Gratuity",
     "earnCashServiceCharge": "获得的现金服务费",
     "earnNoCashServiceCharge": "获得的非现金服务费",
-    "mealConfigurationTips": "注意：相同餐品无法同时参加「积分兑换」和「买一送一」活动，如果您为某餐品同时配置了这两个活动，Online Order中会优先显示买一送一活动，积分兑换暂时不会显示。",
+    "mealConfigurationTips": "注意：相同餐品无法同时参加「积分兑换」和「买一送一」活动。",
     "MMSdetail": "彩信详情",
     "mobileMax100": "最多100个手机号",
     "accountLogin": "账号登录",
