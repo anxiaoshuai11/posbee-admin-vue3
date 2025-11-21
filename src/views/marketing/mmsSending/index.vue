@@ -118,10 +118,14 @@ export default {
             this.search();
         },
         async showDetail(item) {
-            this.itemObj = item;
-            await this.$store.dispatch('message/getDetail', item.taskId);
-
-            this.dialogVisible = true;
+            try {
+                this.itemObj = item;
+                await this.$store.dispatch('message/getDetail', item.taskId);
+                this.dialogVisible = true;
+            } catch (error) {
+                console.error('获取详情失败:', error);
+                this.$message.error('获取详情失败，请重试');
+            }
         },
         addMsg() {
             this.$refs.sendAddPopup.visible = true;

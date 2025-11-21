@@ -139,32 +139,101 @@ export default {
             this.search();
         },
         showDetail(item) {
-            this.$store.dispatch('message/getDetail', item.taskId).then((res) => {
-                if (res.tag) {
-                    res.tag = JSON.parse(res.tag)?.map((item) => item.tag);
-                }
-                this.itemObj = res;
-                this.dialogVisible = true;
-            });
+            this.$store
+                .dispatch('message/getDetail', item.taskId)
+                .then((res) => {
+                    try {
+                        if (res.tag) {
+                            // 如果 tag 是字符串，尝试解析；如果已经是数组，直接使用
+                            if (typeof res.tag === 'string') {
+                                const parsed = JSON.parse(res.tag);
+                                // 确保解析结果是数组
+                                if (Array.isArray(parsed)) {
+                                    res.tag = parsed.map((item) => item.tag || item);
+                                } else {
+                                    res.tag = [];
+                                }
+                            } else if (Array.isArray(res.tag)) {
+                                // 如果已经是数组，确保格式正确
+                                res.tag = res.tag.map((item) => (typeof item === 'object' ? item.tag : item));
+                            } else {
+                                res.tag = [];
+                            }
+                        }
+                        this.itemObj = res;
+                        this.dialogVisible = true;
+                    } catch (error) {
+                        console.error('解析 tag 数据失败:', error);
+                        // 即使解析失败，也打开弹窗，只是 tag 为空
+                        if (res) {
+                            res.tag = res.tag || [];
+                            this.itemObj = res;
+                            this.dialogVisible = true;
+                        } else {
+                            this.$message.error('获取详情失败，请重试');
+                        }
+                    }
+                })
+                .catch((error) => {
+                    console.error('获取详情失败:', error);
+                    this.$message.error('获取详情失败，请重试');
+                });
         },
         sendAgains(item) {
             const p1 = new Promise((resolve, reject) => {
                 this.$store
                     .dispatch('message/getDetail', item.taskId)
                     .then((res) => {
-                        if (res.tag) {
-                            res.tag = JSON.parse(res.tag)?.map((item) => item.tag);
-                            let tagText = '';
-                            res.tag.forEach((item, index) => {
-                                tagText += `[${item}]${index === res.tag.length - 1 ? '' : ','}`;
-                            });
-                            res.tagText = tagText;
+                        try {
+                            if (res.tag) {
+                                // 如果 tag 是字符串，尝试解析；如果已经是数组，直接使用
+                                if (typeof res.tag === 'string') {
+                                    const parsed = JSON.parse(res.tag);
+                                    // 确保解析结果是数组
+                                    if (Array.isArray(parsed)) {
+                                        res.tag = parsed.map((item) => item.tag || item);
+                                    } else {
+                                        res.tag = [];
+                                    }
+                                } else if (Array.isArray(res.tag)) {
+                                    // 如果已经是数组，确保格式正确
+                                    res.tag = res.tag.map((item) => (typeof item === 'object' ? item.tag : item));
+                                } else {
+                                    res.tag = [];
+                                }
+
+                                // 生成 tagText
+                                if (Array.isArray(res.tag) && res.tag.length > 0) {
+                                    let tagText = '';
+                                    res.tag.forEach((item, index) => {
+                                        tagText += `[${item}]${index === res.tag.length - 1 ? '' : ','}`;
+                                    });
+                                    res.tagText = tagText;
+                                } else {
+                                    res.tagText = '';
+                                }
+                            } else {
+                                res.tag = [];
+                                res.tagText = '';
+                            }
+                            this.itemObj = res;
+                            resolve(res);
+                        } catch (error) {
+                            console.error('解析 tag 数据失败:', error);
+                            // 即使解析失败，也继续流程，只是 tag 为空
+                            if (res) {
+                                res.tag = res.tag || [];
+                                res.tagText = '';
+                                this.itemObj = res;
+                                resolve(res);
+                            } else {
+                                reject(error);
+                            }
                         }
-                        this.itemObj = res;
-                        resolve(res);
                     })
-                    .catch(() => {
-                        reject();
+                    .catch((error) => {
+                        console.error('获取详情失败:', error);
+                        reject(error);
                     });
             });
             const p2 = new Promise((resolve, reject) => {

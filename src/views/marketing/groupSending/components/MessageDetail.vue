@@ -10,7 +10,7 @@
                     <template slot="label">
                         {{ $t('fontNum') }}
                     </template>
-                    <span v-if="msgDetail.content">{{ msgDetail.content.length }} / {{ Math.floor((msgDetail.content.length + 24) / 160) + 1 }}</span>
+                    <span v-if="msgDetail.content">{{ msgDetail.content.length }} / {{ Math.floor(msgDetail.content.length / 160) + 1 + (msgDetail.images ? 1 : 0) }}</span>
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
@@ -90,13 +90,27 @@ export default {
         },
         getMsgTag() {
             try {
-                const tag = typeof this.msgDetail.tag === 'string' ? JSON.parse(this.msgDetail.tag) : this.msgDetail.tag;
+                if (!this.msgDetail.tag) {
+                    return '';
+                }
+                let tag = this.msgDetail.tag;
+                // 如果 tag 是字符串，尝试解析
+                if (typeof tag === 'string') {
+                    tag = JSON.parse(tag);
+                }
+                // 确保 tag 是数组
+                if (!Array.isArray(tag)) {
+                    return '';
+                }
+                // 处理数组中的项，可能是对象 {tag: 'xxx'} 或直接是字符串
                 let str = '';
                 tag.forEach((item, index) => {
-                    str += `[${item}]${index == tag.length - 1 ? '' : ','}`;
+                    const tagValue = typeof item === 'object' ? item.tag : item;
+                    str += `[${tagValue}]${index == tag.length - 1 ? '' : ','}`;
                 });
                 return str;
             } catch (error) {
+                console.error('解析 tag 数据失败:', error);
                 return '';
             }
         }
