@@ -44,7 +44,7 @@
                         ></el-date-picker>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
-                    <validation-provider #default="{ errors }" :name="$t('dayTime')" vid="startTime" rules="required">
+                    <validation-provider #default="{ errors }" :name="$t('dayTime')" vid="startTime" rules="required|startTime">
                         <el-time-picker v-model="formData.startTime" class="d-block" :picker-options="timePickerOption" :placeholder="$t('selectTime')"></el-time-picker>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -86,7 +86,10 @@ export default {
             sendState: 1,
             pickerOption: {
                 disabledDate: function (val) {
-                    return val.getTime() < Date.zoneDate().valueOf() - 8.64e7;
+                    const merchantTime = Date.zoneDate().startOf('day').format('MM/DD/YYYY HH:mm:ss');
+                    //将店铺时区的时间转成当前设备的时间，比如：将门店 11/14/2025 00:00:00 的时间转成设备的 11/14/2025 00:00:00
+                    let nowTime = new Date(merchantTime).getTime();
+                    return val.getTime() < nowTime;
                 }
             },
             timePickerOption: {
@@ -174,9 +177,14 @@ export default {
                 }
             });
             extend('startTime', {
-                validate: (value) => {
-                    let startTime = timeStamp(Date.localTimeFormat(this.formData.startDate, 'YYYY-MM-DD') + ' ' + Date.localTimeFormat(this.formData.startTime, 'HH:mm:ss'));
-                    return !(this.formData.startDate && startTime < Date.zoneDate().valueOf());
+                validate: () => {
+                    if (!this.formData) {
+                        return false;
+                    }
+                    let selectDate = Date.localTimeFormat(this.formData.startDate, 'MM/DD/YYYY');
+                    let selectTime = Date.localTimeFormat(this.formData.startTime, 'HH:mm:ss');
+                    let selectTimeStamp = Date.convertToTimeStringInTimezone({ timeString: `${selectDate} ${selectTime}`, format: 'MM/DD/YYYY HH:mm:ss' });
+                    return !(this.formData.startDate && selectTimeStamp < Date.zoneDate().valueOf());
                 },
                 message: () => {
                     return this.$t('sendTimeError');
@@ -222,12 +230,27 @@ export default {
             });
         },
         //日期改变时判断时间范围
-        changeDate() {
-            const nowTime = Date.localTimeFormat(Date.zoneDate().valueOf(), 'HH:mm:ss');
-            if (Date.localTimeFormat(this.formData.startDate, 'YYYY-MM-DD') === Date.localTimeFormat(Date.zoneDate().valueOf(), 'YYYY-MM-DD')) {
+        changeDate(val) {
+            if (this.formData.startTime) {
+                let selectDate = Date.localTimeFormat(val, 'MM/DD/YYYY');
+                let selectTime = Date.localTimeFormat(this.formData.startTime, 'HH:mm:ss');
+                let selectTimeStamp = Date.convertToTimeStringInTimezone({ timeString: `${selectDate} ${selectTime}`, format: 'MM/DD/YYYY HH:mm:ss' });
+                //如果选择的时间在当前时间之前，则清空选择时间
+                if (selectTimeStamp < Date.zoneDate().valueOf()) {
+                    this.formData.startTime = '';
+                }
+            }
+
+            let nowTime = Date.zoneDate().format('HH:mm:ss');
+            //将门店的时间转成当前设备的时间，比如：将门店 11/14/2025 13:25:00 的时间转成设备的 11/14/2025 13:25:00
+            let merchantNowTime = Date.zoneDate(val).format('MM/DD/YYYY HH:mm:ss');
+            //判断选中的是不是禁用日期的第一天
+            if (Date.localTimeFormat(merchantNowTime, 'YYYY-MM-DD') === Date.localTimeFormat(new Date(val).getTime(), 'YYYY-MM-DD')) {
+                //如果是第一天，则限制开始的时间
                 this.timePickerOption.selectableRange = `${nowTime}-23:59:59`;
             } else {
-                this.timePickerOption.selectableRange = '00:00:00-23:59:59';
+                //如果不是第一天，则不限制时间
+                this.timePickerOption.selectableRange = `00:00:00-23:59:59`;
             }
         }
     }
