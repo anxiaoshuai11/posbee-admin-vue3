@@ -2659,7 +2659,7 @@
     "showTaxRate": "Display Tax Rate (%)",
     "hideTaxRate": "Do Not Display Tax Rate (%)",
     "membersOnly": "Members only",
-    "allCustomer": "All customers",
+    "allCustomers": "All customers",
     "eligibleCustomers": "Eligible Customers",
     "serviceFeeWithTax": "Service Charge (Taxable)",
     "taxableServiceFeeBeforeTax": "Taxable service charges show before tax;",
