@@ -2659,7 +2659,7 @@
     "showTaxRate": "显示税率",
     "hideTaxRate": "不显示税率",
     "membersOnly": "仅会员",
-    "allCustomer": "全部顾客",
+    "allCustomers": "全部顾客",
     "eligibleCustomers": "活动人群",
     "serviceFeeWithTax": "服务费（需征税）",
     "taxableServiceFeeBeforeTax": "需征税的服务费在小票上会显示在税前",
