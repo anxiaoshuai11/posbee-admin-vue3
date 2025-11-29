@@ -47,10 +47,7 @@
                     <div class="color-row mt-12">
                         <span class="color-label">{{ $t('textColor') }}</span>
                         <div class="color-list">
-                            <span class="color-sample" :style="{ background: titleColor }" @click="openColorPicker('title')"></span>
-                            <div v-if="showMoreColor.show && showMoreColor.type === 'title'" ref="colorModal">
-                                <VueColor :color="titleColor" @save="updateColor" />
-                            </div>
+                            <PColorPicker :color.sync="titleColor" position="right" />
                         </div>
                     </div>
                 </div>
@@ -68,19 +65,13 @@
                     <div class="color-row mt-12">
                         <span class="color-label">{{ $t('textColor') }}</span>
                         <div class="color-list">
-                            <span class="color-sample" :style="{ background: btnTextColor }" @click="openColorPicker('btnText')"></span>
-                            <div v-if="showMoreColor.show && showMoreColor.type === 'btnText'" ref="colorModal">
-                                <VueColor :color="btnTextColor" @save="updateColor" />
-                            </div>
+                            <PColorPicker :color.sync="btnTextColor" position="right" />
                         </div>
                     </div>
                     <div class="color-row mt-12">
                         <span class="color-label">{{ $t('buttonColor') }}</span>
                         <div class="color-list">
-                            <span class="color-sample" :style="{ background: btnColor }" @click="openColorPicker('btn')"></span>
-                            <div v-if="showMoreColor.show && showMoreColor.type === 'btn'" ref="colorModal">
-                                <VueColor :color="btnColor" @save="updateColor" />
-                            </div>
+                            <PColorPicker :color.sync="btnColor" position="right" />
                         </div>
                     </div>
                 </div>
@@ -94,12 +85,12 @@
     </div>
 </template>
 <script>
-import VueColor from '@/components/vueColor';
+import PColorPicker from '@/components/PColorPicker';
 import { mapState } from 'vuex';
 import { update_welcome_page, get_welcome_page } from '@/api/modules/marketing';
 export default {
     components: {
-        VueColor
+        PColorPicker
     },
     data() {
         return {
@@ -115,7 +106,6 @@ export default {
                 fixedNumber: [9, 16],
                 autoUpload: true
             },
-            showMoreColor: { type: '', show: false },
             submitLoading: false,
             btnTextError: ''
         };
@@ -162,24 +152,6 @@ export default {
         submitCropper(result) {
             this.previewImgUrl = result.url;
         },
-        openColorPicker(type) {
-            this.showMoreColor = { type, show: true };
-        },
-        updateColor(color) {
-            if (this.showMoreColor.type === 'title') {
-                this.titleColor = color;
-            } else if (this.showMoreColor.type === 'btn') {
-                this.btnColor = color;
-            } else if (this.showMoreColor.type === 'btnText') {
-                this.btnTextColor = color;
-            }
-        },
-        handleClickOutside(event) {
-            const modal = this.$refs.colorModal;
-            if (modal && !modal.contains(event.target)) {
-                this.showMoreColor.show = false;
-            }
-        },
         validateBtnText() {
             if (!this.previewBtnText || this.previewBtnText.trim() === '') {
                 this.btnTextError = '按钮文案不能为空';
@@ -222,24 +194,11 @@ export default {
     },
     mounted() {
         this.getWelcomeMsg();
-    },
-    watch: {
-        'showMoreColor.show'(val) {
-            if (val) {
-                document.addEventListener('mousedown', this.handleClickOutside);
-            } else {
-                document.removeEventListener('mousedown', this.handleClickOutside);
-            }
-        }
-    },
-    beforeDestroy() {
-        document.removeEventListener('mousedown', this.handleClickOutside);
     }
 };
 </script>
 <style lang="scss" scoped>
 .diy-register-guide-page {
-    padding: 24px 0;
     .main-container {
         display: flex;
         gap: 40px;

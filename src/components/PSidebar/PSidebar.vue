@@ -1,17 +1,20 @@
 <template>
     <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass" @click="$emit('containerClick')">
-        <b-row class="d-flex justify-content-center" style="background-color: #ffffff; box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.1) inset">
+        <b-row v-if="showHeader" class="d-flex justify-content-center" style="background-color: #ffffff; box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.1) inset">
             <b-col class="headerWrpSpace">
                 <div class="headerWrp d-flex align-items-center">
                     <div v-if="!$slots.title">
                         <div class="titleWrp font-large-1 font-weight-bolder">{{ title }}</div>
                         <div class="ml-20">{{ router }}</div>
                     </div>
+                    <!-- 自定义title插槽 -->
                     <slot name="title"></slot>
                     <div class="buttonWrp">
+                        <!-- 自定义header的右侧插槽 -->
                         <slot name="footer"></slot>
                         <div v-if="pSideBarType === 'default' && !$slots.footer">
                             <div class="d-flex">
+                                <!-- 自定义按钮插槽 -->
                                 <slot name="customBtn"></slot>
                                 <SubmitButton
                                     style="min-width: 6.42rem"
@@ -72,6 +75,11 @@ export default {
             default: function () {
                 return this.$t('save');
             }
+        },
+        // 是否显示header, 隐藏header的话，弹窗内容完全自定义
+        showHeader: {
+            type: Boolean,
+            default: true
         },
         // 保存按钮是否禁用
         submitBtnDisable: {

@@ -50,8 +50,11 @@ export const printMethod = [
 
 // 打印时机
 export const momentOption = [
+    //下单时打印
     { label: i18n.t('printMoment1'), value: 1 },
+    //结账完成时打印
     { label: i18n.t('printMoment2'), value: 2 },
+    //下单和结账完成时都打印
     { label: i18n.t('printMoment3'), value: 3 }
 ];
 

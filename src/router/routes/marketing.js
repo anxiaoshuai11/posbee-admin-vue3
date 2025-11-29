@@ -90,5 +90,20 @@ export default [
         path: '/marketing/mmsSending',
         name: 'mmsSending',
         component: () => import('@/views/marketing/mmsSending/index.vue')
+    },
+    {
+        path: '/marketing/email',
+        name: 'email',
+        component: () => import('@/views/marketing/email/index.vue')
+    },
+    {
+        path: '/marketing/email/settings',
+        name: 'emailSetting',
+        component: () => import('@/views/marketing/email/settings/index.vue')
+    },
+    {
+        path: '/marketing/email/details',
+        name: 'emailDetails',
+        component: () => import('@/views/marketing/email/details/index.vue')
     }
 ];
