@@ -6,7 +6,8 @@
                     <path d="M25 10L15 20L25 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
-            <div class="title">{{ title }}</div>
+            <div class="title" v-if="!$slots.content">{{ title }}</div>
+            <slot name="content"></slot>
         </div>
         <div class="color999 pl-40" style="margin-top: 0.5rem">{{ remark }}</div>
     </section>

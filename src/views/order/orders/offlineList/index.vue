@@ -80,7 +80,7 @@
                             <b-form-input v-model="orderNo" :placeholder="$t('placeholder.enterOrderNumCard')" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="2">
+                    <b-col cols="12" lg="2" md="2" sm="12">
                         <!--订单金额-->
                         <b-form-group :label="$t('orderAmount_3')" label-for="input-default">
                             <div class="d-flex align-items-center justify-content-between">
@@ -90,7 +90,7 @@
                             </div>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="2" sm="12">
+                    <b-col cols="12" lg="2" md="2" sm="12">
                         <div class="d-flex pt-24">
                             <!--查询-->
                             <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">

@@ -44,6 +44,7 @@
     "jsonwebtoken": "8.5.1",
     "leaflet": "1.6.0",
     "lodash": "^4.17.21",
+    "mjml-browser": "^4.16.1",
     "msgpack-lite": "^0.1.26",
     "pinyin-pro": "^3.26.0",
     "portal-vue": "2.1.7",

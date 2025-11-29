@@ -62,6 +62,7 @@ import { common_upload } from '@/api/modules/upload';
 import { get_merchant_tag_list } from '@/api/modules/message';
 import { vipRangeFun } from '@/dictionary/sms';
 import { extend } from 'vee-validate';
+import { tagDataToTree } from '@/mixins/tagDataToTree';
 export default {
     props: {
         memberSmsList: {
@@ -69,6 +70,7 @@ export default {
             default: () => []
         }
     },
+    mixins: [tagDataToTree],
     data() {
         return {
             sendList: [
@@ -177,45 +179,6 @@ export default {
             });
             // 将API返回的数据转换为级联选择器需要的树形结构
             this.options = this.transformTagDataToTree(res);
-        },
-
-        // 将标签数据转换为树形结构
-        transformTagDataToTree(tagList) {
-            if (!Array.isArray(tagList)) {
-                return [];
-            }
-
-            // 按categoryName分组
-            const groupedByCategory = {};
-
-            tagList.forEach((tag) => {
-                const categoryName = tag.categoryName;
-                if (!groupedByCategory[categoryName]) {
-                    groupedByCategory[categoryName] = [];
-                }
-                groupedByCategory[categoryName].push(tag);
-            });
-
-            // 转换为级联选择器格式
-            const options = [];
-            Object.keys(groupedByCategory).forEach((categoryName, categoryIndex) => {
-                const categoryNode = {
-                    value: categoryName, // 使用索引+1作为value
-                    label: categoryName,
-                    children: []
-                };
-
-                // 添加该分类下的所有标签作为子节点
-                groupedByCategory[categoryName].forEach((tag) => {
-                    categoryNode.children.push({
-                        value: tag.tagName, // 使用tagId作为value
-                        label: tag.tagName
-                    });
-                });
-
-                options.push(categoryNode);
-            });
-            return options;
         },
         async getUrl() {
             if (this.$permissionIntercept(this.$route.name)) return;

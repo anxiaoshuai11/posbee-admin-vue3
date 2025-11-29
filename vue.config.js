@@ -65,10 +65,6 @@ if (ENV === 'production') {
 externals.xlsx = 'XLSX';
 cdn.prefetch.push('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
 
-externals.quill = '_Quill';
-cdn.prefetch.push('https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js');
-cdn.prefetch.push('https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow.min.css');
-
 /*webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
 
 if (ENV === "production") {

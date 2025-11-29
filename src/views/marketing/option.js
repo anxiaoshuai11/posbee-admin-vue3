@@ -75,6 +75,14 @@ export function getMarketing() {
                     icon: require('@/assets/image/marketing/mms-management.svg'),
                     launchDate: '',
                     path: '/marketing/mmsSending'
+                },
+                {
+                    //邮件构建
+                    id: 10,
+                    label: 'emailMarketing',
+                    icon: require('@/assets/image/marketing/email-marketing.svg'),
+                    launchDate: '',
+                    path: '/marketing/email'
                 }
             ]
         },

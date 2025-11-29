@@ -1,6 +1,6 @@
 import i18n from '@/libs/i18n';
 //短信发送的会员范围
-export function vipRangeFun(param) {
+export function vipRangeFun() {
     return [
         //全部
         { value: 1, label: i18n.t('all'), memberNum: 0 },

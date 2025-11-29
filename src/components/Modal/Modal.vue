@@ -9,6 +9,7 @@
         :footer-class="modalFooterClass"
         :modal-class="modalClass"
         :body-class="modalBodyClass"
+        :hide-footer="hideFooter"
         style="z-index: 9999"
     >
         <template v-slot:modal-header>
@@ -92,6 +93,11 @@ export default {
             default: ''
         },
         paddingZero: {
+            type: Boolean,
+            default: false
+        },
+        //隐藏弹窗底部的按钮,就是不现实footer
+        hideFooter: {
             type: Boolean,
             default: false
         }
