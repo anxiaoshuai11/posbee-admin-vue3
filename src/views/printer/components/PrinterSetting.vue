@@ -74,9 +74,9 @@
                                 <label class="font-small-4">{{ $t('backupPrinter') }}</label>
                                 <div id="backup-printer-tip" class="popover-icon ml-8"></div>
                             </div>
-                            <el-select class="w-100" v-model="backupPrinterId" :placeholder="$t('selectPlease')">
-                                <el-option v-for="item in backupPrinterOptions" :key="item.id" :label="item.label" :value="item.id"></el-option>
-                            </el-select>
+                            <p-select class="w-100" v-model="backupPrinterId" :placeholder="$t('selectPlease')">
+                                <p-option v-for="item in backupPrinterOptions" :key="item.id" :label="item.label" :value="item.id"></p-option>
+                            </p-select>
                             <b-popover target="backup-printer-tip" triggers="hover" placement="top">
                                 <div>{{ $t('backupPrinterTip') }}</div>
                             </b-popover>

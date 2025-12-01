@@ -5,27 +5,27 @@
                 <template slot="header">
                     <CollapseHeader :title="$t('tipReport')" :contraction="contraction" />
                 </template>
-                <el-table :header-cell-style="{ background: '#f3f2f7' }" :data="resData.totalTipReportVOList" show-summary :summary-method="getSummaries">
-                    <el-table-column prop="name" :label="$t('employee')" min-width="150" fixed></el-table-column>
-                    <el-table-column prop="orderNum" :label="$t('orderCount')" sortable min-width="150"></el-table-column>
-                    <el-table-column prop="orderAmount" :label="$t('reallyAmount')" sortable min-width="180">
+                <p-table :data="resData.totalTipReportVOList" show-summary :summary-method="getSummaries">
+                    <p-table-column prop="name" :label="$t('employee')" min-width="150" fixed></p-table-column>
+                    <p-table-column prop="orderNum" :label="$t('orderCount')" sortable min-width="150"></p-table-column>
+                    <p-table-column prop="orderAmount" :label="$t('reallyAmount')" sortable min-width="180">
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.orderAmount) }}
                         </template>
-                    </el-table-column>
+                    </p-table-column>
 
-                    <el-table-column prop="tipAmount" :label="$t('tipTotal')" sortable min-width="150">
+                    <p-table-column prop="tipAmount" :label="$t('tipTotal')" sortable min-width="150">
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.tipAmount) }}
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="tipRateInt" :label="$t('tipRate')" sortable min-width="150">
+                    </p-table-column>
+                    <p-table-column prop="tipRateInt" :label="$t('tipRate')" sortable min-width="150">
                         <template slot-scope="scope">
                             {{ scope.row.tipRate }}
                         </template>
-                    </el-table-column>
+                    </p-table-column>
                     <!-- v-if="col.show"  -->
-                    <el-table-column v-for="col in showHiddenList" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
+                    <p-table-column v-for="col in showHiddenList" :key="col.prop" :prop="col.prop" :label="col.label" :min-width="col.minWidth" sortable>
                         <template v-if="col.isCustomHeader" #header>
                             {{ col.label }}
                             <span v-if="col.prop === 'tipOutAmount' && resData.tipInRate">({{ divide100(resData.tipInRate) }}%)</span>
@@ -41,19 +41,19 @@
                         <template #default="scope">
                             {{ col.render(scope.row) }}
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="tipInAmount" :label="$t('earnedTip')" sortable min-width="180">
+                    </p-table-column>
+                    <p-table-column prop="tipInAmount" :label="$t('earnedTip')" sortable min-width="180">
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.tipInAmount) }}
                         </template>
-                    </el-table-column>
+                    </p-table-column>
                     <template slot="empty">
                         <div class="no-data">
                             <img src="@/assets/image/report/nodata.svg" alt="" />
                             {{ $t('noMoreData') }}
                         </div>
                     </template>
-                </el-table>
+                </p-table>
             </AppCollapseItem>
         </AppCollapse>
     </div>

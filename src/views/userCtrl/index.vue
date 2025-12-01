@@ -14,35 +14,35 @@
             <div :class="{ activeTab: tab == 2 }" @click="switchTab(2)">{{ $t('leaveManage') }}</div>
         </div>
         <div v-loading="loading">
-            <el-table ref="filterTable" :data="list" style="width: 100%" max-height="650" :header-cell-style="{ background: '#f3f2f7' }">
-                <el-table-column :label="$t('nickName')" prop="nickName" align="center"></el-table-column>
-                <el-table-column :label="$t('employeeRole')" align="center">
+            <p-table ref="filterTable" :data="list" style="width: 100%" max-height="650">
+                <p-table-column :label="$t('nickName')" prop="nickName"></p-table-column>
+                <p-table-column :label="$t('employeeRole')">
                     <template slot-scope="scope">
                         {{ scope.row.roleName }}
                         <i class="el-icon-warning-outline" @click="openDialog(scope.row)"></i>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('mobile')" prop="mobile" align="center"></el-table-column>
-                <el-table-column :label="$t('email')" prop="email" align="center"></el-table-column>
-                <el-table-column :label="$t('hourlyWage')" prop="hourlyWage" align="center">
+                </p-table-column>
+                <p-table-column :label="$t('mobile')" prop="mobile"></p-table-column>
+                <p-table-column :label="$t('email')" prop="email"></p-table-column>
+                <p-table-column :label="$t('hourlyWage')" prop="hourlyWage">
                     <template slot-scope="{ row }">
                         <div>${{ divide100(row.hourlyWage) }}/h</div>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('sendState')" align="center">
+                </p-table-column>
+                <p-table-column :label="$t('sendState')">
                     <template slot-scope="scope">
                         <div>{{ scope.row.status == 1 || scope.row.status == 4 ? $t('normal') : scope.row.status == 2 ? $t('leaveManage') : $t('notIn') }}</div>
                     </template>
-                </el-table-column>
+                </p-table-column>
 
-                <el-table-column :label="$t('actions')" align="center">
+                <p-table-column :label="$t('actions')">
                     <template slot-scope="scope">
                         <el-button type="text" @click="edit(scope.row)" v-if="scope.row.status != 2">{{ $t('edit') }}</el-button>
                         <el-button type="text" v-if="(scope.row.status == 1 || scope.row.status == 4) && scope.row.level != 1" @click="resignation(scope.row)">{{ $t('handleResignation') }}</el-button>
                         <el-button type="text" v-if="scope.row.status == 2 || scope.row.status == 0 || scope.row.status == 3" @click="delAction(scope.row)">{{ $t('delMsg') }}</el-button>
                     </template>
-                </el-table-column>
-            </el-table>
+                </p-table-column>
+            </p-table>
             <el-dialog :title="dialog.title" :visible.sync="dialogVisible" width="30%">
                 <span>{{ dialog.content }}</span>
                 <span slot="footer" class="dialog-footer">

@@ -38,7 +38,7 @@
         </b-row>
 
         <div class="px-20 mt-20">
-            <p-table :data="tableData" style="width: 100%" :header-cell-style="{ background: '#f3f2f7' }">
+            <p-table :data="tableData" style="width: 100%">
                 <p-table-column :label="$t('reviewTime')">
                     <template slot-scope="{ row }">
                         {{ Date.intlDateTimeFormat({ timestamp: row.createTime, format: 'MM/DD/YYYY hh:mm:ss A' }) }}

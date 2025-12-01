@@ -21,16 +21,16 @@
                     <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="shortValue" :date-picker.sync="datePicker" :shortcuts="shortcuts" />
                 </el-form-item>
                 <el-form-item :label="$t('role')" class="formItemNone">
-                    <el-select class="mb-16 w-full" v-model="roleId" collapse-tags @change="roleChange">
-                        <el-option :label="this.$t('allOptions')" value=""></el-option>
-                        <el-option v-for="item in roleList" :key="item.roleId" :label="item.name" :value="item.roleId"></el-option>
-                    </el-select>
+                    <p-select class="mb-16 w-full" v-model="roleId" collapse-tags @change="roleChange">
+                        <p-option :label="this.$t('allOptions')" value=""></p-option>
+                        <p-option v-for="item in roleList" :key="item.roleId" :label="item.name" :value="item.roleId"></p-option>
+                    </p-select>
                 </el-form-item>
                 <el-form-item :label="$t('employee')" class="formItemNone">
-                    <el-select class="mb-16 w-full" v-model="accountId" collapse-tags @change="accountChange">
-                        <el-option :label="this.$t('allOptions')" value=""></el-option>
-                        <el-option v-for="item in accountList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
-                    </el-select>
+                    <p-select class="mb-16 w-full" v-model="accountId" collapse-tags @change="accountChange">
+                        <p-option :label="this.$t('allOptions')" value=""></p-option>
+                        <p-option v-for="item in accountList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></p-option>
+                    </p-select>
                 </el-form-item>
                 <el-form-item class="search-box">
                     <!--查询-->

@@ -5,35 +5,35 @@
                 <template slot="header">
                     <CollapseHeader :title="$t('saleDetail')" :contraction="contraction" />
                 </template>
-                <el-table :header-cell-style="{ background: '#f3f2f7' }" :data="tableData" show-summary :summary-method="getSummaries" style="width: 100%">
-                    <el-table-column prop="dateStr" :label="$t('date')" fixed min-width="120"></el-table-column>
-                    <el-table-column :label="$t('orderNumber')" fixed min-width="150">
+                <p-table :data="tableData" show-summary :summary-method="getSummaries" style="width: 100%">
+                    <p-table-column prop="dateStr" :label="$t('date')" fixed min-width="120"></p-table-column>
+                    <p-table-column :label="$t('orderNumber')" fixed min-width="150">
                         <template slot-scope="scope">#{{ scope.row.orderNo }}</template>
-                    </el-table-column>
-                    <el-table-column prop="name" :label="$t('employee')" min-width="150"></el-table-column>
-                    <el-table-column prop="orderAmount" :label="$t('PaidInAmount')" min-width="180" sortable>
+                    </p-table-column>
+                    <p-table-column prop="name" :label="$t('employee')" min-width="150"></p-table-column>
+                    <p-table-column prop="orderAmount" :label="$t('PaidInAmount')" min-width="180" sortable>
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.orderAmount) }}
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="taxAmount" :label="$t('taxNetSales')" min-width="150" sortable>
+                    </p-table-column>
+                    <p-table-column prop="taxAmount" :label="$t('taxNetSales')" min-width="150" sortable>
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.taxAmount) }}
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="tipAmount" :label="$t('tipTotal')" min-width="150" sortable>
+                    </p-table-column>
+                    <p-table-column prop="tipAmount" :label="$t('tipTotal')" min-width="150" sortable>
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.tipAmount) }}
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="payChannelName" :label="$t('paymentMethods')" min-width="150"></el-table-column>
+                    </p-table-column>
+                    <p-table-column prop="payChannelName" :label="$t('paymentMethods')" min-width="150"></p-table-column>
                     <template slot="empty">
                         <div class="no-data">
                             <img src="@/assets/image/report/nodata.svg" alt="" />
                             {{ $t('noMoreData') }}
                         </div>
                     </template>
-                </el-table>
+                </p-table>
                 <Pagination :tableData="tableData" :totalRows="total" :pageSize="pageSize" @pagination="paginationFun" />
             </AppCollapseItem>
         </AppCollapse>

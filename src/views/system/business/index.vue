@@ -104,9 +104,9 @@
                                     <div class="mb-12">{{ $t('cashReceivedMinusTip') }}</div>
                                     <div class="mb-12">{{ $t('chooseNeedPayTip') }}</div>
                                     <div>
-                                        <el-select style="width: 100%" v-model="tipTypes" multiple :placeholder="$t('chooseNeedPayTip')">
-                                            <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                                        </el-select>
+                                        <p-select style="width: 100%" v-model="tipTypes" multiple :placeholder="$t('chooseNeedPayTip')">
+                                            <p-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                                        </p-select>
                                     </div>
                                 </b-td>
                             </b-tr>

@@ -14,19 +14,19 @@
                 />
             </el-form-item>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
-                <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
-                    <el-option v-for="item in orderWayList" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                </el-select>
+                <p-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
+                    <p-option v-for="item in orderWayList" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                </p-select>
             </el-form-item>
             <el-form-item :label="$t('eatWay')" class="formItemNone">
-                <el-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags @change="changeMealType">
-                    <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                </el-select>
+                <p-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags @change="changeMealType">
+                    <p-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                </p-select>
             </el-form-item>
             <el-form-item :label="$t('waiter_2')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
-                <el-select class="mb-16 w-full" v-model="searchParams.operatorId">
-                    <el-option v-for="(item, index) in waiterList" :key="index" :label="item.nickName" :value="item.accountId"></el-option>
-                </el-select>
+                <p-select class="mb-16 w-full" v-model="searchParams.operatorId">
+                    <p-option v-for="(item, index) in waiterList" :key="index" :label="item.nickName" :value="item.accountId"></p-option>
+                </p-select>
             </el-form-item>
             <el-form-item v-for="(item, idx) in searchParams.normalInputList" :key="idx" :label="$t(item.label)" class="formItemNone">
                 <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />

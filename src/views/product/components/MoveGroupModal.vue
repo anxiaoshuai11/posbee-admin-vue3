@@ -11,9 +11,9 @@
                 <b-row class="mt-40">
                     <b-col lg="12" md="12" sm="12">
                         <div class="mb-8">{{ $t('moveTo') }}</div>
-                        <el-select v-model="selectMenuId" :placeholder="$t('selectMenu')" style="width: 100%">
-                            <el-option v-for="item in tabList" :key="item.id" :label="item.name" :value="item.id"></el-option>
-                        </el-select>
+                        <p-select v-model="selectMenuId" :placeholder="$t('selectMenu')" style="width: 100%">
+                            <p-option v-for="item in tabList" :key="item.id" :label="item.name" :value="item.id"></p-option>
+                        </p-select>
                     </b-col>
                 </b-row>
             </b-col>

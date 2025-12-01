@@ -65,9 +65,9 @@
                         <span class="color695AFF pl-8">${{ item.total.toFixed(2) }}</span>
                     </div>
                 </div>
-                <el-table :data="resultData.payTypeInfoReportVOList" style="width: 100%" :header-cell-style="{ background: '#f3f2f7', color: '#606266' }">
-                    <el-table-column type="index"></el-table-column>
-                    <el-table-column
+                <p-table :data="resultData.payTypeInfoReportVOList" style="width: 100%" :header-cell-style="{ background: '#f3f2f7', color: '#606266' }">
+                    <p-table-column type="index"></p-table-column>
+                    <p-table-column
                         :label="this.$t('dayTime')"
                         sortable
                         min-width="120"
@@ -80,13 +80,13 @@
                         <template slot-scope="{ row }">
                             {{ localTimeFormat(row.createTime, 'YYYY-MM-DD') }}
                         </template>
-                    </el-table-column>
-                    <el-table-column v-for="(item, index) in dayTableColumns" :key="index" :label="item.label" sortable min-width="130" :sort-method="(a, b) => dayTableSortMethod(a, b, index)">
+                    </p-table-column>
+                    <p-table-column v-for="(item, index) in dayTableColumns" :key="index" :label="item.label" sortable min-width="130" :sort-method="(a, b) => dayTableSortMethod(a, b, index)">
                         <template slot-scope="scope">
                             {{ scope.row[item.label] || 0 }}
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
             </div>
         </div>
     </div>

@@ -27,10 +27,10 @@
             </b-table-simple>
         </div>
         <div class="mobile-show mobile-tb" v-if="tableData && tableData.length > 0">
-            <el-table :data="mobileData" style="width: 100%" :show-header="false">
-                <el-table-column class-name="tb-name" fixed prop="title"></el-table-column>
-                <el-table-column v-for="(item, index) in tableData" :key="index" :prop="`item${index}`" :class-name="getClass(index)"></el-table-column>
-            </el-table>
+            <p-table :data="mobileData" style="width: 100%" :show-header="false">
+                <p-table-column class-name="tb-name" fixed prop="title"></p-table-column>
+                <p-table-column v-for="(item, index) in tableData" :key="index" :prop="`item${index}`" :class-name="getClass(index)"></p-table-column>
+            </p-table>
         </div>
         <div v-if="!tableData || tableData.length <= 0" class="no-data border-none">
             <img src="@/assets/image/report/nodata.svg" alt="" />

@@ -1,22 +1,22 @@
 <template>
     <div class="position-relative">
-        <el-table :data="tableData" style="width: 100%" row-key="id" lazy :header-cell-style="headerStyle" :load="load" :tree-props="{ children: 'children', hasChildren: 'splitOrderShow' }">
-            <el-table-column prop="orderNo" :label="$t('number')" width="120" align="left">
+        <p-table :data="tableData" style="width: 100%" row-key="id" lazy :header-cell-style="headerStyle" :load="load" :tree-props="{ children: 'children', hasChildren: 'splitOrderShow' }">
+            <p-table-column prop="orderNo" :label="$t('number')" width="120" align="left">
                 <template slot-scope="{ row }">#{{ row.orderNo }}</template>
-            </el-table-column>
-            <el-table-column prop="type" :label="$t('eatWay')" width="90" align="center">
+            </p-table-column>
+            <p-table-column prop="type" :label="$t('eatWay')" width="90" align="center">
                 <template slot-scope="{ row }">{{ selectDictLabel(returMmealTypeOPtions, row.type) }}</template>
-            </el-table-column>
-            <el-table-column prop="terminalCreatedAt" :label="$t('timeofOrder')" width="110" align="center">
+            </p-table-column>
+            <p-table-column prop="terminalCreatedAt" :label="$t('timeofOrder')" width="110" align="center">
                 <template slot-scope="{ row }">
                     <div class="color333">{{ setCreatTime(row).hhss }}</div>
                     <div class="color999">{{ setCreatTime(row).year }}</div>
                 </template>
-            </el-table-column>
-            <el-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
+            </p-table-column>
+            <p-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
                 <template slot-scope="{ row }">{{ row.cardNum ? row.cardNum : '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="customerName" :label="$t('customerInfo')" width="140" align="center">
+            </p-table-column>
+            <p-table-column prop="customerName" :label="$t('customerInfo')" width="140" align="center">
                 <template slot-scope="{ row }">
                     <span>
                         {{ row.customerName ? row.customerName : '-' }}
@@ -25,30 +25,30 @@
                         {{ row.customerMobile ? ` +1 ${row.customerMobile}` : '-' }}
                     </span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="username" :label="$t('waiter')" width="140" align="center">
+            </p-table-column>
+            <p-table-column prop="username" :label="$t('waiter')" width="140" align="center">
                 <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
+            </p-table-column>
+            <p-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
                 <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipPrice}` : '-' }}</template>
-            </el-table-column>
-            <el-table-column :label="$t('total')" width="140" align="center">
+            </p-table-column>
+            <p-table-column :label="$t('total')" width="140" align="center">
                 <template slot-scope="{ row }">{{ showTotal(row) }}</template>
-            </el-table-column>
-            <el-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
+            </p-table-column>
+            <p-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
                 <template slot-scope="{ row }">{{ selectDictLabel(payTypeListOption, row.payMethodTitle) || '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
+            </p-table-column>
+            <p-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
                 <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
-            </el-table-column>
-            <el-table-column :label="$t('actions')" align="center">
-                <template slot-scope="scope">
+            </p-table-column>
+            <p-table-column :label="$t('actions')" align="center">
+                <template slot-scope="{ row }">
                     <div class="ws-noWrp">
                         <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(scope.row, scope.$index)">{{ $t('details') }}</b-button>
                     </div>
                 </template>
-            </el-table-column>
-        </el-table>
+            </p-table-column>
+        </p-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" :page-num="pagination.pageNum" :page-size="pagination.pageSize" @pagination="paginationFun" />
 
         <!-- 详情弹层 -->

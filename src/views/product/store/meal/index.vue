@@ -45,7 +45,10 @@ export default {
         }
     },
     data() {
-        return {};
+        return {
+            inputValue: '',
+            selectValue: 1
+        };
     },
 
     created() {

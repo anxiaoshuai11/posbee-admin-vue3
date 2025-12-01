@@ -28,9 +28,9 @@
                     <b-col cols="12" md="3">
                         <!--退款方式-->
                         <b-form-group :label="$t('refundWay')" label-for="input-default">
-                            <el-select class="mb-16 w-full" v-model="refundType" :placeholder="$t('selectPlease')">
-                                <el-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select class="mb-16 w-full" v-model="refundType" :placeholder="$t('selectPlease')">
+                                <p-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">

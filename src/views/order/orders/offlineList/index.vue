@@ -37,41 +37,41 @@
                     <b-col cols="12" md="2">
                         <!--订单状态-->
                         <b-form-group :label="$t('orderStatus')" label-for="input-default">
-                            <el-select v-model="orderStatus" multiple collapse-tags style="width: 100%">
-                                <el-option v-for="item in orderStatusOPtions" :key="item.id" :label="item.label" :value="item.id"></el-option>
-                            </el-select>
+                            <p-select v-model="orderStatus" multiple collapse-tags style="width: 100%">
+                                <p-option v-for="item in orderStatusOPtions" :key="item.id" :label="item.label" :value="item.id"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
-                            <el-select v-model="mealType" multiple style="width: 100%">
-                                <el-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select v-model="mealType" multiple style="width: 100%">
+                                <p-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
                         <!--支付方式-->
                         <b-form-group :label="$t('paymentMethods')" label-for="input-default">
-                            <el-select v-model="payMethod" multiple collapse-tags style="width: 100%">
-                                <el-option v-for="item in payTypeOption" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select v-model="payMethod" multiple collapse-tags style="width: 100%">
+                                <p-option v-for="item in payTypeOption" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
                         <!--点餐渠道-->
                         <b-form-group :label="$t('orderWay')" label-for="input-default">
-                            <el-select v-model="orderChannel" multiple style="width: 100%">
-                                <el-option v-for="item in orderChanelOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select v-model="orderChannel" multiple style="width: 100%">
+                                <p-option v-for="item in orderChanelOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
                         <!--服务生-->
                         <b-form-group :label="$t('waiter')" label-for="input-default">
-                            <el-select v-model="waiter" clearable style="width: 100%">
-                                <el-option v-for="item in waitersList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
-                            </el-select>
+                            <p-select v-model="waiter" clearable style="width: 100%">
+                                <p-option v-for="item in waitersList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">

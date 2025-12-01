@@ -9,10 +9,10 @@
             </div>
             <b-button variant="primary" @click="edits">{{ $t('addRole') }}</b-button>
         </div>
-        <el-table class="tables" :data="list" max-height="650" :header-cell-style="{ background: '#f3f2f7' }">
-            <el-table-column align="center" prop="name" :label="$t('role')"></el-table-column>
-            <el-table-column align="center" prop="note" :label="$t('describle')" min-width="300"></el-table-column>
-            <el-table-column :label="$t('userCount')">
+        <p-table class="tables" :data="list" max-height="650">
+            <p-table-column align="center" prop="name" :label="$t('role')"></p-table-column>
+            <p-table-column align="center" prop="note" :label="$t('describle')" min-width="300"></p-table-column>
+            <p-table-column :label="$t('userCount')">
                 <template slot-scope="scope">
                     <div class="userCount">
                         <div>{{ scope.row.memberNum }}</div>
@@ -25,8 +25,8 @@
                         </el-popover>
                     </div>
                 </template>
-            </el-table-column>
-            <el-table-column :label="$t('actions')" align="center">
+            </p-table-column>
+            <p-table-column :label="$t('actions')" align="center">
                 <template slot-scope="scope">
                     <el-button type="text" v-if="scope.row.level == 1" @click="viewsRole(scope.row)">{{ $t('view') }}</el-button>
                     <div v-else>
@@ -34,8 +34,8 @@
                         <el-button type="text" @click="deletes(scope.row)">{{ $t('delete') }}</el-button>
                     </div>
                 </template>
-            </el-table-column>
-        </el-table>
+            </p-table-column>
+        </p-table>
         <el-dialog :title="detail.name + ' ' + $t('Permissions')" :visible.sync="dialogVisible" width="800px">
             <Role disabled ref="diaRoles" key="dialogKey" title="FrontStation" :roleList="roleList" :permissionList="permissionList" :boxStyle="boxStyle" />
             <Role disabled title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="roleList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />

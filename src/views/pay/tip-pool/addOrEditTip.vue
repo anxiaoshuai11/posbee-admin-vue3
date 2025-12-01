@@ -77,9 +77,9 @@
                             <div v-if="item.contributorType == 1" style="flex: 1">
                                 <validation-provider class="w-full" #default="{ errors }" :name="$t('role')" :vid="`role${getOriginalIndex(index)}`" rules="required">
                                     <div class="w-full">
-                                        <el-select class="w-full" :key="`role${getOriginalIndex(index)}`" v-model="item.contributorId" :placeholder="$t('role')" @change="updateRoleDisabledStatus">
-                                            <el-option v-for="ob in contributorRoleList" :key="ob.roleId" :label="ob.name" :value="ob.roleId" :disabled="ob.disabled"></el-option>
-                                        </el-select>
+                                        <p-select class="w-full" :key="`role${getOriginalIndex(index)}`" v-model="item.contributorId" :placeholder="$t('role')" @change="updateRoleDisabledStatus">
+                                            <p-option v-for="ob in contributorRoleList" :key="ob.roleId" :label="ob.name" :value="ob.roleId" :disabled="ob.disabled"></p-option>
+                                        </p-select>
                                     </div>
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
@@ -88,23 +88,24 @@
                             <div v-if="item.contributorType == 2" style="flex: 1">
                                 <validation-provider class="w-full" :immediate="false" #default="{ errors }" :name="$t('employee')" :vid="`employee${getOriginalIndex(index)}`" rules="required">
                                     <div class="w-full">
-                                        <el-select
+                                        <p-select
                                             class="w-full purple-multiple-select"
                                             :key="`employee${getOriginalIndex(index)}`"
                                             v-model="item.userId"
                                             :placeholder="$t('employee')"
                                             multiple
                                             collapse-tags
+                                            adaptive-collapse
                                             @change="(value) => handleEmployeeChange(value, getOriginalIndex(index))"
                                         >
-                                            <el-option
+                                            <p-option
                                                 v-for="ob in allEmployeeList"
                                                 :key="ob.accountId"
                                                 :label="ob.nickName"
                                                 :value="ob.accountId"
                                                 :disabled="ob.disabled && !item.userId.includes(ob.accountId)"
-                                            ></el-option>
-                                        </el-select>
+                                            ></p-option>
+                                        </p-select>
                                     </div>
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
@@ -133,7 +134,7 @@
                         <div class="d-flex align-items-center">
                             <validation-provider style="flex: 1" #default="{ errors }" :name="$t('resource')" :vid="`resource${getOriginalIndex(index)}`" rules="required" class="mr-12">
                                 <div class="w-full">
-                                    <el-cascader
+                                    <p-cascader
                                         class="w-full"
                                         v-model="item.sourceType"
                                         :options="getResourceListForRow(getOriginalIndex(index))"
@@ -143,7 +144,7 @@
                                         collapse-tags
                                         @change="(selectedValues) => handleChange(selectedValues, getOriginalIndex(index))"
                                         @visible-change="(visible) => handleVisibleChange(visible, getOriginalIndex(index))"
-                                    ></el-cascader>
+                                    ></p-cascader>
                                 </div>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
@@ -166,9 +167,9 @@
                     <div v-for="(item, index) in visibleBeneficiaries" class="d-flex align-items-center mt-12 mb-20" :key="index">
                         <validation-provider #default="{ errors }" :name="$t('role')" :vid="`tipWinnerRole${getOriginalBeneficiaryIndex(index)}`" rules="required">
                             <div>
-                                <el-select v-model="item.roleId" :placeholder="$t('role')" @change="updateRoleDisabledStatus">
-                                    <el-option v-for="ob in beneficiaryRoleList" :key="ob.roleId" :label="ob.name" :value="ob.roleId" :disabled="ob.disabled"></el-option>
-                                </el-select>
+                                <p-select v-model="item.roleId" :placeholder="$t('role')" @change="updateRoleDisabledStatus">
+                                    <p-option v-for="ob in beneficiaryRoleList" :key="ob.roleId" :label="ob.name" :value="ob.roleId" :disabled="ob.disabled"></p-option>
+                                </p-select>
                             </div>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>

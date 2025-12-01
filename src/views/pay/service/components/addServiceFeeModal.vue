@@ -80,9 +80,9 @@
                     <!-- 选择税率 -->
                     <b-col cols="12" v-show="form.isTax">
                         <b-form-group class="ml-8" :label="$t('chooseTax')" label-for="chooseTax" label-cols-md="3">
-                            <el-select id="chooseTax" class="w-full" v-model="form.taxInfo" multiple :placeholder="$t('selectPlease')">
-                                <el-option v-for="item in taxOptions" :key="item.taxId" :label="item.taxName" :value="String(item.taxId)"></el-option>
-                            </el-select>
+                            <p-select id="chooseTax" class="w-full" v-model="form.taxInfo" multiple :placeholder="$t('selectPlease')">
+                                <p-option v-for="item in taxOptions" :key="item.taxId" :label="item.taxName" :value="String(item.taxId)"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <!-- 是否分配给员工？ -->

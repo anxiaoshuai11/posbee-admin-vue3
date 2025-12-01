@@ -151,9 +151,8 @@
         </b-form>
 
         <LineTitle :title="$t('mealDetails')"></LineTitle>
-
-        <el-table :data="formData.orderMealInfoVOList" class="mt-20" row-key="id" border :show-header="false" default-expand-all :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
-            <el-table-column>
+        <p-table :data="formData.orderMealInfoVOList" class="mt-20" row-key="id" border :show-header="false" default-expand-all :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+            <p-table-column>
                 <template slot-scope="{ row }">
                     <div class="flex-box">
                         <img v-show="row.image" :src="row.image" alt="" />
@@ -167,17 +166,17 @@
                         </div>
                     </div>
                 </template>
-            </el-table-column>
-            <el-table-column>
+            </p-table-column>
+            <p-table-column>
                 <template slot-scope="{ row }">x {{ row.quantity }}</template>
-            </el-table-column>
-            <el-table-column align="right">
+            </p-table-column>
+            <p-table-column align="right">
                 <template slot-scope="{ row }">
                     <small v-if="row.taxFee === 0" class="text-muted">tax exempt</small>
                     <div class="ml-2 font-medium-1">{{ '$' + unitTotal(row) }}</div>
                 </template>
-            </el-table-column>
-        </el-table>
+            </p-table-column>
+        </p-table>
 
         <div class="notes" v-if="formData.note">{{ $t('remark') }}: {{ formData.note }}</div>
         <div class="line mt-1"></div>

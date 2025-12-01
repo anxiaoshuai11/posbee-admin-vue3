@@ -162,7 +162,7 @@ export default {
     display: none !important;
 }
 
-::v-deep .el-table td.el-table__cell div[data-v-7fe58283] {
+::v-deep .el-table td.p-table__cell div[data-v-7fe58283] {
     display: flex !important;
     align-items: center !important;
 }
