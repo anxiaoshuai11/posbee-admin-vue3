@@ -174,7 +174,6 @@ export default {
                         }
                         this.emailEditData = res;
                         this.mjmlTreeJson = JSON.parse(res.contextJson || '[]');
-                        this.setHeaderTextFun(this.emailEditData.title || '');
                         //获取邮件配置详情
                         this.getEmailSettingDetail();
                         //自动保存草稿
@@ -182,7 +181,6 @@ export default {
                     });
                 } else {
                     this.mjmlTreeJson = emailOneTemplate();
-                    this.setHeaderTextFun();
                     this.getEmailSettingDetail();
                     //自动保存草稿
                     this.autoSaveFun();
@@ -225,6 +223,7 @@ export default {
                 });
 
                 if (this.action === 'create') {
+                    this.setHeaderTextFun();
                     //新建邮件的时候（编辑不用），给社区图标添加配置中的跳转地址
                     let socialLinksList = list.filter((item) => item.value !== 'Online');
                     let socialHtml = socialLinksList
@@ -243,6 +242,8 @@ export default {
                         }
                         return item;
                     });
+                } else {
+                    this.setHeaderTextFun(this.emailEditData.title || '');
                 }
             });
         },
