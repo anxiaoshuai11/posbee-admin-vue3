@@ -184,6 +184,19 @@ export default {
         },
         pageSize(val) {
             this.pagination.pageSize = val;
+        },
+        tableData: {
+            handler(newVal) {
+                // 当数据更新时，确保 keyHtml 已经设置
+                if (newVal && newVal.length > 0 && this.columnList.length > 0) {
+                    // 检查是否有列缺少 keyHtml
+                    const hasMissingKeyHtml = this.columnList.some((item) => item.active && !item.keyHtml);
+                    if (hasMissingKeyHtml) {
+                        this.setFunc();
+                    }
+                }
+            },
+            immediate: false
         }
     },
     mounted() {
