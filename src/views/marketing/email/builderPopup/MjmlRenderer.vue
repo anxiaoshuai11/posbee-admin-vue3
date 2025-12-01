@@ -2,33 +2,33 @@
     <div class="mj-node d-inline-block w-full" ref="mjNode" :data-type="node.type" :style="nodeStyle" v-if="node && !node.isDelete">
         <!-- 根据 type 渲染不同类型 -->
         <div v-if="node.type === 'mj-section'" class="mj-section" :style="attributesStyle">
-            <draggable v-model="node.children" group="mjml" handle=".drag-handle" @end="onDragEnd">
-                <template v-for="(child, index) in node.children">
-                    <MjmlRenderer
-                        :key="index"
-                        :node.sync="node.children[index]"
-                        :selectedNode="selectedNode"
-                        :disabledEdit="disabledEdit"
-                        @select="onChildSelect"
-                        @update="updateChildren(index, $event)"
-                    />
-                </template>
-            </draggable>
+            <!--<draggable v-model="node.children" group="mjml" handle=".drag-handle" @end="onDragEnd">-->
+            <template v-for="(child, index) in node.children">
+                <MjmlRenderer
+                    :key="index"
+                    :node.sync="node.children[index]"
+                    :selectedNode="selectedNode"
+                    :disabledEdit="disabledEdit"
+                    @select="onChildSelect"
+                    @update="updateChildren(index, $event)"
+                />
+            </template>
+            <!--</draggable>-->
         </div>
 
         <div v-else-if="node.type === 'mj-column'" class="mj-column" :class="{ selected: isSelected }" :style="attributesStyle" @click.capture="onSelect">
-            <draggable v-model="node.children" group="mjml" handle=".drag-handle" @end="onDragEnd">
-                <template v-for="(child, index) in node.children">
-                    <MjmlRenderer
-                        :key="index"
-                        :node.sync="node.children[index]"
-                        :selectedNode="selectedNode"
-                        :disabledEdit="disabledEdit"
-                        @select="onChildSelect"
-                        @update="updateChildren(index, $event)"
-                    />
-                </template>
-            </draggable>
+            <!--<draggable v-model="node.children" group="mjml" handle=".drag-handle" @end="onDragEnd">-->
+            <template v-for="(child, index) in node.children">
+                <MjmlRenderer
+                    :key="index"
+                    :node.sync="node.children[index]"
+                    :selectedNode="selectedNode"
+                    :disabledEdit="disabledEdit"
+                    @select="onChildSelect"
+                    @update="updateChildren(index, $event)"
+                />
+            </template>
+            <!--</draggable>-->
         </div>
         <div v-else-if="node.type === 'mj-button'" class="mj-button" :style="attributesStyle" contenteditable>
             {{ node.content }}
@@ -46,6 +46,7 @@
         <div v-else-if="node.type === 'mj-text' && node.textType === 'image'" class="mj-text-wrapper" v-html="node.content" :style="attributesStyle"></div>
         <div v-else-if="node.type === 'mj-text' && node.textType !== 'image'" class="mj-text-wrapper" :style="attributesStyle">
             <FloatingToolbarText
+                ref="floatingToolbarText"
                 :visible="showToolbar"
                 :position="toolbarPosition"
                 :otherInputFocus.sync="otherInputFocus"
@@ -381,13 +382,39 @@ export default {
                 } else {
                     this.savedRange = null;
                 }
+
+                // ⭐⭐ 关键逻辑：空段落的时候，文本变动自动设置字号为 默认当前字号 ⭐⭐
+                if (!range || range.length !== 0) return; // 光标存在 & 未选中文本
+                const index = range.index;
+                // 找到当前行
+                const [line] = quill.getLine(index);
+                if (!line) return;
+
+                // 判断是否为空段落
+                const lineText = line.domNode.innerText.trim();
+                const isEmptyLine = !lineText;
+
+                if (isEmptyLine) {
+                    quill.format('size', `${this.$refs.floatingToolbarText.fontSize || 18}px`); // ⭐ 自动设置光标字号为 18px
+                }
             });
             // 监听文本变化
-            this.quillInstance.on('text-change', () => {
+            this.quillInstance.on('text-change', (delta, oldDelta, source) => {
                 this.onQuillChange();
+
+                // ⭐⭐ 关键逻辑：空段落的时候，文本变动自动设置字号为 默认当前字号 ⭐⭐
+                if (source !== 'user') return;
+                const selection = quill.getSelection();
+                if (!selection) return;
+                const index = selection.index;
+                const length = selection.length;
+                // 当前格式
+                const currentFormats = quill.getFormat(index, length);
+                // 如果用户在空段落输入，并且没有 size，就自动设置默认字号
+                if (!currentFormats.size) {
+                    quill.format('size', `${this.$refs.floatingToolbarText.fontSize || 18}px`);
+                }
             });
-            // 监听编辑器聚焦事件
-            this.quillInstance.root.addEventListener('focus', () => {});
             // 监听编辑器失焦事件
             this.quillInstance.root.addEventListener('blur', () => {
                 // 清除之前的定时器
@@ -412,115 +439,6 @@ export default {
                 }
             });
 
-            // 监听粘贴事件，处理段落拆分并确保粘贴后工具栏保持显示并恢复光标位置
-            this.quillInstance.root.addEventListener('paste', (e) => {
-                // 清除 blur 事件设置的定时器，防止工具栏被隐藏
-                if (this.blurTimer) {
-                    clearTimeout(this.blurTimer);
-                    this.blurTimer = null;
-                }
-
-                // 如果没有在 beforeinput 中保存，在这里保存
-                if (!this.justPasted) {
-                    const currentRange = this.quillInstance.getSelection(true);
-                    if (currentRange) {
-                        this.justPasted = true;
-                        this.pasteBeforeRange = { ...currentRange };
-                        this.pasteBeforeLength = this.quillInstance.getLength();
-                    }
-                }
-
-                // 获取粘贴的文本内容
-                const clipboardData = e.clipboardData || window.clipboardData;
-                if (clipboardData) {
-                    const pastedText = clipboardData.getData('text/plain');
-
-                    // 如果粘贴的是纯文本，处理段落拆分
-                    if (pastedText && !clipboardData.getData('text/html')) {
-                        e.preventDefault();
-
-                        // 处理文本：将多个连续换行（空行）转换为段落分隔
-                        // 规则：两个或更多连续换行转换为段落分隔
-                        const paragraphs = this.processPastedTextForParagraphs(pastedText);
-
-                        // 获取当前选区
-                        const currentRange = this.quillInstance.getSelection(true);
-                        if (currentRange) {
-                            // 删除选中的文本（如果有）
-                            if (currentRange.length > 0) {
-                                this.quillInstance.deleteText(currentRange.index, currentRange.length);
-                            }
-
-                            // 插入处理后的文本
-                            this.insertTextWithParagraphs(currentRange.index, paragraphs);
-
-                            // 计算插入后的光标位置
-                            const textLength = this.calculateTextLength(paragraphs);
-                            const newIndex = currentRange.index + textLength;
-
-                            // 粘贴后，确保编辑器保持聚焦并显示工具栏，同时恢复光标位置
-                            this.$nextTick(() => {
-                                if (!this.disabledEdit) {
-                                    // 确保编辑器保持聚焦
-                                    if (document.activeElement !== this.quillInstance.root) {
-                                        this.quillInstance.root.focus();
-                                    }
-
-                                    // 延迟恢复光标位置，确保 Quill 完成插入操作
-                                    setTimeout(() => {
-                                        this.quillInstance.setSelection(newIndex, 0);
-                                        this.updateQuillSelection();
-
-                                        // 延迟清除标记，确保 setDefaultLineHeightForBlocks 能正确处理
-                                        setTimeout(() => {
-                                            this.justPasted = false;
-                                            this.pasteBeforeRange = null;
-                                            this.pasteBeforeLength = null;
-                                        }, 100);
-                                    }, 50);
-                                }
-                            });
-
-                            return;
-                        }
-                    }
-                }
-
-                // 如果不是纯文本或处理失败，使用默认粘贴行为
-                // 粘贴后，确保编辑器保持聚焦并显示工具栏，同时恢复光标位置
-                this.$nextTick(() => {
-                    if (!this.disabledEdit) {
-                        // 确保编辑器保持聚焦
-                        if (document.activeElement !== this.quillInstance.root) {
-                            this.quillInstance.root.focus();
-                        }
-
-                        // 延迟恢复光标位置，确保 Quill 完成粘贴操作
-                        setTimeout(() => {
-                            if (this.pasteBeforeRange && this.pasteBeforeLength !== null) {
-                                // 计算粘贴的内容长度
-                                const afterLength = this.quillInstance.getLength();
-                                const pastedLength = afterLength - this.pasteBeforeLength;
-
-                                // 计算粘贴内容末尾的位置
-                                // 考虑如果粘贴前有选中文本，需要减去选中文本的长度
-                                const selectedLength = this.pasteBeforeRange.length || 0;
-                                const endIndex = this.pasteBeforeRange.index + pastedLength - selectedLength;
-
-                                // 将光标移动到粘贴内容的末尾
-                                this.quillInstance.setSelection(endIndex, 0);
-                                this.updateQuillSelection();
-                            }
-                            // 延迟清除标记，确保 setDefaultLineHeightForBlocks 能正确处理
-                            setTimeout(() => {
-                                this.justPasted = false;
-                                this.pasteBeforeRange = null;
-                                this.pasteBeforeLength = null;
-                            }, 100);
-                        }, 50);
-                    }
-                });
-            });
             // 监听键盘事件，处理回车键，确保光标正确跟随
             this.quillInstance.root.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -725,12 +643,13 @@ export default {
             return null;
         },
         //基础配置弹窗
-        setBaseFloatingToolbar() {
-            return this.node?.type === 'mj-column' && nodeLastChild(this.node)?.type === 'mj-image';
-        },
-        onDragEnd() {
-            this.$emit('update', this.node);
-        },
+        // setBaseFloatingToolbar() {
+        //     return this.node?.type === 'mj-column' && nodeLastChild(this.node)?.type === 'mj-image';
+        // },
+        //拖拽预留的方法
+        // onDragEnd() {
+        //     this.$emit('update', this.node);
+        // },
         updateChildren(index, child) {
             this.$set(this.node.children, index, child);
             this.$emit('update', this.node);
@@ -975,7 +894,11 @@ export default {
         setTextLinkQuill(link) {
             if (!this.quillInstance) return;
             let range = this.savedQuillRange || this.quillInstance.getSelection(true);
-            if (!range) return;
+            // 判断是否有选中的文本：range 存在且 length > 0 表示有选中文本
+            if (!range || range.length === 0) {
+                this.$message.error(this.$t('pleaseSelectTextFirst'));
+                return;
+            }
 
             this.quillInstance.setSelection(range);
             if (link) {
@@ -1062,76 +985,6 @@ export default {
         deleteFun() {
             //调用imageSetting模块中的删除图片
             this.$bus.$emit('imageSettingsDeleteImage');
-        },
-        // 处理粘贴的文本，将多个空行转换为段落分隔
-        processPastedTextForParagraphs(text) {
-            if (!text) return [];
-
-            // 将文本按两个或更多连续换行分割成段落
-            // 使用正则表达式匹配两个或更多连续换行（包括 \r\n 和 \n）
-            // \s* 匹配可能的空白字符（空格、制表符等）
-            // (?:...) 非捕获组，匹配两个或更多连续换行
-            const paragraphs = text.split(/(?:\r?\n\s*){2,}/);
-
-            // 保留所有段落，包括可能为空的段落（但去除首尾空白）
-            return paragraphs.map((p) => p.trimEnd());
-        },
-        // 插入文本并正确处理段落
-        insertTextWithParagraphs(index, paragraphs) {
-            if (!this.quillInstance || !paragraphs || paragraphs.length === 0) return;
-
-            let currentIndex = index;
-
-            paragraphs.forEach((paragraph, paragraphIndex) => {
-                // 如果不是第一个段落，先插入两个换行来创建新段落
-                if (paragraphIndex > 0) {
-                    // 插入两个换行，Quill 会将第二个换行识别为新段落
-                    this.quillInstance.insertText(currentIndex, '\n\n', 'user');
-                    currentIndex += 2;
-                }
-
-                // 处理当前段落的内容
-                // 将段落内的单个换行转换为 <br>
-                const lines = paragraph.split(/\r?\n/);
-
-                lines.forEach((line, lineIndex) => {
-                    if (lineIndex > 0) {
-                        // 插入单个换行符（Quill 会转换为 <br>）
-                        this.quillInstance.insertText(currentIndex, '\n', 'user');
-                        currentIndex++;
-                    }
-
-                    // 插入文本内容
-                    if (line.length > 0) {
-                        this.quillInstance.insertText(currentIndex, line, 'user');
-                        currentIndex += line.length;
-                    }
-                });
-            });
-        },
-        // 计算处理后的文本长度（用于光标定位）
-        calculateTextLength(paragraphs) {
-            if (!paragraphs || paragraphs.length === 0) return 0;
-
-            let totalLength = 0;
-
-            paragraphs.forEach((paragraph, paragraphIndex) => {
-                // 如果不是第一个段落，添加两个换行
-                if (paragraphIndex > 0) {
-                    totalLength += 2;
-                }
-
-                // 计算段落内容的长度
-                const lines = paragraph.split(/\r?\n/);
-                lines.forEach((line, lineIndex) => {
-                    if (lineIndex > 0) {
-                        totalLength += 1; // 单个换行
-                    }
-                    totalLength += line.length;
-                });
-            });
-
-            return totalLength;
         }
     }
 };

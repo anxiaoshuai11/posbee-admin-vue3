@@ -2497,7 +2497,6 @@
     "upsellAllPage": "Show upsell pop-up before checkout",
     "upsellEnterPage": "Embed upsell module on the checkout page",
     "addAnother": "Add another",
-    "happyHourTips": "To use the Happy Hour feature, please upgrade the Front Station version to V3.8.18.",
     "recommendThisItem": "Recommend this item",
     "whenCustomerHaveMoreMeals": "When a customer has something from these menus or groups in their cart",
     "itemChooseCount": "{xxx} items selected",
@@ -2803,6 +2802,7 @@
     "amountsCannotDuplicate": "Tier amounts cannot be duplicated.",
     "reserveAtLeastOneTable": "Please reserve at least one table",
     "completeEmailSettingsFirst": "Please complete email settings first.",
+    "pleaseSelectTextFirst": "Please select text first",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

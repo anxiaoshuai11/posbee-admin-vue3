@@ -32,6 +32,7 @@
                     <Settings
                         ref="settings"
                         v-show="navbarId === 1"
+                        :action="action"
                         :emailEditData="emailEditData"
                         :emailSettingDetail="emailSettingDetail"
                         @changeSocialLinks="changeSocialLinksFun"
@@ -52,17 +53,17 @@
                 <!-- 右侧滚动区域 -->
                 <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" class="scroll-area">
                     <div class="builder-container">
-                        <draggable v-model="mjmlTreeJson" group="mjml" :move="dragMoveFun" @end="saveOrder">
-                            <MjmlRenderer
-                                v-for="(node, index) in mjmlTreeJson"
-                                :key="index"
-                                :node.sync="mjmlTreeJson[index]"
-                                :selectedNode="selectedNode"
-                                :disabledEdit="disabledEdit(node)"
-                                @select="onSelectNode"
-                                @update="updateNode(index, $event)"
-                            />
-                        </draggable>
+                        <!--<draggable v-model="mjmlTreeJson" group="mjml" :move="dragMoveFun" @end="saveOrder">-->
+                        <MjmlRenderer
+                            v-for="(node, index) in mjmlTreeJson"
+                            :key="index"
+                            :node.sync="mjmlTreeJson[index]"
+                            :selectedNode="selectedNode"
+                            :disabledEdit="disabledEdit(node)"
+                            @select="onSelectNode"
+                            @update="updateNode(index, $event)"
+                        />
+                        <!--</draggable>-->
                     </div>
                 </vue-perfect-scrollbar>
             </div>
@@ -110,7 +111,7 @@ export default {
         //打开弹窗的操作类型，edit为编辑，copy为复制, create为创建
         action: {
             type: String,
-            default: 'edit'
+            default: 'create'
         }
     },
     data() {
@@ -173,6 +174,7 @@ export default {
                         }
                         this.emailEditData = res;
                         this.mjmlTreeJson = JSON.parse(res.contextJson || '[]');
+                        this.setHeaderTextFun(this.emailEditData.title || '');
                         //获取邮件配置详情
                         this.getEmailSettingDetail();
                         //自动保存草稿
@@ -180,6 +182,7 @@ export default {
                     });
                 } else {
                     this.mjmlTreeJson = emailOneTemplate();
+                    this.setHeaderTextFun();
                     this.getEmailSettingDetail();
                     //自动保存草稿
                     this.autoSaveFun();
@@ -211,33 +214,36 @@ export default {
                 if (res?.instagramUrl) {
                     list.push({ label: 'Instagram', href: res.instagramUrl, value: 'Instagram' });
                 }
-                //社区媒体的配置
+                //社区媒体的配置列表
                 res.socialLinksSectionOptions = list;
                 this.emailSettingDetail = res;
-                this.setHeaderTextFun();
+
                 //给online order 按钮的添加配置中的跳转地址
                 updateMjmlAttributes(this.mjmlTreeJson, 'mj-button', (oldAttrs) => {
                     oldAttrs.href = res.websiteAddress || '';
                     return oldAttrs;
                 });
 
-                //新建邮件的时候（编辑不用），给社区图标添加配置中的跳转地址
-                let socialLinksList = list.filter((item) => item.value !== 'Online');
-                let socialHtml = socialLinksList
-                    .map((item) => {
-                        return `<a href="${item.href}" target="_blank"><img src="${this.socialList[item.value]}" width="28" height="28" alt="image" style="display:inline-block; margin:0 5px;" /></a>`;
-                    })
-                    .join('');
-
-                //给社区图标添加配置中的跳转地址
-                this.mjmlTreeJson = this.mjmlTreeJson?.map((item) => {
-                    if (item.sectionType === 'footer-social') {
-                        item.isDelete = 0;
-                        item.children[0].children[0].content = socialHtml;
+                if (this.action === 'create') {
+                    //新建邮件的时候（编辑不用），给社区图标添加配置中的跳转地址
+                    let socialLinksList = list.filter((item) => item.value !== 'Online');
+                    let socialHtml = socialLinksList
+                        .map((item) => {
+                            return `<a href="${item.href}" target="_blank"><img src="${
+                                this.socialList[item.value]
+                            }" width="28" height="28" alt="image" style="display:inline-block; margin:0 5px;" /></a>`;
+                        })
+                        .join('');
+                    //给社区图标添加配置中的跳转地址
+                    this.mjmlTreeJson = this.mjmlTreeJson?.map((item) => {
+                        if (item.sectionType === 'footer-social') {
+                            item.isDelete = 0;
+                            item.children[0].children[0].content = socialHtml;
+                            return item;
+                        }
                         return item;
-                    }
-                    return item;
-                });
+                    });
+                }
             });
         },
         //每隔一分钟自动保存一次数据
@@ -330,6 +336,10 @@ export default {
             this.settingsData = val;
         },
         setHeaderTextFun(subjectLine) {
+            //如果没有输入邮件主题，默认使用：默认主题
+            if (!subjectLine?.trim()) {
+                subjectLine = this.$t('subjectLine');
+            }
             //修改发件人和邮件主题文案
             this.mjmlTreeJson[0].children[1].children[0].content = this.updateDivText(this.mjmlTreeJson[0].children[1].children[0].content, [this.emailSettingDetail.senderName, subjectLine]);
         },
@@ -359,10 +369,10 @@ export default {
                 this.navbarId = 1;
             }
         },
-        saveOrder() {
-            // 拖拽完成后，更新mjmlTreeJson（此处预留，后续拓展）
-            // console.log('拖拽完成后的新结构:', this.mjmlTreeJson);
-        },
+        // saveOrder() {
+        //     // 拖拽完成后，更新mjmlTreeJson（此处预留，后续拓展）
+        //     // console.log('拖拽完成后的新结构:', this.mjmlTreeJson);
+        // },
         submitEmailFun(type, showSubmitLoading, callback) {
             this.$refs.settings
                 .validate()
@@ -389,10 +399,10 @@ export default {
                     this.navbarId = 1;
                 });
         },
-        dragMoveFun(e) {
-            //此处预留后续拓展拖拽功能
-            return false;
-        },
+        // dragMoveFun(e) {
+        //     //此处预留后续拓展拖拽功能
+        //     return false;
+        // },
         //添加社区图标
         addFooterSocialJsonFun(added, newVal, oldVal) {
             if (added.includes('Online')) {
@@ -430,37 +440,36 @@ export default {
             if (remove.includes('Online')) {
                 this.mjmlTreeJson = this.mjmlTreeJson.map((item) => {
                     if (item.sectionType === 'online-button') {
-                        //取消删除
                         item.isDelete = 1;
                     }
                     return item;
                 });
+            }
+            //remove 数组可能包含多项
+            let list = newVal.filter((item) => item !== 'Online');
+            let socialHtml = list
+                .map((item) => {
+                    //查找地址
+                    let href = this.emailSettingDetail?.socialLinksSectionOptions?.find((obj) => obj.value === item)?.href;
+                    //社交图标
+                    return `<a href="${href}" target="_blank"><img src="${this.socialList[item]}" width="28" height="28" alt="image" style="display:inline-block; margin:0 5px;" /></a>`;
+                })
+                .join('');
+            if (socialHtml) {
+                this.mjmlTreeJson = this.mjmlTreeJson.map((item) => {
+                    if (item?.sectionType === 'footer-social') {
+                        item.children[0].children[0].content = socialHtml;
+                    }
+                    return item;
+                });
             } else {
-                let list = newVal.filter((item) => item !== 'Online');
-                let socialHtml = list
-                    .map((item) => {
-                        //查找地址
-                        let href = this.emailSettingDetail?.socialLinksSectionOptions?.find((obj) => obj.value === item)?.href;
-                        //社交图标
-                        return `<a href="${href}" target="_blank"><img src="${this.socialList[item]}" width="28" height="28" alt="image" style="display:inline-block; margin:0 5px;" /></a>`;
-                    })
-                    .join('');
-                if (socialHtml) {
-                    this.mjmlTreeJson = this.mjmlTreeJson.map((item) => {
-                        if (item?.sectionType === 'footer-social') {
-                            item.children[0].children[0].content = socialHtml;
-                        }
-                        return item;
-                    });
-                } else {
-                    this.mjmlTreeJson = this.mjmlTreeJson?.map((item) => {
-                        if (item.sectionType === 'footer-social') {
-                            item.children[0].children[0].content = '';
-                            item.isDelete = 1;
-                        }
-                        return item;
-                    });
-                }
+                this.mjmlTreeJson = this.mjmlTreeJson?.map((item) => {
+                    if (item.sectionType === 'footer-social') {
+                        item.isDelete = 1;
+                        item.children[0].children[0].content = '';
+                    }
+                    return item;
+                });
             }
         },
         changeSocialLinksFun({ sectionType, newVal, oldVal }) {
