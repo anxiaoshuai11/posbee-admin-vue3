@@ -6,7 +6,7 @@ export function report_sale_overview(data) {
         url: 'report/sale/overview',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -16,7 +16,7 @@ export function export_report_overview(data) {
         url: `report/export/overview/new`,
         method: 'post',
         data,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -27,7 +27,7 @@ export function get_sale_counts(data) {
         url: `report/new/sale/overview`,
         method: 'POST',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -37,7 +37,7 @@ export function report_sale_order_type(data) {
         url: 'report/sale/order/type',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -47,7 +47,7 @@ export function report_sale_pay(data) {
         url: 'report/sale/pay',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -57,7 +57,7 @@ export function report_sale_card(data) {
         url: 'report/sale/card',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -67,7 +67,7 @@ export function get_card_equip_msg(data) {
         url: 'report/new/revenue/pay',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -77,7 +77,7 @@ export function get_order_report(data) {
         url: 'report/new/revenue/channel',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -87,7 +87,7 @@ export function get_over_view(data) {
         url: 'report/new/revenue',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -97,7 +97,7 @@ export function get_revenue_cash(data) {
         url: 'report/new/revenue/new/cash',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -107,7 +107,7 @@ export function get_unpaid_list(data) {
         url: 'report/new/revenue/unpaid',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -117,7 +117,7 @@ export function get_card_detail(data) {
         url: 'report/new/revenue/card',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -127,7 +127,7 @@ export function get_discount_detail(data) {
         url: 'report/new/revenue/discount',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -137,7 +137,7 @@ export function get_other_detail(data) {
         url: 'report/new/revenue/other',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -147,7 +147,7 @@ export function get_refund_detail(data) {
         url: 'report/new/revenue/refund',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -157,7 +157,7 @@ export function get_tip_detail(data) {
         url: 'report/total/tips/data',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -167,7 +167,7 @@ export function report_sale_point(data) {
         url: 'report/sale/point',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -176,7 +176,7 @@ export function report_sale_coupon(data) {
         url: 'report/sale/coupon',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -186,7 +186,7 @@ export function report_sale_tax(data) {
         url: 'report/sale/tax',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -196,7 +196,7 @@ export function report_sale_meal(data) {
         url: 'report/meal/ten',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -206,7 +206,7 @@ export function report_sale_modifier(data) {
         url: 'report/sale/modifier/ten',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -216,7 +216,7 @@ export function report_sale_modifier_top(data) {
         url: 'report/meal/modifier/ten',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -226,7 +226,7 @@ export function sale_class_statistics(data) {
         url: 'report/meal/sale/class/statistics',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -236,7 +236,7 @@ export function class_statistics(data) {
         url: 'report/meal/menu/statistics',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -246,7 +246,7 @@ export function menu_statistics(data) {
         url: 'report/meal/top/menu/statistics',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -256,7 +256,7 @@ export function report_sale_class(data) {
         url: 'report/sale/class/ten',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -266,7 +266,7 @@ export function export_report_sale_chart(params) {
         url: `report/export/sale/chart`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -277,7 +277,7 @@ export function report_sale_chart(data) {
         url: 'report/sale/chart',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -287,7 +287,7 @@ export function export_report_menu_rank(params) {
         url: `report/export/menu/rank`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -298,7 +298,7 @@ export function report_meal_info(params) {
         url: `report/meal/info`,
         method: 'get',
         params,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -308,7 +308,7 @@ export function export_report_meal_info(params) {
         url: `report/export/single/meal/analysis`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -319,7 +319,7 @@ export function report_taste_info(params) {
         url: `report/modifier/single`,
         method: 'get',
         params,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -329,7 +329,7 @@ export function export_report_taste_info(params) {
         url: `report/export/single/modifier/analysis`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -340,7 +340,7 @@ export function report_sale_meal_list(data) {
         url: 'report/new/meal/page',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -350,7 +350,7 @@ export function export_report_meal_analysis(data) {
         url: `report/export/meal/sale/new`,
         method: 'post',
         data,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -361,7 +361,7 @@ export function export_report_taste_analysis(params) {
         url: `report/export/modifier/analysis`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -372,7 +372,7 @@ export function export_menu_sale_report(data) {
         url: 'report/export/meal/sale/overview',
         method: 'post',
         data,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -383,7 +383,7 @@ export function report_sale_taste_list(data) {
         url: 'report/modifier/analysis',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -393,7 +393,7 @@ export function export_report_sale_class_analysis(params) {
         url: `report/export/sale/class`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -404,7 +404,7 @@ export function report_sale_class_list(data) {
         url: 'report/sale/class/analysis',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -414,7 +414,7 @@ export function get_meal_unsale_list(data) {
         url: 'report/meal/unsale/meal/page',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -424,7 +424,7 @@ export function export_report_pay_type(params) {
         url: `report/export/pay/type`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -435,7 +435,7 @@ export function report_pay(data) {
         url: 'report/pay',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -445,7 +445,7 @@ export function export_report_card_type(params) {
         url: `report/export/card/type`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -456,7 +456,7 @@ export function report_card(data) {
         url: 'report/card',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -466,7 +466,7 @@ export function export_report_customer_card(params) {
         url: `report/export/customer/rank`,
         method: 'get',
         params,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -477,7 +477,7 @@ export function report_customer_card(params) {
         url: `report/card/fifty`,
         method: 'get',
         params,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -487,7 +487,7 @@ export function report_customer_card_detail(params) {
         url: `report/card/sale/detail`,
         method: 'get',
         params,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -497,7 +497,7 @@ export function send_report_card_email(data) {
         url: 'report/card/email',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -516,7 +516,7 @@ export function report_sale_giftcard(data) {
         url: 'report/sale/giftcard',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -526,7 +526,7 @@ export function report_hisorder_detail(data) {
         url: 'report/his/order/detail',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -536,7 +536,7 @@ export function meal_sale_overview(data) {
         url: 'report/meal/overview',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -546,7 +546,7 @@ export function report_user_day(data) {
         url: 'report/user/day',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -556,7 +556,7 @@ export function report_user_sale_day(data) {
         url: 'report/report/user/day/list',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -566,7 +566,7 @@ export function report_user_tip(data) {
         url: 'report/report/user/tip',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -576,7 +576,7 @@ export function report_user_attendance(data) {
         url: 'report/report/user/attendance',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -586,7 +586,7 @@ export function report_user_sale(data) {
         url: 'report/report/user/sale',
         method: 'post',
         data,
-        timeout: 60000
+        timeout: 120000
     });
 }
 
@@ -596,7 +596,7 @@ export function report_export_user(data) {
         url: 'report/export/user',
         method: 'post',
         data,
-        timeout: 60000,
+        timeout: 120000,
         responseType: 'blob'
     });
 }
@@ -606,6 +606,7 @@ export function account_employee_list(data) {
     return request({
         url: 'report/report/user/info',
         method: 'post',
-        data
+        data,
+        timeout: 120000
     });
 }
