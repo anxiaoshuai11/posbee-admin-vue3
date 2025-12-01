@@ -50,19 +50,19 @@
                     <LineTitle class="mt-40" :title="$t('receivePerson')"></LineTitle>
                     <div class="mt-24 d-flex align-items-center">
                         <div class="font-small-4 w-136 d-flex justify-content-end mr-28">{{ $t('sendToWho') }}</div>
-                        <b-form-radio v-model="sendWho" v-for="(item, index) in sendWhoOptions" :key="index" class="mr-20" name="send-who" :value="item.value">
+                        <b-form-radio v-model="sendWho" v-for="(item, index) in sendWhoOptions" :key="index" class="mr-20" name="send-who" :value="item.value" @change="sendWhoChangeFun">
                             {{ item.label }}
                         </b-form-radio>
                     </div>
                     <div class="d-flex mt-24" v-if="sendWho === 3">
                         <div class="font-small-4 w-136 d-flex justify-content-end align-items-center">{{ $t('membershipScope') }}</div>
-                        <el-select v-model="formData.vipRange" class="ml-28">
-                            <el-option v-for="(item, key) in vipRangeList" :key="key" :value="item.value" :label="`${item.label}(${item.memberNum || 0}${$t('peopleunit')})`"></el-option>
-                        </el-select>
+                        <p-select v-model="formData.vipRange" class="ml-28">
+                            <p-option v-for="(item, key) in vipRangeList" :key="key" :value="item.value" :label="`${item.label}(${item.memberNum || 0}${$t('peopleunit')})`"></p-option>
+                        </p-select>
                     </div>
                     <div class="d-flex mt-24" v-if="sendWho === 3">
                         <div class="font-small-4 w-136 d-flex justify-content-end align-items-center mr-28">{{ $t('customerTags') }}</div>
-                        <el-cascader :options="tagOptions" :props="props" clearable @change="handleTagSelectionChange"></el-cascader>
+                        <p-cascader :options="tagOptions" :props="props" clearable @change="handleTagSelectionChange"></p-cascader>
                     </div>
                 </div>
             </validation-observer>
@@ -127,6 +127,12 @@ export default {
         this.getMemberNum();
     },
     methods: {
+        sendWhoChangeFun(val) {
+            //如果不是指定的会员，则清空选中的标签
+            if (val !== 3) {
+                this.selectedTags = [];
+            }
+        },
         validate() {
             return new Promise((resolve, reject) => {
                 this.$refs.sendEmailForm.validate().then((success) => {

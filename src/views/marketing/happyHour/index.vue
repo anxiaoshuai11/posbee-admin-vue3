@@ -4,7 +4,6 @@
             <div class="d-flex" style="gap: 36px; height: 48px">
                 <SubTitle :title="$t('happyHour')"></SubTitle>
             </div>
-            <span class="ml-20 color999">{{ $t('happyHourTips') }}</span>
         </div>
         <div class="default-card p-20 d-flex justify-content-between align-items-center">
             <b-row class="align-items-center">

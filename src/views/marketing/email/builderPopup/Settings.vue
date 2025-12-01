@@ -85,6 +85,11 @@ export default {
         emailEditData: {
             type: Object,
             default: () => {}
+        },
+        //操作类型 create 或 copy 或 edit
+        action: {
+            type: String,
+            default: 'create'
         }
     },
     data() {
@@ -110,7 +115,7 @@ export default {
                     return;
                 }
                 //如果没有配置社区图标的地址，则 不显示这个按钮
-                if (!this.emailEditData?.id) {
+                if (!this.emailEditData?.id && this.action === 'create') {
                     if (newVal.websiteAddress) {
                         this.settingsData.socialLinksChecked.push('Online');
                     }
@@ -123,34 +128,33 @@ export default {
                     if (newVal.instagramUrl) {
                         this.settingsData.socialLinksChecked.push('Instagram');
                     }
+                    this.oldSocialLinksChecked = JSON.parse(JSON.stringify(this.settingsData.socialLinksChecked));
                 }
-                this.oldSocialLinksChecked = JSON.parse(JSON.stringify(this.settingsData.socialLinksChecked));
                 //社交媒体配置
                 this.socialLinksSectionOptions = newVal.socialLinksSectionOptions;
 
-                if (!this.emailEditData?.id) {
-                    let params = {
-                        sectionType: ['footer-social', 'online-button'],
-                        newVal: this.settingsData.socialLinksChecked,
-                        oldVal: ['Online', 'Facebook', 'Twitter', 'Instagram']
-                    };
+                if (!this.emailEditData?.id && this.action === 'create') {
                     //init社区图标的显示，更新footer-social和online-button的图标
-                    this.$emit('changeSocialLinks', params);
+                    this.changeSocialLinksFun(this.settingsData.socialLinksChecked);
+                }
+                if (['edit', 'copy'].includes(this.action)) {
+                    //编辑数据回填
+                    this.settingsData.campaignName = this.emailEditData.campaignName || '';
+                    this.settingsData.subjectLine = this.emailEditData.title || '';
+                    this.settingsData.previewText = this.emailEditData.previewText || '';
+                    if (this.emailEditData?.emailStyles?.socialLinksChecked) {
+                        //过滤已经不存在的社交媒体选项
+                        this.settingsData.socialLinksChecked = this.emailEditData.emailStyles?.socialLinksChecked?.filter((check) => {
+                            return this.socialLinksSectionOptions.some((option) => option.value === check);
+                        });
+                        this.oldSocialLinksChecked = JSON.parse(JSON.stringify(this.settingsData.socialLinksChecked));
+                        //init社区图标的显示，更新footer-social和online-button的图标
+                        this.changeSocialLinksFun(this.settingsData.socialLinksChecked);
+                    }
                 }
             },
             immediate: true
         },
-        emailEditData(newVal) {
-            //编辑数据回填
-            this.settingsData.campaignName = newVal.campaignName || '';
-            this.settingsData.subjectLine = newVal.title || '';
-            this.settingsData.previewText = newVal.previewText || '';
-            if (newVal.emailStyles.socialLinksChecked) {
-                this.settingsData.socialLinksChecked = newVal.emailStyles.socialLinksChecked;
-                this.oldSocialLinksChecked = JSON.parse(JSON.stringify(this.settingsData.socialLinksChecked));
-            }
-        },
-
         settingsData: {
             handler(newVal) {
                 this.$emit('dataChange', newVal);
@@ -159,6 +163,14 @@ export default {
         }
     },
     methods: {
+        //更新社交媒体图标
+        changeSocialLinksFun(socialLinksChecked) {
+            this.$emit('changeSocialLinks', {
+                sectionType: ['footer-social', 'online-button'],
+                newVal: socialLinksChecked,
+                oldVal: ['Online', 'Facebook', 'Twitter', 'Instagram']
+            });
+        },
         //表单校验
         validate() {
             return new Promise((resolve, reject) => {

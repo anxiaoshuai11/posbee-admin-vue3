@@ -12,7 +12,7 @@ export function fontFamilyFun(fontFamily) {
 }
 //字号
 export function fontSizeFun(fontSize) {
-    return [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 64];
+    return [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 60, 72];
 }
 //对齐
 export function alignFun() {
