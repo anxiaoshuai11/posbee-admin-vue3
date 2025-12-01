@@ -39,7 +39,7 @@
     "exceljs": "^4.4.0",
     "file-loader": "^6.2.0",
     "file-saver": "^2.0.5",
-    "front-ui-admin": "^1.1.0",
+    "front-ui-admin": "^1.1.21",
     "js-md5": "^0.7.3",
     "jsonwebtoken": "8.5.1",
     "leaflet": "1.6.0",

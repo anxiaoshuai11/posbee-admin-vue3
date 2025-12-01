@@ -55,9 +55,9 @@
                     <b-col cols="12" md="2">
                         <!--支付方式-->
                         <b-form-group :label="$t('paymentMethods')" label-for="input-default">
-                            <el-select class="mb-16 w-full" v-model="payType" :placeholder="$t('selectPlease')">
-                                <el-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select class="mb-16 w-full" v-model="payType" :placeholder="$t('selectPlease')">
+                                <p-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
@@ -70,9 +70,9 @@
                     <!-- 点餐渠道 -->
                     <b-col cols="12" md="2" sm="12">
                         <b-form-group :label="$t('orderWay')" label-for="input-default">
-                            <el-select class="mb-16 w-full" v-model="payWay" multiple collapse-tags :placeholder="$t('selectPlease')" @change="changePayWay">
-                                <el-option v-for="item in payWayOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select class="mb-16 w-full" v-model="payWay" multiple collapse-tags :placeholder="$t('selectPlease')" @change="changePayWay">
+                                <p-option v-for="item in payWayOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
@@ -94,9 +94,9 @@
                     <b-col cols="12" md="2" sm="12">
                         <!--服务生-->
                         <b-form-group :label="$t('waiter')" label-for="input-default">
-                            <el-select class="mb-16 w-full" v-model="serverId" :placeholder="$t('selectPlease')">
-                                <el-option v-for="item in waitersList" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
+                            <p-select class="mb-16 w-full" v-model="serverId" :placeholder="$t('selectPlease')">
+                                <p-option v-for="item in waitersList" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
                         </b-form-group>
                     </b-col>
                 </b-row>

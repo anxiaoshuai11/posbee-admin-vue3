@@ -9,10 +9,10 @@
                     <feather-icon v-if="ruleForm.options.length > 2 && item.value != 'diyTip'" class="dragTips" icon="ListIcon" size="24" />
                     <div class="flex-box" v-if="!isNaN(item.value)">
                         <el-form-item>
-                            <el-select v-model="item.type" @change="changeSelect(item)">
-                                <el-option :label="$t('percentage')" value="1"></el-option>
-                                <el-option :label="$t('fixedAmount')" value="2"></el-option>
-                            </el-select>
+                            <p-select v-model="item.type" @change="changeSelect(item)">
+                                <p-option :label="$t('percentage')" value="1"></p-option>
+                                <p-option :label="$t('fixedAmount')" value="2"></p-option>
+                            </p-select>
                         </el-form-item>
                         <el-form-item v-if="item.type == 2" :prop="`options[${index}].value`" :rules="rules.exced">
                             <el-input @input="(val) => dollarInputFun('value', item)" type="number" style="width: 300px" v-model="item.value" :placeholder="$t('pleaseEnter')">

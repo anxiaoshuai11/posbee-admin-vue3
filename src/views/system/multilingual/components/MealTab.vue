@@ -186,7 +186,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-::v-deep .el-table td.el-table_cell div {
+::v-deep .el-table td.p-table_cell div {
     display: flex !important;
     align-items: center !important;
 }

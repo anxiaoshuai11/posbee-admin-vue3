@@ -24,15 +24,15 @@
             </div>
             <div class="item" v-if="!visitToken">
                 <span class="sendfont">{{ $t('createCardStore') }}</span>
-                <el-select v-model="form.merchantId" @change="getEmployeeList">
-                    <el-option v-for="item in storeList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
-                </el-select>
+                <p-select v-model="form.merchantId" @change="getEmployeeList">
+                    <p-option v-for="item in storeList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></p-option>
+                </p-select>
             </div>
             <div class="item">
                 <span class="sendfont">{{ $t('employee') }}</span>
-                <el-select v-model="form.userId">
-                    <el-option v-for="item in employeeList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
-                </el-select>
+                <p-select v-model="form.userId">
+                    <p-option v-for="item in employeeList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></p-option>
+                </p-select>
             </div>
             <div class="item">
                 <span class="sendfont">{{ $t('cardCount') }}</span>
@@ -48,54 +48,46 @@
             </div>
         </div>
         <div v-loading="loading" class="default-card marketBody">
-            <el-table
-                ref="filterTable"
-                :data="listDetail.pageVOs.list"
-                :summary-method="getSummaries"
-                show-summary
-                :header-cell-style="{ background: '#f3f2f7' }"
-                @sort-change="sortChange"
-                style="width: 100%; height: 60vh; overflow: auto"
-            >
-                <el-table-column label="#" type="index" width="60"></el-table-column>
-                <el-table-column property="giftCardNum" :label="$t('giftCardNum')" width="300"></el-table-column>
-                <el-table-column :label="$t('currentBalance')" sortable="custom">
+            <p-table ref="filterTable" :data="listDetail.pageVOs.list" :summary-method="getSummaries" show-summary @sort-change="sortChange" style="width: 100%; height: 60vh; overflow: auto">
+                <p-table-column label="#" type="index" width="60"></p-table-column>
+                <p-table-column property="giftCardNum" :label="$t('giftCardNum')" width="300"></p-table-column>
+                <p-table-column :label="$t('currentBalance')" sortable="custom">
                     <template slot-scope="scope">
                         <div>${{ (scope.row.remainAmount / 100).toFixed(2) }}</div>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('cumulativeTotalUsage')" sortable="custom">
+                </p-table-column>
+                <p-table-column :label="$t('cumulativeTotalUsage')" sortable="custom">
                     <template slot-scope="scope">
                         <div>${{ (scope.row.cumulativeAmount / 100).toFixed(2) }}</div>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('totalAccumulatedRecharge')" sortable="custom" width="150">
+                </p-table-column>
+                <p-table-column :label="$t('totalAccumulatedRecharge')" sortable="custom" width="150">
                     <template slot-scope="scope">
                         <div>${{ (scope.row.purchaseAmount / 100).toFixed(2) }}</div>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('createCardTime')" sortable="custom">
+                </p-table-column>
+                <p-table-column :label="$t('createCardTime')" sortable="custom">
                     <template slot-scope="scope">
                         <div>
                             {{ formatTime(scope.row.createTime) }}
                         </div>
                     </template>
-                </el-table-column>
-                <el-table-column :label="$t('lastUseTime')" sortable="custom">
+                </p-table-column>
+                <p-table-column :label="$t('lastUseTime')" sortable="custom">
                     <template slot-scope="scope">
                         <div>
                             {{ formatTime(scope.row.updateTime) }}
                         </div>
                     </template>
-                </el-table-column>
-                <el-table-column v-if="!visitToken" property="merchantName" :label="$t('merchant')" width="200"></el-table-column>
-                <el-table-column property="userName" :label="$t('employee')" width="120"></el-table-column>
-                <el-table-column :label="$t('actions')" width="80">
+                </p-table-column>
+                <p-table-column v-if="!visitToken" property="merchantName" :label="$t('merchant')" width="200"></p-table-column>
+                <p-table-column property="userName" :label="$t('employee')" width="120"></p-table-column>
+                <p-table-column :label="$t('actions')" width="80">
                     <template slot-scope="scope">
                         <el-button type="text" @click="showDetail(scope.row)">{{ $t('details') }}</el-button>
                     </template>
-                </el-table-column>
-            </el-table>
+                </p-table-column>
+            </p-table>
 
             <div class="marketFooter">
                 <div>{{ langReplace($t('totalObj'), [listDetail.pageVOs.total]) }}</div>

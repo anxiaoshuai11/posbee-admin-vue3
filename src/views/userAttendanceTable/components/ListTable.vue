@@ -1,7 +1,7 @@
 <template>
     <div class="position-relative">
         <!-- class="table_1" -->
-        <el-table
+        <p-table
             ref="table"
             :data="tableData"
             :summary-method="getSummaries"
@@ -14,25 +14,25 @@
             :tree-props="{ children: 'children' }"
             :expand-row-keys="expandedRowKeys"
         >
-            <el-table-column prop="accountName" min-width="150" :label="$t('employee')" fixed>
+            <p-table-column prop="accountName" min-width="150" :label="$t('employee')" fixed>
                 <template slot-scope="scope">
                     <span v-if="scope.row.clockInId === null">{{ scope.row.accountName }}</span>
                     <span v-else></span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="roleName" min-width="150" :label="$t('role')">
+            </p-table-column>
+            <p-table-column prop="roleName" min-width="150" :label="$t('role')">
                 <template slot-scope="scope">
                     <span v-if="scope.row.clockInId === null">{{ scope.row.roleName }}</span>
                     <span v-else></span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="dateStr" min-width="120" :label="$t('date')">
+            </p-table-column>
+            <p-table-column prop="dateStr" min-width="120" :label="$t('date')">
                 <template slot-scope="scope">
                     <span v-if="scope.row.clockInId === null"></span>
                     <span v-else>{{ scope.row.dateStr }}</span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="workHours" min-width="200" sortable="custom">
+            </p-table-column>
+            <p-table-column prop="workHours" min-width="200" sortable="custom">
                 <template slot="header">
                     {{ $t('workingHours') }}
                     <div style="display: inline-block; position: relative; top: 5px" id="working-hours" class="popover-icon"></div>
@@ -44,22 +44,22 @@
                     <span v-if="shouldShowEmptyHours(scope.row)"></span>
                     <span v-else>{{ valueToFixed(scope.row.workHoursHours, true) }}</span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="paidBreakHours" min-width="180" sortable="custom">
+            </p-table-column>
+            <p-table-column prop="paidBreakHours" min-width="180" sortable="custom">
                 <template slot="header">{{ $t('paidRestHours') }}</template>
                 <template slot-scope="scope">
                     <span v-if="shouldShowEmptyHours(scope.row)"></span>
                     <span v-else>{{ valueToFixed(scope.row.paidBreakHoursHours) }}</span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="unpaidBreakHours" min-width="180" sortable="custom">
+            </p-table-column>
+            <p-table-column prop="unpaidBreakHours" min-width="180" sortable="custom">
                 <template slot="header">{{ $t('unpaidRestHours') }}</template>
                 <template slot-scope="scope">
                     <span v-if="shouldShowEmptyHours(scope.row)"></span>
                     <span v-else>{{ valueToFixed(scope.row.unpaidBreakHoursHours) }}</span>
                 </template>
-            </el-table-column>
-            <el-table-column prop="clockTime" min-width="280" sortable="custom">
+            </p-table-column>
+            <p-table-column prop="clockTime" min-width="280" sortable="custom">
                 <template slot="header">
                     {{ $t('clockInHours') }}
                     <div style="display: inline-block; position: relative; top: 5px" id="clockIn-hours" class="popover-icon"></div>
@@ -71,8 +71,8 @@
                     <span v-if="shouldShowEmptyHours(scope.row)"></span>
                     <span v-else>{{ valueToFixed(scope.row.clockTimeHours) }}</span>
                 </template>
-            </el-table-column>
-            <el-table-column :label="$t('clockTime')" min-width="400">
+            </p-table-column>
+            <p-table-column :label="$t('clockTime')" min-width="400">
                 <template slot-scope="scope">
                     <div class="ws-noWrp" v-if="scope.row.clockInId === null">
                         <span></span>
@@ -87,9 +87,9 @@
                         <span v-if="!scope.row.clockTimeListVOS">-</span>
                     </div>
                 </template>
-            </el-table-column>
+            </p-table-column>
 
-            <el-table-column :label="$t('actions')" min-width="160" fixed="right">
+            <p-table-column :label="$t('actions')" min-width="160" fixed="right">
                 <template slot-scope="{ row }">
                     <div class="ws-noWrp" v-if="row.clockInId !== null">
                         <b-button variant="flat-primary" class="p-0 mr-1" @click="openEdit(row)">{{ $t('modify') }}</b-button>
@@ -97,8 +97,8 @@
                     </div>
                     <span v-else></span>
                 </template>
-            </el-table-column>
-        </el-table>
+            </p-table-column>
+        </p-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
         <!-- 修改打卡记录 -->
         <EditModal ref="EditModalRef" :id="clockInId" :accountList="accountList" @confirm="editClock" />
@@ -316,7 +316,7 @@ export default {
     color: red;
 }
 // 总计行文字加粗
-::v-deep .el-table__footer .el-table__cell {
+::v-deep .el-table__footer .p-table__cell {
     font-weight: bold;
     font-size: 15px;
 }
@@ -324,7 +324,7 @@ export default {
 ::v-deep .el-table__row[class*='el-table__row--level-0'] {
     background-color: #e6f7ff;
     cursor: pointer;
-    .el-table__cell {
+    .p-table__cell {
         font-weight: bold;
     }
 }

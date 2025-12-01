@@ -9,22 +9,22 @@
     >
         <b-tabs v-model="tabIndex" class="modal-tabs">
             <b-tab :title="`${$t('confirmCheckTable.group')}(${complexGroupNum})`" :title-item-class="!complexGroupNum ? 'd-none' : ''">
-                <el-table :data="complexDatas.groups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')"></el-table-column>
-                    <el-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                <p-table :data="complexDatas.groups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')"></p-table-column>
+                    <p-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
             </b-tab>
             <b-tab :title="`${$t('meal')}(${complexMealChangeNum})`" :title-item-class="!complexMealChangeNum ? 'd-none' : ''">
-                <el-table :data="visibleData" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="mealName" :label="$t('confirmCheckTable.mealName')" width="250">
+                <p-table :data="visibleData" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="mealName" :label="$t('confirmCheckTable.mealName')" width="250">
                         <template slot-scope="scope">
                             <div class="meal-box">
                                 <span>{{ scope.row.mealName }}</span>
@@ -33,19 +33,19 @@
                                 </el-popover>
                             </div>
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="specificationsName" :label="$t('specification')" width="130"></el-table-column>
-                    <el-table-column prop="modifierGroupName" :label="$t('charge')" width="130"></el-table-column>
-                    <el-table-column prop="modifierName" :label="$t('confirmCheckTable.modifier')" width="138"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                    </p-table-column>
+                    <p-table-column prop="specificationsName" :label="$t('specification')" width="130"></p-table-column>
+                    <p-table-column prop="modifierGroupName" :label="$t('charge')" width="130"></p-table-column>
+                    <p-table-column prop="modifierName" :label="$t('confirmCheckTable.modifier')" width="138"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
                 <Pagination
                     style="margin: 0px !important; padding-left: 0px !important; padding-right: 0px !important"
                     :tableData="visibleData"
@@ -134,7 +134,7 @@ export default {
 ::v-deep .el-table::before {
     display: none !important;
 }
-::v-deep .el-table .el-table__cell {
+::v-deep .el-table .p-table__cell {
     padding: 5px 0 !important;
 }
 .modal-tabs {

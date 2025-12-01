@@ -22,9 +22,9 @@
                 <b-button variant="primary" size="sm" @click="addUrl">{{ $t('onlineOrderURL') }}</b-button>
             </b-form-group>
             <b-form-group class="mt-32" :label="$t('sendTime')" label-align="right" label-cols="2">
-                <el-select v-model="sendState" @change="changeSendState">
-                    <el-option v-for="(item, key) in sendList" :key="key" :value="item.id" :label="item.label"></el-option>
-                </el-select>
+                <p-select v-model="sendState" @change="changeSendState">
+                    <p-option v-for="(item, key) in sendList" :key="key" :value="item.id" :label="item.label"></p-option>
+                </p-select>
             </b-form-group>
             <b-form-group v-if="sendState == 2" label-align="right" label-cols="2">
                 <template #label>
@@ -275,27 +275,6 @@ export default {
     .timeFormItem {
         .el-form-item__content {
             margin-left: 20px !important;
-        }
-    }
-}
-
-// 级联选择器样式
-::v-deep .el-cascader {
-    width: 100%;
-
-    .el-cascader__tags {
-        .el-tag {
-            background-color: #8b5cf6;
-            border-color: #8b5cf6;
-            color: white;
-
-            .el-tag__close {
-                color: white;
-
-                &:hover {
-                    background-color: rgba(255, 255, 255, 0.2);
-                }
-            }
         }
     }
 }

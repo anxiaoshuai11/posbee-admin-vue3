@@ -9,40 +9,40 @@
     >
         <b-tabs v-model="tabIndex" class="modal-tabs">
             <b-tab :title="`${$t('confirmCheckTable.group')}(${simpleGroupNum})`" :title-item-class="!simpleGroupNum ? 'd-none' : ''">
-                <el-table :data="simpleDatas.groups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')"></el-table-column>
-                    <el-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                <p-table :data="simpleDatas.groups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')"></p-table-column>
+                    <p-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
             </b-tab>
             <b-tab :title="`${$t('meal')}(${simpleMealNum})`" :title-item-class="!simpleMealNum ? 'd-none' : ''">
-                <el-table class="fixed-header-table" :data="visibleData" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="mealName" :label="$t('confirmCheckTable.mealName')" width="280">
+                <p-table class="fixed-header-table" :data="visibleData" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="mealName" :label="$t('confirmCheckTable.mealName')" width="280">
                         <template slot-scope="{ row }">
                             <div>
                                 {{ row.mealName }}
                                 <span v-show="row.specificationsName" style="color: gray">({{ row.specificationsName }})</span>
                             </div>
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')" width="180"></el-table-column>
-                    <el-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                    </p-table-column>
+                    <p-table-column prop="groupName" :label="$t('confirmCheckTable.groupName')" width="180"></p-table-column>
+                    <p-table-column prop="menuName" :label="$t('confirmCheckTable.menuName')"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
                 <Pagination
                     style="margin: 0px !important; padding-left: 0px !important; padding-right: 0px !important"
                     :tableData="visibleData"
@@ -52,31 +52,31 @@
                 />
             </b-tab>
             <b-tab :title="`${$t('charge')}(${simpleModifierGroupNum})`" :title-item-class="!simpleModifierGroupNum ? 'd-none' : ''">
-                <el-table :data="simpleDatas.modifierGroups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="modifierGroupName" :label="$t('charge')"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                <p-table :data="simpleDatas.modifierGroups" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="modifierGroupName" :label="$t('charge')"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
             </b-tab>
             <b-tab :title="`${$t('confirmCheckTable.modifier')}(${simpleModifierNum})`" :title-item-class="!simpleModifierNum ? 'd-none' : ''">
-                <el-table :data="modifierList" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
-                    <el-table-column prop="modifierName" :label="$t('confirmCheckTable.modifier')"></el-table-column>
-                    <el-table-column prop="modifierGroupName" :label="$t('charge')"></el-table-column>
-                    <el-table-column prop="afterChange" :label="$t('changeAfter')">
+                <p-table :data="modifierList" style="width: 100%" height="380" :cell-style="{ padding: '5px 0' }">
+                    <p-table-column prop="modifierName" :label="$t('confirmCheckTable.modifier')"></p-table-column>
+                    <p-table-column prop="modifierGroupName" :label="$t('charge')"></p-table-column>
+                    <p-table-column prop="afterChange" :label="$t('changeAfter')">
                         <template slot-scope="{ row }">
                             <div>
                                 <span v-show="row.isCheck">{{ $t('print') }}</span>
                                 <span style="color: red" v-show="!row.isCheck">{{ $t('notPrint') }}</span>
                             </div>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
             </b-tab>
         </b-tabs>
         <div v-show="tabIndex == 1" style="position: absolute; right: 22px; top: 13px">

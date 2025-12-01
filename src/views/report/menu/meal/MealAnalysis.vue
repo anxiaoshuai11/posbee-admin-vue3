@@ -27,10 +27,10 @@
                             <span class="color695AFF pl-8">{{ resultData.totalNum }}</span>
                         </div>
                     </div>
-                    <el-select v-model="collapseStatus" @change="collapseChange">
-                        <el-option :label="$t('collspaceOpen')" :value="true"></el-option>
-                        <el-option :label="$t('collspaceClose')" :value="false"></el-option>
-                    </el-select>
+                    <p-select v-model="collapseStatus" @change="collapseChange">
+                        <p-option :label="$t('collspaceOpen')" :value="true"></p-option>
+                        <p-option :label="$t('collspaceClose')" :value="false"></p-option>
+                    </p-select>
                 </div>
                 <div class="table">
                     <div class="table-th table-tr">

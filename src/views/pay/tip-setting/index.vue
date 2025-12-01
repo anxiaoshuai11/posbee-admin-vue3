@@ -101,9 +101,9 @@
                             <el-input style="width: 200px" v-model="ruleForm.gratuityNumber"></el-input>
                         </el-form-item>
                         <div>{{ $t('gratuityInputAfter') }}</div>
-                        <el-select v-model="ruleForm.gratuityType">
-                            <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                        </el-select>
+                        <p-select v-model="ruleForm.gratuityType">
+                            <p-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                        </p-select>
                         <el-form-item style="margin: 0 10px" label="" prop="gratuityPercent">
                             <el-input style="width: 200px" v-model="ruleForm.gratuityPercent">
                                 <template v-if="ruleForm.gratuityType == 1" slot="prepend">$</template>

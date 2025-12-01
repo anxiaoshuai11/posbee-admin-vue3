@@ -11,10 +11,10 @@
                 <span class="text-nowrap">{{ $t('addPointsItem') }}</span>
             </b-button>
             <div class="meal-list">
-                <el-table :data="mealList" border class="meal-table" height="500px">
-                    <el-table-column prop="realName" :label="$t('mealName')"></el-table-column>
-                    <el-table-column prop="groupName" :label="$t('mealGroup')"></el-table-column>
-                    <el-table-column :label="$t('requiredPoints')">
+                <p-table :data="mealList" border class="meal-table" height="500px">
+                    <p-table-column prop="realName" :label="$t('mealName')"></p-table-column>
+                    <p-table-column prop="groupName" :label="$t('mealGroup')"></p-table-column>
+                    <p-table-column :label="$t('requiredPoints')">
                         <template #default="scope">
                             <el-input
                                 v-model="scope.row.point"
@@ -26,26 +26,26 @@
                                 @blur="handlePointBlur(scope.row)"
                             ></el-input>
                         </template>
-                    </el-table-column>
+                    </p-table-column>
                     <!-- <el-table-column :label="$t('purchaseLimitNumber')">
                         <template #default="scope">
-                            <el-select v-model="scope.row.purchaseLimit"
+                            <p-select v-model="scope.row.purchaseLimit"
                                 @change="handlePurchaseLimitChange($event, scope.row)">
-                                <el-option v-for="item in purchaseLimitNumberList" :key="item.id" :label="item.name"
-                                    :value="item.id"></el-option>
-                            </el-select>
+                                <p-option v-for="item in purchaseLimitNumberList" :key="item.id" :label="item.name"
+                                    :value="item.id"></p-option>
+                            </p-select>
                             <el-input-number v-model="scope.row.limitNum" :min="1"
                                 @change="handleLimitNumChange($event, scope.row)"></el-input-number>
                         </template>
                     </el-table-column> -->
-                    <el-table-column :label="$t('actions')" width="120">
+                    <p-table-column :label="$t('actions')" width="120">
                         <template #default="scope">
                             <b-button size="sm" variant="flat-primary" @click="removeMeal(scope.$index)">
                                 {{ $t('delete') }}
                             </b-button>
                         </template>
-                    </el-table-column>
-                </el-table>
+                    </p-table-column>
+                </p-table>
                 <div class="footer-btn d-flex justify-content-end">
                     <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="handleCancel">{{ $t('cancel') }}</b-button>
                     <SubmitButton :text="$t('confirmBtn')" :loading="isLoading" @click="handleSave" />

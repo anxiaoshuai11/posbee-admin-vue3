@@ -20,43 +20,43 @@
         <div class="tabs">
             <el-tabs v-model="activeName" type="card" @tab-click="handleClick">
                 <el-tab-pane :label="$t('rechargeRecord')" name="rechargeRecord">
-                    <el-table v-loading="payLoading" ref="filterTable" :data="payPageList.list" max-height="330px" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
-                        <el-table-column :label="$t('rechargeTtime')" sortable="custom" width="200">
+                    <p-table v-loading="payLoading" ref="filterTable" :data="payPageList.list" max-height="330px" @sort-change="sortChange">
+                        <p-table-column :label="$t('rechargeTtime')" sortable="custom" width="200">
                             <template slot-scope="scope">
                                 <div>
                                     {{ formatTime(scope.row.createTime) }}
                                 </div>
                             </template>
-                        </el-table-column>
-                        <el-table-column :label="$t('rechargeCount')" sortable="custom">
+                        </p-table-column>
+                        <p-table-column :label="$t('rechargeCount')" sortable="custom">
                             <template slot-scope="scope">
                                 <div>${{ (scope.row.totalAmount / 100).toFixed(2) }}</div>
                             </template>
-                        </el-table-column>
-                        <el-table-column :label="$t('amountGift')" sortable="custom">
+                        </p-table-column>
+                        <p-table-column :label="$t('amountGift')" sortable="custom">
                             <template slot-scope="scope">
                                 <div>${{ (scope.row.bonusAmount / 100).toFixed(2) }}</div>
                             </template>
-                        </el-table-column>
-                        <el-table-column :label="$t('cardBalance')" sortable="custom">
+                        </p-table-column>
+                        <p-table-column :label="$t('cardBalance')" sortable="custom">
                             <template slot-scope="scope">
                                 <div>${{ (scope.row.remainAmount / 100).toFixed(2) }}</div>
                             </template>
-                        </el-table-column>
+                        </p-table-column>
 
-                        <el-table-column :label="$t('paymentMethods')">
+                        <p-table-column :label="$t('paymentMethods')">
                             <template slot-scope="scope">
                                 <span>{{ selectDictLabel(payTypeListOption, scope.row.payMethodTitle) }}</span>
                                 <span v-if="scope.row.payMethodTitle == '&_&_Swipe_Bank_Card'">(****{{ scope.row.cardLastNum }})</span>
                             </template>
-                        </el-table-column>
-                        <el-table-column property="merchantName" :label="$t('merchant')" width="200"></el-table-column>
-                        <el-table-column :label="$t('orderNumber')">
+                        </p-table-column>
+                        <p-table-column property="merchantName" :label="$t('merchant')" width="200"></p-table-column>
+                        <p-table-column :label="$t('orderNumber')">
                             <template slot-scope="scope">
                                 <div v-if="scope.row.orderNo && scope.row.orderNo.length">#{{ scope.row.orderNo }}</div>
                             </template>
-                        </el-table-column>
-                    </el-table>
+                        </p-table-column>
+                    </p-table>
 
                     <div class="marketFooter">
                         <div>{{ langReplace($t('totalObj'), [payPageList.total]) }}</div>
@@ -73,34 +73,34 @@
                     </div>
                 </el-tab-pane>
                 <el-tab-pane :label="$t('useRecord')" name="useRecord">
-                    <el-table v-loading="useLoading" ref="filterTable" :data="usePageList.list" max-height="330px" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange2">
-                        <el-table-column :label="$t('useTime')" sortable="custom">
+                    <p-table v-loading="useLoading" ref="filterTable" :data="usePageList.list" max-height="330px" @sort-change="sortChange2">
+                        <p-table-column :label="$t('useTime')" sortable="custom">
                             <template slot-scope="scope" width="200">
                                 <div>
                                     {{ formatTime(scope.row.createTime) }}
                                 </div>
                             </template>
-                        </el-table-column>
-                        <el-table-column :label="$t('useAmount')" sortable="custom">
+                        </p-table-column>
+                        <p-table-column :label="$t('useAmount')" sortable="custom">
                             <template slot-scope="scope">
                                 <div :class="{ isWarn: scope.row.type == 2 }">
                                     <span style="font-size: 20px" v-if="scope.row.type == 2">-</span>
                                     ${{ (scope.row.cumulativeAmount / 100).toFixed(2) }}
                                 </div>
                             </template>
-                        </el-table-column>
-                        <el-table-column :label="$t('cardBalance')" sortable="custom">
+                        </p-table-column>
+                        <p-table-column :label="$t('cardBalance')" sortable="custom">
                             <template slot-scope="scope">
                                 <div>${{ (scope.row.remainAmount / 100).toFixed(2) }}</div>
                             </template>
-                        </el-table-column>
-                        <el-table-column property="merchantName" width="300" :label="$t('merchant')"></el-table-column>
-                        <el-table-column :label="$t('orderNumber')">
+                        </p-table-column>
+                        <p-table-column property="merchantName" width="300" :label="$t('merchant')"></p-table-column>
+                        <p-table-column :label="$t('orderNumber')">
                             <template slot-scope="scope">
                                 <div v-if="scope.row.orderNo && scope.row.orderNo.length" @click="toDetail(scope.row)" style="color: #6b5aff; cursor: pointer">#{{ scope.row.orderNo }}</div>
                             </template>
-                        </el-table-column>
-                    </el-table>
+                        </p-table-column>
+                    </p-table>
 
                     <div class="marketFooter">
                         <div>{{ langReplace($t('totalObj'), [usePageList.total]) }}</div>

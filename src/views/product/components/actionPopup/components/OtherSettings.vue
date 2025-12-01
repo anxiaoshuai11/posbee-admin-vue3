@@ -38,7 +38,7 @@
         <b-row>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group :label="$t('tag')">
-                    <el-select
+                    <p-select
                         class="w-100"
                         style="height: fit-content"
                         ref="tagSelect"
@@ -52,12 +52,12 @@
                         :tag="true"
                         :placeholder="$t('tag')"
                     >
-                        <el-option v-for="item in tagOptions" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                        <p-option v-for="item in tagOptions" :key="item.id" :label="item.name" :value="item.id"></p-option>
                         <div class="add—tag-btn" v-show="newTag" @click="addNewTagFun">+ {{ $t('add') }} {{ newTag }} {{ $t('tag') }}</div>
                         <template slot="empty">
                             <div class="add—tag-btn" @click="addNewTagFun">+ {{ $t('add') }} {{ newTag }} {{ $t('tag') }}</div>
                         </template>
-                    </el-select>
+                    </p-select>
                 </b-form-group>
             </b-col>
             <b-col lg="2" md="2" sm="12">
@@ -85,14 +85,14 @@
         <!-- <b-row>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group :label="$t('allergen')">
-                    <el-select class="mb-16 w-full" v-model="setForm.demoVal" multiple :placeholder="$t('selectPlease')">
-                        <el-option
+                    <p-select class="mb-16 w-full" v-model="setForm.demoVal" multiple :placeholder="$t('selectPlease')">
+                        <p-option
                         v-for="item in channelArr"
                         :key="item.id"
                         :label="item.name"
                         :value="item.id">
-                        </el-option>
-                    </el-select>
+                        </p-option>
+                    </p-select>
                 </b-form-group>
             </b-col>
         </b-row> -->

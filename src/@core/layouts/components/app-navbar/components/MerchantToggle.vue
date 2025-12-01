@@ -1,19 +1,19 @@
 <template>
     <b-row>
         <b-col cols="12" v-if="!visitToken">
-            <el-select ref="selectRef" v-model="merchantId" class="w-lg-200 w-md-200 w-136" filterable @change="isToggleMerchant = true" @focus="showNameId = false" @blur="showNameId = true">
+            <p-select ref="selectRef" v-model="merchantId" class="w-lg-200 w-md-200 w-136" filterable @change="isToggleMerchant = true" @focus="showNameId = false" @blur="showNameId = true">
                 <!-- ✅ 情况 1：只有一个组织 且 名字为 default -->
                 <template v-if="organizationList.length === 1 && organizationList[0].organizationName === 'Default'">
-                    <el-option v-for="item in organizationList[0].merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId" />
+                    <p-option v-for="item in organizationList[0].merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId" />
                 </template>
 
                 <!-- ✅ 情况 2：多个组织，用分组 -->
                 <template v-else>
-                    <el-option-group v-for="org in organizationList" :key="org.organizationId" :label="org.organizationName">
-                        <el-option class="indented-option" v-for="item in org.merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId" />
-                    </el-option-group>
+                    <p-option-group v-for="org in organizationList" :key="org.organizationId" :label="org.organizationName">
+                        <p-option class="indented-option" v-for="item in org.merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId" />
+                    </p-option-group>
                 </template>
-            </el-select>
+            </p-select>
             <div class="fake-select" v-if="selectedItem && showNameId" @click="focusSelect">
                 <div class="store-name">{{ selectedItem.merchantName }}</div>
                 <div class="store-id" v-if="selectedItem">{{ $t('merID') }}：{{ selectedItem.mid }}</div>
@@ -152,7 +152,7 @@ export default {
         focusSelect() {
             this.showNameId = false; // 隐藏 div
             this.$nextTick(() => {
-                this.$refs.selectRef.focus(); // 触发 el-select 聚焦
+                this.$refs.selectRef.focus(); // 触发 p-select 聚焦
             });
         },
         // 更新当前组织
@@ -167,7 +167,7 @@ export default {
 <style lang="scss" scoped>
 @import '~@core/scss/base/bootstrap-extended/include';
 
-::v-deep .el-select-group__title {
+::v-deep .p-select-group__title {
     font-size: 16px;
     font-weight: bold;
     color: #000;
@@ -175,10 +175,10 @@ export default {
 .indented-option {
     padding-left: 40px;
 }
-.el-select-group__wrap:not(:last-of-type) {
+.p-select-group__wrap:not(:last-of-type) {
     padding-bottom: 5px;
 }
-.el-select-group__wrap:not(:last-of-type)::after {
+.p-select-group__wrap:not(:last-of-type)::after {
     background: none !important;
 }
 

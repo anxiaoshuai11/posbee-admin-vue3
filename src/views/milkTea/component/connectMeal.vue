@@ -4,10 +4,10 @@
         <div class="action-bar">
             <b-button variant="primary" class="add-btn" @click="addMeal">{{ $t('addMenuItems') }}</b-button>
         </div>
-        <el-table :data="mealList" border class="meal-table" height="500px">
-            <el-table-column prop="realName" :label="$t('mealName')"></el-table-column>
-            <el-table-column prop="groupName" :label="$t('mealGroup')"></el-table-column>
-            <el-table-column :label="$t('bubbleTeaId')">
+        <p-table :data="mealList" border class="meal-table" height="500px">
+            <p-table-column prop="realName" :label="$t('mealName')"></p-table-column>
+            <p-table-column prop="groupName" :label="$t('mealGroup')"></p-table-column>
+            <p-table-column :label="$t('bubbleTeaId')">
                 <template #default="scope">
                     <el-input
                         v-model="scope.row.drinkRecipeNumber"
@@ -20,17 +20,17 @@
                         @input="handleInput($event, scope.row)"
                     ></el-input>
                 </template>
-            </el-table-column>
-            <el-table-column :label="$t('actions')" width="80">
+            </p-table-column>
+            <p-table-column :label="$t('actions')" width="80">
                 <template #default="scope">
                     <span class="remove-btn" @click="removeMeal(scope.$index)">{{ $t('remove') }}</span>
                 </template>
-            </el-table-column>
+            </p-table-column>
             <template v-slot:empty>
                 <img src="@/assets/image/common/no-data.svg" alt="no-data" class="no-data-img" />
                 <div class="empty-text">{{ $t('noMealFound') }}</div>
             </template>
-        </el-table>
+        </p-table>
         <RelevancyMealModal ref="RelevancyMealModal" :is-count="true" @confirm="relevancyMeal"></RelevancyMealModal>
         <Modal v-model="deleteVisible" ref="deleteModal" :title="$t('sure')" :confirm-text="$t('confirmBtn')" :cancel-text="$t('cancel')" @cancel="deleteVisible = false" @confirm="deleteConfirm">
             <div class="delete-modal-content">

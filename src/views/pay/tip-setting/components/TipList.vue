@@ -37,7 +37,7 @@
                         </div>
                         <div class="d-flex align-items-center" style="min-width: 300px; flex: 1">
                             <div class="flex-shrink-0">{{ con.contributionRate }}% of</div>
-                            <el-cascader class="w-full custom-cascader" v-model="con.sourceType" :options="resourceList" :show-all-levels="false" :props="props" disabled></el-cascader>
+                            <p-cascader class="w-full custom-cascader" v-model="con.sourceType" :options="resourceList" :show-all-levels="false" :props="props" disabled></p-cascader>
                         </div>
                     </div>
                 </div>

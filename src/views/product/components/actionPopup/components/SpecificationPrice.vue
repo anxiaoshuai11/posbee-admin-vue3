@@ -22,9 +22,9 @@
                         </template>
                         <template #cell(weightUnitId)="{ item }">
                             <validation-provider v-slot="{ errors, invalid }" :name="$t('measuringUnit')" rules="required">
-                                <el-select v-model="item.weightUnitId" style="width: 100%" :placeholder="stringJoint($t('selectPlease'), ' ', $t('measuringUnit'))">
-                                    <el-option v-for="it in weightUnitList" :key="it.id" :label="it.unit" :value="it.id"></el-option>
-                                </el-select>
+                                <p-select v-model="item.weightUnitId" style="width: 100%" :placeholder="stringJoint($t('selectPlease'), ' ', $t('measuringUnit'))">
+                                    <p-option v-for="it in weightUnitList" :key="it.id" :label="it.unit" :value="it.id"></p-option>
+                                </p-select>
                                 <div v-if="invalid && errors[0]" class="danger-box">
                                     <div class="danger-text">{{ langReplace($t('cannotEmpty'), $t('measuringUnit')) }}</div>
                                 </div>
@@ -44,9 +44,9 @@
                             </validation-provider>
                         </template>
                         <template #cell(repertoryType)="{ item }">
-                            <el-select v-model="item.repertoryType" class="w-lg-200 w-md-200 w-98">
-                                <el-option v-for="it in repertoryOptions" :key="it.value" :label="it.label" :value="it.value"></el-option>
-                            </el-select>
+                            <p-select v-model="item.repertoryType" class="w-lg-200 w-md-200 w-98">
+                                <p-option v-for="it in repertoryOptions" :key="it.value" :label="it.label" :value="it.value"></p-option>
+                            </p-select>
                         </template>
                         <template #cell(repertoryWeight)="{ item }">
                             <b-form-input

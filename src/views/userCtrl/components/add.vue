@@ -48,9 +48,9 @@
                 </el-form-item>
 
                 <el-form-item :label="$t('employeeRole')" prop="roleId">
-                    <el-select v-model="form.roleId" style="width: 30%" @change="getPermission">
-                        <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId"></el-option>
-                    </el-select>
+                    <p-select v-model="form.roleId" style="width: 30%" @change="getPermission">
+                        <p-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId" :key="item.roleId"></p-option>
+                    </p-select>
                     <Role
                         disabled
                         title="FrontStation"
