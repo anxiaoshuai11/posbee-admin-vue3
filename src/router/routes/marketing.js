@@ -105,5 +105,15 @@ export default [
         path: '/marketing/email/details',
         name: 'emailDetails',
         component: () => import('@/views/marketing/email/details/index.vue')
+    },
+    {
+        path: '/marketing/enoughMoneySend',
+        name: 'enoughMoneySend',
+        component: () => import('@/views/marketing/enoughMoneySend/index.vue')
+    },
+    {
+        path: '/marketing/enoughMoneySendCreate',
+        name: 'enoughMoneySendCreate',
+        component: () => import('@/views/marketing/enoughMoneySendCreate/index.vue')
     }
 ];

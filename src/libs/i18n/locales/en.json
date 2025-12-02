@@ -2692,7 +2692,7 @@
     "notProvided": "Not provided",
     "enoughMoneySend": "Spend X to Get a Free Item",
     "createEnoughMoneySend": "Create an offer - Spend X, Get a Free Item",
-    "minimumSpend": "Minimum Spend",
+    "minimumSpend": "Minimum spend",
     "sideDishLevel": "Additional Mapping Table",
     "mustChooseGroups": "You can select up to {xx} modifier groups.",
     "milkTeaCodeRepeatWarning": "Bubble tea recipe IDs must be unique.",
@@ -2803,6 +2803,7 @@
     "reserveAtLeastOneTable": "Please reserve at least one table",
     "completeEmailSettingsFirst": "Please complete email settings first.",
     "pleaseSelectTextFirst": "Please select text first",
+    "createPromotion": "Create Promotion",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

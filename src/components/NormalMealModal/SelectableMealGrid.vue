@@ -23,7 +23,7 @@
         </template>
         <!-- 单元格复选框 -->
         <template #cell(check)="{ item }">
-            <b-form-checkbox v-model="item.check" :disabled="item.disabled" @change="updateChecked(item)"></b-form-checkbox>
+            <b-form-checkbox v-model="item.check" :disabled="item.disabled || (shouldDisableCheckbox && !item.check)" @change="updateChecked(item)"></b-form-checkbox>
         </template>
         <template #cell(mealName)="{ item, index }">
             <el-tooltip class="item" effect="light" :content="item.mealName" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showMealNametip">
@@ -70,6 +70,21 @@ export default {
         loading: {
             type: Boolean,
             default: false
+        },
+        //最大可选择数量
+        maxSelectNum: {
+            type: Number,
+            default: 99999
+        },
+        //当前已选择数量
+        currentSelectCount: {
+            type: Number,
+            default: 0
+        },
+        // 是否显示最大选择数量
+        showMaxSelectNum: {
+            type: Boolean,
+            default: false
         }
     },
     data() {
@@ -81,6 +96,14 @@ export default {
             newTableData: [],
             tooltipTimeouts: {} // 用来存储 setTimeout 引用
         };
+    },
+    computed: {
+        // 如果已达到最大选择数量，未选中的复选框应该被禁用
+        shouldDisableCheckbox() {
+            // 如果没有启用最大数量限制，不禁用
+            if (!this.showMaxSelectNum) return false;
+            return this.currentSelectCount >= this.maxSelectNum && !this.isSigle;
+        }
     },
     watch: {
         newTableData: {

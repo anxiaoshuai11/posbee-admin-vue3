@@ -2803,6 +2803,7 @@
     "reserveAtLeastOneTable": "请至少保留一张桌台",
     "completeEmailSettingsFirst": "请先完善邮件设置",
     "pleaseSelectTextFirst": "请先选中文本",
+    "createPromotion": "创建满额赠菜",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
