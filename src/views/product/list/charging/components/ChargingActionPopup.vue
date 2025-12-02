@@ -1,5 +1,5 @@
 <template>
-    <PSidebar v-loading="loading" :visible.sync="actionPopup.visible" :title="popupTitle" :confirmButtonText="$t('saveAndPublish')" @cancel="cancelFun" @confirm="submitFun" router="">
+    <PSidebar v-loading="loading" :visible.sync="actionPopup.visible" :title="popupTitle" :zIndex="10000" :confirmButtonText="$t('saveAndPublish')" @cancel="cancelFun" @confirm="submitFun" router="">
         <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
             <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
             <div class="w-100 position-relative">

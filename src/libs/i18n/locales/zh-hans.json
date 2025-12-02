@@ -2497,6 +2497,7 @@
     "upsellAllPage": "在Checkout前，弹出全屏推荐页",
     "upsellEnterPage": "在Checkout页面嵌入推荐模块",
     "addAnother": "继续添加",
+    "happyHourTips": "如果您需要使用Happy Hour功能，请务必将Front Station版本升级至V3.8.18",
     "recommendThisItem": "推荐该餐品",
     "whenCustomerHaveMoreMeals": "当顾客的购物车里有以下1个或多个餐品",
     "itemChooseCount": "已选择{xx}个",

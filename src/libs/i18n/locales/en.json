@@ -2497,6 +2497,7 @@
     "upsellAllPage": "Show upsell pop-up before checkout",
     "upsellEnterPage": "Embed upsell module on the checkout page",
     "addAnother": "Add another",
+    "happyHourTips": "To use the Happy Hour feature, please upgrade the Front Station version to V3.8.18.",
     "recommendThisItem": "Recommend this item",
     "whenCustomerHaveMoreMeals": "When a customer has something from these menus or groups in their cart",
     "itemChooseCount": "{xxx} items selected",
@@ -3080,7 +3081,7 @@
     "milkTea": {
         "iceSugarDuplicate": "The ice level ID and sugar level ID are duplicated.",
         "iceToppingDuplicate": "The ice level ID and additional ID are duplicated.",
-        "sugarToppingDuplicate": "The ice level ID and additional ID are duplicated.",
+        "sugarToppingDuplicate": "The sugar level ID and additional ID are duplicated.",
         "noMealPleaseAdd": "No items found. Please add them first.",
         "codeEditIncompleteConfirm": "Recipe IDs have not been edited completely, and the data will not be saved. Are you sure you want to leave?",
         "modifierGroupDuplicate": "Ice, sugar or topping cannot include the same modifier group.",

@@ -59,7 +59,7 @@
 <script>
 import SubTitle from '@/components/SubTitle/SubTitle.vue';
 import { mapState } from 'vuex';
-import RelevancyMealModal from '@/views/milkTea/component/RelevancyMealModal.vue';
+import RelevancyMealModal from '@/views/milkTea/HH007/RelevancyMealModal.vue';
 import { add_points_exchange } from '@/api/modules/customer';
 import SubmitButton from '@/components/SubmitButton/SubmitButton.vue';
 export default {
@@ -255,9 +255,6 @@ export default {
                             this.$router.push({ name: 'integral-changeMeal' });
                         }
                     });
-                })
-                .catch((error) => {
-                    console.error('保存失败:', error);
                 })
                 .finally(() => {
                     this.isLoading = false;

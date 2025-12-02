@@ -13,7 +13,7 @@
                 <li>{{ $t('setupInstructionsTip2') }}</li>
                 <li>
                     {{ $t('setupInstructionsTip3') }}
-                    <a href="javascript:;" class="to-setting" @click="goSetting">{{ $t('goSetting') }}&gt;</a>
+                    <a href="javascript:;" class="to-setting" @click="goSetting">{{ $t('goSetting') }}</a>
                 </li>
             </ol>
         </div>
@@ -38,7 +38,7 @@
                         <div>{{ $t('hot') }}</div>
                     </div>
                     <div class="right">
-                        <div class="title">{{ $t('frontModifiers') }}</div>
+                        <div class="title">{{ $t('frontModifierGroup') }}</div>
                         <draggable v-if="frontIceList.length > 0" v-model="frontIceList" :key="iceKey" :options="{ animation: 150, handle: '.drag-handle' }" @end="onIceDragEnd">
                             <div v-for="(item, idx) in frontIceList" :key="item.id" style="cursor: move" class="draggable-row d-flex justify-content-between drag-handle">
                                 <div>{{ item.name }}</div>
@@ -71,7 +71,7 @@
                         <div>{{ $t('regularSugar4') }}</div>
                     </div>
                     <div class="right">
-                        <div class="title">{{ $t('frontModifiers') }}</div>
+                        <div class="title">{{ $t('frontModifierGroup') }}</div>
                         <draggable v-if="frontSugarList.length > 0" v-model="frontSugarList" :key="sugarKey" :options="{ animation: 150, handle: '.drag-handle' }" @end="onSugarDragEnd">
                             <div v-for="(item, idx) in frontSugarList" :key="item.id" style="cursor: move" class="draggable-row d-flex justify-content-between drag-handle">
                                 <div>{{ item.name }}</div>
@@ -104,9 +104,9 @@
 </template>
 
 <script>
-import { update_milk_tea_setting_status, update_milk_tea_ice_setting, get_milk_tea_setting_status, update_milk_tea_sugar_setting } from '@/api/modules/bubble';
+import { update_milk_tea_setting_status, update_milk_tea_ice_setting, update_milk_tea_sugar_setting } from '@/api/modules/bubble';
 import draggable from 'vuedraggable';
-import FlavorList from './flavorList.vue';
+import FlavorList from './FlavorList.vue';
 import { mapState } from 'vuex';
 export default {
     name: 'BaseSetting',
@@ -115,6 +115,10 @@ export default {
         defaultValue: {
             type: Object,
             default: () => {}
+        },
+        statusInfo: {
+            type: Object,
+            default: () => ({})
         }
     },
     data() {
@@ -147,7 +151,16 @@ export default {
             this.$router.push('/printer/index');
         },
         switchChange() {
-            this.isConnected ? this.swichConfirm() : (this.$refs.closeSwitch.visible = true);
+            if (this.isConnected) {
+                const canEnable = this.ensureExclusiveMachine();
+                if (!canEnable) {
+                    this.isConnected = false;
+                    return;
+                }
+                this.swichConfirm();
+            } else {
+                this.$refs.closeSwitch.visible = true;
+            }
         },
         swichConfirm() {
             this.closeSwitchVisible = false;
@@ -166,6 +179,14 @@ export default {
         },
         onIceDragEnd() {
             this.updateIceSetting(this.frontIceList);
+        },
+        ensureExclusiveMachine() {
+            const status = this.statusInfo || {};
+            if (status?.isOpen == 1 && status?.machineType && status.machineType !== 1) {
+                this.$message.error(this.$t('milkTea.onlyOneMachineTip'));
+                return false;
+            }
+            return true;
         },
         onSugarDragEnd() {
             this.updateSugarSetting(this.frontSugarList);
@@ -224,7 +245,7 @@ export default {
             this.sugarKey = Math.random() + 'sugarKey';
             this.iceKey = Math.random() + 'iceKey';
             this.baseSetting = res;
-            this.isConnected = res.isOpen == 1;
+            this.isConnected = res.isOpen == 1 && res.machineType == 1;
             let iceList = [],
                 sugarList = [];
             res.iceSettings?.map((target) => {

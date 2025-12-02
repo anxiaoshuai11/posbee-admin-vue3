@@ -10,14 +10,14 @@
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" :disabled="disabledArray"></Tab>
         </div>
 
-        <BaseSetting v-show="activeIndex === 0" :defaultValue="data" @freahData="getBaseSetting" class="mt-10"></BaseSetting>
+        <BaseSetting v-show="activeIndex === 0" :defaultValue="data" :status-info="statusInfo" @freahData="getBaseSetting" class="mt-10"></BaseSetting>
         <ConnectMeal ref="connectMeal" v-show="activeIndex === 1" :defaultValue="data" @freahData="getBaseSetting" class="mt-10"></ConnectMeal>
     </div>
 </template>
 
 <script>
-import BaseSetting from './baseSetting.vue';
-import ConnectMeal from './connectMeal.vue';
+import BaseSetting from './BaseSetting.vue';
+import ConnectMeal from './ConnectMeal.vue';
 import { get_milk_tea_setting_status } from '@/api/modules/bubble';
 import { mapState } from 'vuex';
 export default {
@@ -29,24 +29,11 @@ export default {
     data() {
         return {
             data: {},
+            statusInfo: null,
             tabArr: [{ text: this.$t('baseConfigure') }, { text: this.$t('relatedItems') }],
             activeIndex: 0,
             loading: false
         };
-    },
-    beforeRouteLeave(to, from, next) {
-        if (this.$refs.connectMeal.mealList.filter((tar) => tar.drinkRecipeNumber).length == this.$refs.connectMeal.mealList.length) {
-            next();
-        } else {
-            this.$confirm(this.$t('levelTip'), this.$t('confirmRemind'), {
-                confirmButtonText: this.$t('confirmBtn'),
-                cancelButtonText: this.$t('cancel')
-            })
-                .then(() => {
-                    next();
-                })
-                .catch(() => {});
-        }
     },
     created() {
         this.getBaseSetting();
@@ -54,18 +41,23 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         disabledArray() {
-            return this.data.isOpen == 0 ? [1] : [];
+            return this.data.isOpen == 0 || this.data.machineType != 1 ? [1] : [];
         }
     },
     methods: {
         getBaseSetting() {
             this.loading = true;
-            const data = {
+            const params = {
                 merchantId: this.merchantDetail.merchantId
             };
-            get_milk_tea_setting_status(data)
+            get_milk_tea_setting_status(params)
                 .then((res) => {
-                    this.data = res;
+                    // 从 res.data 中获取配置数据
+                    this.data = res || {};
+                    this.statusInfo = {
+                        machineType: res?.machineType ?? null,
+                        isOpen: res?.isOpen ?? 0
+                    };
                 })
                 .catch(() => {})
                 .finally(() => {
