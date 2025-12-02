@@ -30,9 +30,7 @@
             </template>
             <!--</draggable>-->
         </div>
-        <div v-else-if="node.type === 'mj-button'" class="mj-button" :style="attributesStyle" contenteditable>
-            {{ node.content }}
-        </div>
+        <div v-else-if="node.type === 'mj-button'" class="mj-button" :style="attributesStyle" contenteditable @blur="onButtonBlur" v-html="node.content" ref="mjButton"></div>
         <div v-else-if="node.type === 'mj-image'" class="mj-image position-relative d-flex justify-content-center align-items-center" :style="imageAttributesStyle">
             <img v-if="node.attributes && node.attributes.src" :src="node.attributes.src" alt="image" />
             <div v-else class="add-image d-flex align-items-center justify-content-center" @click="$bus.$emit('imageSettingsImageUpload')">
@@ -985,6 +983,15 @@ export default {
         deleteFun() {
             //调用imageSetting模块中的删除图片
             this.$bus.$emit('imageSettingsDeleteImage');
+        },
+        // 处理 mj-button 的失焦事件
+        onButtonBlur(event) {
+            // 使用 innerHTML 保留 HTML 格式（如换行 <br> 标签）
+            const newContent = event.target.innerHTML;
+            if (newContent !== this.node.content) {
+                this.node.content = newContent;
+                this.$emit('update:node', this.node);
+            }
         }
     }
 };
