@@ -1859,6 +1859,7 @@
     "confirmDelOneTable": "确认要删除{xxx}吗？",
     "confirmDelSelectTable": "确认要删除{xxx}个桌台？",
     "selectTableFirst": "请先选择桌台",
+    "reserveAtLeastOneTable": "请至少保留一张桌台",
     "editArea": "编辑区域",
     "areaName": "区域名称",
     "areaSort": "区域排序",

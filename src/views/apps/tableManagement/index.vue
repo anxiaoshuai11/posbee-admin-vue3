@@ -34,11 +34,13 @@
                     :areaList="completeAreaList"
                     :activeArea="activeArea"
                     :tableTotal="tableTotal"
+                    :globalTableTotal="globalTableTotal"
                     :isUseSearchParam="isUseSearchParam"
                     @tableEditOpen="tableAddEditOpen"
                     @getAreaList="getAreaList"
                     @getTableList="getTableList"
                     @changePage="changePage"
+                    @updateGlobalTableTotal="handleUpdateGlobalTableTotal"
                 />
             </div>
         </div>
@@ -77,7 +79,7 @@
 </template>
 
 <script>
-import { area_list, table_page, area_add, table_add, table_add_batch, table_update, table_detail, table_export_qrcode, table_is_duplicate } from '@/api/modules/tableManage.js';
+import { area_list, table_page, area_add, table_add, table_add_batch, table_update, table_detail, table_export_qrcode, table_is_duplicate, table_list } from '@/api/modules/tableManage.js';
 import AreaAdd from './components/AreaAdd.vue';
 import AreaList from './components/AreaList.vue';
 import TableList from './components/TableList.vue';
@@ -110,14 +112,15 @@ export default {
                 pageNum: 1
             },
             downLoading: false, //下载按钮动画
-            isUseSearchParam: false //是否使用了桌台搜索
+            isUseSearchParam: false, //是否使用了桌台搜索
+            globalTableTotal: 0 //全局桌台总数（整个店铺）
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
     created() {
-        this.getAreaList();
+        this.initData();
     },
     watch: {
         pagination: {
@@ -128,6 +131,12 @@ export default {
         }
     },
     methods: {
+        //初始化数据
+        async initData() {
+            await this.getAreaList();
+            // 在 getAreaList 之后，直接使用已有的区域列表数据计算总数
+            await this.getGlobalTableTotal(this.completeAreaList);
+        },
         //获取区域列表
         async getAreaList() {
             const params = {
@@ -193,9 +202,10 @@ export default {
                 name: form.name
             };
             area_add(params)
-                .then(() => {
+                .then(async () => {
                     this.$message.success();
-                    this.getAreaList();
+                    await this.getAreaList();
+                    await this.getGlobalTableTotal(this.completeAreaList);
                     this.$refs.addArea.cancel();
                 })
                 .catch((error) => {
@@ -220,9 +230,10 @@ export default {
             };
             if (form.tableId) {
                 table_update(params)
-                    .then(() => {
+                    .then(async () => {
                         this.$message.success();
-                        this.getAreaList();
+                        await this.getAreaList();
+                        await this.getGlobalTableTotal(this.completeAreaList);
                         this.$refs.addTable.cancel();
                     })
                     .catch((error) => {
@@ -231,9 +242,10 @@ export default {
                     });
             } else {
                 table_add(params)
-                    .then(() => {
+                    .then(async () => {
                         this.$message.success();
-                        this.getAreaList();
+                        await this.getAreaList();
+                        await this.getGlobalTableTotal(this.completeAreaList);
                         this.$refs.addTable.cancel();
                     })
                     .catch((error) => {
@@ -261,9 +273,10 @@ export default {
                 });
             }
             table_add_batch(params)
-                .then(() => {
+                .then(async () => {
                     this.$message.success();
-                    this.getAreaList();
+                    await this.getAreaList();
+                    await this.getGlobalTableTotal(this.completeAreaList);
                     this.$refs.addTableBatch.cancel();
                 })
                 .catch((error) => {
@@ -319,6 +332,53 @@ export default {
         //切换分页
         changePage(pagination) {
             this.pagination = pagination;
+        },
+        //处理更新全局桌台总数（在获取区域列表后）
+        async handleUpdateGlobalTableTotal() {
+            // 如果已有区域列表数据，直接使用，避免重复调用接口
+            // getAreaList 事件会在 updateGlobalTableTotal 之前触发并更新 completeAreaList
+            // 所以这里直接使用已有的数据
+            if (this.completeAreaList && this.completeAreaList.length > 0) {
+                await this.getGlobalTableTotal(this.completeAreaList);
+            } else {
+                // 如果没有数据，先获取区域列表
+                await this.getAreaList();
+                await this.getGlobalTableTotal(this.completeAreaList);
+            }
+        },
+        //获取全局桌台总数
+        async getGlobalTableTotal(areaList = null) {
+            try {
+                // 使用传入的区域列表，如果没有则使用已有的完整区域列表，完全避免重复调用接口
+                const areas = areaList || this.completeAreaList;
+
+                if (!areas || areas.length === 0) {
+                    this.globalTableTotal = 0;
+                    return;
+                }
+
+                // 遍历所有区域，获取每个区域的桌台数量
+                // 只获取总数，不传递 searchParam 和 pagination，避免不必要的数据传输
+                const promises = areas.map(async (area) => {
+                    const tableParams = {
+                        merchantId: this.merchantDetail.merchantId,
+                        areaId: area.areaId, // 使用当前区域的 areaId
+                        orderBy: 'asc',
+                        searchParam: this.searchParam ? this.searchParam : '',
+                        pageSize: 1, // 只需要总数，不需要数据
+                        pageNum: 1
+                    };
+                    const res = await table_page(tableParams);
+                    return res?.total || 0;
+                });
+
+                const totals = await Promise.all(promises);
+                const total = totals.reduce((sum, count) => sum + count, 0);
+                this.globalTableTotal = total;
+            } catch (error) {
+                console.log(error);
+                this.globalTableTotal = 0;
+            }
         }
     }
 };
