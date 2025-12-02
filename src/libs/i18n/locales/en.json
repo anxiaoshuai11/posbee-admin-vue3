@@ -1859,6 +1859,7 @@
     "confirmDelOneTable": "Are you sure you want to delete {xxx}?",
     "confirmDelSelectTable": "Are you sure you want to delete {xxx} table(s)?",
     "selectTableFirst": "Please select a table first",
+    "reserveAtLeastOneTable": "Please reserve at least one table",
     "editArea": "Edit Area",
     "areaName": "Area Name",
     "areaSort": "Area sorting",

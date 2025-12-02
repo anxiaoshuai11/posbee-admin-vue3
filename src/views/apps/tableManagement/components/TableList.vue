@@ -9,7 +9,7 @@
                 <b-button variant="outline-primary" class="cancel-btn" @click="moveOpen()">
                     {{ $t('move') }}
                 </b-button>
-                <b-button variant="outline-primary" class="cancel-btn" @click="deleteFun()">
+                <b-button v-if="globalTableTotal > 1" variant="outline-primary" class="cancel-btn" @click="deleteFun()">
                     {{ $t('delete') }}
                 </b-button>
                 <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn custom-button" @click="$refs.tableSortModal.visible = true">
@@ -35,7 +35,7 @@
                     <b-button variant="flat-primary" class="p-0 ml-24" @click="moveOpen(item)">
                         {{ $t('move') }}
                     </b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">
+                    <b-button v-if="globalTableTotal > 1" variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">
                         {{ $t('delete') }}
                     </b-button>
                 </template>
@@ -103,6 +103,10 @@ export default {
             default: null
         },
         tableTotal: {
+            type: Number,
+            default: 0
+        },
+        globalTableTotal: {
             type: Number,
             default: 0
         },
@@ -200,6 +204,7 @@ export default {
         deleteFun(item) {
             let content = '';
             let params = [];
+
             if (this.allTableChceked.length === 0) {
                 //无勾选桌台
                 if (!item) {
@@ -222,6 +227,11 @@ export default {
                 params = this.allTableChceked.map((citem) => citem.id);
             }
 
+            // 检查：如果删除后会没有桌台（选中数量 >= 全局桌台总数），则拦截
+            if (params.length >= this.globalTableTotal) {
+                this.$message.error(this.$t('reserveAtLeastOneTable'));
+                return;
+            }
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 title: this.$t('deleteTable'),
@@ -230,6 +240,7 @@ export default {
                     showSubmitLoading(true);
                     table_delete_batch(params).then((res) => {
                         this.$emit('getAreaList');
+                        this.$emit('updateGlobalTableTotal');
                         this.$message.success();
                         showSubmitLoading(false);
                         hideModal();
@@ -323,10 +334,6 @@ export default {
     }
     thead tr th {
         border-top: none !important;
-    }
-    tbody {
-        // height: 380px !important; /* 根据需要调整高度 */
-        // overflow-y: auto;
     }
 }
 </style>
