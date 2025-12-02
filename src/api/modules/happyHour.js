@@ -44,3 +44,39 @@ export function happy_hour_remove(data) {
         data
     });
 }
+
+//满额赠菜新增/修改
+export function enough_money_send(data) {
+    return request({
+        url: 'merchant/marketing/spend/reward/setting',
+        method: 'post',
+        data
+    });
+}
+
+//满额赠菜分页
+export function enough_money_send_page(data) {
+    return request({
+        url: 'merchant/marketing/spend/reward/page',
+        method: 'post',
+        data
+    });
+}
+
+//满额赠菜删除
+export function enough_money_send_remove(data) {
+    return request({
+        url: 'merchant/marketing/spend/reward/setting/remove',
+        method: 'delete',
+        data
+    });
+}
+
+//满额赠菜详情
+export function enough_money_send_detail(params) {
+    return request({
+        url: 'merchant/marketing/spend/reward/setting/detail',
+        method: 'get',
+        params
+    });
+}

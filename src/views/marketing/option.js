@@ -143,6 +143,14 @@ export function getMarketing() {
                     icon: require('@/assets/image/marketing/buy-one-get-one.svg'),
                     launchDate: '',
                     path: '/marketing/bogo'
+                },
+                {
+                    //满额赠菜
+                    id: 5,
+                    label: 'enoughMoneySend',
+                    icon: require('@/assets/image/marketing/enoughMoney.svg'),
+                    launchDate: '',
+                    path: '/marketing/enoughMoneySend'
                 }
             ]
         }

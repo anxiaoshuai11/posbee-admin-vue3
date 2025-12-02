@@ -14,14 +14,28 @@
                         :key="`${item.menuId}-${updateKey}`"
                         @click.stop="clickCategory(item.menuId, item)"
                     >
-                        <b-form-checkbox v-show="!isSingle" v-model="item.check" :indeterminate="item.ind" @change="checkBoxClickCategory(item.menuId, item)" />
+                        <b-form-checkbox
+                            v-show="!isSingle && !showMaxSelectNum"
+                            v-model="item.check"
+                            :indeterminate="item.ind"
+                            :disabled="shouldDisableCategoryCheckbox(item)"
+                            @change="checkBoxClickCategory(item.menuId, item)"
+                        />
 
                         <span>{{ item.name }}</span>
                         <span style="color: rgb(105, 90, 255); margin-left: 4px">({{ isSelectNum(item.childSpecificationList) }}/{{ item.childLength }})</span>
                     </div>
                 </div>
                 <div class="tables">
-                    <SelectableMealGrid :is-sigle="isSingle" :grouping-data="mealList" :table-columns="defaultTableFields" @change="selectTableChange" />
+                    <SelectableMealGrid
+                        :is-sigle="isSingle"
+                        :grouping-data="mealList"
+                        :table-columns="defaultTableFields"
+                        :max-select-num="maxSelectNum"
+                        :current-select-count="filterMeals.length"
+                        :show-max-select-num="showMaxSelectNum"
+                        @change="selectTableChange"
+                    />
                 </div>
             </div>
             <SelectedItemsDisplay :list="filterMeals" :isDefault="isDefaultList" :defaultItemDisabled="defaultItemDisabled" @change="selectedListChange" @empty="emptyList"></SelectedItemsDisplay>
@@ -55,6 +69,16 @@ export default {
         defaultItemDisabled: {
             type: Boolean,
             default: false
+        },
+        // 是否显示最大选择数量
+        showMaxSelectNum: {
+            type: Boolean,
+            default: false
+        },
+        //最大可选择数量
+        maxSelectNum: {
+            type: Number,
+            default: 99999
         }
     },
     data() {
@@ -150,6 +174,16 @@ export default {
         },
         isSelectNum(list) {
             return list.filter((item) => item.check).length;
+        },
+        // 判断是否应该禁用分类复选框（未选中且已达到最大数量）
+        shouldDisableCategoryCheckbox(item) {
+            // 如果没有启用最大数量限制，不禁用
+            if (!this.showMaxSelectNum) return false;
+            if (this.isSingle) return false;
+            // 如果当前项已经选中，不应该禁用（允许取消）
+            if (item.check || item.ind) return false;
+            // 如果已达到最大选择数量，禁用未选中的分类复选框
+            return this.filterMeals.length >= this.maxSelectNum;
         },
         async open(list = [], allMealList = [], categories = [], mealList = []) {
             this.isDefaultList = list;

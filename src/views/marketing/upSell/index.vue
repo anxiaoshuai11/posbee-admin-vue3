@@ -61,7 +61,7 @@
                 <!-- 自定义模式 -->
                 <div class="type-two-div" v-if="params.recommendType == 2">
                     <!-- 排序table表格 -->
-                    <sortList ref="sortList" :sortList.sync="params.customizationUpSellDTOList" />
+                    <SortTableList ref="sortList" :sortList.sync="params.customizationUpSellDTOList" />
                     <div class="d-flex align-items-center mt-12">
                         {{ $t('customizeModePre') }}
                         <validation-provider class="ml-8 mr-8" #default="{ errors }" :name="$t('mealsNumber')" rules="postiveinteger|between:1,999">
@@ -110,13 +110,13 @@
     </div>
 </template>
 <script>
-import sortList from './components/sortList.vue';
+import SortTableList from './components/SortTableList.vue';
 import { multiply100, divide100 } from '@/utils/calculate';
 import { upsell_setting, get_upsell } from '@/api/modules/marketing';
 import { validatorNum } from '@/utils/validators';
 import { mapState } from 'vuex';
 export default {
-    components: { sortList },
+    components: { SortTableList },
     data() {
         return {
             params: {
