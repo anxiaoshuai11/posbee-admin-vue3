@@ -4,7 +4,8 @@ import request from '../index';
 export function get_milk_tea_setting_status(data) {
     return request({
         url: `product/bubble/tea/settings/${data.merchantId}`,
-        method: 'get'
+        method: 'get',
+        params: data.machineType ? { machineType: data.machineType } : {}
     });
 }
 
@@ -30,6 +31,15 @@ export function update_milk_tea_ice_setting(data) {
 export function update_milk_tea_sugar_setting(data) {
     return request({
         url: 'product/bubble/tea/settings/update/sugar',
+        method: 'post',
+        data
+    });
+}
+
+//更新奶茶机小料设置
+export function update_milk_tea_topping_setting(data) {
+    return request({
+        url: 'product/bubble/tea/settings/update/topping',
         method: 'post',
         data
     });

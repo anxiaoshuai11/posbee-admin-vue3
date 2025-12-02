@@ -6,8 +6,13 @@ export default [
     },
 
     {
-        path: '/milkTea/setting',
+        path: '/milkTea/setting/HH007',
         name: 'milkTeaSetting',
-        component: () => import('@/views/milkTea/component/setting.vue')
+        component: () => import('@/views/milkTea/HH007/Setting.vue')
+    },
+    {
+        path: '/milkTea/setting/ZEEWAY',
+        name: 'milkTeaSetting',
+        component: () => import('@/views/milkTea/ZEEWAY/Setting.vue')
     }
 ];
