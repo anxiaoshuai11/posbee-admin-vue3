@@ -74,6 +74,7 @@ export function getMarketing() {
                     label: 'mmsCtrl',
                     icon: require('@/assets/image/marketing/mms-management.svg'),
                     launchDate: '',
+                    tips: 'sendImageMessages',
                     path: '/marketing/mmsSending'
                 },
                 {
