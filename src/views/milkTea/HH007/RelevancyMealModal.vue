@@ -307,8 +307,8 @@ export default {
     overflow-y: auto;
     .category-title {
         font-weight: bold;
-        padding: 16px 12px;
-        border-bottom: 1px solid #e6e6e6;
+        padding: 13px 12px;
+        border-bottom: 2px solid #e6e6e6;
         cursor: pointer;
         &.active {
             background-color: #e4e0fe;
