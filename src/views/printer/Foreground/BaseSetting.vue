@@ -79,6 +79,7 @@
                                 <div>{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
                             </div>
                             <div class="d-flex w-100">
+                                <!-- station订单打印时机 -->
                                 <v-select
                                     style="width: 60%"
                                     v-if="item.orderChannel === 2 && printMomentShow"
@@ -88,8 +89,18 @@
                                     :placeholder="$t('planType')"
                                     :clearable="false"
                                 />
+                                <!-- online订单打印时机 -->
                                 <v-select
-                                    :style="`width:${item.orderChannel === 2 ? 40 : 100}%`"
+                                    style="width: 60%"
+                                    v-if="item.orderChannel === 1 && printMomentShow"
+                                    v-model="ooPrintMoment"
+                                    label="label"
+                                    :options="momentOption"
+                                    :placeholder="$t('planType')"
+                                    :clearable="false"
+                                />
+                                <v-select
+                                    :style="`width:${[1, 2].includes(item.orderChannel) ? 40 : 100}%`"
                                     v-model="item.copies"
                                     label="label"
                                     :options="copiesOption"
@@ -174,7 +185,8 @@ export default {
             //订单小票的退单
             returnOrder: { label: i18n.t('1serving'), value: 1 },
             //是否打印已退餐品(打包单默认true)
-            returnOrderMenuPrint: false
+            returnOrderMenuPrint: false,
+            ooPrintMoment: { label: i18n.t('printMoment3'), value: 3 }
         };
     },
     computed: {
@@ -228,9 +240,13 @@ export default {
                         copies: copiesOption.find((c) => c.value == it.copies)
                     }));
                 }
-                // 打印时机 回显
+                // station打印时机 回显
                 if (newVal.extendJson?.printMoment) {
                     this.printMoment = momentOption.find((item) => newVal.extendJson.printMoment === item.value);
+                }
+                //oo 的打印时机回显
+                if (newVal.extendJson?.ooPrintMoment) {
+                    this.ooPrintMoment = momentOption.find((item) => newVal.extendJson.ooPrintMoment === item.value);
                 }
                 //获取ticket样式的就餐方式多语言配置
                 this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
@@ -328,7 +344,7 @@ export default {
                     }));
                     //只有订单小票才需要打印时机和数据兼容
                     if (extendJson.type === 1) {
-                        // 打印时机
+                        // station打印时机
                         extendJson.printMoment = this.printMoment.value;
                         // 旧数据兼容
                         const oldOnlineSet = this.printSetting.filter((it) => it.orderChannel == 1 || it.orderChannel == 8);
@@ -340,6 +356,10 @@ export default {
                             })[0].copies;
                             extendJson.orderOnlinePrinter = oldOnlineSet.length > 1 ? oldOnlineSet[0].type.value == 0 || oldOnlineSet[1].type.value == 0 : oldOnlineSet[0].type.value == 0;
                         }
+                    }
+                    // oo打印时机
+                    if (this.ooPrintMoment?.value) {
+                        extendJson.ooPrintMoment = this.ooPrintMoment.value;
                     }
                 }
                 let languageIds = this.language?.map((item) => {
