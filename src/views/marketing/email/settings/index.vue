@@ -25,7 +25,7 @@
                                     <span class="text-danger">*</span>
                                     <label class="font-small-4">{{ $t('replyEmailAddress') }}</label>
                                 </template>
-                                <b-form-input v-model="merchantInfoForm.replyEmailAddress" :laceholder="$t('replyEmailAddress')" />
+                                <b-form-input v-model="merchantInfoForm.replyEmailAddress" :placeholder="$t('replyEmailAddress')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
