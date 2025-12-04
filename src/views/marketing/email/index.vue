@@ -55,7 +55,16 @@ export default {
                 this.emailId = id || '';
                 this.$refs.EmailBuilderPopup.visible = true;
             } else {
-                this.$message.error(this.$t('completeEmailSettingsFirst'));
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    title: this.$t('tips'),
+                    content: this.$t('completeEmailSettingsFirst'),
+                    confirmText: this.$t('goSetting'),
+                    confirmCallback: ({ hideModal }) => {
+                        hideModal();
+                        this.toSettingPage();
+                    }
+                });
             }
         },
         updatePageList() {
