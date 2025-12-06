@@ -26,12 +26,12 @@
         <!--footer插槽-->
         <template v-slot:modal-footer>
             <slot name="footer"></slot>
-            <div v-if="modalType === 'confirm' && !$slots.footer">
+            <div v-if="modalType === 'confirm' && !$slots.footer" class="d-flex align-items-center">
                 <!--取消-->
                 <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="cancelBtn">{{ cancelText || $t('cancel') }}</b-button>
                 <SubmitButton :loading="submitLoading" :text="confirmText || $t('confirmBtn')" @click="$emit('confirm', { hideModal, showSubmitLoading })" />
             </div>
-            <div v-if="modalType === 'default' && !$slots.footer">
+            <div v-if="modalType === 'default' && !$slots.footer" class="d-flex align-items-center">
                 <!--关闭-->
                 <b-button v-if="showCancelBtn" class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="$emit('cancel')">{{ cancelText || $t('closeBtn') }}</b-button>
                 <SubmitButton :loading="submitLoading" :text="confirmText || $t('save')" @click="$emit('confirm', { hideModal, showSubmitLoading })" />
