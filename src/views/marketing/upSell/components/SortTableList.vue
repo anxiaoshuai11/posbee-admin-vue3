@@ -196,7 +196,7 @@ export default {
                 const [res1, res2] = await Promise.allSettled([this.getMenuOthersList(), this.getMealOthersChangeList()]);
                 res2.value.forEach((item) => {
                     let price = '';
-                    item.mealSpecificationList.map((tar) => {
+                    item.mealSpecificationList?.map((tar) => {
                         if (price == '' || tar.price < price) {
                             price = tar.price;
                         }
