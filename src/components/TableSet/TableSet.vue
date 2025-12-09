@@ -114,6 +114,9 @@ export default {
                         item.label = this.$t(item.i18Label);
                         return item;
                     });
+                    //排序的key
+                    let sortKeyList = columns.map((item) => item.key);
+
                     // 此处应当遍历附加，不能覆盖
                     this.columnsArr.forEach((it) => {
                         let col = columns.find((on) => on.key === it.key);
@@ -123,8 +126,9 @@ export default {
                         let col = columns.find((on) => on.key === it.key);
                         it.active = col ? col.active : false;
                     });
-                    // this.columnsArr = JSON.parse(JSON.stringify(columns))
-                    // this.filterColumns = JSON.parse(JSON.stringify(columns))
+                    // 按照 sortKeyList 的顺序排列 columnsArr 和 filterColumns
+                    this.columnsArr = this.sortByKeyList(this.columnsArr, sortKeyList);
+                    this.filterColumns = this.sortByKeyList(this.filterColumns, sortKeyList);
                     this.$nextTick(() => {
                         let newArr = columns.filter((item) => item.active);
                         //还原数组
@@ -223,6 +227,21 @@ export default {
                       })
                     : val;
                 resolve(needs);
+            });
+        },
+        // 按照 sortKeyList 的顺序排列 columnsArr 和 filterColumns
+        sortByKeyList(arr, sortKeyList) {
+            return arr.sort((a, b) => {
+                const indexA = sortKeyList.indexOf(a.key);
+                const indexB = sortKeyList.indexOf(b.key);
+                // 如果都不在 sortKeyList 中，保持原顺序
+                if (indexA === -1 && indexB === -1) return 0;
+                // 如果 a 不在 sortKeyList 中，放在最后
+                if (indexA === -1) return 1;
+                // 如果 b 不在 sortKeyList 中，放在最后
+                if (indexB === -1) return -1;
+                // 按照 sortKeyList 中的顺序排序
+                return indexA - indexB;
             });
         }
     }
