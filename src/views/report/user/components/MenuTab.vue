@@ -85,10 +85,16 @@ export default {
         },
         defaultChoose: {
             handler(newVal) {
-                if (newVal) {
-                    this.selectArr = newVal;
+                // 如果 newVal 是数组（包括空数组），则使用它；如果是 null 或 undefined，则全选
+                if (Array.isArray(newVal)) {
+                    this.selectArr = [...newVal];
+                } else if (newVal === null || newVal === undefined) {
+                    // 如果没有默认值，则全选
+                    this.checkAll = true;
+                    this.changeAllCheck(true);
                 }
-            }
+            },
+            immediate: true
         }
     },
     methods: {
@@ -121,8 +127,13 @@ export default {
         }
     },
     created() {
-        this.checkAll = true;
-        this.changeAllCheck(true);
+        // 如果 defaultChoose 有值，使用它；否则全选
+        if (Array.isArray(this.defaultChoose) && this.defaultChoose.length > 0) {
+            this.selectArr = [...this.defaultChoose];
+        } else {
+            this.checkAll = true;
+            this.changeAllCheck(true);
+        }
     }
 };
 </script>

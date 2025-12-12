@@ -29,6 +29,9 @@
             <p-table-column prop="username" :label="$t('waiter')" width="140" align="center">
                 <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
             </p-table-column>
+            <p-table-column prop="tipGPrice" :label="$t('gratuity')" width="140" align="center">
+                <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipGPrice}` : '-' }}</template>
+            </p-table-column>
             <p-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
                 <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipPrice}` : '-' }}</template>
             </p-table-column>

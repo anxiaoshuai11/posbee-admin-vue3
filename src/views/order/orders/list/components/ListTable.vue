@@ -32,6 +32,12 @@
             </template>
             <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
             <template #cell(server)="{ item }">{{ setServerName(item.serverName) }}</template>
+            <template #cell(tipGPrice)="{ item }">
+                <div>{{ item.tipGPrice ? dealPrice(item.tipGPrice) : '-' }}</div>
+            </template>
+            <template #cell(tipPrice)="{ item }">
+                <div>{{ item.tipPrice ? dealPrice(item.tipPrice) : '-' }}</div>
+            </template>
             <template #cell(totalAmount)="{ item }">{{ item.payStatus == 5 || !item.paymentAmount || item.paymentAmount <= 0 ? '-' : dealPrice(item.paymentAmount) }}</template>
             <template #cell(userInfo)="data">
                 <div>
@@ -195,6 +201,8 @@ export default {
                 { key: 'server', label: this.$t('waiter'), i18Label: 'waiter', active: true },
                 { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: false },
+                { key: 'tipGPrice', label: this.$t('gratuity'), i18Label: 'gratuity', active: true },
+                { key: 'tipPrice', label: this.$t('tip'), i18Label: 'tip', active: true },
                 { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
                 { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
                 { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },

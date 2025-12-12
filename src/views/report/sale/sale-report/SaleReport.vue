@@ -184,6 +184,12 @@ export default {
         },
         // 获取导出筛选项
         getExportFilter() {
+            // 如果用户已经选择了筛选项，优先使用用户的选择，将其 id 数组同步到 exportFilterList
+            if (this.showTableArr && this.showTableArr.length > 0) {
+                this.exportFilterList = this.showTableArr.map((item) => item.id);
+                return;
+            }
+            // 如果用户没有选择，则从服务器获取保存的筛选列表
             get_table_header({
                 merchantId: this.merchantDetail.merchantId,
                 type: 11
@@ -222,28 +228,105 @@ export default {
                 });
         },
         async getOtherDatas(params) {
-            try {
-                const [orderReport, dineWay, payMethods, cardType, cardEquipMsg, cashReport, giftCard, unpaidList] = await Promise.all([
-                    get_order_report(params),
-                    report_sale_order_type(params),
-                    report_sale_pay(params),
-                    report_sale_card(params),
-                    get_card_equip_msg(params),
-                    get_revenue_cash(params),
-                    report_sale_giftcard(params),
-                    get_unpaid_list(params)
-                ]);
-                this.orderReport = orderReport ?? [];
-                this.dineWay = dineWay ?? [];
-                this.payMethods = payMethods ?? [];
-                this.cardType = cardType ?? [];
-                this.CardEquipMsg = cardEquipMsg ?? [];
-                this.CashReport = cashReport ?? [];
-                this.giftCardList = giftCard ?? [];
-                this.UnpaidList = unpaidList ?? [];
-            } finally {
-                this.searchLoading = false;
-            }
+            // 独立调用各个接口，每个接口返回后立即更新对应数据，不互相等待
+            // 使用 Promise.allSettled 等待所有接口完成，searchLoading 在所有接口返回或任一接口报错时变为 false
+            let hasError = false;
+            const promises = [];
+
+            const orderReportPromise = get_order_report(params)
+                .then((res) => {
+                    this.orderReport = res ?? [];
+                })
+                .catch(() => {
+                    this.orderReport = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(orderReportPromise);
+
+            const dineWayPromise = report_sale_order_type(params)
+                .then((res) => {
+                    this.dineWay = res ?? [];
+                })
+                .catch(() => {
+                    this.dineWay = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(dineWayPromise);
+
+            const payMethodsPromise = report_sale_pay(params)
+                .then((res) => {
+                    this.payMethods = res ?? [];
+                })
+                .catch(() => {
+                    this.payMethods = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(payMethodsPromise);
+
+            const cardTypePromise = report_sale_card(params)
+                .then((res) => {
+                    this.cardType = res ?? [];
+                })
+                .catch(() => {
+                    this.cardType = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(cardTypePromise);
+
+            const cardEquipMsgPromise = get_card_equip_msg(params)
+                .then((res) => {
+                    this.CardEquipMsg = res ?? [];
+                })
+                .catch(() => {
+                    this.CardEquipMsg = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(cardEquipMsgPromise);
+
+            const cashReportPromise = get_revenue_cash(params)
+                .then((res) => {
+                    this.CashReport = res ?? [];
+                })
+                .catch(() => {
+                    this.CashReport = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(cashReportPromise);
+
+            const giftCardListPromise = report_sale_giftcard(params)
+                .then((res) => {
+                    this.giftCardList = res ?? [];
+                })
+                .catch(() => {
+                    this.giftCardList = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(giftCardListPromise);
+
+            const unpaidListPromise = get_unpaid_list(params)
+                .then((res) => {
+                    this.UnpaidList = res ?? [];
+                })
+                .catch(() => {
+                    this.UnpaidList = [];
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(unpaidListPromise);
+
+            // 等待所有接口完成，如果之前没有错误，则在这里设置 searchLoading 为 false
+            Promise.allSettled(promises).then(() => {
+                if (!hasError) {
+                    this.searchLoading = false;
+                }
+            });
         },
         resetSearchBtn(from) {
             this.searchParams = {
