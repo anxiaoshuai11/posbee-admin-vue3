@@ -144,6 +144,12 @@ export default {
         },
         // 获取导出筛选项
         getExportFilter() {
+            // 如果用户已经选择了筛选项，优先使用用户的选择，将其 id 数组同步到 exportFilterList
+            if (this.showTableArr && this.showTableArr.length > 0) {
+                this.exportFilterList = this.showTableArr.map((item) => item.id);
+                return;
+            }
+            // 如果用户没有选择，则从服务器获取保存的筛选列表
             get_table_header({
                 merchantId: this.merchantDetail.merchantId,
                 type: 14
@@ -166,21 +172,64 @@ export default {
             this.saleLoading = true;
             this.searchLoading = true;
             this.pageVO.pageNum = 1;
-            try {
-                const [dayReport, tipReport, attendanceReport, saleReport] = await Promise.all([
-                    report_user_sale_day(params),
-                    report_user_tip(params),
-                    report_user_attendance(params),
-                    report_user_sale({ ...params, pageVO: this.pageVO })
-                ]);
-                this.dayReport = dayReport;
-                this.tipReport = tipReport;
-                this.attendanceReport = attendanceReport;
-                this.saleReport = saleReport;
-            } finally {
-                this.saleLoading = false;
-                this.searchLoading = false;
-            }
+
+            // 独立调用各个接口，每个接口返回后立即更新对应数据，不互相等待
+            // 使用 Promise.allSettled 等待所有接口完成，searchLoading 在所有接口返回或任一接口报错时变为 false
+            let hasError = false;
+            const promises = [];
+
+            const dayReportPromise = report_user_sale_day(params)
+                .then((res) => {
+                    this.dayReport = res ?? {};
+                    this.saleLoading = false;
+                })
+                .catch(() => {
+                    this.dayReport = {};
+                    this.saleLoading = false;
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(dayReportPromise);
+
+            const tipReportPromise = report_user_tip(params)
+                .then((res) => {
+                    this.tipReport = res ?? {};
+                })
+                .catch(() => {
+                    this.tipReport = {};
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(tipReportPromise);
+
+            const attendanceReportPromise = report_user_attendance(params)
+                .then((res) => {
+                    this.attendanceReport = res ?? {};
+                })
+                .catch(() => {
+                    this.attendanceReport = {};
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(attendanceReportPromise);
+
+            const saleReportPromise = report_user_sale({ ...params, pageVO: this.pageVO })
+                .then((res) => {
+                    this.saleReport = res ?? {};
+                })
+                .catch(() => {
+                    this.saleReport = {};
+                    hasError = true;
+                    this.searchLoading = false;
+                });
+            promises.push(saleReportPromise);
+
+            // 等待所有接口完成，如果之前没有错误，则在这里设置 searchLoading 为 false
+            Promise.allSettled(promises).then(() => {
+                if (!hasError) {
+                    this.searchLoading = false;
+                }
+            });
         },
         async getSaleDetails(params) {
             const saleReport = await report_user_sale({ ...params, pageVO: this.pageVO });

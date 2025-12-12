@@ -215,10 +215,17 @@
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">
-                                    {{ this.$t('tip') }}
+                                    {{ this.$t('gratuity') }}
                                     <span v-if="formData.tipPercent">({{ formData.tipPercent }}%)</span>
                                 </b-td>
-                                <b-td>{{ dealPrice(formData.otherTipFee) }}</b-td>
+                                <b-td>{{ formData.orderChannel < 0 ? '$0.00' : dealPrice(formData.tip) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">
+                                    {{ this.$t('tip') }}
+                                    <span v-if="formData.paymentVOS && formData.paymentVOS[0] && formData.paymentVOS[0].tipPercent">({{ formData.paymentVOS[0].tipPercent }}%)</span>
+                                </b-td>
+                                <b-td>{{ formData.orderChannel < 0 ? dealPrice(formData.otherTipFee) : dealPrice(formData.otherTipFee - formData.tip) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
                                 <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>

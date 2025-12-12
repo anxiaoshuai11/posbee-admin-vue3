@@ -164,6 +164,15 @@ export default {
                     active: true
                 },
                 {
+                    key: 'gratuity',
+                    label: 'gratuity',
+                    i18Label: 'gratuity',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
                     key: 'tip',
                     label: 'tip',
                     i18Label: 'tip',
@@ -307,6 +316,12 @@ export default {
                     }
                 },
                 {
+                    key: 'gratuity',
+                    keyHtml: function (row) {
+                        return `<div>${vm.showGratuity(row)}</div>`;
+                    }
+                },
+                {
                     key: 'tip',
                     keyHtml: function (row) {
                         return `<div>${vm.showTip(row)}</div>`;
@@ -378,6 +393,13 @@ export default {
         },
         load(tree, treeNode, resolve) {
             this.$emit('addChildren', tree, resolve);
+        },
+        showGratuity(row) {
+            if (row.status === 1 || row.status === 2) {
+                return `$${row.tipGPrice != 0 ? row.tipGPrice : Number(row.tipGPrice).toFixed(2)}`;
+            } else {
+                return '-';
+            }
         },
         showTip(row) {
             if (row.status === 1 || row.status === 2) {

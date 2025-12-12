@@ -21,6 +21,16 @@
                             {{ dealPrice(scope.row.taxAmount) }}
                         </template>
                     </p-table-column>
+                    <p-table-column prop="gratuityTipAmount" :label="$t('gratuity')" min-width="150" sortable>
+                        <template slot-scope="scope">
+                            {{ dealPrice(scope.row.gratuityTipAmount) }}
+                        </template>
+                    </p-table-column>
+                    <p-table-column prop="unGratuityTipAmount" :label="$t('tip')" min-width="150" sortable>
+                        <template slot-scope="scope">
+                            {{ dealPrice(scope.row.unGratuityTipAmount) }}
+                        </template>
+                    </p-table-column>
                     <p-table-column prop="tipAmount" :label="$t('tipTotal')" min-width="150" sortable>
                         <template slot-scope="scope">
                             {{ dealPrice(scope.row.tipAmount) }}
@@ -81,7 +91,17 @@ export default {
             this.contraction = val;
         },
         getSummaries(params) {
-            return [this.$t('total'), '', '', this.dealPrice(this.resData.totalOrderAmount), this.dealPrice(this.resData.totalTaxSales), this.dealPrice(this.resData.totalTipAmount), '-'];
+            return [
+                this.$t('total'),
+                '',
+                '',
+                this.dealPrice(this.resData.totalOrderAmount),
+                this.dealPrice(this.resData.totalTaxSales),
+                this.dealPrice(this.resData.totalGratuityTipAmount),
+                this.dealPrice(this.resData.totalUnGratuityTipAmount),
+                this.dealPrice(this.resData.totalTipAmount),
+                '-'
+            ];
         },
         //翻页
         paginationFun(pagination) {
