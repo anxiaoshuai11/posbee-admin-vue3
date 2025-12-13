@@ -16,19 +16,12 @@
                             <div class="d-flex">
                                 <!-- 自定义按钮插槽 -->
                                 <slot name="customBtn"></slot>
-                                <SubmitButton
-                                    style="min-width: 6.42rem"
-                                    class="mr-20"
-                                    :disabled="submitBtnDisable"
-                                    :loading="submitLoading"
-                                    :text="confirmButtonText"
-                                    @click="$emit('confirm', { showSubmitLoading })"
-                                />
+                                <SubmitButton class="mr-20" :disabled="submitBtnDisable" :loading="submitLoading" :text="confirmButtonText" @click="$emit('confirm', { showSubmitLoading })" />
                                 <b-button class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger" @click="cancelBtn">{{ $t('closeBtn') }}</b-button>
                             </div>
                         </div>
                         <div v-if="pSideBarType === 'closeSave' && !$slots.footer">
-                            <SubmitButton style="min-width: 6.42rem" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', { showSubmitLoading })" />
+                            <SubmitButton class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', { showSubmitLoading })" />
                             <svg class="cursor-pointer user-select-none" @click="cancelBtn" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
