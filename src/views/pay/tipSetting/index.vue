@@ -87,7 +87,7 @@
                     <b-col lg="12" md="12" sm="12" class="d-flex align-items-center">
                         <div class="w-184">{{ $t('autoSurcharge') }}</div>
                         <div class="setting-box-content">
-                            <div>{{ $t('dineInGuestCountGte_1') }}</div>
+                            <div>{{ $t('dineInGuestCountGte_1') }} ≥</div>
                             <validation-provider class="position-relative" #default="{ errors }" :name="$t('numPeople')" vid="gratuityNumber" rules="required|positiveInteger|overNumber">
                                 <b-form-input class="w-200" v-model="ruleForm.gratuityNumber"></b-form-input>
                                 <small class="text-danger d-block position-absolute">{{ errors[0] }}</small>
@@ -104,8 +104,7 @@
                                 </b-input-group>
                                 <small class="text-danger d-block position-absolute">{{ errors[0] }}</small>
                             </validation-provider>
-                            <div v-show="ruleForm.isTax === 2">{{ $t('gratuitys') }}</div>
-                            <div v-show="ruleForm.isTax === 1">Surcharge</div>
+                            <div>{{ $t('gratuitys') }}</div>
                         </div>
                     </b-col>
                 </b-row>
