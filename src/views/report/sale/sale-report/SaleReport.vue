@@ -55,6 +55,7 @@
                                 ...searchParams
                             }"
                             @nextGo="getOtherDatas"
+                            @factor4EnabledChange="handleFactor4EnabledChange"
                         />
                         <!-- 订单来源 -->
                         <OrderReport :tableData="orderReport" />
@@ -69,7 +70,7 @@
                         <!-- 现金报表 -->
                         <Cash :tableData="CashReport" />
                         <!-- 礼品卡 -->
-                        <GiftCard :tableData="giftCardList" v-if="showGiftCard" />
+                        <GiftCard :tableData="giftCardList" :isFactor4Enabled="isFactor4Enabled" v-if="showGiftCard" />
                         <!-- 未完成报表 -->
                         <UnPaid :tableData="UnpaidList" />
                     </div>
@@ -151,7 +152,8 @@ export default {
             giftCardList: [], // 礼品卡列表
             fromRouter: '',
             exportLoad: false,
-            searchLoading: false
+            searchLoading: false,
+            isFactor4Enabled: false // Factor4 是否开启
         };
     },
     created() {
@@ -181,6 +183,10 @@ export default {
         localTimeFormat,
         getSelectArr(arr) {
             this.showTableArr = arr;
+        },
+        // 处理 Factor4 启用状态变化
+        handleFactor4EnabledChange(enabled) {
+            this.isFactor4Enabled = enabled ?? false;
         },
         // 获取导出筛选项
         getExportFilter() {

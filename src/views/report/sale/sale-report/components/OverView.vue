@@ -223,13 +223,37 @@
                     </b-td>
                 </b-tr>
                 <!--礼品卡-->
-                <b-tr class="tr-style" v-show="showGiftCard" v-if="saleDatas.giftCardAmount > 0">
+                <b-tr
+                    class="tr-style"
+                    v-show="showGiftCard"
+                    v-if="(saleDatas.isFactor4Enabled && saleDatas.giftCardAmount + saleDatas.f4GiftCardAmount > 0) || (!saleDatas.isFactor4Enabled && saleDatas.giftCardAmount > 0)"
+                >
                     <b-td class="col-two">
                         <TextPopper :title="$t('giftCard')">
                             <div class="w-400">{{ $t('giftCardTips') }}</div>
                         </TextPopper>
                     </b-td>
-                    <b-td class="alignRight">{{ dealPrice(saleDatas.giftCardAmount) }}</b-td>
+
+                    <b-td class="alignRight" v-if="saleDatas.isFactor4Enabled">{{ dealPrice(saleDatas.giftCardAmount + saleDatas.f4GiftCardAmount) }}</b-td>
+                    <b-td class="alignRight" v-else>{{ dealPrice(saleDatas.giftCardAmount) }}</b-td>
+                </b-tr>
+                <!-- 礼品卡子级 -->
+                <b-tr class="tr-child-style" v-if="saleDatas.isFactor4Enabled && saleDatas.giftCardAmount > 0">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('frontGiftCard') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.giftCardAmount) }}</span>
+                    </b-td>
+                </b-tr>
+                <!-- 礼品卡子级 -->
+                <b-tr class="tr-child-style" v-if="saleDatas.isFactor4Enabled && saleDatas.f4GiftCardAmount > 0">
+                    <b-td class="col-two-child">
+                        <span>{{ $t('factor4GiftCard') }}</span>
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.f4GiftCardAmount) }}</span>
+                    </b-td>
                 </b-tr>
                 <!-- 历史订单 -->
                 <b-tr class="tr-style" v-if="historyDetail">
@@ -375,6 +399,8 @@ export default {
             };
             get_over_view(params).then((saleDatas) => {
                 this.saleDatas = saleDatas ?? {};
+                // 通知父组件 isFactor4Enabled 的值
+                this.$emit('factor4EnabledChange', this.saleDatas.isFactor4Enabled);
             }); // 销售概览
 
             report_sale_tax(params).then((taxDetail) => {
