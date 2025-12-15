@@ -26,6 +26,7 @@ import printer from './routes/printer';
 import coupon from './routes/coupon';
 import marketing from './routes/marketing';
 import organization from './routes/organization';
+import storeRoutes from './routes/store';
 import milkTea from './routes/milkTea';
 import review from './routes/review';
 Vue.use(VueRouter);
@@ -52,10 +53,17 @@ const routes = [
     ...system,
     ...customer,
     ...product,
+    // 报表
     ...report,
+    // 打印
     ...printer,
+    // 优惠券
     ...coupon,
+    // 组织
     ...organization,
+    // 门店管理
+    ...storeRoutes,
+    // 奶茶
     ...milkTea,
     ...review,
     {

@@ -23,21 +23,13 @@ export function getMarketing() {
         },
         {
             id: 3,
-            label: 'tableManagement',
-            remark: 'template.tableManagement',
-            name: 'table-management',
-            path: '/organization/tableManagement'
-        },
-
-        {
-            id: 4,
             label: 'userCtrl',
             remark: 'userCtrlLabel',
             name: 'userCtrl',
             path: '/organization/userCtrl'
         },
         {
-            id: 5,
+            id: 4,
             label: 'roleCtrl',
             remark: 'roleCtrlLabel',
             name: 'roleCtrl',

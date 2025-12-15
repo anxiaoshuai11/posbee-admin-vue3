@@ -216,6 +216,25 @@ export default {
                     this.autoCropWidth = w;
                     this.autoCropHeight = Math.round((w / 3) * 2);
                 }
+            } else {
+                // 如果传入了 autoCropWidth 和 autoCropHeight，直接使用
+                if (this.options.autoCropWidth && this.options.autoCropHeight) {
+                    this.autoCropWidth = this.options.autoCropWidth;
+                    this.autoCropHeight = this.options.autoCropHeight;
+                } else if (this.options.fixedNumber && Array.isArray(this.options.fixedNumber) && this.options.fixedNumber.length === 2) {
+                    // 如果没有传入具体尺寸，根据 fixedNumber 计算合适的裁剪框大小
+                    const [widthRatio, heightRatio] = this.options.fixedNumber;
+                    // 如果 fixedNumber 是 16:9，使用 1920x1080
+                    if (widthRatio === 16 && heightRatio === 9) {
+                        this.autoCropWidth = 1920;
+                        this.autoCropHeight = 1080;
+                    } else {
+                        // 其他比例，根据固定比例计算，保持较大的尺寸
+                        const baseSize = 1920;
+                        this.autoCropWidth = baseSize;
+                        this.autoCropHeight = Math.round((baseSize * heightRatio) / widthRatio);
+                    }
+                }
             }
         }
     }
