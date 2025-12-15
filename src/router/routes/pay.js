@@ -27,7 +27,7 @@ export default [
     {
         path: '/change-tip-pool',
         name: 'change-tip-pool',
-        component: () => import('@/views/pay/tip-pool/addOrEditTip.vue'),
+        component: () => import('@/views/pay/tipPool/AddOrEditTip.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'
@@ -36,7 +36,7 @@ export default [
     {
         path: '/preview-tip-pool',
         name: 'preview-tip-pool',
-        component: () => import('@/views/pay/tip-pool/preview.vue'),
+        component: () => import('@/views/pay/tipPool/Preview.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'

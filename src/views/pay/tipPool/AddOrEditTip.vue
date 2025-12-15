@@ -639,9 +639,6 @@ export default {
                 });
             });
         },
-        radioChange() {
-            this.params.beneficiaries = this.params.beneficiaries.map((it) => ({ ...it, distributionValue: '' }));
-        },
         getTipPool(id) {
             get_tip_pool(id).then((data) => {
                 this.params = {

@@ -2830,6 +2830,9 @@
     "imageSize": "Image Size",
     "posOrderSmsNotification": "POS Order SMS Settings",
     "kioskOrderSmsNotification": "Kiosk Order SMS Settings",
+    "uploadImgLimit": "Image size too large. Please upload an image under 3 MB.",
+    "ticketCardPrice": "Card Price",
+    "ticketCashPrice": "Cash Price",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

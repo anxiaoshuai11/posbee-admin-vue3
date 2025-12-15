@@ -25,7 +25,7 @@
     </div>
 </template>
 <script>
-import SelectSuitableScopeModal from '@/views/pay/tax-others/components/SelectSuitableScopeModal.vue';
+import SelectSuitableScopeModal from '@/views/pay/taxOthers/components/SelectSuitableScopeModal.vue';
 
 export default {
     name: 'TaxTable',

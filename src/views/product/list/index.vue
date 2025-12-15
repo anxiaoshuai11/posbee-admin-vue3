@@ -135,7 +135,7 @@ import ChargingActionPopup from './charging/components/ChargingActionPopup';
 import EffectiveDate from '../components/EffectiveDate';
 import ImportExportPopup from '../components/ImportExportPopup/index';
 import { publish_updates_detail } from '@/api/modules/product';
-import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue';
+import TaxPopup from '@/views/pay/taxOthers/components/TaxPopup.vue';
 import { mapState, mapActions } from 'vuex';
 
 export default {

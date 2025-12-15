@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- 小费 -->
-        <div class="default-card p-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28">
             <b-row>
                 <b-col lg="12" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -42,92 +42,115 @@
                         <div class="d-flex mt-28 flex-calculate">
                             <div class="mr-2 title font-weight-bolder font-medium-2">{{ $t('tipCalu') }}</div>
                             <b-form-radio v-for="item in modeOptions" v-model="calculateType" class="mr-20" :value="item.value" :key="item.value">
-                                {{ item.text }}
-                                <span class="color999">{{ $t(item.i18n) }}</span>
+                                <span class="font-weight-normal mr-12">{{ item.text }}</span>
+                                <span class="font-weight-normal color999">({{ $t(item.i18n) }})</span>
                             </b-form-radio>
-                            <b-button style="width: 80px" variant="primary" @click="saveCalculateType">{{ $t('save') }}</b-button>
                         </div>
+                        <SubmitButton class="mt-24" :loading.sync="calculateLoading" variant="primary" @click="saveCalculateType">{{ $t('save') }}</SubmitButton>
                     </div>
                 </b-col>
             </b-row>
         </div>
         <!-- Card tip审核设置 -->
-        <el-form :model="ruleForm" :rules="rules" ref="ruleForm">
+        <validation-observer ref="ruleForm">
             <div class="default-card p-40 p-xs-28 mt-1">
                 <b-row>
                     <b-col lg="12" md="12" sm="12">
-                        <div class="d-flex algin-items-center justify-content-between">
+                        <div class="d-flex algin-items-center justify-content-between mt-24">
                             <div class="d-flex">
                                 <LineTitle :title="$t('cardtipSetting')"></LineTitle>
                                 <b-form-checkbox class="ml-2" v-model="ruleForm.cardTipEnable" name="check-button" switch inline @change="(val) => waitSwitchChange('card tip', val)"></b-form-checkbox>
                             </div>
                         </div>
+                        <div class="setting-box-content mt-24">
+                            <div>{{ $t('posCardInputBefore') }}</div>
+                            <validation-provider class="position-relative" #default="{ errors }" vid="cardTipPercent" :name="$t('ratio')" rules="required|positiveInteger|overNumber">
+                                <b-form-input :disabled="!ruleForm.cardTipEnable" class="w-200" v-model="ruleForm.cardTipPercent"></b-form-input>
+                                <small class="text-danger d-block position-absolute">{{ errors[0] }}</small>
+                            </validation-provider>
+                            <div>{{ $t('posCardInputAfter') }}</div>
+                        </div>
+                        <SubmitButton class="mt-24" :disabled="!ruleForm.cardTipEnable" :loading.sync="cardTipLoading" variant="primary" @click="saveCardTipFun">{{ $t('saveChanges') }}</SubmitButton>
                     </b-col>
                 </b-row>
-                <div class="setting-box">
-                    <div class="setting-box-content">
-                        <div>{{ $t('posCardInputBefore') }}</div>
-                        <el-form-item style="margin: 0 10px" label="" prop="cardTipPercent">
-                            <el-input :disabled="!ruleForm.cardTipEnable" style="width: 200px" v-model="ruleForm.cardTipPercent"></el-input>
-                        </el-form-item>
-                        <div>{{ $t('posCardInputAfter') }}</div>
-                        <b-button :disabled="!ruleForm.cardTipEnable" variant="primary" @click="validCardTip">{{ $t('saveChanges') }}</b-button>
-                    </div>
-                </div>
             </div>
-            <!-- Gratuity设置 -->
+            <!-- Gratuity设置/服务费（小费）设置-->
             <div class="default-card p-40 p-xs-28 mt-1">
                 <b-row>
-                    <b-col lg="12" md="12" sm="12">
+                    <b-col lg="12" md="12" sm="12" class="d-flex align-items-center">
                         <LineTitle :title="$t('gratuitySetting')"></LineTitle>
+                        <b-form-checkbox class="ml-2" v-model="ruleForm.gratuityEnable" switch inline @change="gratuityWaitSwitchChange"></b-form-checkbox>
                     </b-col>
                 </b-row>
-                <div class="d-flex align-items-center my-28">
-                    <div>{{ $t('ourStoreUses') }}：</div>
-                    <v-select
-                        v-model="ruleForm.gratuityEnable"
-                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                        :clearable="false"
-                        :options="gratuityList"
-                        :reduce="(option) => option.value"
-                        @input="changeGratuity"
-                        style="width: 260px"
-                    />
-                </div>
-                <div class="setting-box">
-                    <div class="setting-box-content" v-show="ruleForm.gratuityEnable != 0">
-                        <div>{{ $t('gratuityInputBefore') }}</div>
-                        <el-form-item style="margin: 0 10px" label="" prop="gratuityNumber">
-                            <el-input style="width: 200px" v-model="ruleForm.gratuityNumber"></el-input>
-                        </el-form-item>
-                        <div>{{ $t('gratuityInputAfter') }}</div>
-                        <p-select v-model="ruleForm.gratuityType">
-                            <p-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></p-option>
-                        </p-select>
-                        <el-form-item style="margin: 0 10px" label="" prop="gratuityPercent">
-                            <el-input style="width: 200px" v-model="ruleForm.gratuityPercent">
-                                <template v-if="ruleForm.gratuityType == 1" slot="prepend">$</template>
-                                <template v-else slot="append">%</template>
-                            </el-input>
-                        </el-form-item>
-                        <div v-show="ruleForm.gratuityEnable == 1">{{ $t('gratuitys') }}</div>
-                        <div v-show="ruleForm.gratuityEnable == 3">Surcharge</div>
-                    </div>
-                    <div class="d-flex align-items-center mt-28" v-if="ruleForm.gratuityEnable == 1">
-                        <div class="d-flex align-items-center">
-                            <div>{{ $t('reportDisplayName') }}</div>
-                            <div id="gratuityAlias-popover" class="popover-icon ml-8"></div>
+                <!-- 自动收取 -->
+                <b-row v-show="ruleForm.gratuityEnable" class="mt-24">
+                    <b-col lg="12" md="12" sm="12" class="d-flex align-items-center">
+                        <div class="w-184">{{ $t('autoSurcharge') }}</div>
+                        <div class="setting-box-content">
+                            <div>{{ $t('dineInGuestCountGte_1') }}</div>
+                            <validation-provider class="position-relative" #default="{ errors }" :name="$t('numPeople')" vid="gratuityNumber" rules="required|positiveInteger|overNumber">
+                                <b-form-input class="w-200" v-model="ruleForm.gratuityNumber"></b-form-input>
+                                <small class="text-danger d-block position-absolute">{{ errors[0] }}</small>
+                            </validation-provider>
+                            <span>{{ $t('dineInGuestCountGte_2') }}</span>
+                            <p-select v-model="ruleForm.gratuityType" @change="gratuityTypeChangeFun">
+                                <p-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                            </p-select>
+                            <validation-provider class="position-relative" #default="{ errors }" :name="$t('gratuitys')" vid="gratuityPercent" rules="required|positiveDigits|overNumber">
+                                <b-input-group class="w-200">
+                                    <b-input-group-prepend v-if="ruleForm.gratuityType === 1" is-text>$</b-input-group-prepend>
+                                    <b-form-input v-model="ruleForm.gratuityPercent" type="text" />
+                                    <b-input-group-append v-if="ruleForm.gratuityType !== 1" is-text>%</b-input-group-append>
+                                </b-input-group>
+                                <small class="text-danger d-block position-absolute">{{ errors[0] }}</small>
+                            </validation-provider>
+                            <div v-show="ruleForm.isTax === 2">{{ $t('gratuitys') }}</div>
+                            <div v-show="ruleForm.isTax === 1">Surcharge</div>
                         </div>
-                        <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
-                            <!--展示名称仅用于报表统计-->
-                            <span>{{ $t('gratuityAliasPopover') }}</span>
-                        </b-popover>
-                        <el-form-item style="margin: 0 10px" label="" prop="gratuityAlias">
-                            <el-input style="width: 200px" v-model="ruleForm.gratuityAlias"></el-input>
-                        </el-form-item>
-                    </div>
-                    <b-button :disabled="ruleForm.gratuityEnable == 0" class="ml-0 mt-28" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
-                </div>
+                    </b-col>
+                </b-row>
+                <!-- 计算规则-->
+                <b-row class="mt-24" v-show="ruleForm.gratuityEnable && ruleForm.gratuityType !== 1">
+                    <b-col lg="12" md="12" sm="12" class="d-flex">
+                        <div class="w-184">{{ $t('calculateRule') }}</div>
+                        <div class="d-flex flex-column">
+                            <b-form-radio v-for="item in modeOptions" v-model="ruleForm.calculationRules" class="mr-20 mb-12" :value="item.value" :key="item.value" @change="calculationRulesFun">
+                                <span class="font-weight-normal mr-12">{{ item.text }}</span>
+                                <span class="font-weight-normal color999">({{ $t(item.i18n) }})</span>
+                            </b-form-radio>
+                        </div>
+                    </b-col>
+                </b-row>
+                <!--是否征税 -->
+                <b-row class="mt-24" v-show="ruleForm.gratuityEnable">
+                    <b-col lg="12" md="12" sm="12" class="d-flex align-items-center">
+                        <div class="w-184">{{ $t('isTax') }}</div>
+                        <div class="d-flex">
+                            <b-form-radio :disabled="isTaxDisabled" class="mr-20" v-model="ruleForm.isTax" :value="1">
+                                <span class="font-weight-normal">{{ $t('taxApplicable') }}</span>
+                            </b-form-radio>
+                            <b-form-radio :disabled="isTaxDisabled" :value="2" v-model="ruleForm.isTax">
+                                <span class="font-weight-normal">{{ $t('taxNotApplicable') }}</span>
+                            </b-form-radio>
+                        </div>
+                    </b-col>
+                </b-row>
+                <b-row class="mt-24">
+                    <b-col lg="12" md="12" sm="12">
+                        <div class="d-flex align-items-center" v-if="ruleForm.gratuityEnable">
+                            <div class="w-184 d-flex align-items-center">
+                                <div>{{ $t('reportDisplayName') }}</div>
+                                <div id="gratuityAlias-popover" class="popover-icon ml-8"></div>
+                            </div>
+                            <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
+                                <!--展示名称仅用于报表统计-->
+                                <span>{{ $t('gratuityAliasPopover') }}</span>
+                            </b-popover>
+                            <b-form-input class="w-200" maxlength="30" v-model="ruleForm.gratuityAlias"></b-form-input>
+                        </div>
+                        <SubmitButton :disabled="!ruleForm.gratuityEnable" :loading.sync="gratuityLoading" class="ml-0 mt-28" variant="primary" @click="saveGratuityFun">{{ $t('save') }}</SubmitButton>
+                    </b-col>
+                </b-row>
             </div>
             <!-- 小费分配 -->
             <!-- <div class="default-card p-40 p-xs-28 mt-1">
@@ -144,7 +167,7 @@
                 </div>
                 <b-button class="ml-0" variant="primary" @click="validTipRatio">{{ $t('save') }}</b-button>
             </div> -->
-        </el-form>
+        </validation-observer>
         <!-- 刷卡费率扣除 -->
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
@@ -163,7 +186,7 @@
                     <b-form-input v-model="tipCardFeeRate" type="text" @input="handleInput(tipCardFeeRate, 'tipCardFeeRate')" />
                     <b-input-group-append is-text>%</b-input-group-append>
                 </b-input-group>
-                <b-button class="ml-12" variant="primary" @click="cardFeeSave">{{ $t('save') }}</b-button>
+                <SubmitButton class="ml-12" :loading.sync="cardFeeLoading" variant="primary" @click="cardFeeSave">{{ $t('save') }}</SubmitButton>
             </div>
             <small class="color666">{{ $t('cardProcessingFeeTips') }}</small>
         </div>
@@ -173,7 +196,6 @@
                     <div class="d-flex algin-items-center justify-content-between">
                         <LineTitle :title="$t('tipPoolingManagement')"></LineTitle>
                         <div>
-                            <!-- <b-button variant="outline-primary" class="mr-12" @click="$router.push({ name: 'preview-tip-pool' })">{{ $t('preview') }}</b-button> -->
                             <b-button variant="primary" @click="$router.push({ name: 'change-tip-pool' })">+ {{ $t('createTipPool') }}</b-button>
                         </div>
                     </div>
@@ -192,6 +214,7 @@ import { divide100 } from '@/utils/calculate.js';
 import { mapState, mapActions } from 'vuex';
 import TipModal from './components/TipModal.vue';
 import TipList from './components/TipList.vue';
+import { extend } from 'vee-validate';
 
 export default {
     components: {
@@ -199,18 +222,6 @@ export default {
         TipList
     },
     data() {
-        const overNumber = (rule, value, callback) => {
-            if (value > 1000) {
-                return callback(new Error(this.$t('overNumError')));
-            }
-            return callback();
-        };
-        const gratuityAliasCheck = (rule, value, callback) => {
-            if (String(value)?.length > 30) {
-                return callback(new Error('最多30个字符'));
-            }
-            return callback();
-        };
         this.tipTableColumns = [
             { key: 'eatWay', label: this.$t('eatWay') },
             { key: 'tipOP', label: this.$t('tipOP') },
@@ -218,48 +229,24 @@ export default {
         ];
 
         return {
-            packageData: null,
-            // // 密码验证成功后返回的code
-            // verifyCode: '',
-            password: '',
             tipTable: [],
             tipEnable: true,
             tipPoolList: [],
             ruleForm: {
                 cardTipEnable: false,
-                gratuityEnable: 0,
+                gratuityEnable: false,
                 cardTipPercent: '',
                 gratuityNumber: '',
                 gratuityPercent: '',
                 //报表展示名称
                 gratuityAlias: '',
-                gratuityType: 1
+                gratuityType: 1,
+                //Gratuity计算规则 1-按税前金额计算 2-按税后金额计算
+                calculationRules: 1,
+                //是否需要征税
+                isTax: 1
             },
-            oldGratuityEnable: 0,
-            gratuityList: [
-                { label: 'Gratuity', value: 1 },
-                { label: 'Gratutiy (taxable)', value: 3 },
-                { label: 'None', value: 0 }
-            ],
             tipRatio: 0,
-            rules: {
-                cardTipPercent: [
-                    { required: true, message: this.$t('required'), trigger: 'blur' },
-                    { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
-                    { validator: overNumber, trigger: 'blur' }
-                ],
-                gratuityNumber: [
-                    { required: true, message: this.$t('required'), trigger: 'blur' },
-                    { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
-                    { validator: overNumber, trigger: 'blur' }
-                ],
-                gratuityPercent: [
-                    { required: true, message: this.$t('required'), trigger: 'blur' },
-                    { pattern: /^\d+(\.\d{1,2})?$/, message: this.$t('validatorPostiveDigits'), trigger: 'blur' },
-                    { validator: overNumber, trigger: 'blur' }
-                ],
-                gratuityAlias: [{ validator: gratuityAliasCheck, trigger: ['blur', 'change'] }]
-            },
             calculateType: 1,
             modeOptions: [
                 { text: this.$t('beforeTax'), value: 1, i18n: 'calculateTipsBasedOnBill' },
@@ -282,20 +269,28 @@ export default {
                 tipPoolDistributionType: 1, //小费池分配类型 1:工时 2:固定比例 3:不二次分配
                 tipPoolDistributionEmployees: []
             }, //小费池下发数据
-            employeeTipsList: []
+            employeeTipsList: [],
+            //提交按钮的loading
+            calculateLoading: false,
+            cardTipLoading: false,
+            gratuityLoading: false,
+            cardFeeLoading: false
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('pay', ['list'])
+        ...mapState('pay', ['list']),
+        isTaxDisabled() {
+            return this.ruleForm.calculationRules === 2 && this.ruleForm.gratuityType === 0;
+        }
     },
     watch: {
         list(newVal) {
             this.getSetting(newVal);
-        },
-        'ruleForm.gratuityEnable'(newVal, oldVal) {
-            this.oldGratuityEnable = oldVal;
         }
+    },
+    created() {
+        this.setDefineRule();
     },
     mounted() {
         this.getList({ merchantId: this.merchantDetail.merchantId });
@@ -304,6 +299,8 @@ export default {
         });
         // 获取card Tip和gratuity设置
         get_gratuity_setting({ merchantId: this.merchantDetail.merchantId }).then((data) => {
+            //如果是等于1或者3，开关则开启
+            data.gratuityEnable = [1, 3].includes(data.gratuityEnable);
             this.ruleForm = { ...data, cardTipEnable: Boolean(data.cardTipEnable) };
         });
     },
@@ -312,6 +309,37 @@ export default {
     },
     methods: {
         ...mapActions('pay', ['getList']),
+        setDefineRule() {
+            // 定义正整数验证规则
+            extend('positiveInteger', {
+                validate: (value) => {
+                    return /^[0-9]*[1-9][0-9]*$/.test(value);
+                },
+                message: () => {
+                    return this.$t('positiveInteger');
+                }
+            });
+
+            // 定义正数（可以有小数点）验证规则
+            extend('positiveDigits', {
+                validate: (value) => {
+                    return /^\d+(\.\d{1,2})?$/.test(value);
+                },
+                message: () => {
+                    return this.$t('validatorPostiveDigits');
+                }
+            });
+
+            // 定义超过1000的验证规则
+            extend('overNumber', {
+                validate: (value) => {
+                    return !(value > 1000);
+                },
+                message: () => {
+                    return this.$t('overNumError');
+                }
+            });
+        },
         toTipModal(item) {
             this.tipsDatas = { ...item };
             this.$refs.tipModal.visible = true;
@@ -399,75 +427,98 @@ export default {
                 }
             }
         },
-        posSettingFun(enable, data, val) {
-            if (enable == 'cardTipEnable') {
-                card_tip_setting(data)
-                    .then((res) => {
-                        this.$message.success();
-                    })
-                    .catch((err) => {
-                        this.ruleForm[enable] = !val;
-                    });
-            }
-        },
         waitSwitchChange(type, val) {
             let data = {
                 merchantId: this.merchantDetail.merchantId
             };
-            switch (type) {
-                case 'tip':
-                    data.tipEnable = val ? 1 : 0;
-                    payment_tip(data)
-                        .then((res) => {
+            if (type === 'tip') {
+                data.tipEnable = val ? 1 : 0;
+                payment_tip(data)
+                    .then(() => {
+                        this.$message.success();
+                    })
+                    .catch(() => {
+                        this.tipEnable = !val;
+                    });
+            } else if (type === 'card tip') {
+                data.isEnable = val ? 1 : 0;
+                if (!val) {
+                    this.$bus.$emit('confirmModal', {
+                        visible: true,
+                        content: this.$t('posSettingCloseTips'),
+                        confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                            showSubmitLoading(true);
+                            card_tip_setting(data)
+                                .then(() => {
+                                    showSubmitLoading(false);
+                                    hideModal(false);
+                                    this.$message.success();
+                                })
+                                .catch(() => {
+                                    hideModal(false);
+                                    showSubmitLoading(false);
+                                    this.ruleForm['cardTipEnable'] = !val;
+                                });
+                        },
+                        cancelCallback: () => {
+                            this.ruleForm.cardTipEnable = !val;
+                        }
+                    });
+                } else {
+                    card_tip_setting(data)
+                        .then(() => {
                             this.$message.success();
                         })
-                        .catch((err) => {
-                            this.tipEnable = !val;
+                        .catch(() => {
+                            this.ruleForm['cardTipEnable'] = !val;
                         });
-                    break;
-                case 'card tip':
-                    data.isEnable = val ? 1 : 0;
-                    if (!val) {
-                        this.$confirm(this.$t('posSettingCloseTips'), this.$t('tips'), {
-                            confirmButtonText: this.$t('sure'),
-                            cancelButtonText: this.$t('cancel'),
-                            type: 'warning'
-                        })
-                            .then(() => {
-                                this.posSettingFun('cardTipEnable', data, val);
-                            })
-                            .catch(() => {
-                                this.ruleForm.cardTipEnable = !val;
-                            });
-                    } else {
-                        this.posSettingFun('cardTipEnable', data, val);
-                    }
-                    break;
-                default:
+                }
             }
+        },
+        //服务费（小费）设置的开关
+        gratuityWaitSwitchChange(val) {
+            const params = {
+                merchantId: this.merchantDetail.merchantId,
+                isEnable: val ? 1 : 0
+            };
+            gratuity_setting(params)
+                .then(() => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.ruleForm.gratuityEnable = !val;
+                });
         },
         //刷卡费率 开关
         cardFeeSwitchChange(val) {
+            let params = {
+                merchantId: this.merchantDetail.merchantId,
+                tipCardFeeEnable: this.tipCardFeeEnable ? 1 : 0
+            };
             if (!val) {
-                this.$confirm(this.$t('posSettingCloseTips'), this.$t('tips'), {
-                    confirmButtonText: this.$t('sure'),
-                    cancelButtonText: this.$t('cancel'),
-                    type: 'warning'
-                })
-                    .then(() => {
-                        payment_tip({ merchantId: this.merchantDetail.merchantId, tipCardFeeEnable: this.tipCardFeeEnable ? 1 : 0 })
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: this.$t('posSettingCloseTips'),
+                    confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                        showSubmitLoading(true);
+                        payment_tip(params)
                             .then((res) => {
+                                showSubmitLoading(false);
+                                hideModal(false);
                                 this.$message.success();
                             })
                             .catch((err) => {
+                                hideModal(false);
+                                showSubmitLoading(false);
                                 this.tipCardFeeEnable = !val;
                             });
-                    })
-                    .catch(() => {
+                    },
+                    cancelCallback: () => {
                         this.tipCardFeeEnable = !val;
-                    });
+                    }
+                });
             } else {
-                payment_tip({ merchantId: this.merchantDetail.merchantId, tipCardFeeEnable: this.tipCardFeeEnable ? 1 : 0 })
+                payment_tip(params)
                     .then((res) => {
                         this.$message.success();
                     })
@@ -477,10 +528,15 @@ export default {
             }
         },
         //刷卡费率  保存
-        cardFeeSave() {
-            payment_tip({ merchantId: this.merchantDetail.merchantId, tipCardFeeRate: this.tipCardFeeRate }).then((res) => {
-                this.$message.success();
-            });
+        cardFeeSave({ showSubmitLoading }) {
+            showSubmitLoading(true);
+            payment_tip({ merchantId: this.merchantDetail.merchantId, tipCardFeeRate: this.tipCardFeeRate })
+                .then((res) => {
+                    this.$message.success();
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         },
         //小费
         tipModalConfirm({ hideModal, showSubmitLoading }, data) {
@@ -495,52 +551,47 @@ export default {
                     hideModal();
                 });
         },
-        validCardTip() {
-            this.$refs['ruleForm'].validateField('cardTipPercent', (valid) => {
-                if (!valid) {
-                    save_card_tip({
-                        merchantId: this.merchantDetail.merchantId,
-                        percent: this.ruleForm.cardTipPercent
-                    }).then((res) => {
-                        this.$message.success();
-                    });
+        saveCardTipFun({ showSubmitLoading }) {
+            this.$refs.ruleForm.validate().then((isValid) => {
+                if (!isValid) {
+                    return;
                 }
-            });
-        },
-        async changeGratuity() {
-            const params = {
-                merchantId: this.merchantDetail.merchantId,
-                isEnable: this.ruleForm.gratuityEnable
-            };
-            await gratuity_setting(params)
-                .then((res) => {
-                    this.$message.success();
+                showSubmitLoading(true);
+                save_card_tip({
+                    merchantId: this.merchantDetail.merchantId,
+                    percent: this.ruleForm.cardTipPercent
                 })
-                .catch((err) => {
-                    this.ruleForm.gratuityEnable = this.oldGratuityEnable;
-                });
-            // if (this.ruleForm.gratuityEnable == 3) {
-            //     this.ruleForm.gratuityAlias = ''
-            // }
-        },
-        validGratuity() {
-            let isPass = 0;
-            this.$refs['ruleForm'].validateField(['gratuityNumber', 'gratuityPercent', 'gratuityAlias'], (valid) => {
-                if (valid) {
-                    isPass = 1;
-                }
+                    .then(() => {
+                        this.$message.success();
+                    })
+                    .finally(() => {
+                        showSubmitLoading(false);
+                    });
             });
-            if (isPass == 0) {
-                save_gratuity({
+        },
+        saveGratuityFun({ showSubmitLoading }) {
+            this.$refs.ruleForm.validate().then((isValid) => {
+                if (!isValid) {
+                    return;
+                }
+                showSubmitLoading(true);
+                let params = {
                     merchantId: this.merchantDetail.merchantId,
                     number: this.ruleForm.gratuityNumber,
                     percent: this.ruleForm.gratuityPercent,
                     gratuityAlias: this.ruleForm.gratuityAlias,
-                    gratuityType: this.ruleForm.gratuityType
-                }).then(() => {
-                    this.$message.success();
-                });
-            }
+                    gratuityType: this.ruleForm.gratuityType,
+                    calculationRules: this.ruleForm.calculationRules,
+                    isTax: this.ruleForm.isTax
+                };
+                save_gratuity(params)
+                    .then(() => {
+                        this.$message.success();
+                    })
+                    .finally(() => {
+                        showSubmitLoading(false);
+                    });
+            });
         },
         // 小费分配
         // validTipRatio() {
@@ -551,7 +602,9 @@ export default {
         //         this.$message.success();
         //     });
         // },
-        saveCalculateType() {
+        // 保存小费计算类型
+        saveCalculateType({ showSubmitLoading }) {
+            showSubmitLoading(true);
             payment_tip({
                 merchantId: this.merchantDetail.merchantId,
                 calculateType: this.calculateType
@@ -561,6 +614,9 @@ export default {
                 })
                 .catch((err) => {
                     this.calculateType = this.calculateType == 1 ? 2 : 1;
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
                 });
         },
         handleInput(value, key) {
@@ -572,19 +628,18 @@ export default {
             }
             validatorNum(this, key, 3);
         },
-        //小费类型
-        setTipType(tipRatioType) {
-            switch (tipRatioType) {
-                case 1:
-                    return this.$t('tipsGratuity');
-                    break;
-                case 2:
-                    return this.$t('netSales_2');
-                    break;
-                case 3:
-                    return this.$t('grandTotal');
-                    break;
+        calculationRulesFun(val) {
+            //当选择【按税后金额计算】时，默认不征税， 征收消费税的按钮置灰；
+            if (val === 2) {
+                this.ruleForm.isTax = 2;
             }
+        },
+        gratuityTypeChangeFun(val) {
+            //当选择按固定金额时, 小费计算规则默认按税后金额计算,征税不禁用
+            if (val === 1) {
+                this.ruleForm.calculationRules = 1;
+            }
+            this.calculationRulesFun(this.ruleForm.calculationRules);
         }
     }
 };
@@ -604,21 +659,12 @@ export default {
     gap: 20px;
     border-top: 1px dashed #f1f1f1;
     padding-top: 20px;
-    .title {
-        font-size: 15px !important;
-    }
 }
-.setting-box {
-    margin-top: 30px;
-    &-content {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
-    button {
-        margin-left: 50px;
-    }
+.setting-box-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
 }
 .tip-ratio-tips {
     margin-top: 10px;

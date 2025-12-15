@@ -93,27 +93,6 @@ router.beforeEach((to, from, next) => {
         //     next({name: 'apps-merchant-add'})
         // }
 
-        // 检查是否需要路由守卫
-        if (window.needRouteGuard && window.currentComponent) {
-            const hasUnsavedChanges = window.currentComponent.mealList.some((item) => item.drinkRecipeNumber);
-
-            if (true) {
-                window.currentComponent
-                    .$confirm(window.currentComponent.$t('confirm.unsavedChanges'), window.currentComponent.$t('warning'), {
-                        confirmButtonText: window.currentComponent.$t('confirm'),
-                        cancelButtonText: window.currentComponent.$t('cancel'),
-                        type: 'warning'
-                    })
-                    .then(() => {
-                        next();
-                    })
-                    .catch(() => {
-                        next(false);
-                    });
-                return;
-            }
-        }
-
         next();
     } else {
         next({ name: 'auth-login' });
