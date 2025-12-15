@@ -18,14 +18,6 @@ export default [
         }
     },
     {
-        path: '/organization/tableManagement',
-        name: 'merchant',
-        component: () => import('@/views/apps/tableManagement/index.vue'),
-        meta: {
-            resource: 'tableManagement'
-        }
-    },
-    {
         path: '/organization/userCtrl',
         name: 'userCtrl',
         component: () => import('@/views/userCtrl/index.vue'),

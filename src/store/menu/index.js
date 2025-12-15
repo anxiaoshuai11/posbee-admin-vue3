@@ -13,18 +13,18 @@ export default {
                 route: 'home'
             },
             {
-                //等位&预约
-                title: 'waitAndReservation',
-                icon: require('../../assets/image/menus/wait-pre.svg'),
-                activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
-                route: 'wait-pre'
-            },
-            {
                 //菜单管理
                 title: 'menu',
                 icon: require('../../assets/image/menus/menu.svg'),
                 activeIcon: require('../../assets/image/menus/menu-active.svg'),
                 route: 'product'
+            },
+            {
+                //门店管理
+                title: 'storeManagement',
+                route: 'store',
+                icon: require('../../assets/image/menus/organization.svg'),
+                activeIcon: require('../../assets/image/menus/organization-active.svg')
             },
             // {
             //     // 优惠券
@@ -88,6 +88,13 @@ export default {
                 icon: require('../../assets/image/menus/parint.svg'),
                 activeIcon: require('../../assets/image/menus/parint-active.svg'),
                 route: 'printer'
+            },
+            {
+                //等位&预约
+                title: 'waitAndReservation',
+                icon: require('../../assets/image/menus/wait-pre.svg'),
+                activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
+                route: 'wait-pre'
             },
             // {
             //     //反馈 =>隐藏
