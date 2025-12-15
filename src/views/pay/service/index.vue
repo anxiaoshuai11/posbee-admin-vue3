@@ -57,19 +57,19 @@
                 </div>
             </template>
         </b-table>
-        <sortModal @confirmData="getList" :list="serviceTable" ref="sortModal"></sortModal>
-        <addEditModal :id="currentId" @confirmData="getList" ref="addEditModal"></addEditModal>
+        <SortModal @confirmData="getList" :list="serviceTable" ref="sortModal"></SortModal>
+        <AddServiceFeeModal :id="currentId" @confirmData="getList" ref="addEditModal"></AddServiceFeeModal>
     </div>
 </template>
 <script>
-import sortModal from './components/sortModal.vue';
-import addEditModal from './components/addServiceFeeModal.vue';
+import SortModal from './components/SortModal.vue';
+import AddServiceFeeModal from './components/AddServiceFeeModal.vue';
 import { search_service_fee, delete_service_set } from '@/api/modules/pay';
 import { mapState } from 'vuex';
 import { divideNums } from '@/utils/calculate';
 
 export default {
-    components: { sortModal, addEditModal },
+    components: { SortModal, AddServiceFeeModal },
     data() {
         this.tableColumns = [
             { key: 'serviceFeeName', label: this.$t('name') },

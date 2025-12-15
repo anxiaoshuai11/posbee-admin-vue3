@@ -130,11 +130,11 @@ export function save_card_tip(params) {
 }
 
 // saveGratuity
-export function save_gratuity(params) {
+export function save_gratuity(data) {
     return request({
         url: 'merchant/save/gratuity',
         method: 'post',
-        params
+        data
     });
 }
 

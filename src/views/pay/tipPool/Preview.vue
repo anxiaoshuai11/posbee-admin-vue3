@@ -86,7 +86,7 @@
     </div>
 </template>
 <script>
-import tipDetailModal from './tipDetailModal.vue';
+import TipDetailModal from './TipDetailModal.vue';
 import { mapState } from 'vuex';
 import { tip_pool_list, get_preview_tip_pool_detail } from '@/api/modules/pay';
 export default {
@@ -152,7 +152,7 @@ export default {
             endTime: ''
         };
     },
-    components: { tipDetailModal },
+    components: { tipDetailModal: TipDetailModal },
     computed: {
         ...mapState('user', ['merchantDetail'])
     },

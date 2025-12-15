@@ -3,8 +3,8 @@
         <div class="w-100">
             <SubTitle :title="$t('pay')"></SubTitle>
         </div>
-        <div class="default-card mt-1 mb-16 pl-40">
-            <Tabs :tabs="tabArr" :activeIndex.sync="activeIndex"></Tabs>
+        <div class="default-card mb-12">
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
         </div>
         <!-- 支付方式 -->
         <PayWay v-show="activeIndex === 0"></PayWay>
@@ -21,10 +21,10 @@
 
 <script>
 import PayWay from './payway/index.vue';
-import TaxOthers from './tax-others/index.vue';
+import TaxOthers from './taxOthers/index.vue';
 import Service from './service/index.vue';
-import RefundSetting from './refund-setting/index.vue';
-import TipSetting from './tip-setting/index.vue';
+import RefundSetting from './refundSetting/index.vue';
+import TipSetting from './tipSetting/index.vue';
 import Tabs from '@/views/pay/components/Tabs.vue';
 export default {
     name: 'pay-set',
@@ -42,12 +42,10 @@ export default {
             activeIndex: 0
         };
     },
-    created() {
-        this.$nextTick(() => {
-            if (this.$route.params?.tabIndex !== undefined) {
-                this.activeIndex = this.$route.params?.tabIndex;
-            }
-        });
+    mounted() {
+        if (this.$route.params?.hasOwnProperty('tabIndex')) {
+            this.activeIndex = this.$route.params?.tabIndex;
+        }
     }
 };
 </script>

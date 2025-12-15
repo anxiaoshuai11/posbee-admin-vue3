@@ -43,7 +43,7 @@
                 </div>
                 <div class="server_right">
                     <div class="fw-600">{{ $t('winner') }}</div>
-                    <echarts
+                    <Echarts
                         v-show="item.beneficiaries.length > 0"
                         :key="`echarts${item.id}`"
                         :type="item.groupRules && item.groupRules.distributionType ? item.groupRules.distributionType : 1"
@@ -60,13 +60,13 @@
 </template>
 <script>
 import draggable from 'vuedraggable';
-import echarts from './echarts.vue';
+import Echarts from './Echarts.vue';
 import { tip_pool_list, get_tip_pool_resource, delete_tip_pool, sort_tip_pool, update_tip_pool_status } from '@/api/modules/pay';
 import { mapState } from 'vuex';
 export default {
     components: {
         draggable,
-        echarts
+        Echarts
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
@@ -96,19 +96,24 @@ export default {
             });
         },
         deleteTipPool(id) {
-            this.$confirm(this.$t('confirm.delete'), this.$t('confirmRemind'), {
-                confirmButtonText: this.$t('sure'),
-                cancelButtonText: this.$t('cancel'),
-                type: 'warning'
-            }).then(() => {
-                delete_tip_pool(id)
-                    .then((res) => {
-                        this.$message.success();
-                        this.getPoolList();
-                    })
-                    .catch(() => {
-                        this.getPoolList();
-                    });
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: this.$t('confirm.delete'),
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true);
+                    delete_tip_pool(id)
+                        .then((res) => {
+                            showSubmitLoading(false);
+                            hideModal(false);
+                            this.$message.success();
+                            this.getPoolList();
+                        })
+                        .catch(() => {
+                            hideModal(false);
+                            showSubmitLoading(false);
+                            this.getPoolList();
+                        });
+                }
             });
         },
         editTipPool(id) {

@@ -66,7 +66,7 @@
 import { payment_setting_detail, payment_setting_save, payment_transaction_name } from '@/api/modules/pay';
 import { mapState, mapActions } from 'vuex';
 import TaxPopup from './components/TaxPopup.vue';
-import TaxTable from '@/views/pay/tax-others/components/TaxTable.vue';
+import TaxTable from '@/views/pay/taxOthers/components/TaxTable.vue';
 
 export default {
     components: {
