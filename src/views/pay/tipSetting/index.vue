@@ -52,7 +52,7 @@
             </b-row>
         </div>
         <!-- Card tip审核设置 -->
-        <validation-observer ref="ruleForm">
+        <validation-observer ref="cardTipForm">
             <div class="default-card p-40 p-xs-28 mt-1">
                 <b-row>
                     <b-col lg="12" md="12" sm="12">
@@ -74,7 +74,9 @@
                     </b-col>
                 </b-row>
             </div>
-            <!-- Gratuity设置/服务费（小费）设置-->
+        </validation-observer>
+        <!-- Gratuity设置/服务费（小费）设置-->
+        <validation-observer ref="gratuityForm">
             <div class="default-card p-40 p-xs-28 mt-1">
                 <b-row>
                     <b-col lg="12" md="12" sm="12" class="d-flex align-items-center">
@@ -151,22 +153,24 @@
                     </b-col>
                 </b-row>
             </div>
-            <!-- 小费分配 -->
-            <!-- <div class="default-card p-40 p-xs-28 mt-1">
-                <LineTitle :title="$t('tipAllocation')"></LineTitle>
-                <div class="d-flex align-items-center mt-20">
-                    <span class="mr-12">{{ $t('distributedTip') }}</span>
-                    <b-input-group style="width: 200px">
-                        <b-form-input v-model="tipRatio" type="text" @input="handleInput(tipRatio, 'tipRatio')" />
-                        <b-input-group-append is-text>%</b-input-group-append>
-                    </b-input-group>
-                </div>
-                <div class="tip-ratio-tips mb-28">
-                    {{ $t('tipRatioTips') }}
-                </div>
-                <b-button class="ml-0" variant="primary" @click="validTipRatio">{{ $t('save') }}</b-button>
-            </div> -->
         </validation-observer>
+
+        <!-- 小费分配 -->
+        <!-- <div class="default-card p-40 p-xs-28 mt-1">
+            <LineTitle :title="$t('tipAllocation')"></LineTitle>
+            <div class="d-flex align-items-center mt-20">
+                <span class="mr-12">{{ $t('distributedTip') }}</span>
+                <b-input-group style="width: 200px">
+                    <b-form-input v-model="tipRatio" type="text" @input="handleInput(tipRatio, 'tipRatio')" />
+                    <b-input-group-append is-text>%</b-input-group-append>
+                </b-input-group>
+            </div>
+            <div class="tip-ratio-tips mb-28">
+                {{ $t('tipRatioTips') }}
+            </div>
+            <b-button class="ml-0" variant="primary" @click="validTipRatio">{{ $t('save') }}</b-button>
+        </div> -->
+
         <!-- 刷卡费率扣除 -->
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
@@ -551,7 +555,7 @@ export default {
                 });
         },
         saveCardTipFun({ showSubmitLoading }) {
-            this.$refs.ruleForm.validate().then((isValid) => {
+            this.$refs.cardTipForm.validate().then((isValid) => {
                 if (!isValid) {
                     return;
                 }
@@ -569,7 +573,7 @@ export default {
             });
         },
         saveGratuityFun({ showSubmitLoading }) {
-            this.$refs.ruleForm.validate().then((isValid) => {
+            this.$refs.gratuityForm.validate().then((isValid) => {
                 if (!isValid) {
                     return;
                 }
