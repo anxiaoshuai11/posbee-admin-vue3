@@ -30,8 +30,6 @@ export function exportFileFun(response, fileName, type = 'xlsx') {
  *@param: id dom的id 或 qrText 二维码文本（如果提供 qrText，则生成高清二维码下载）
  *       fileName 文件名
  *       type 文件类型
- *       width 下载图片宽度
- *       height 下载图片高度
  *       qrText 二维码文本（可选，如果提供则生成高清二维码）
  */
 export function downLoadImage({ fileName, type = 'png', qrText }) {
