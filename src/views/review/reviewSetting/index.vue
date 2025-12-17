@@ -309,7 +309,14 @@ export default {
             });
         },
         downloadCodeBtn() {
-            downLoadImage('review-qrcode', 'Customer Review', 'jpeg', 300, 300);
+            if (!this.shortLink) {
+                return;
+            }
+            downLoadImage({
+                fileName: 'Customer Review',
+                type: 'png',
+                qrText: this.shortLink
+            });
         },
         previewLink(url) {
             if (url) {
