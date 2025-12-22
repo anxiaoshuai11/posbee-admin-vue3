@@ -64,7 +64,6 @@ export const orderOption = [
                     tabIndex: 2
                 }
             },
-
             {
                 label: 'thirdTakeAwaySetting',
                 remark: 'template.thirdtakeawaySet',
@@ -72,6 +71,15 @@ export const orderOption = [
                 indexID: 3,
                 params: {
                     tabIndex: 3
+                }
+            },
+            {
+                label: 'orderCompletionSmsSettings',
+                remark: 'template.orderCompletionSmsSettings',
+                name: 'order-base-setting',
+                indexID: 4,
+                params: {
+                    tabIndex: 4
                 }
             }
         ]

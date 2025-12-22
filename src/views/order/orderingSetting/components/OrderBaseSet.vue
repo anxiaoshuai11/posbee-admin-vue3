@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- 预计取餐时间 -->
-        <div class="default-card p-40 p-sm-32 p-xs-28">
+        <div class="p-40 p-sm-32 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
                 <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('pickupTime')" rules="required|positive|integer">

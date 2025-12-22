@@ -1,5 +1,5 @@
 <template>
-    <div class="default-card p-sm-32 p-xs-28 p-40" style="padding-top: 10px">
+    <div class="p-sm-32 p-xs-28 p-40" style="padding-top: 10px">
         <div v-if="funSwitch.thirdParty">
             <el-alert style="margin-bottom: 10px" :title="$t('closeThirdShopDesc')" type="warning" :closable="false"></el-alert>
             <!-- 菜单推送 -->
@@ -72,15 +72,15 @@
                     <div class="color999">{{ $t('notificationMethods') }}：</div>
                     <div class="notice-method">
                         <span>{{ $t('voicePhone') }}</span>
-                        <addTags @confirm="(val) => addTags('noticeCallPhone', val)" :datas="noticeMethods.noticeCallPhone" />
+                        <AddTags @confirm="(val) => addTags('noticeCallPhone', val)" :datas="noticeMethods.noticeCallPhone" />
                     </div>
                     <div class="notice-method">
                         <span>{{ $t('SMS') }}</span>
-                        <addTags @confirm="(val) => addTags('noticeMobile', val)" :datas="noticeMethods.noticeMobile" />
+                        <AddTags @confirm="(val) => addTags('noticeMobile', val)" :datas="noticeMethods.noticeMobile" />
                     </div>
                     <div class="notice-method">
                         <span>{{ $t('email') }}</span>
-                        <addTags isEmail @confirm="(val) => addTags('noticeEmail', val)" :datas="noticeMethods.noticeEmail" />
+                        <AddTags isEmail @confirm="(val) => addTags('noticeEmail', val)" :datas="noticeMethods.noticeEmail" />
                     </div>
                 </div>
             </div>
@@ -106,7 +106,7 @@
 </template>
 <script>
 import { push_meal, get_merchant_third_party_channel, third_setting, third_setting_cancel, get_third_setting_cancel } from '@/api/modules/order';
-import addTags from './addTags';
+import AddTags from './AddTags.vue';
 import { mapState } from 'vuex';
 export default {
     data() {
@@ -140,7 +140,7 @@ export default {
         };
     },
     components: {
-        addTags
+        AddTags
     },
     props: {
         funSwitch: {
