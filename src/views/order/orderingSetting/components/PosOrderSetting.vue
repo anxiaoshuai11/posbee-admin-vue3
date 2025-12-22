@@ -1,6 +1,6 @@
 <template>
     <div class="posOrder">
-        <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
+        <div class="mt-1 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('posOrderCallSetting')"></LineTitle>
             <div class="posOrder-callSetting mt-1">
                 <div>{{ $t('posSupportCall') }}</div>
@@ -17,7 +17,7 @@
                 :defaultVariable="['restaurant_name', 'customer_name', 'merchant_table_number']"
                 @saveBtn="(val) => saveBtn(val, '1')"
             ></SmsTemplate>
-            <SmsTemplate
+            <!--            <SmsTemplate
                 id="posOrderSms"
                 :showSwitch="true"
                 :defaultSwitch="data.posOrderSuccessEnable"
@@ -32,7 +32,7 @@
                 <template #top>
                     <div class="mt-1 posOrder-placeholder" style="margin-bottom: 20px">{{ $t('orderCompletionTip') }}</div>
                 </template>
-            </SmsTemplate>
+            </SmsTemplate>-->
         </div>
     </div>
 </template>

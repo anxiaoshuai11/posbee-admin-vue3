@@ -56,7 +56,7 @@ export default [
     {
         path: '/order-base-setting',
         name: 'order-base-setting',
-        component: () => import('@/views/order/ordering-setting/index.vue'),
+        component: () => import('@/views/order/orderingSetting/index.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'

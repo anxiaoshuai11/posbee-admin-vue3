@@ -1,12 +1,12 @@
 <template>
     <div>
-        <div class="default-card pt-1 pl-2">
+        <!--        <div class="pt-1 pl-2">
             <TabButton :tabData.sync="tabArr" :activeIndex.sync="tabIndex" class="mt-2 mx-2" @change="changeTab" />
-        </div>
+        </div>-->
         <!-- 线上点餐 基础设置 -->
-        <OnlineBaseSet @getFunSwitch="(data) => $emit('getFunSwitch', data)" v-show="tabIndex === 0"></OnlineBaseSet>
+        <OnlineBaseSet @getFunSwitch="(data) => $emit('getFunSwitch', data)"></OnlineBaseSet>
         <!-- 线上点餐 SMS设置 -->
-        <SMSSetting v-show="tabIndex === 1"></SMSSetting>
+        <!--        <SMSSetting v-show="tabIndex === 1"></SMSSetting>-->
     </div>
 </template>
 <script>

@@ -107,7 +107,15 @@ export default {
             //订单号
             { key: 'order_number', text: this.$t('orderNumber'), value: 'xxxxxxxxx' },
             //线上点餐地址
-            { key: 'online_Ordering_url', text: this.$t('onlineOrderingAddress'), value: 'https://xxxxx' }
+            { key: 'online_Ordering_url', text: this.$t('onlineOrderingAddress'), value: 'https://xxxxx' },
+            //支付金额
+            { key: 'total_amount', text: this.$t('payAmount'), value: '$xx' },
+            //积分数量
+            { key: 'point_num', text: this.$t('pointsQuantity'), value: 'N' },
+            //积分余额
+            { key: 'remind_point', text: this.$t('pointsBalance'), value: 'N' },
+            //评价链接
+            { key: 'review_link', text: this.$t('reviewLink'), value: 'https://xxxxx' }
         ];
         return {
             switchChecked: false,
@@ -129,10 +137,12 @@ export default {
     watch: {
         defaultVariable: {
             handler(newVal) {
-                this.variableArr = newVal?.map((item) => {
-                    let obj = this.allVariable.find((obj) => item === obj.key);
-                    return obj;
-                });
+                this.variableArr = newVal
+                    ?.map((item) => {
+                        let obj = this.allVariable.find((obj) => item === obj.key);
+                        return obj;
+                    })
+                    .filter((item) => item !== undefined);
             },
             immediate: true
         },
