@@ -4,31 +4,29 @@
         <div class="action-bar">
             <b-button variant="primary" class="add-btn" @click="addMeal">{{ $t('addMenuItems') }}</b-button>
         </div>
-        <div class="table-wrapper">
-            <b-table :items="mealList" :fields="tableFields" bordered class="meal-table" show-empty>
-                <template #cell(mealName)="{ item }">
-                    {{ item.realName }}
-                </template>
-                <template #cell(mealGroup)="{ item }">
-                    {{ item.groupName }}
-                </template>
-                <template #cell(bubbleTeaId)="{ item }">
-                    <b-form-input v-model="item.drinkRecipeNumber" :placeholder="$t('pleaseEnter')" maxlength="10" @blur="handleBlur(item, 'drinkRecipeNumber')" />
-                </template>
-                <template #cell(bubbleTeaCupId)="{ item }">
-                    <b-form-input v-model="item.drinkRecipeCupNumber" :placeholder="$t('pleaseEnter')" maxlength="10" @blur="handleBlur(item, 'drinkRecipeCupNumber')" />
-                </template>
-                <template #cell(actions)="{ index }">
-                    <span class="remove-btn" @click="removeMeal(index)">{{ $t('remove') }}</span>
-                </template>
-                <template #empty>
-                    <div class="empty-wrapper">
-                        <img src="@/assets/image/common/no-data.svg" alt="no-data" class="no-data-img" />
-                        <div class="empty-text">{{ $t('noMealFound') }}</div>
-                    </div>
-                </template>
-            </b-table>
-        </div>
+        <b-table :items="mealList" :fields="tableFields" bordered class="meal-table" show-empty sticky-header="54vh">
+            <template #cell(mealName)="{ item }">
+                {{ item.realName }}
+            </template>
+            <template #cell(mealGroup)="{ item }">
+                {{ item.groupName }}
+            </template>
+            <template #cell(bubbleTeaId)="{ item }">
+                <b-form-input v-model="item.drinkRecipeNumber" :placeholder="$t('pleaseEnter')" maxlength="10" @blur="handleBlur(item, 'drinkRecipeNumber')" />
+            </template>
+            <template #cell(bubbleTeaCupId)="{ item }">
+                <b-form-input v-model="item.drinkRecipeCupNumber" :placeholder="$t('pleaseEnter')" maxlength="10" @blur="handleBlur(item, 'drinkRecipeCupNumber')" />
+            </template>
+            <template #cell(actions)="{ index }">
+                <span class="remove-btn" @click="removeMeal(index)">{{ $t('remove') }}</span>
+            </template>
+            <template #empty>
+                <div class="empty-wrapper">
+                    <img src="@/assets/image/common/no-data.svg" alt="no-data" class="no-data-img" />
+                    <div class="empty-text">{{ $t('noMealFound') }}</div>
+                </div>
+            </template>
+        </b-table>
         <RelevancyMealModal ref="RelevancyMealModal" :is-count="true" defaultItemDisabled @confirm="relevancyMeal"></RelevancyMealModal>
         <Modal v-model="deleteVisible" ref="deleteModal" :title="$t('sure')" :confirm-text="$t('confirmBtn')" :cancel-text="$t('cancel')" @cancel="deleteVisible = false" @confirm="deleteConfirm">
             <div class="delete-modal-content">
@@ -263,8 +261,8 @@ export default {
 <style lang="scss" scoped>
 .connect-meal-page {
     background: #fff;
-    height: 70vh;
-    padding: 32px 24px;
+    padding: 32px 24px 10px 24px;
+    box-sizing: border-box;
     border-radius: 8px;
 }
 .title {
@@ -280,13 +278,15 @@ export default {
     border: none;
     color: #fff;
 }
-.table-wrapper {
-    max-height: 500px;
-    overflow-y: auto;
-}
-.meal-table {
+::v-deep .meal-table {
     background: #fff;
+    /* 表头固定样式 */
+    thead {
+        position: sticky !important;
+        top: -2px !important;
+    }
 }
+
 .remove-btn {
     color: #6c63ff;
     cursor: pointer;
