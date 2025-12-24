@@ -2778,7 +2778,7 @@
     "orderScreen": "订单屏",
     "orderScreenDesc": "上传一张宣传图,让顾客下单时在客是屏上看到你的品牌信息。",
     "backgroundImageTip": "支持JPG/PNG/JPEG格式,大小≤3M:建议分辨率:1920×1080 (16:9),最多支持6张图片",
-    "kioskConfig": "kiosk装修",
+    "kioskConfig": "Kiosk装修",
     "homepageBackground": "首页背景",
     "imageMode": "图片模式",
     "videoMode": "视频模式",
