@@ -111,9 +111,10 @@ export default {
         visible: {
             handler(newVal) {
                 if (newVal) {
-                    this.form = {};
                     this.getChannelList();
                     if (this.editMenuId) this.getMenuDetail();
+                } else {
+                    this.form = {};
                 }
             }
         }
@@ -193,7 +194,9 @@ export default {
                 pid: 0
             };
             menu_creat(params)
-                .then((res) => {
+                .then(() => {
+                    //重置data中的数据
+                    this.resetData();
                     this.$message.success();
                     this.$store.dispatch('menuList/getMenuTabList');
                     this.visible = false;
