@@ -388,15 +388,7 @@ export default {
     },
     methods: {
         dealPrice,
-        async getPagesData() {
-            const params = {
-                startTime: this.params.startTime,
-                endTime: this.params.endTime,
-                orderType: this.params.mealType.join(','),
-                merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.params.orderWay.join(','),
-                operatorId: this.params.operatorId
-            };
+        async getPagesData(params) {
             get_over_view(params).then((saleDatas) => {
                 this.saleDatas = saleDatas ?? {};
                 // 通知父组件 isFactor4Enabled 的值
