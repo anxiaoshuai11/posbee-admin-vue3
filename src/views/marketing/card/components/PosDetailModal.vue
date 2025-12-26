@@ -8,7 +8,7 @@ import { offline_order_detail } from '@/api/modules/order';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { mapState } from 'vuex';
 
-import Details from './posDetail.vue';
+import Details from './PosDetail.vue';
 export default {
     components: {
         Details
