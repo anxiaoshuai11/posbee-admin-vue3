@@ -228,9 +228,7 @@ export default {
                 })
                 .finally(() => {
                     // 销售概览 ---这个页面接口太多了 我挪进去
-                    this.$nextTick(() => {
-                        this.$refs.overViewComponents.getPagesData();
-                    });
+                    this.$refs.overViewComponents.getPagesData(params);
                 });
         },
         async getOtherDatas(params) {
