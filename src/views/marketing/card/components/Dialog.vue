@@ -2,7 +2,8 @@
     <div class="modals">
         <div class="header">
             <div class="icons">
-                <i class="el-icon-bank-card"></i>
+                <i v-if="source == 1" class="el-icon-bank-card"></i>
+                <img style="width: 130px" src="@/assets/image/marketing/Factor4.svg" alt="factor4" v-else />
             </div>
             <div class="item">
                 <div class="name">{{ $t('giftCardNum') }}</div>
@@ -127,7 +128,7 @@
 import { gift_detail, gift_pay_page, gift_transaction_page } from '@/api/modules/giftCard.js';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import DetailModal from './DetailModal.vue';
-import POSDetailModal from './posDetailModal.vue';
+import POSDetailModal from './PosDetailModal.vue';
 export default {
     components: {
         DetailModal,
@@ -137,6 +138,10 @@ export default {
         itemDetail: {
             type: Object,
             default: ''
+        },
+        source: {
+            type: Number,
+            default: 1 // 默认1-礼品卡
         }
     },
     mixins: [orderAllStatus],
@@ -190,12 +195,23 @@ export default {
             },
             immediate: true,
             deep: true
+        },
+        source: {
+            handler() {
+                // source变化时重新加载数据
+                if (this.targetId) {
+                    this.searchDetail(this.targetId);
+                    this.getPayPage(this.targetId);
+                    this.getUsePage(this.targetId);
+                }
+            }
         }
     },
     methods: {
         searchDetail(id) {
             gift_detail({
-                giftCardId: id
+                giftCardId: id,
+                source: this.source
             }).then((res) => {
                 this.detail = res;
             });
@@ -206,6 +222,7 @@ export default {
         //获取充值列表
         getPayPage(id) {
             this.payParam.giftCardId = id;
+            this.payParam.source = this.source;
 
             this.payLoading = true;
             gift_pay_page(this.payParam).then((res) => {
@@ -216,6 +233,7 @@ export default {
         //获取使用记录
         getUsePage(id) {
             this.useParam.giftCardId = id;
+            this.useParam.source = this.source;
             this.useLoading = true;
             gift_transaction_page(this.useParam).then((res) => {
                 this.usePageList = res;

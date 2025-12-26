@@ -3,8 +3,17 @@
         <div class="w-100 mb-12 d-flex justify-content-between">
             <div class="d-flex" style="gap: 36px; height: 48px">
                 <SubTitle :title="$t('giftCard')"></SubTitle>
+
+                <!-- TAB 页签：当开启 Factor4 时显示 -->
+                <div v-if="isFactor4Enabled">
+                    <b-tabs v-model="activeTabIndex" @input="handleTabChange">
+                        <b-tab title="Factor4"></b-tab>
+                        <b-tab title="Front"></b-tab>
+                    </b-tabs>
+                </div>
             </div>
         </div>
+
         <div class="default-card marketHeader">
             <div class="item">
                 <span class="sendfont">{{ $t('createCardTime') }}</span>
@@ -105,7 +114,7 @@
         </div>
         <div>
             <el-dialog :title="$t('giftCardDetail')" :visible.sync="showDialog" width="60%" @close="itemDetail = {}" top="50px" destroy-on-close>
-                <Dialogs :itemDetail="itemDetail" />
+                <Dialogs :itemDetail="itemDetail" :source="form.source" />
                 <span slot="footer" class="dialog-footer">
                     <el-button @click="(showDialog = false), (itemDetail = {})">{{ $t('closeModals') }}</el-button>
                 </span>
@@ -118,8 +127,8 @@ import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 import { organization_merchant_list } from '@/api/modules/organization';
 import { get_user_list } from '@/api/modules/employee.js';
-import { get_gift_card_list } from '@/api/modules/giftCard.js';
-import Dialogs from './components/dialog.vue';
+import { get_gift_card_list, get_factor_gift_setting } from '@/api/modules/giftCard.js';
+import Dialogs from './components/Dialog.vue';
 export default {
     components: {
         Dialogs
@@ -128,6 +137,9 @@ export default {
         return {
             storeList: [],
             employeeList: [],
+            isFactor4Enabled: false, // 是否开启 Factor4
+            activeTab: 'factor4', // 当前选中的TAB名称，默认Factor4
+            activeTabIndex: 0, // 当前选中的TAB索引，默认0（Factor4）
             form: {
                 merchantId: null,
                 cardCreateBeginTime: '',
@@ -136,6 +148,7 @@ export default {
                 userId: null,
                 remainAmountMin: null,
                 remainAmountMax: null,
+                source: 2, // 1-礼品卡 2-F4礼品卡，默认Factor4
                 pageVO: {
                     pageNum: 1,
                     pageSize: 25
@@ -175,13 +188,45 @@ export default {
         //免密登录不需要调用门店列表接口，已经固定了门店
         if (this.visitToken) {
             this.form.merchantId = this.merchantDetail.merchantId;
+            this.checkFactor4Enabled();
             this.getEmployeeList();
-            this.search();
         } else {
             this.getStoreList();
         }
     },
     methods: {
+        // 检查是否开启 Factor4
+        checkFactor4Enabled() {
+            if (!this.form.merchantId) {
+                return;
+            }
+            get_factor_gift_setting({
+                merchantId: this.form.merchantId
+            })
+                .then((data) => {
+                    this.isFactor4Enabled = data?.isEnable === 1;
+                    // 如果开启Factor4，根据当前TAB设置source；如果未开启，设置为1
+                    if (this.isFactor4Enabled) {
+                        this.form.source = this.activeTabIndex === 0 ? 2 : 1;
+                    } else {
+                        this.form.source = 1;
+                        this.activeTab = 'factor4'; // 重置TAB（虽然不会显示）
+                        this.activeTabIndex = 0;
+                    }
+                    // 初始化完成后执行搜索
+                    if (this.visitToken || this.storeList.length > 0) {
+                        this.search();
+                    }
+                })
+                .catch(() => {
+                    this.isFactor4Enabled = false;
+                    this.form.source = 1;
+                    this.activeTab = 'factor4';
+                    if (this.visitToken || this.storeList.length > 0) {
+                        this.search();
+                    }
+                });
+        },
         getStoreList() {
             organization_merchant_list({
                 organizationId: this.merchantDetail.organizationId
@@ -189,8 +234,8 @@ export default {
                 this.storeList = res;
 
                 this.form.merchantId = this.merchantDetail.merchantId;
+                this.checkFactor4Enabled();
                 this.getEmployeeList();
-                this.search();
             });
         },
         getEmployeeList() {
@@ -207,6 +252,8 @@ export default {
                 this.form.userId = null;
                 this.employeeList = array;
             });
+            // 切换门店时重新检查Factor4设置
+            this.checkFactor4Enabled();
         },
         search() {
             const param = this.deepClone(this.form);
@@ -214,6 +261,10 @@ export default {
             param.cardCreateEndTime = Date.localTimestampToTimezone({ timestamp: param.cardCreateEndTime });
             param.remainAmountMin = this.form.remainAmountMin * 100;
             param.remainAmountMax = this.form.remainAmountMax ? this.form.remainAmountMax * 100 : null;
+            // 如果未开启Factor4，不传source字段（或传1）
+            if (!this.isFactor4Enabled) {
+                delete param.source;
+            }
             this.loading = true;
             get_gift_card_list(param)
                 .then((res) => {
@@ -284,6 +335,7 @@ export default {
                 userId: null,
                 remainAmountMin: null,
                 remainAmountMax: null,
+                source: this.isFactor4Enabled ? (this.activeTab === 'factor4' ? 2 : 1) : 1,
                 pageVO: {
                     pageNum: 1,
                     pageSize: 25
@@ -297,6 +349,23 @@ export default {
             }),
                 (this.form.merchantId = this.merchantDetail.merchantId);
             this.getEmployeeList();
+        },
+        // 处理TAB切换
+        handleTabChange(tabIndex) {
+            // 更新activeTab名称
+            this.activeTab = tabIndex === 0 ? 'factor4' : 'front';
+            // 切换TAB时重置筛选项
+            this.form.cardCreateBeginTime = '';
+            this.form.cardCreateEndTime = '';
+            this.form.giftCardNum = '';
+            this.form.userId = null;
+            this.form.remainAmountMin = null;
+            this.form.remainAmountMax = null;
+            this.form.pageVO.pageNum = 1;
+            // 根据TAB设置source：factor4=2, front=1
+            this.form.source = tabIndex === 0 ? 2 : 1;
+            // 重新搜索
+            this.search();
         },
         onlyNumber(value, name) {
             // 阻止非数字字符输入

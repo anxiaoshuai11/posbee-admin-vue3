@@ -34,3 +34,12 @@ export function gift_transaction_page(data) {
         data
     });
 }
+
+// 获取 Factor4 礼品卡设置
+export function get_factor_gift_setting(params) {
+    return request({
+        url: '/factor/gift/setting',
+        method: 'get',
+        params
+    });
+}
