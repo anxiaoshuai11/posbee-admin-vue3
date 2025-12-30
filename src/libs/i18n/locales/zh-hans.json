@@ -2846,6 +2846,9 @@
     "hideWhenQuantityIsOne": "数量为1时不显示",
     "showMealQuantityByLanguage": "菜品多语言时是否分别显示数量",
     "receiptDisplayExample": "小票显示效果示例",
+    "vaildQrdistance": "限制点餐距离",
+    "customersMoreTthanStore":"当顾客距离门店超过",
+    "placedAfterMiles": "英里后，不可下单",
     "mealQty": "数量",
     "mealItem": "餐品",
     "placeholder": {
