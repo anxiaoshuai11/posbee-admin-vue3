@@ -258,7 +258,18 @@
                 <span class="mr-12">{{ $t('requireSmsVerification') }}</span>
                 <b-form-checkbox v-model="qrSmsVerEnable" name="check-button" switch inline @change="qrSmsVerEnableChange"></b-form-checkbox>
             </div>
+            <div class="d-flex mt-2">
+                <span class="mr-12">{{ $t('vaildQrdistance') }}</span>
+                <b-form-checkbox v-model="qrDistance.enable" name="check-button" switch inline @change="qrDistanceChange"></b-form-checkbox>
+            </div>
+            <div class="d-flex mt-2 qrDistance" v-if="qrDistance.enable">
+                <span class="mr-12">{{ $t('customersMoreTthanStore') }}</span>
+                <cleave id="qrDistance" v-model="qrDistance.distance" class="form-control mr-12" style="width: 150px" :raw="false" :options="qrDistanceOptions" @input="onQrDistanceInput" />
+                <span>{{ $t('placedAfterMiles') }}</span>
+                <b-button variant="primary" class="ml-1" @click="saveQrDistance">{{ $t('save') }}</b-button>
+            </div>
         </div>
+
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
@@ -331,6 +342,7 @@ import AddContactNotificationModal from './AddContactNotificationModal.vue';
 import SelfTakeaway from './SelfTakeaway';
 import PackingModal from './PackingModal.vue';
 import { payment_setting_get, payment_packfee } from '@/api/modules/pay.js';
+import Cleave from 'vue-cleave-component';
 export default {
     components: {
         AddContactNotificationModal,
@@ -342,7 +354,8 @@ export default {
         NoticeFailModal,
         BusinessStateSwitchModal,
         SelfTakeaway,
-        PackingModal
+        PackingModal,
+        Cleave
     },
     mixins: [businessHours],
     data() {
@@ -422,7 +435,21 @@ export default {
             packFeeEnable: true,
             packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
             //qr扫码点餐下单时是否需要短信验证
-            qrSmsVerEnable: true
+            qrSmsVerEnable: true,
+            qrDistance: {
+                enable: false,
+                distance: 0
+            },
+            // cleave 配置选项：最多10位整数，2位小数，只允许正数
+            qrDistanceOptions: {
+                numeral: true,
+                numeralDecimalMark: '.',
+                numeralDecimalScale: 2,
+                numeralIntegerScale: 10,
+                numeralPositiveOnly: true,
+                numeralThousandsGroupStyle: 'none', // 不显示千位分隔符
+                stripLeadingZeroes: false
+            }
         };
     },
     computed: {
@@ -491,9 +518,12 @@ export default {
                         homePageImg,
                         orderPageImg,
                         pauseBusinessType,
-                        recoverBusinessTime
+                        recoverBusinessTime,
+                        qrLimitDistance,
+                        qrLimitDistanceValue
                     } = res.onlineOrderBaseSettingVO;
                     let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO;
+
                     this.tableList[0].dineinEnable = dineinEnable === 1;
                     this.tableList[0].deliveryEnable = deliveryEnable === 1;
                     this.tableList[0].pickupEnable = pickupEnable === 1;
@@ -513,6 +543,8 @@ export default {
                     if (res.onlineOrderBaseSettingVO) {
                         this.qrSmsVerEnable = res.onlineOrderBaseSettingVO.qrSmsVerEnable === 1;
                     }
+                    this.qrDistance.enable = qrLimitDistance === 1;
+                    this.qrDistance.distance = qrLimitDistanceValue;
                     //按天
                     if (availableType === 1) {
                         this.setDayAvailableTimeVO(dayAvailableTimeVO);
@@ -1040,6 +1072,75 @@ export default {
                 .catch(() => {
                     this.qrSmsVerEnable = !val;
                 });
+        },
+        qrDistanceChange(val) {
+            // checkbox 开关改变时，只更新开关状态，不保存距离值
+            if (val) {
+                return;
+            }
+            let data = {
+                merchantId: this.merchantDetail.merchantId,
+                qrLimitDistance: val ? 1 : 0
+            };
+            order_online_base_post(data)
+                .then(() => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.qrDistance.enable = !val;
+                });
+        },
+        // 保存距离值
+        saveQrDistance() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+
+            // 获取距离值，去除格式化字符
+            const distanceValue = this.qrDistance.distance ? String(this.qrDistance.distance).replace(/,/g, '') : '';
+            const numValue = parseFloat(distanceValue);
+
+            // 验证距离值必须大于0
+            if (!distanceValue || isNaN(numValue) || numValue <= 0) {
+                this.$message.error(this.$t('enterNumber'));
+                return;
+            }
+
+            let data = {
+                merchantId: this.merchantDetail.merchantId,
+                qrLimitDistance: this.qrDistance.enable ? 1 : 0,
+                qrLimitDistanceValue: numValue
+            };
+
+            order_online_base_post(data)
+                .then(() => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.$message.error();
+                });
+        },
+        // 处理距离输入，允许输入过程中的中间状态（如 0, 0., 0.1, 0.11 等）
+        onQrDistanceInput(value) {
+            // 将格式化后的字符串转换为数字（去除可能的千位分隔符等）
+            const cleanValue = value ? value.replace(/,/g, '') : '';
+
+            if (!cleanValue) {
+                return;
+            }
+
+            const numValue = parseFloat(cleanValue);
+
+            // 只验证最大值限制，允许所有中间输入状态（包括 0, 0., 0.1 等）
+            // 最终值的验证在保存时进行（saveQrDistance 方法中）
+            if (!isNaN(numValue) && numValue > 0) {
+                // 确保值在有效范围内（最多10位整数，2位小数）
+                const maxValue = 9999999999.99; // 10位整数，2位小数
+                if (numValue > maxValue) {
+                    // cleave 会自动格式化，所以直接设置数值即可
+                    this.$nextTick(() => {
+                        this.qrDistance.distance = maxValue.toFixed(2);
+                    });
+                }
+            }
         }
     }
 };
@@ -1072,6 +1173,10 @@ export default {
     width: 100%;
     align-items: center;
     font-size: 22em;
+}
+
+.qrDistance {
+    align-items: center;
 }
 
 .tag {
