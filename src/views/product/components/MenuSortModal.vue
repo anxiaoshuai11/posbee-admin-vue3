@@ -1,7 +1,13 @@
 <template>
-    <Modal :title="$t('menuSort')" v-model="visible" size="md" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
+    <Modal :title="$t('menuOrderAutoSwitchSettings')" v-model="visible" size="md" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="p-20">
             <b-col>
+                <div class="font-weight-bold">{{ $t('posMenuSwitchingRules') }}</div>
+                <div class="mt-20">
+                    <b-form-radio v-for="item in posMenuSwitchingRulesOption" v-model="posMenuJumpRulePublish" class="mb-12" :value="item.value" :key="item.value">
+                        <span class="font-weight-normal mr-12">{{ item.text }}</span>
+                    </b-form-radio>
+                </div>
                 <b-table
                     v-show="sortList.length"
                     ref="dragTable"
@@ -26,6 +32,7 @@
 
 <script>
 import { menu_sort } from '@/api/modules/product';
+import { get_pin_value, save_menu_jump_rule } from '@/api/modules/employee';
 import draggable from 'vuedraggable';
 import { Sortable } from 'sortablejs';
 import { positiveInteger } from '@/utils/validators';
@@ -46,7 +53,13 @@ export default {
                 { key: 'sort', label: '', thStyle: { width: '24px' } },
                 { key: 'name', label: this.$t('menuName') }
             ],
-            visible: false
+            visible: false,
+            posMenuSwitchingRulesOption: [
+                { text: this.$t('goToLastOrderedMenu'), value: 1 },
+                { text: this.$t('autoSwitchMenusBySchedule'), value: 2 }
+            ],
+            //POS端跳转菜单规则
+            posMenuJumpRulePublish: 1
         };
     },
     watch: {
@@ -55,6 +68,11 @@ export default {
                 this.sortList = this.tabList;
                 this.$nextTick(() => {
                     this.initSort(this.$refs.dragTable);
+                });
+                get_pin_value({
+                    merchantId: this.merchantDetail.merchantId
+                }).then((res) => {
+                    this.posMenuJumpRulePublish = res.posMenuJumpRulePublish;
                 });
             }
         }
@@ -101,7 +119,13 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 pbSortDTO: { sorts }
             };
-            menu_sort(params).then(() => {
+            Promise.all([
+                menu_sort(params),
+                save_menu_jump_rule({
+                    merchantId: this.merchantDetail.merchantId,
+                    posMenuJumpRulePublish: this.posMenuJumpRulePublish
+                })
+            ]).then(() => {
                 this.$store.dispatch('menuList/getMenuTabList');
                 this.visible = false;
                 this.$message.success();

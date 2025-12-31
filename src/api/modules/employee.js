@@ -171,3 +171,12 @@ export function get_attendance_detail(params) {
         params
     });
 }
+
+// 保存pos菜单跳转规则
+export function save_menu_jump_rule(data) {
+    return request({
+        url: 'merchant/pos/setting',
+        method: 'post',
+        data
+    });
+}
