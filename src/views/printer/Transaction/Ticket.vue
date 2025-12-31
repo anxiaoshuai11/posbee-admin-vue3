@@ -399,6 +399,7 @@ export default {
         },
         ticketConfig: {
             handler(newVal) {
+                //将配置赋值到submitParams
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     ticketConfig: newVal
                 });
