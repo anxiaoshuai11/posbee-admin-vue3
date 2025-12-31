@@ -26,6 +26,7 @@ import {
     validatorCreditCard,
     validatorPostiveDigits,
     validatorPostiveInteger,
+    validatePositiveIntegerWithoutZero,
     validatorThreeDigits,
     validatorOneDigits,
     validatorTwoDigits
@@ -95,7 +96,10 @@ export const postiveinteger = extend('postiveinteger', {
     validate: validatorPostiveInteger,
     message: i18n.t('validatorPostiveInteger')
 });
-
+export const postiveintegerWithoutZero = extend('postiveintegerWithoutZero', {
+    validate: validatePositiveIntegerWithoutZero,
+    message: i18n.t('validatorPostiveInteger')
+});
 export const threedigits = extend('threedigits', {
     validate: validatorThreeDigits,
     message: i18n.t('threedigitsTips')
