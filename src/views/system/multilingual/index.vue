@@ -23,14 +23,16 @@
             <MenuTab v-show="activeIndex === 0" ref="menutab"></MenuTab>
             <!-- 就餐方式  -->
             <Dingstyle v-show="activeIndex === 1" ref="dingStyle"></Dingstyle>
+            <!--菜单标签-->
+            <MenuTag v-show="activeIndex === 2" ref="menuTag"></MenuTag>
             <!-- 快速备注 退款原因 -->
-            <QuickTasb v-show="activeIndex === 2"></QuickTasb>
-            <RefundTab v-show="activeIndex === 3"></RefundTab>
-            <OrderCancel v-show="activeIndex === 4"></OrderCancel>
+            <QuickTasb v-show="activeIndex === 3" ref="quickTasb"></QuickTasb>
+            <RefundTab v-show="activeIndex === 4" ref="refundTab"></RefundTab>
+            <OrderCancel v-show="activeIndex === 5" ref="orderCancel"></OrderCancel>
             <!-- 管理语言 -->
             <LanguageModal ref="languageModal"></LanguageModal>
             <!-- 导入 -->
-            <ImportPopup ref="ImportPopup"></ImportPopup>
+            <ImportPopup ref="ImportPopup" @import-success="refreshList"></ImportPopup>
             <!--发布更新-->
             <EffectiveDate ref="EffectiveDate"></EffectiveDate>
         </div>
@@ -39,6 +41,7 @@
 <script>
 import MenuTab from './components/MenuTab.vue';
 import Dingstyle from './components/Dingstyle.vue';
+import MenuTag from './components/MenuTag.vue';
 import QuickTasb from './components/QuickTabs.vue';
 import RefundTab from './components/RefundTab.vue';
 import OrderCancel from './components/OrderCancel.vue';
@@ -54,6 +57,7 @@ export default {
     components: {
         MenuTab,
         Dingstyle,
+        MenuTag,
         LanguageModal,
         ImportPopup,
         QuickTasb,
@@ -63,7 +67,14 @@ export default {
     },
     data() {
         return {
-            tabArr: [{ text: this.$t('menu') }, { text: this.$t('eatWay') }, { text: this.$t('quickNotes') }, { text: this.$t('refundReason') }, { text: this.$t('orderCancelReason') }],
+            tabArr: [
+                { text: this.$t('menu') },
+                { text: this.$t('eatWay') },
+                { text: this.$t('menuTag') },
+                { text: this.$t('quickNotes') },
+                { text: this.$t('refundReason') },
+                { text: this.$t('orderCancelReason') }
+            ],
             activeIndex: 0,
             exportLoading: false,
             publiceTime: ''
@@ -102,6 +113,22 @@ export default {
                 this.$refs.dingStyle?.getList();
             }
             this.$store.commit('system/SET_QUERYPARAMS', {});
+        },
+        refreshList() {
+            // 根据当前激活的标签页刷新对应的列表
+            if (this.activeIndex === 0) {
+                this.$refs.menutab?.$refs.menutab?.getList();
+            } else if (this.activeIndex === 1) {
+                this.$refs.dingStyle?.getList();
+            } else if (this.activeIndex === 2) {
+                this.$refs.menuTag?.getList();
+            } else if (this.activeIndex === 3) {
+                this.$refs.quickTasb?.getList();
+            } else if (this.activeIndex === 4) {
+                this.$refs.refundTab?.getList();
+            } else if (this.activeIndex === 5) {
+                this.$refs.orderCancel?.getList();
+            }
         },
         getPubilceTime() {
             publish_updates_detail(this.merchantDetail.merchantId).then((res) => {

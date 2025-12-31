@@ -171,7 +171,7 @@ export default {
                         merchantId: this.merchantDetail.merchantId,
                         keyType: 9,
                         languageId: val.id,
-                        type: 2
+                        type: 3
                     };
                     language_colcell_remove(data).then((res) => {
                         this.$message.success();
@@ -190,7 +190,7 @@ export default {
                         merchantId: this.merchantDetail.merchantId,
                         keyType: 9,
                         languageId: val.id,
-                        type: 2
+                        type: 3
                     };
                     language_colcell_reset(data).then((res) => {
                         this.getList();

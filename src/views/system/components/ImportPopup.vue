@@ -73,6 +73,8 @@ export default {
                             this.visible = false;
                             hideModal();
                             showSubmitLoading(false);
+                            // 触发导入成功事件
+                            this.$emit('import-success');
                         })
                         .catch((err) => {
                             showSubmitLoading(false);
