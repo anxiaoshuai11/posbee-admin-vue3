@@ -52,12 +52,6 @@ export default [
             contentClass: 'bg-f5f5f5'
         }
     },
-    /**
-     *@author: Kristine
-     *@date: 2023-04-28
-     *@description: 积分系统
-     *@param:
-     */
     {
         path: '/integral/detail',
         name: 'integral-detail',

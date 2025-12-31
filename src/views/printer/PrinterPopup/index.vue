@@ -79,6 +79,7 @@ import EditModal from '../EditModal';
 import SaveModal from '../components/SaveModal';
 import { get_milk_tea_setting_status } from '@/api/modules/bubble';
 import { merchant_review_config_detail } from '@/api/modules/review';
+import { point_setting_get } from '@/api/modules/customer';
 
 export default {
     props: {
@@ -122,7 +123,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'currentOrganization']),
         ...mapState('printer', ['languageList', 'submitParams']),
         printerTypeText() {
             return printerTypeOption().find((item) => item.value === this.detail?.type)?.label;
@@ -132,6 +133,10 @@ export default {
         },
         needSaveList() {
             return this.schemeList?.filter((item) => item.extendJson);
+        },
+        organizationId() {
+            //如果是免密登录，currentOrganization中就不会有organizationId，只能取merchantDetail中的
+            return this.currentOrganization?.organizationId || this.merchantDetail.organizationId;
         }
     },
     watch: {
@@ -182,7 +187,15 @@ export default {
             });
             //获取评价配置
             merchant_review_config_detail(this.merchantDetail.merchantId).then((res) => {
-                this.$store.commit('review/UPDATE_FEATURE_ENABLED', res.featureEnabled);
+                this.$store.commit('review/UPDATE_REVIEW_SETTINGS', res);
+            });
+            //获取积分配置
+            let params = {
+                merchantId: this.merchantDetail.merchantId,
+                organizationId: this.organizationId
+            };
+            point_setting_get(params).then((res) => {
+                this.$store.commit('customer/UPDATE_POINTS_SETTING', res);
             });
         }
     },

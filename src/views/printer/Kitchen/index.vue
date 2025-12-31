@@ -152,7 +152,7 @@ export default {
                 top = document.getElementById(`kit-meal-option`).offsetTop;
             } else if (['expense', 'pay', 'trading', 'tipSuggestions'].includes(type)) {
                 top = document.getElementById(`kit-order-option`).offsetTop;
-            } else if (['footer', 'printName'].includes(type)) {
+            } else if (['footer', 'printName', 'review'].includes(type)) {
                 top = document.getElementById(`kit-footer-option`).offsetTop;
             }
             this.$refs['styleScrollbar'].$el.scrollTo({

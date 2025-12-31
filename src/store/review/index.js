@@ -1,13 +1,13 @@
 export default {
     namespaced: true,
     state: {
-        //是否开启评价管理
-        featureEnabled: false
+        //评价管理配置
+        reviewSettings: {}
     },
     getters: {},
     mutations: {
-        UPDATE_FEATURE_ENABLED(state, featureEnabled) {
-            state.featureEnabled = featureEnabled;
+        UPDATE_REVIEW_SETTINGS(state, reviewSettings) {
+            state.reviewSettings = reviewSettings;
         }
     },
     actions: {}

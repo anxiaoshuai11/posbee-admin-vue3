@@ -310,13 +310,16 @@ export function packerTicket() {
         review: {
             type: 'review',
             showPart: false,
+            //二维码类型，1-->扫码评价 2-->扫码获取积分 3-->扫码获取积分并评价（20251218新增）
+            qrcodeType: null,
             size_1_0: 28,
             default_size_1_0: 28,
             slider_0: 50,
             lineSpacing: 3,
             //星星的样式
             starStyle: 1,
-            //评价文案
+            //qrcodeType为1，文案：Scan and Review us Online
+            //qrcodeType为2，3，文案：Scan and Get Your Rewards!
             text: 'Scan and Review us Online'
         },
         footer: {
