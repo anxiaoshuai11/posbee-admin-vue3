@@ -62,9 +62,14 @@ export const validatorThreeDigits = (val) => {
 };
 
 export const validatorPostiveInteger = (val) => {
-    /*正整数 */
+    /*包含0和正整数 */
     const reg = /^[+]{0,1}(\d+)$/;
     /* eslint-enable no-useless-escape */
     const validPostiveInteger = reg.test(val);
     return validPostiveInteger;
+};
+export const validatePositiveIntegerWithoutZero = (val) => {
+    /*正整数 */
+    const reg = /^[+]?([1-9]\d*)$/;
+    return reg.test(String(val));
 };
