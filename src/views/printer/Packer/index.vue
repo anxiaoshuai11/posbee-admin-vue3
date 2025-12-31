@@ -153,23 +153,6 @@ export default {
         this.$bus.$off('setScrollPosition', this.setScrollPosition);
     },
     methods: {
-        submitFun() {
-            this.$refs['BaseSetting'].validate(() => {
-                let params = JSON.parse(JSON.stringify(this.submitParams));
-                //将配置项转为json进行存储
-                params.dingStyleIds = JSON.stringify(params.dingStyleIds);
-                params.languageIds = JSON.stringify(params.languageIds);
-                params.extendJson = JSON.stringify(params.extendJson);
-                params.ticketConfig = JSON.stringify(params.ticketConfig);
-                // 关联id置空
-                params.assPrintingDTO = null;
-                printing_update(params).then(() => {
-                    this.$bus.$emit('productPrintingList');
-                    this.visible = false;
-                    this.$message.success();
-                });
-            });
-        },
         channelChange(val) {
             this.channelChoose = val.map((item) => item.value);
         },

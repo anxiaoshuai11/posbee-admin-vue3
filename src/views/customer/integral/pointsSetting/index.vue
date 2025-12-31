@@ -19,7 +19,7 @@
                     {{ $t('orderAndPlace') }}
                 </b-form-checkbox>
             </div>
-            <b-button class="w-94 mt-4" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-4" variant="primary" @click="saveIntervalBtn('earnPoints')">{{ $t('save') }}</b-button>
         </div>
         <!--积分到账时机-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -93,7 +93,7 @@
                     <!--该设置仅对当前门店生效-->
                     <!-- <div id="setPointsLimit-popover" class="popover-icon ml-8"></div>
                     <b-popover target="setPointsLimit-popover" triggers="hover" placement="top">
-                        
+
                         <span>{{ $t('setPointsLimitPopover') }}</span>
                     </b-popover> -->
                     <b-form-checkbox class="ml-1" v-model="pointsLimitEnable" name="check-button" switch inline></b-form-checkbox>
@@ -156,7 +156,7 @@
                     </div> -->
                 </div>
                 <!--保存-->
-                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn('pointRule')">{{ $t('save') }}</b-button>
             </validation-observer>
         </div>
         <!--积分过期规则-->
@@ -202,13 +202,13 @@
 
 <script>
 import vSelect from 'vue-select';
-import { timeStamp, localTimeFormat } from '@/utils/time';
+import { timeStamp } from '@/utils/time';
 import { mapState } from 'vuex';
 import { extend } from 'vee-validate';
-import { point_setting_post, point_setting_get } from '@/api/modules/customer';
 import { menu_others_list, meal_others_change_list } from '@/api/modules/product';
 import { except100 } from '@/utils/tools';
 import { validatorNum } from '@/utils/validators';
+import { point_setting_post, point_setting_get, printing_ticket_points_qr_enabled } from '@/api/modules/customer';
 import { businessHours } from '@/mixins/businessHours';
 import RelevancyMealModal from '@/components/NormalMealModal/RelevancyMealModal.vue';
 
@@ -244,7 +244,9 @@ export default {
             expireType: '1',
             //默认开启  退款自动扣除积分
             orderRefundDeductEnable: true,
-            redeemEnable: true
+            redeemEnable: true,
+            //小票模版是否已开启扫码获取积分二维码
+            ticketConfigPointsQrCodeEnabled: true
         };
     },
     computed: {
@@ -259,6 +261,10 @@ export default {
         }
     },
     created() {
+        //检查是否已配置扫码获取积分二维码
+        printing_ticket_points_qr_enabled(this.merchantDetail.merchantId).then((res) => {
+            this.ticketConfigPointsQrCodeEnabled = res;
+        });
         this.getSetting();
     },
     mounted() {
@@ -280,7 +286,13 @@ export default {
     },
     methods: {
         // 保存
-        saveIntervalBtn() {
+        saveIntervalBtn(type) {
+            //下单获取积分，积分规则
+            //如果ticketConfigPointsQrCodeEnabled开启，下单赠送积分不允许清空
+            if (this.ticketConfigPointsQrCodeEnabled && (type === 'earnPoints' || (type === 'pointRule' && !this.earnNum))) {
+                this.showTicketConfigPointsQrCodeEnabledModal();
+                return;
+            }
             if (this.expireType == 2 && !this.expireTime) return;
             let expireTime = this.expireTime + ' 23:59:59';
             let data = {
@@ -329,6 +341,15 @@ export default {
                 this.expireType = JSON.stringify(res.expireType);
                 this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'YYYY-MM-DD hh:mm:ss', zone: 'America/Los_Angeles' });
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
+            });
+        },
+        showTicketConfigPointsQrCodeEnabledModal() {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                title: this.$t('tips'),
+                hideFooter: true,
+                //您在打印管理-订单小票样式中勾选了扫码获取积分，暂时无法关闭积分功能。
+                content: `<div class="word-break">${this.$t('ticketConfigPointsQrCodeEnabledTips')}</div>`
             });
         },
         //删除
@@ -435,16 +456,21 @@ export default {
             };
             let params;
             if (type === 1) {
+                if (this.ticketConfigPointsQrCodeEnabled) {
+                    this.pointsEnable = !val;
+                    this.showTicketConfigPointsQrCodeEnabledModal();
+                    return;
+                }
                 //  积分功能开关
                 params = {
                     ...base,
                     pointsEnable: val ? 1 : 0
                 };
                 point_setting_post(params).then(
-                    (res) => {
+                    () => {
                         this.$message.success();
                     },
-                    (err) => {
+                    () => {
                         this.pointsEnable = !val;
                     }
                 );
@@ -455,10 +481,10 @@ export default {
                     redeemEnable: val ? 1 : 0
                 };
                 point_setting_post(params).then(
-                    (res) => {
+                    () => {
                         this.$message.success();
                     },
-                    (err) => {
+                    () => {
                         this.redeemEnable = !val;
                     }
                 );
@@ -469,10 +495,10 @@ export default {
                     orderRefundDeductEnable: val ? 1 : 0
                 };
                 point_setting_post(params).then(
-                    (res) => {
+                    () => {
                         this.$message.success();
                     },
-                    (err) => {
+                    () => {
                         this.orderRefundDeductEnable = !val;
                     }
                 );

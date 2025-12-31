@@ -31,7 +31,7 @@ import StoreHelper from '../utils/storeHelper';
 import { $wrapStore } from '../utils/storeHelper';
 import demand from './demand/index';
 import message from './message/index';
-import { debounceFun } from '../utils/tools';
+import customer from './customer/index';
 
 Vue.use(Vuex);
 Vue.use(StoreHelper);
@@ -64,6 +64,7 @@ export default $wrapStore(
             report,
             message,
             review,
+            customer,
             'app-ecommerce': ecommerceStoreModule
         },
         strict: process.env.DEV,
@@ -75,10 +76,7 @@ export default $wrapStore(
                 // storage: {
                 //     getItem: (key) => sessionStorage.getItem(key),
                 //     setItem: (key, value) => {
-                //         // 防抖写入（500ms 内多次触发只保存最后一次）
-                //         debounceFun(() => {
-                //             sessionStorage.setItem(key, value);
-                //         }, 800)();
+                //         sessionStorage.setItem(key, value);
                 //     },
                 //     removeItem: (key) => sessionStorage.removeItem(key)
                 // },

@@ -11,6 +11,7 @@
             :content="content"
             size="md"
             modal-type="confirm"
+            :hideFooter="hideFooter"
             :confirm-text="confirmText"
             :cancel-text="cancelText"
             @cancel="cancelCallback"
@@ -85,12 +86,13 @@ export default {
     mounted() {
         this.setBodyFontFamily();
         // 定义全局的确认弹窗
-        this.$bus.$on('confirmModal', ({ visible, title, content, confirmCallback, cancelCallback, confirmText = '', cancelText }) => {
+        this.$bus.$on('confirmModal', ({ visible, title, content, hideFooter, confirmCallback, cancelCallback, confirmText = '', cancelText }) => {
             this.visible = visible;
             this.title = title;
             this.content = content;
             this.confirmText = confirmText || '';
             this.cancelText = cancelText || '';
+            this.hideFooter = hideFooter;
             if (confirmCallback) {
                 this.confirmCallback = confirmCallback;
             }
@@ -140,6 +142,7 @@ export default {
             title: '',
             confirmText: '',
             cancelText: '',
+            hideFooter: false,
             confirmCallback: () => {},
             cancelCallback: () => {}
         };

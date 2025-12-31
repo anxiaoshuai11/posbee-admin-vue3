@@ -258,3 +258,10 @@ export function publish_points_exchange(merchantId) {
         method: 'post'
     });
 }
+//检查是否已配置扫码获取积分二维码
+export function printing_ticket_points_qr_enabled(merchantId) {
+    return request({
+        url: `/printing/ticketconfig/${merchantId}/points_qr_enabled`,
+        method: 'get'
+    });
+}

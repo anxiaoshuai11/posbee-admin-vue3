@@ -6,17 +6,27 @@
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
+                    <!--显示营销二维码-->
                     <div class="d-flex justify-content-between">
-                        <b-form-checkbox v-model="review.checked" value="review" :disabled="!featureEnabled">
-                            <div>{{ $t('scanToReview') }}</div>
+                        <b-form-checkbox v-model="review.checked" value="review" :disabled="!featureEnabled && !pointsEnable" @input="reviewCheckedFun">
+                            <div>{{ $t('showMarketingQRcode') }}</div>
                         </b-form-checkbox>
                         <a href="javascript:void(0)" class="text-primary" @click="toReviewSettingPage">{{ $t('goToReviewSettings') }} ></a>
                     </div>
+                    <div class="d-flex justify-content-between mt-20" v-if="review.checked.length">
+                        <b-form-radio-group v-model="review.qrcodeType" @change="qrcodeTypeChangeFun">
+                            <b-form-radio :value="1" :disabled="!featureEnabled">{{ $t('scanToReview') }}</b-form-radio>
+                            <b-form-radio :value="2" :disabled="!pointsEnable">{{ $t('scanEarnPoints') }}</b-form-radio>
+                            <b-form-radio :value="3" :disabled="!featureEnabled || !pointsEnable">{{ $t('scanEarnPointsReview') }}</b-form-radio>
+                        </b-form-radio-group>
+                        <a href="javascript:void(0)" class="text-primary" @click="toPointsSettingPage">{{ $t('goToPointsSettings') }} ></a>
+                    </div>
+                    <div class="color999 mt-12">{{ $t('pointsCannotThirdPartyOrdersTips') }}</div>
                     <b-row class="mb-20 mt-20">
                         <b-col lg="3" md="3" sm="12">
                             <label class="font-small-4">{{ $t('starStyle') }}</label>
                             <v-select
-                                :disabled="!featureEnabled"
+                                :disabled="!featureEnabled && !pointsEnable"
                                 style="background-color: #ffffff"
                                 v-model="review.starStyle"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -27,7 +37,7 @@
                         </b-col>
                         <b-col lg="9" md="9" sm="12">
                             <label class="font-small-4">{{ $t('reviewText') }}</label>
-                            <b-form-input :disabled="!featureEnabled" maxlength="200" v-model="review.text" :placeholder="$t('reviewText')"></b-form-input>
+                            <b-form-input :disabled="!featureEnabled && !pointsEnable" maxlength="200" v-model="review.text" :placeholder="$t('reviewText')"></b-form-input>
                         </b-col>
                     </b-row>
                     <b-form-checkbox v-model="receiptImageObj.checked">
@@ -137,7 +147,8 @@ export default {
             review: {
                 checked: [],
                 starStyle: starStyleOptions()[0],
-                text: 'Scan and Review us Online'
+                text: 'Scan and Review us Online',
+                qrcodeType: null
             },
             starOptions: starStyleOptions(),
             //图片大小控制
@@ -156,7 +167,18 @@ export default {
     },
     computed: {
         ...mapState('printer', ['submitParams', 'schemeDetail']),
-        ...mapState('review', ['featureEnabled']),
+        ...mapState('review', ['reviewSettings', 'featureEnabled']),
+        ...mapState('customer', ['pointsSetting']),
+        //是否开启评价管理
+        featureEnabled() {
+            return this.reviewSettings?.featureEnabled;
+        },
+        //是否开启积分配置
+        pointsEnable() {
+            const { pointsEnable, orderObtainEnable, earnNum } = this.pointsSetting;
+            //积分大开关开启，点餐下单获取打开，积分规则配置
+            return pointsEnable === 1 && orderObtainEnable === 1 && !!earnNum;
+        },
         //图片大小禁用
         imageSizeDisable() {
             return !this.receiptImageObj.imageUrl;
@@ -262,6 +284,10 @@ export default {
                     }
                     this.review.starStyle = starStyleOptions().find((item) => Number(item.value) === Number(ticketConfig.review.starStyle));
                     this.review.text = ticketConfig.review.text;
+
+                    if (ticketConfig.review.hasOwnProperty('qrcodeType')) {
+                        this.review.qrcodeType = ticketConfig.review.qrcodeType;
+                    }
                 }
             },
             immediate: true
@@ -333,7 +359,8 @@ export default {
                 this.$bus.$emit('updateTicketConfig', 'review', {
                     showPart: !!newVal.checked.length,
                     starStyle: newVal.starStyle.value,
-                    text: newVal.text
+                    text: newVal.text,
+                    qrcodeType: newVal.qrcodeType
                 });
             },
             deep: true
@@ -347,6 +374,12 @@ export default {
         }
     },
     methods: {
+        reviewCheckedFun(val) {
+            //取消勾选营销二维码
+            if (!val.length) {
+                this.review.qrcodeType = null;
+            }
+        },
         visibleChange(val) {
             this.contraction = val;
         },
@@ -354,6 +387,21 @@ export default {
             this.$router.push({
                 path: '/review'
             });
+        },
+        toPointsSettingPage() {
+            this.$router.push({
+                path: '/integral/setting'
+            });
+        },
+        //营销二维码变动
+        qrcodeTypeChangeFun(val) {
+            if ([2, 3].includes(val) && this.review.text === 'Scan and Review us Online') {
+                //获取积分的文案
+                this.review.text = 'Scan and Get Your Rewards!';
+            } else if (val === 1 && this.review.text === 'Scan and Get Your Rewards!') {
+                //扫码评价的文案
+                this.review.text = 'Scan and Review us Online';
+            }
         },
         //图片大小的变化
         imagePercentChangeFun(val) {
