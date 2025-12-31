@@ -20,6 +20,7 @@
     "preManagement": "Reservation",
     "waitList": "Waitlist Order",
     "baseSetting": "General",
+    "menuTag":"Item Labels",
     "smsInfoSet": "SMS Text",
     "manualTransmission": "Manual SMS Text",
     "populationSize": "Party Size",
