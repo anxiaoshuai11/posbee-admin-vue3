@@ -35,7 +35,19 @@
                         <div class="color999">{{ $t('pagefooterImgSize') }}</div>
                     </b-form-checkbox>
                     <b-form-textarea class="mt-20" v-model="receiptImageObj.instructions" :placeholder="$t('placeholder.receiptdes')" rows="4" maxlength="300" />
-                    <PUpload class="mt-20" :limit="1" :fileList.sync="fileList" cropper folder="product" :cropperOptions="cropperOptions" />
+                    <!--图片大小-->
+                    <div class="d-flex align-items-center">
+                        <PUpload class="mt-20" :limit="1" :fileList.sync="fileList" cropper folder="product" :cropperOptions="cropperOptions" />
+                        <div class="ml-28">
+                            <div>{{ $t('imageSize') }}</div>
+                            <div class="d-flex align-items-center">
+                                <vue-slider :disabled="imageSizeDisable" style="width: 400px" :value="imagePercent" :min="1" @change="imagePercentChangeFun" :max="100" direction="ltr" />
+                                <b-input-group append="%" class="w-136 ml-20">
+                                    <cleave :disabled="imageSizeDisable" v-model="imagePercent" class="form-control" :raw="true" :options="options.percent" @blur="imagePercentChangeFun" />
+                                </b-input-group>
+                            </div>
+                        </div>
+                    </div>
                     <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">{{ $t('bottomCopyWriting') }}</b-form-checkbox>
                     <b-form-textarea class="mt-20" v-model="bottomTextObj.instructions" :placeholder="$t('placeholder.copyWritingContent')" rows="4" maxlength="300" />
                     <div class="d-flex flex-wrap">
@@ -75,9 +87,12 @@
 import CollapseHeader from '../components/CollapseHeader';
 import { orderOptions, barCodeOptions, blankOptions, starStyleOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
+import Cleave from 'vue-cleave-component';
+
 export default {
     components: {
-        CollapseHeader
+        CollapseHeader,
+        Cleave
     },
     data() {
         this.orderOptions = orderOptions;
@@ -124,12 +139,28 @@ export default {
                 starStyle: starStyleOptions()[0],
                 text: 'Scan and Review us Online'
             },
-            starOptions: starStyleOptions()
+            starOptions: starStyleOptions(),
+            //图片大小控制
+            imagePercent: 100,
+            // cleave 配置选项
+            options: {
+                percent: {
+                    numeral: true,
+                    numeralIntegerScale: 3,
+                    numeralDecimalScale: 0,
+                    numeralPositiveOnly: true,
+                    stripLeadingZeroes: false
+                }
+            }
         };
     },
     computed: {
         ...mapState('printer', ['submitParams', 'schemeDetail']),
-        ...mapState('review', ['featureEnabled'])
+        ...mapState('review', ['featureEnabled']),
+        //图片大小禁用
+        imageSizeDisable() {
+            return !this.receiptImageObj.imageUrl;
+        }
     },
     watch: {
         schemeDetail: {
@@ -211,6 +242,11 @@ export default {
                 } else {
                     this.footerChecked = this.footerChecked.filter((val) => val !== 'orderSn');
                 }
+                //图片的大小
+                if (ticketConfig.footer.hasOwnProperty('imagePercent')) {
+                    this.imagePercent = ticketConfig.footer.imagePercent;
+                }
+
                 if (ticketConfig.pay?.payStatus) {
                     if (!this.footerChecked.includes('payStatus')) {
                         this.footerChecked.push('payStatus');
@@ -301,6 +337,13 @@ export default {
                 });
             },
             deep: true
+        },
+        imagePercent(newVal) {
+            if (newVal) {
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    imagePercent: Number(newVal)
+                });
+            }
         }
     },
     methods: {
@@ -314,6 +357,18 @@ export default {
                     tab: 1
                 }
             });
+        },
+        //图片大小的变化
+        imagePercentChangeFun(val) {
+            //最小不小于1
+            if (val < 1 || !val) {
+                this.imagePercent = 1;
+            } else if (val > 100) {
+                //最大不超过100
+                this.imagePercent = 100;
+            } else {
+                this.imagePercent = val;
+            }
         }
     }
 };

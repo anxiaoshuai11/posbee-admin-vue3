@@ -459,17 +459,17 @@
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_2_0, expense)">$72.38</div>
                     </div>
-                    <div v-if="expense.cardCashPrice && orderMsgType == 2">============================================</div>
-                    <div class="card-cash-price" v-if="expense.cardCashPrice && orderMsgType == 2">
-                        <div class="itemWrp">
+                    <div v-if="orderMsgType === 2 && (expense.cardPrice || expense.cashPrice)">============================================</div>
+                    <div class="card-cash-price" v-if="orderMsgType === 2 && (expense.cardPrice || expense.cashPrice)">
+                        <div class="itemWrp" v-if="expense.cardPrice">
                             <div>
                                 <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`], expense)">刷卡价</span>
                                 <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`], expense)">Card Price</span>
                             </div>
                             <div class="font-weight-bold" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
                         </div>
-                        <div>/</div>
-                        <div class="itemWrp">
+                        <div v-if="expense.cardPrice && expense.cashPrice">/</div>
+                        <div class="itemWrp" v-if="expense.cashPrice">
                             <div>
                                 <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`], expense)">现金价</span>
                                 <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`], expense)">Cash Price</span>
@@ -477,7 +477,7 @@
                             <div class="font-weight-bold" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
                         </div>
                     </div>
-                    <div v-if="expense.showPart && expense.cardCashPrice && orderMsgType == 2">============================================</div>
+                    <div v-if="expense.showPart && (expense.cardPrice || expense.cashPrice) && orderMsgType === 2">============================================</div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
@@ -557,7 +557,7 @@
                             {{ footer.imageInstructions }}
                         </div>
                         <div class="canvas--footer-image" v-if="footer.imageUrl">
-                            <img :src="footer.imageUrl" alt="" />
+                            <img :style="`width: ${footer.imagePercent || 100}%;`" :src="footer.imageUrl" alt="" />
                         </div>
                     </div>
                     <div class="canvas--footer-instructions" :style="setFontSize(footer.size_2_0, footer)" v-show="footer.bottomText">{{ footer.bottomTextInstructions }}</div>
@@ -834,6 +834,7 @@ export default {
         .card-cash-price {
             width: 100%;
             display: flex;
+            justify-content: center;
             align-items: center;
 
             .itemWrp {
@@ -970,10 +971,11 @@ export default {
             width: 100%;
             display: flex;
             justify-content: center;
-            margin: 12px;
+            margin-top: 12px;
+            margin-bottom: 12px;
 
             img {
-                width: 200px;
+                width: 100%;
             }
         }
 

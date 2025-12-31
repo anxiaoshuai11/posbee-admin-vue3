@@ -241,7 +241,13 @@ export function foregroundTicket() {
             //服务费
             serviceFee: true,
             deliveryFee: true,
+            //⚠️20251213起废弃，拆封成两个字段cardPrice，cashPrice
+            //注意：station 历史版本：只要cardPrice，cashPrice一个选中，cardCashPrice就要选中
             cardCashPrice: true,
+            //刷卡价
+            cardPrice: true,
+            //现金价
+            cashPrice: true,
             //整单折扣(20241105新增)
             overallDiscount: true,
             //是否显示税率，默认为1，显示税率,0不显示税率
@@ -312,6 +318,8 @@ export function foregroundTicket() {
             //底部图片文案
             imageInstructions: null,
             imageUrl: null,
+            //图片大小控制 20251210
+            imagePercent: 100,
             //底部描述
             bottomText: true,
             bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',

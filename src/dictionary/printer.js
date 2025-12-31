@@ -174,7 +174,10 @@ export const priceOptions = [
     { label: i18n.t('serviceCharge'), value: 'serviceFee' },
     { label: i18n.t('deliveryFee'), value: 'deliveryFee' },
     { label: i18n.t('total'), value: 'subTotal' },
-    { label: i18n.t('cardCashPrice'), value: 'cardCashPrice' }
+    //刷卡价
+    { label: i18n.t('ticketCardPrice'), value: 'cardPrice' },
+    //现金价
+    { label: i18n.t('ticketCashPrice'), value: 'cashPrice' }
 ];
 // 订单条形码
 export const barCodeOptions = [{ label: i18n.t('orderBarcode'), value: 'barCode' }];
