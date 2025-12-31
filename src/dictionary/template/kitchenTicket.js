@@ -196,6 +196,14 @@ export function kitchenTicket() {
             specialRequirements: 0,
             //modifier样式20241213
             modifierStyles: 0,
+            //菜品数量样式(20251218新增)
+            mealQuantityStyle: 1,
+            //Modifier数量样式(20251218新增)
+            modifierQuantityStyle: 1,
+            //多语言时是否分别显示数量(20251218新增)
+            showMealQuantityByLanguage: false,
+            //始终显示数量(20251218新增)
+            showModifierQuantity: 1,
 
             size_1_0: 24,
             size_2_0: 28,

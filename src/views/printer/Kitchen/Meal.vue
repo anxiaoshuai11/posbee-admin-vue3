@@ -2,7 +2,12 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader :title="$t('mealInformation')" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :contraction="contraction">
+                    <template slot="content">
+                        <span>{{ $t('mealInformation') }}</span>
+                        <b-button variant="flat-primary" class="ml-20 p-0" @click.stop="openStyleModalFun">设置样式</b-button>
+                    </template>
+                </CollapseHeader>
             </template>
             <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
                 <b-col cols="12" class="p-20 mx-0">
@@ -33,14 +38,18 @@
                 </b-col>
             </b-row>
         </AppCollapseItem>
+        <!-- 设置数量显示样式 -->
+        <QuantityStyleModal ref="QuantityStyleModal" />
     </AppCollapse>
 </template>
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
 import { mapState } from 'vuex';
+import QuantityStyleModal from './QuantityStyleModal.vue';
 export default {
     components: {
+        QuantityStyleModal,
         CollapseHeader
     },
     data() {
@@ -193,6 +202,9 @@ export default {
                     this.mealChecked = val.filter((key) => key !== 'separatorNumber');
                 }
             }
+        },
+        openStyleModalFun() {
+            this.$refs.QuantityStyleModal.visible = true;
         }
     }
 };
