@@ -199,7 +199,7 @@ export const shortcuts = [
         text: 'week',
         value: 'week',
         valueOf: function () {
-            const day = Date.zoneDate().day(); // 返回0-6,0表示周日
+            let day = Date.zoneDate().isoWeekday(); // 返回0-6,0表示周日
             return timeCount(day - 7, day);
         }
     },
@@ -207,7 +207,7 @@ export const shortcuts = [
         text: 'lastWeek',
         value: 'lastWeek',
         valueOf: function () {
-            const day = Date.zoneDate().day(); // 返回0-6,0表示周日
+            let day = Date.zoneDate().isoWeekday(); // 返回0-6,0表示周日
             return timeCount(day, day + 7);
         }
     },
