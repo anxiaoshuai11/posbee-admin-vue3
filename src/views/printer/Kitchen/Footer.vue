@@ -175,6 +175,8 @@ export default {
                     };
                     if (footer.imageUrl) {
                         this.fileList = [{ name: '', url: footer.imageUrl }];
+                    } else {
+                        this.fileList = [];
                     }
                     this.bottomTextObj = {
                         checked: footer.bottomText,
