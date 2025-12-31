@@ -132,13 +132,17 @@ export default {
                     let check = [];
                     for (let key in ticketConfig.expense) {
                         let bool = ticketConfig.expense[key];
-                        if (typeof bool === 'boolean' && bool && key !== 'showPart') {
+                        if (typeof bool === 'boolean' && bool && !['showPart', 'cardCashPrice'].includes(key)) {
                             check.push(key);
                         }
                     }
                     this.priceChecked = check;
                     if (ticketConfig.expense.hasOwnProperty('taxRate')) {
                         this.taxRate = taxRateOptions().find((item) => item.value === ticketConfig.expense.taxRate);
+                    }
+                    //兼容cardCashPrice
+                    if (ticketConfig.expense.hasOwnProperty('cardPrice') && ticketConfig.expense.hasOwnProperty('cashPrice')) {
+                        ticketConfig.expense.cardCashPrice = ticketConfig.expense.cardPrice || ticketConfig.expense.cashPrice;
                     }
                 }
 
@@ -168,6 +172,8 @@ export default {
             });
             this.$bus.$emit('updateTicketConfig', 'expense', {
                 showPart: newVal.length !== 0,
+                //station 历史版本：只要cardPrice，cashPrice一个选中，cardCashPrice就要选中
+                cardCashPrice: newVal.includes('cardPrice') || newVal.includes('cashPrice'),
                 ...obj
             });
         },

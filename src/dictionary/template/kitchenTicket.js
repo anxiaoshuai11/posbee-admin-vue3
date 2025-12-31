@@ -248,7 +248,13 @@ export function kitchenTicket() {
             boxFee: false,
             serviceFee: false,
             deliveryFee: false,
+            //⚠️20251213起废弃，拆封成两个字段cardPrice，cashPrice
+            //注意：station 历史版本：只要cardPrice，cashPrice一个选中，cardCashPrice就要选中
             cardCashPrice: false,
+            //刷卡价
+            cardPrice: false,
+            //现金价
+            cashPrice: false,
             //整单折扣(20241105新增)
             overallDiscount: false,
             //是否显示税率，默认为1显示税率,0不显示税率
@@ -318,6 +324,8 @@ export function kitchenTicket() {
             //底部图片文案
             imageInstructions: null,
             imageUrl: null,
+            //图片大小控制 20251210
+            imagePercent: 100,
             //底部描述
             bottomText: false,
             bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
