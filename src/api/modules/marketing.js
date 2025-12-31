@@ -64,3 +64,12 @@ export function get_upsell(params) {
         params
     });
 }
+
+//获取短信数
+export function get_sms_number(data) {
+    return request({
+        url: 'sms/batch/total',
+        method: 'post',
+        data
+    });
+}
