@@ -7,7 +7,7 @@
         </div>
         <div class="default-card p-20">
             <b-row>
-                <b-col lg="10" md="10" sm="12">
+                <b-col lg="8" md="7" sm="12">
                     <label class="font-small-4 mr-12">{{ $t('sendDate') }}</label>
                     <el-date-picker
                         style="max-width: 400px"
@@ -21,6 +21,12 @@
                     <div class="d-inline-block">
                         <b-button class="px-24 ml-12" variant="primary" @click="search">{{ $t('query') }}</b-button>
                         <b-button class="cancel-btn ml-16 px-24" variant="outline-secondary" @click="resetSearchBtn">{{ $t('reset') }}</b-button>
+                    </div>
+                </b-col>
+                <b-col lg="2" md="3" sm="12">
+                    <div class="d-flex justify-content-end sendMsgNumber">
+                        <span>{{ $t('realSendMsg') }}：</span>
+                        <span>{{ mmsNumber }}</span>
                     </div>
                 </b-col>
                 <b-col lg="2" md="2" sm="12">
@@ -69,6 +75,7 @@ import MessageDetail from './components/MessageDetail.vue';
 import SendLimitRemind from './components/SendLimitRemind.vue';
 import { mapState } from 'vuex';
 import { get_msg_list } from '@/api/modules/message';
+import { get_sms_number } from '@/api/modules/marketing';
 export default {
     components: {
         SendAddPopup,
@@ -90,7 +97,8 @@ export default {
             loading: false,
             dialogKey: 'dialogKey',
             tableData: [],
-            tableTotal: 0
+            tableTotal: 0,
+            mmsNumber: 0
         };
     },
     computed: {
@@ -113,6 +121,16 @@ export default {
         this.search();
     },
     methods: {
+        getSmsNumber() {
+            get_sms_number({
+                merchantId: this.merchantDetail.merchantId,
+                startTime: this.searchParam.startTime,
+                endTime: this.searchParam.endTime,
+                type: 2
+            }).then((res) => {
+                this.mmsNumber = res;
+            });
+        },
         resetSearchBtn() {
             this.sendTime = [];
             this.search();
@@ -134,6 +152,7 @@ export default {
             this.tableTotal = 0;
             this.searchParam.pageNum = 1;
             this.getPageList();
+            this.getSmsNumber();
         },
         getPageList() {
             if (this.loading) {
@@ -250,5 +269,12 @@ export default {
 }
 .showPopup {
     top: 0;
+}
+
+.sendMsgNumber {
+    color: #333333;
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 16px;
 }
 </style>
