@@ -283,6 +283,9 @@ export default {
                     this.review.text = ticketConfig.review.text;
                     if (ticketConfig.review.hasOwnProperty('qrcodeType')) {
                         this.review.qrcodeType = ticketConfig.review.qrcodeType;
+                    } else {
+                        //（如果服务的没刷数据兜底）如果review模块中没有qrcodeType字段(历史数据)，则根据showPart判断
+                        this.review.qrcodeType = ticketConfig.review.showPart ? 1 : null;
                     }
                 }
             },
