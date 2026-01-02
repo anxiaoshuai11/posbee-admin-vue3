@@ -348,6 +348,15 @@ export default {
                     params.ticketConfig.ooChannel.type = 'ooChannel';
                 }
             }
+            //思思需求：
+            //订单小票，厨房小票，打包单--> 如果review模块中的qrcodeType字段为null，并且showPart为true，则把showPart重置成false
+            if ([1, 2, 5].includes(params.type)) {
+                const review = params.ticketConfig.review;
+                if (review.hasOwnProperty('qrcodeType') && review.qrcodeType === null) {
+                    params.ticketConfig.review.showPart = false;
+                }
+            }
+
             //报表小票和现金小票不需要ticketConfig
             if ([6, 10].includes(params.type)) {
                 params.ticketConfig = JSON.stringify({});
