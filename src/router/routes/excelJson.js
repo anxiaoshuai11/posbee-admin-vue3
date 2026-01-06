@@ -7,15 +7,15 @@
 
 export default [
     {
-        path: '/excel2json',
-        name: 'excel2json',
-        component: () => import('@/views/excel2json/index'),
+        path: '/excelJson',
+        name: 'excelJson',
+        component: () => import('@/views/excelJson/index'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: 'excel2json',
+                    text: 'excelJson',
                     active: true
                 }
             ]

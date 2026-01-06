@@ -29,6 +29,7 @@ import organization from './routes/organization';
 import storeRoutes from './routes/store';
 import milkTea from './routes/milkTea';
 import review from './routes/review';
+import excelJson from './routes/excelJson';
 Vue.use(VueRouter);
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password'];
@@ -66,6 +67,7 @@ const routes = [
     // 奶茶
     ...milkTea,
     ...review,
+    ...excelJson,
     {
         path: '*',
         redirect: 'error-404'
