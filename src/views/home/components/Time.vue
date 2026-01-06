@@ -18,19 +18,13 @@
             <span class="color999">{{ setWeekText(timeObj.week) }}</span>
             <span class="color999 ml-24">{{ timeObj.day }}</span>
         </div>
-
-        <Excel2json ref="Excel2json"></Excel2json>
     </div>
 </template>
 
 <script>
 import { mapState } from 'vuex';
-import Excel2json from '../../excel2json/index.vue';
 
 export default {
-    components: {
-        Excel2json
-    },
     data() {
         this.weekArr = [
             { week: '一', label: this.$t('Monday') },
@@ -72,12 +66,16 @@ export default {
             let obj = this.weekArr.find((obj) => week === obj.week);
             return obj ? obj.label : '';
         },
-        // 多次点击弹出excel2json
+        // 多次点击弹出excelJson
         clickItemFun() {
+            //非生产环境可以执行下面代码
+            if (process.env.NODE_ENV === 'production') {
+                return;
+            }
             this.clickCount++;
             if (this.clickCount > 10) {
-                this.$refs.Excel2json.visible = true;
                 this.clickCount = 0;
+                this.$router.push({ name: 'excelJson' });
             }
         }
     }
