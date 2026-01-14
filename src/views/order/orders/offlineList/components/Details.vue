@@ -106,7 +106,7 @@
                                     <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
                                 </b-tr>
                                 <!-- 服务费（需征税） -->
-                                <b-tr v-for="(service, index) in taxServiceFeeList" :key="'service' + index">
+                                <b-tr v-for="(service, index) in taxServiceFeeList" :key="'serviceNeedTax' + index">
                                     <b-td class="text-right">
                                         {{ service.serviceFeeName }}
                                         <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>

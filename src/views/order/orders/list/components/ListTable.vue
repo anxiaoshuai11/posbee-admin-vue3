@@ -102,7 +102,7 @@
                             {{ $t('refundRetry') }}
                         </b-dropdown-item>
                         <!-- 取消接单 -->
-                        <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(scope.item.orderStatus)" @click="cancelOrderBtn(scope.item)">
+                        <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(scope.item.orderStatus) && scope.item.originType != 0" @click="cancelOrderBtn(scope.item)">
                             {{ scope.item.thirdChannelName ? $t('cancelReceiveThird') : $t('cancelReceive') }}
                         </b-dropdown-item>
                     </b-dropdown>
@@ -490,7 +490,7 @@ export default {
             if (item.isPos) {
                 return false;
             }
-            return [1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3;
+            return ([1, 3, 4, 5, 6].includes(item.orderStatus) && item.originType != 0) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3;
         },
         getOrderStatus(options, orderInfo) {
             if (orderInfo.orderStatus == 9 && orderInfo.thirdChannelName) {

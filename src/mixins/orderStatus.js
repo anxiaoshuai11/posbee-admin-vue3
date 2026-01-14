@@ -78,10 +78,11 @@ export const orderAllStatus = {
             //就餐方式 (筛选条件)
             mealTypeOPtions: [
                 { label: this.$t('all'), value: '' },
-                { label: this.$t('dine'), value: '1,14' }, // 堂食
+                { label: this.$t('dine'), value: '1,7,14' }, // 堂食
                 { label: this.$t('delivery'), value: '2' }, // 自营外卖
                 { label: this.$t('pickup'), value: '3' }, // 门店自提
-                { label: this.$t('carPickUp'), value: '4' } // 车道自提
+                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
+                { label: this.$t('walkIn'), value: '5' } // 来取
             ],
             //就餐方式 (返回数据)
             returMealTypeOPtions: [
@@ -90,8 +91,9 @@ export const orderAllStatus = {
                 { label: this.$t('delivery'), value: '2' }, // 自营外卖
                 { label: this.$t('pickup'), value: '3' }, // 门店自提
                 { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-                { label: this.$t('dine'), value: '14' }, // 堂食
-                { label: this.$t('walkIn'), value: '5' } // 来取
+                { label: this.$t('walkIn'), value: '5' }, // 来取
+                { label: this.$t('dine'), value: '7' }, // 堂食
+                { label: this.$t('dine'), value: '14' } // 堂食
             ],
             newMealTypeOptions: [
                 { label: this.$t('all'), value: '' },
