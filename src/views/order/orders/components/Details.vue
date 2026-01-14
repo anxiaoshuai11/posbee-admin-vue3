@@ -203,7 +203,7 @@
                                 <b-td>-{{ dealPrice(formData.couponDiscountPrice) }}</b-td>
                             </b-tr>
                             <!-- 服务费（需征税） -->
-                            <b-tr v-for="(service, index) in formData.taxServiceFeeList" :key="'service' + index">
+                            <b-tr v-for="(service, index) in formData.taxServiceFeeList" :key="'serviceNeddTax' + index">
                                 <b-td class="text-right">
                                     {{ service.serviceFeeName }}
                                     <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
