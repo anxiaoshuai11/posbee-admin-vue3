@@ -1,5 +1,14 @@
 <template>
-    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="$t('importAndExport')" @cancel="closePopup" pSideBarType="close">
+    <PSidebar style="background-color: #ffffff" :visible.sync="visible" @cancel="closePopup" pSideBarType="close">
+        <template #title>
+            <div class="d-flex align-items-center">
+                <div class="font-large-1 font-weight-bolder">{{ $t('importAndExport') }}</div>
+                <div class="ml-20 routerWrp" v-if="showStoreInfo && (merchantDetail.merchantName || merchantDetail.mid)">
+                    <span class="storeName" v-if="merchantDetail.merchantName">{{ merchantDetail.merchantName }}</span>
+                    <span class="storeId" v-if="merchantDetail.mid">(ID:{{ merchantDetail.mid }})</span>
+                </div>
+            </div>
+        </template>
         <b-row class="d-flex justify-content-center">
             <b-col lg="10" md="10" sm="12" class="pt-20">
                 <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX>
@@ -23,6 +32,13 @@ import { exportFileFun } from '@/utils/export';
 import i18n from '@/libs/i18n';
 
 export default {
+    props: {
+        // 是否在标题处展示门店信息（默认不展示，兼容其他页面）
+        showStoreInfo: {
+            type: Boolean,
+            default: false
+        }
+    },
     components: {
         ImportMenu,
         ImportMealImage
@@ -108,4 +124,27 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.routerWrp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 60vw;
+
+    .storeName {
+        font-size: 18px;
+        font-weight: 400;
+        display: inline-block;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .storeId {
+        font-size: 14px;
+        margin-left: 6px;
+        white-space: nowrap;
+    }
+}
+</style>

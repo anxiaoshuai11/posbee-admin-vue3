@@ -121,7 +121,7 @@
         <!-- 菜单排序 -->
         <MenuSortModal ref="menuSortModal" />
         <!--导入导出-->
-        <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
+        <ImportExportPopup ref="ImportExportPopup" showStoreInfo></ImportExportPopup>
         <!-- 发布更新 -->
         <EffectiveDate ref="effectiveDate"></EffectiveDate>
         <!-- 选择餐品 -->
