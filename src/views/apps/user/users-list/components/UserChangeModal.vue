@@ -263,11 +263,7 @@ export default {
                     this.form.state = res.state;
                     this.form.zip = res.zip;
                     this.form.country = res.country;
-                    this.form.tagList = res.userTagVOList
-                        ?.map((x) => {
-                            return this.selectLable(x.tag, this.categoryArr);
-                        })
-                        .filter((x) => x);
+                    this.form.tagList = this.selectLable(res.userTagVOList, this.categoryArr);
 
                     setTimeout(() => {
                         let arr = this.$refs.cascaderTag.getCheckedNodes({ leafOnly: true }).map((el) => {
@@ -380,16 +376,18 @@ export default {
         },
         selectLable(tag, data) {
             // 根据name返回id
-            for (let i = 0; i < data.length; i++) {
-                if (data[i].tagName == tag) {
-                    return data[i].tagId;
-                } else if (data[i].tagList && data[i].tagList.length > 0) {
-                    let dd = this.selectLable(tag, data[i].tagList);
-                    if (dd) {
-                        return dd;
+            const result = [];
+            tag.map((item) => {
+                data.map((tar) => {
+                    const target = tar.tagList.find((tar) => tar.tagName == item.tag);
+                    console.log('target', target);
+                    if (target) {
+                        result.push(target.tagId);
                     }
-                }
-            }
+                });
+            });
+            console.log('tag', result);
+            return result;
         },
         handleCheckEmail(val) {
             this.debounceFun(() => {

@@ -3,7 +3,10 @@
         <SubTitle :title="$t('customerTags')"></SubTitle>
         <div class="default-card p-40">
             <!--添加标签类别-->
-            <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">{{ $t('addTagCategory') }}</b-button>
+            <div class="d-flex justify-content-between">
+                <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">{{ $t('addTagCategory') }}</b-button>
+                <b-button class="mb-32" variant="primary" size="sm" @click="addAllTagFun">{{ $t('addAllTag') }}</b-button>
+            </div>
             <!--handle=".canDragon"-->
             <draggable
                 v-model="categoryArr"
@@ -61,6 +64,7 @@
             </draggable>
         </div>
         <ActionTagModal ref="ActionTagModal" :disableCategory="disableCategory" :curCategory="curCategory" />
+        <ImportExportPopup ref="ImportExportPopup" @closePopup="getTagCategoryList"></ImportExportPopup>
     </div>
 </template>
 
@@ -69,11 +73,12 @@ import ActionTagModal from './components/ActionTagModal';
 import { mapState } from 'vuex';
 import { get_tag_category, delete_tag, category_sort, edit_category_tag, delete_category } from '@/api/modules/setting';
 import draggable from 'vuedraggable';
-
+import ImportExportPopup from '@/views/product/components/ImportExportPopup/TagImport.vue';
 export default {
     components: {
         ActionTagModal,
-        draggable
+        draggable,
+        ImportExportPopup
     },
     data() {
         return {
@@ -216,6 +221,9 @@ export default {
                 return false;
             }
             return true;
+        },
+        addAllTagFun() {
+            this.$refs.ImportExportPopup.visible = true;
         }
     }
 };
