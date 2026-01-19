@@ -145,6 +145,11 @@
                             {{ $t('reset') }}
                         </b-button>
                     </b-col>
+                    <b-col cols="12" md="3" offset="3" class="d-flex justify-content-end align-items-start pt-24">
+                        <b-button variant="primary" @click="mulEditTag">
+                            {{ $t('mulEditTag') }}
+                        </b-button>
+                    </b-col>
                 </b-row>
             </b-form>
 
@@ -162,12 +167,16 @@
                 :sort-desc.sync="sortDesc"
                 no-local-sorting
             >
-                <!-- <template v-slot:head(check)="{ item }">
-                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-                </template> -->
-                <!-- <template #cell(check)="{ item }">
-                    <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
-                </template> -->
+                <template v-slot:head(checkbox)>
+                    <div class="d-flex justify-content-center align-items-center">
+                        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                    </div>
+                </template>
+                <template #cell(checkbox)="{ item }">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
+                    </div>
+                </template>
                 <template #cell(num)="{ index }">
                     {{ index + 1 + (queryParams.pageVO.pageNum - 1) * queryParams.pageVO.pageSize }}
                 </template>
@@ -232,6 +241,7 @@
 
             <UserChangeModal ref="UserChangeModal" :title="userChangeTitle" :userId="userId" @confirm="getCustomerList"></UserChangeModal>
             <CustomerInfoImportModal ref="CustomerInfoImportModal"></CustomerInfoImportModal>
+            <MulEditTag ref="MulEditTag" :selectedIds="tableChecked"></MulEditTag>
         </div>
     </div>
 </template>
@@ -244,12 +254,13 @@ import { merchant_list_by_organization } from '@/api/modules/organization';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
-
+import MulEditTag from './components/MulEditTag.vue';
 export default {
     name: 'apps-users-list',
     components: {
         CustomerInfoImportModal,
-        UserChangeModal
+        UserChangeModal,
+        MulEditTag
     },
     mixins: [tableCheck],
     data() {
@@ -310,6 +321,7 @@ export default {
             ],
             tableChecked: [],
             tableColumns: [
+                { key: 'checkbox', label: '#', width: '50px' },
                 { key: 'num', label: '#', width: '50px' },
                 //Name
                 { key: 'username', label: this.$t('customerName'), sortable: true },
@@ -548,6 +560,16 @@ export default {
             //将该页面进行缓存
             this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');
             this.$router.push({ name: 'apps-users-view', params: { id: item.userId, merchantId: item.merchantId } });
+        },
+        mulEditTag() {
+            if (this.tableChecked.length === 0) {
+                this.$message.error(this.$t('pleaseSelectCustomer'));
+
+                return;
+            }
+            this.$refs.MulEditTag.open();
+
+            // TODO: 在这里实现批量编辑标签的逻辑，selectedIds 就是选中的用户ID数组
         }
     }
 };

@@ -188,6 +188,7 @@ export default {
     }
 }*/
 .text {
-    word-break: break-all;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 </style>

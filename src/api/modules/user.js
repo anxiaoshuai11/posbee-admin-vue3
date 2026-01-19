@@ -122,3 +122,12 @@ export function get_point_user_list(params) {
         params
     });
 }
+
+//批量编辑用户标签
+export function batch_edit_user_tag(data) {
+    return request({
+        url: '/user/update/tag/batch',
+        method: 'post',
+        data
+    });
+}

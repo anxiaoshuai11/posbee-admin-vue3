@@ -1,4 +1,8 @@
 //多语言替换{xxx}，例如：确认取消{customer_name}的预约？
+//颜色+文字替换ex：    langReplace($t('newTotalImportItems'), [
+//                      { num: result.successCount, changeColor: true, color: 'red' },
+//                      { double: result.successCount > 1 ? 's' : '', changeColor: false }
+//                      ])
 export function langReplace(text, variable) {
     if (typeof variable === 'string') {
         return text.replace(/{[^>]+?}/, variable);
@@ -6,8 +10,34 @@ export function langReplace(text, variable) {
     //如果是数组则要替换多个
     if (variable instanceof Array) {
         let str = text;
-        variable.map((item) => {
-            str = str.replace(/{[^>]+?}/, item);
+        variable.forEach((item) => {
+            // 如果数组元素是对象且包含 changeColor 和 color 属性，则使用带颜色的替换方式
+            if (typeof item === 'object' && item !== null) {
+                // 遍历对象的所有键（除了 changeColor 和 color）
+                Object.keys(item).forEach((key) => {
+                    if (key === 'changeColor' || key === 'color') {
+                        return;
+                    }
+
+                    const value = item[key];
+                    const changeColor = item.changeColor;
+                    const color = item.color;
+
+                    // 匹配占位符 {key}
+                    const regex = new RegExp(`{${key}}`, 'g');
+
+                    if (changeColor && color) {
+                        // 需要添加颜色，使用 style 属性
+                        str = str.replace(regex, `<text class="internal-text" style="color: ${color}">${value}</text>`);
+                    } else {
+                        // 不需要颜色，直接替换
+                        str = str.replace(regex, value);
+                    }
+                });
+            } else {
+                // 非对象类型，使用原来的替换方式
+                str = str.replace(/{[^>]+?}/, item);
+            }
         });
         return str;
     }

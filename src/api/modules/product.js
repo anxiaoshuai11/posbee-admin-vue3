@@ -119,6 +119,31 @@ export function menu_import_sync(data) {
     });
 }
 
+//导入标签接口
+export function tag_import_sync(data) {
+    return request({
+        url: `/user/tag/import`,
+        method: 'post',
+        data
+    });
+}
+
+//标签检查
+export function tag_check_sync(data) {
+    return request({
+        url: `/user/tag/import/check`,
+        method: 'post',
+        data
+    });
+}
+
+//标签轮询
+export function tag_import_stage(params) {
+    return request({
+        url: `/user/tag/import/progress/${params}`,
+        method: 'get'
+    });
+}
 //轮询导入
 export function menu_import_stage(params) {
     return request({
