@@ -14,12 +14,11 @@
         <!--下单获取积分-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('earnPoints')"></LineTitle>
-            <div class="d-sm-flex align-items-center mt-2">
-                <b-form-checkbox id="checkbox-1" v-model="orderObtainEnable">
-                    {{ $t('orderAndPlace') }}
-                </b-form-checkbox>
+            <div class="d-sm-flex align-items-center mt-12">
+                <span class="mr-12">{{ $t('orderAndPlace') }}</span>
+                <b-form-checkbox id="checkbox-1" v-model="orderObtainEnable" switch inline @change="pointsSwitchChange(4, orderObtainEnable)"></b-form-checkbox>
             </div>
-            <b-button class="w-94 mt-4" variant="primary" @click="saveIntervalBtn('earnPoints')">{{ $t('save') }}</b-button>
+            <!--            <b-button class="w-94 mt-4" variant="primary" @click="saveIntervalBtn('earnPoints')">{{ $t('save') }}</b-button>-->
         </div>
         <!--积分到账时机-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -32,15 +31,14 @@
             <validation-observer #default="{ invalid }">
                 <div v-show="obtainType === '2'">
                     <validation-provider #default="{ errors }" :name="$t('dayTime')" rules="required|positive|integer">
-                        <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
+                        <b-input-group :append="$t('hours')" class="input-group-merge w-136 mt-2">
                             <!--时长-->
                             <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d]/g,'')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </div>
-                <!--保存-->
-                <b-button class="w-94 mt-4" :disabled="invalid && obtainType === '2'" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-12" :disabled="invalid && obtainType === '2'" variant="primary" @click="saveIntervalBtn('pointsTime')">{{ $t('save') }}</b-button>
             </validation-observer>
         </div>
         <!--积分下单抵现-->
@@ -287,10 +285,17 @@ export default {
     methods: {
         // 保存
         saveIntervalBtn(type) {
+            //开启了扫码获取积分 / 扫码获取积分并评价
+            //此时去【积分规则】中，将积分获取，改为积分延迟到账，需要提示无法保存
+            if (type === 'pointsTime' && this.ticketConfigPointsQrCodeEnabled && String(this.obtainType) === '2') {
+                this.showTicketConfigPointsQrCodeEnabledModal(this.$t('scanToEarnPointsEnabledNoDelay'));
+                return;
+            }
+
             //下单获取积分，积分规则
             //如果ticketConfigPointsQrCodeEnabled开启，下单赠送积分不允许清空
-            if (this.ticketConfigPointsQrCodeEnabled && (type === 'earnPoints' || (type === 'pointRule' && !this.earnNum))) {
-                this.showTicketConfigPointsQrCodeEnabledModal();
+            if (this.ticketConfigPointsQrCodeEnabled && type === 'pointRule' && !this.earnNum) {
+                this.showTicketConfigPointsQrCodeEnabledModal(this.$t('ticketConfigPointsQrCodeEnabledTips'));
                 return;
             }
             if (this.expireType == 2 && !this.expireTime) return;
@@ -343,13 +348,13 @@ export default {
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
             });
         },
-        showTicketConfigPointsQrCodeEnabledModal() {
+        showTicketConfigPointsQrCodeEnabledModal(content) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 title: this.$t('tips'),
                 hideFooter: true,
                 //您在打印管理-订单小票样式中勾选了扫码获取积分，暂时无法关闭积分功能。
-                content: `<div class="word-break">${this.$t('ticketConfigPointsQrCodeEnabledTips')}</div>`
+                content: `<div class="word-break">${content}</div>`
             });
         },
         //删除
@@ -445,64 +450,46 @@ export default {
         },
         //开关设置
         pointsSwitchChange(type, val) {
-            let base = {
+            // 类型配置映射：type -> { paramKey: 参数名, dataKey: 数据属性名, needValidation: 是否需要特殊验证 }
+            const typeConfig = {
+                1: { paramKey: 'pointsEnable', dataKey: 'pointsEnable', needValidation: true },
+                2: { paramKey: 'redeemEnable', dataKey: 'redeemEnable', needValidation: false },
+                3: { paramKey: 'orderRefundDeductEnable', dataKey: 'orderRefundDeductEnable', needValidation: false },
+                4: { paramKey: 'orderObtainEnable', dataKey: 'orderObtainEnable', needValidation: true }
+            };
+
+            const config = typeConfig[type];
+            if (!config) return;
+
+            // 特殊验证：积分功能开关需要检查小票配置
+            if (config.needValidation && this.ticketConfigPointsQrCodeEnabled) {
+                this[config.dataKey] = !val;
+                this.showTicketConfigPointsQrCodeEnabledModal(this.$t('ticketConfigPointsQrCodeEnabledTips'));
+                return;
+            }
+
+            // 构建请求参数
+            const params = {
                 organizationId: this.organizationId,
                 merchantId: this.merchantDetail.merchantId,
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 minAmount: this.minAmount ? Number(this.minAmount) * 100 : '',
                 minPoints: this.minPoints,
-                maxPoints: this.maxPoints
+                maxPoints: this.maxPoints,
+                [config.paramKey]: val ? 1 : 0
             };
-            let params;
-            if (type === 1) {
-                if (this.ticketConfigPointsQrCodeEnabled) {
-                    this.pointsEnable = !val;
-                    this.showTicketConfigPointsQrCodeEnabledModal();
-                    return;
+
+            // 统一的API调用处理
+            point_setting_post(params).then(
+                () => {
+                    this.$message.success();
+                },
+                () => {
+                    // 失败时回滚状态
+                    this[config.dataKey] = !val;
                 }
-                //  积分功能开关
-                params = {
-                    ...base,
-                    pointsEnable: val ? 1 : 0
-                };
-                point_setting_post(params).then(
-                    () => {
-                        this.$message.success();
-                    },
-                    () => {
-                        this.pointsEnable = !val;
-                    }
-                );
-            } else if (type === 2) {
-                //积分下单抵现
-                params = {
-                    ...base,
-                    redeemEnable: val ? 1 : 0
-                };
-                point_setting_post(params).then(
-                    () => {
-                        this.$message.success();
-                    },
-                    () => {
-                        this.redeemEnable = !val;
-                    }
-                );
-            } else if (type === 3) {
-                // 退款自动扣除积分
-                params = {
-                    ...base,
-                    orderRefundDeductEnable: val ? 1 : 0
-                };
-                point_setting_post(params).then(
-                    () => {
-                        this.$message.success();
-                    },
-                    () => {
-                        this.orderRefundDeductEnable = !val;
-                    }
-                );
-            }
+            );
         },
         selectYear(time) {
             let month = time.getMonth() + 1;

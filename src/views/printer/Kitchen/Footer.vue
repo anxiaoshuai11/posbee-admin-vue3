@@ -16,12 +16,14 @@
                     <div class="d-flex justify-content-between mt-20" v-if="review.checked.length">
                         <b-form-radio-group v-model="review.qrcodeType" @change="qrcodeTypeChangeFun">
                             <b-form-radio :value="1" :disabled="!featureEnabled">{{ $t('scanToReview') }}</b-form-radio>
-                            <b-form-radio :value="2" :disabled="!pointsEnable">{{ $t('scanEarnPoints') }}</b-form-radio>
-                            <b-form-radio :value="3" :disabled="!featureEnabled || !pointsEnable">{{ $t('scanEarnPointsReview') }}</b-form-radio>
+                            <b-form-radio :value="2" :disabled="!pointsEnable || obtainType">{{ $t('scanEarnPoints') }}</b-form-radio>
+                            <b-form-radio :value="3" :disabled="!featureEnabled || !pointsEnable || obtainType">{{ $t('scanEarnPointsReview') }}</b-form-radio>
                         </b-form-radio-group>
                         <a href="javascript:void(0)" class="text-primary" @click="toPointsSettingPage">{{ $t('goToPointsSettings') }} ></a>
                     </div>
-                    <div class="color999 mt-12">{{ $t('pointsCannotThirdPartyOrdersTips') }}</div>
+                    <div class="color999 mt-12">{{ $t('remark') }}:</div>
+                    <div class="color999">{{ $t('pointsCannotThirdPartyOrdersTips') }}</div>
+                    <div class="color999">{{ $t('pointsCannotThirdPartyOrdersTips_1') }}</div>
                     <b-row class="mb-20 mt-20">
                         <b-col lg="3" md="3" sm="12">
                             <label class="font-small-4">{{ $t('starStyle') }}</label>
@@ -175,6 +177,10 @@ export default {
             const { pointsEnable, orderObtainEnable, earnNum } = this.pointsSetting;
             //积分大开关开启，点餐下单获取打开，积分规则配置
             return pointsEnable === 1 && orderObtainEnable === 1 && !!earnNum;
+        },
+        //开启了积分延迟到账
+        obtainType() {
+            return String(this.pointsSetting.obtainType) === '2';
         },
         //图片大小禁用
         imageSizeDisable() {
