@@ -7,12 +7,21 @@ const version = dayjs(new Date()).format('YYYYMMDDhhmm');
 // 导入多线程
 const HappyPack = require('happypack');
 const os = require('os');
+// 动态加载 code-inspector-plugin，避免在低版本 Node 环境中出错
+// 由于jenkins node版本问题，不能做package.json中引入code-inspector-plugin，所以这里动态加载
+let CodeInspectorPlugin = null;
+try {
+    CodeInspectorPlugin = require('code-inspector-plugin').CodeInspectorPlugin;
+} catch (error) {
+    console.warn('code-inspector-plugin 加载失败，可能是由于 Node 版本不兼容，将跳过此插件');
+}
+
 // 开辟一个线程池，拿到系统CPU的核数，happypack 将编译工作利用所有线程
 const happyThreadPool = HappyPack.ThreadPool({ size: os.cpus().length });
 
 let ENV = '';
 let devtool = '';
-let externals = {
+const externals = {
     vue: 'Vue',
     'vue-router': 'VueRouter',
     vuex: 'Vuex',
@@ -21,7 +30,7 @@ let externals = {
     'element-ui': 'ELEMENT',
     'aws-sdk': 'AWS'
 };
-let cdn = {
+const cdn = {
     version: new Date().getTime(),
     js: [
         'https://cdnjs.cloudflare.com/ajax/libs/vue/2.6.12/vue.min.js',
@@ -65,7 +74,7 @@ if (ENV === 'production') {
 externals.xlsx = 'XLSX';
 cdn.prefetch.push('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
 
-/*webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
+/* webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
 
 if (ENV === "production") {
   webpackPlugins.push(
@@ -125,19 +134,27 @@ module.exports = {
         plugins: [
             // gzip，压缩js
             new CompressionWebpackPlugin({
-                filename: '[path].gz[query]', //压缩文件的输入路径和名称
-                algorithm: 'gzip', //表示使用gzip算法进行压缩
-                test: /\.(js|css|html)?$/i, //正则匹配文件名
-                threshold: 10240, //文件大小阀值，大于或者等于10240字节(10kb)
-                minRatio: 0.8, //最小压缩比例，只有压缩后大小与原始大小的比例大于等于该值时，才会保留压缩后的文件。这里设置为 0.8，表示压缩后的文件大小至少为原始文件大小的 80%。
-                deleteOriginalAssets: false, //保留原始文件
+                filename: '[path].gz[query]', // 压缩文件的输入路径和名称
+                algorithm: 'gzip', // 表示使用gzip算法进行压缩
+                test: /\.(js|css|html)?$/i, // 正则匹配文件名
+                threshold: 10240, // 文件大小阀值，大于或者等于10240字节(10kb)
+                minRatio: 0.8, // 最小压缩比例，只有压缩后大小与原始大小的比例大于等于该值时，才会保留压缩后的文件。这里设置为 0.8，表示压缩后的文件大小至少为原始文件大小的 80%。
+                deleteOriginalAssets: false, // 保留原始文件
                 cache: false // 不启用文件缓存
             }),
             new HappyPack({
                 id: 'happybabel',
                 loaders: ['babel-loader'],
                 threadPool: happyThreadPool
-            })
+            }),
+            // code-inspector-plugin 仅在本地开发服务器（npm run serve）时启用，构建时禁用
+            ...(ENV === 'development' && CodeInspectorPlugin
+                ? [
+                      new CodeInspectorPlugin({
+                          bundler: 'webpack'
+                      })
+                  ]
+                : [])
         ],
         devServer: {
             // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目

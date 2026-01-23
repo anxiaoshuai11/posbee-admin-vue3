@@ -97,6 +97,8 @@ export default {
                 }).then((res) => {
                     this.$message.success(this.$t('editTagSuccess'));
                     this.visible = false;
+                    // 重置选择框
+                    this.$emit('reset-selection');
                 });
             }, 500)();
         }

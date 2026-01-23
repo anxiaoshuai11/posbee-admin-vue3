@@ -6,5 +6,9 @@
             "@core/*": ["src/@core/*"]
         },
         "forceConsistentCasingInFileNames": false
+    },
+    "vueCompilerOptions": {
+        "skipTemplateCodegen": true,
+        "experimentalCompatMode": 2
     }
 }

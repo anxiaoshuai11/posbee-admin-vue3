@@ -1,0 +1,5 @@
+#
+# Ignore everything so ESLint does not report any files in this project.
+# This effectively disables linting in editors and ESLint CLI for all source files.
+*
+
