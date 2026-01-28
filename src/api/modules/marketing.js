@@ -73,3 +73,12 @@ export function get_sms_number(data) {
         data
     });
 }
+//生成营销二维码图片【店铺营销】
+export function merchant_marketing_qrcode_image(params) {
+    return request({
+        url: 'merchant/marketing/qrcode/image',
+        method: 'get',
+        params,
+        responseType: 'blob'
+    });
+}

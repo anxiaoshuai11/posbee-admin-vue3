@@ -1,4 +1,4 @@
-import QRCode from 'qrcodejs2';
+import QRCode from 'qrcode';
 
 /**
  *@author: Jarvan
@@ -32,44 +32,44 @@ export function exportFileFun(response, fileName, type = 'xlsx') {
  *       type 文件类型
  *       qrText 二维码文本（可选，如果提供则生成高清二维码）
  */
-export function downLoadImage({ fileName, type = 'png', qrText }) {
-    // 创建一个隐藏的容器用于生成高清二维码
-    const tempDiv = document.createElement('div');
-    tempDiv.id = 'temp-qrcode-download';
-    tempDiv.style.display = 'none';
-    document.body.appendChild(tempDiv);
+export async function downLoadImage({ fileName, type = 'png', qrText }) {
+    // 创建一个隐藏的 canvas 用于生成高清二维码
+    const canvas = document.createElement('canvas');
+    canvas.style.display = 'none';
+    document.body.appendChild(canvas);
 
-    // 生成高分辨率二维码（1000x1000 保证高清）
-    new QRCode(tempDiv, {
-        text: qrText,
-        width: 1000,
-        height: 1000,
-        colorDark: '#000000',
-        colorLight: '#ffffff'
-    });
+    try {
+        // 生成高分辨率二维码（1000x1000 保证高清）
+        await QRCode.toCanvas(canvas, qrText, {
+            width: 1000,
+            margin: 0, // 去除白色边框
+            color: {
+                dark: '#000000',
+                light: '#ffffff'
+            }
+        });
 
-    // 等待二维码生成完成后下载
-    setTimeout(() => {
-        const canvas = tempDiv.querySelector('canvas');
-        if (canvas) {
-            // 直接使用高分辨率 canvas 下载，不进行缩放
-            canvas.toBlob(
-                (blob) => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.style.display = 'none';
-                    a.href = url;
-                    a.download = `${fileName}.${type}`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                },
-                `image/${type}`,
-                1.0
-            );
-        }
+        // 直接使用高分辨率 canvas 下载，不进行缩放
+        canvas.toBlob(
+            (blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = `${fileName}.${type}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                // 清理临时元素
+                document.body.removeChild(canvas);
+            },
+            `image/${type}`,
+            1.0
+        );
+    } catch (error) {
+        console.error('生成二维码失败:', error);
         // 清理临时元素
-        document.body.removeChild(tempDiv);
-    }, 100);
+        document.body.removeChild(canvas);
+    }
 }

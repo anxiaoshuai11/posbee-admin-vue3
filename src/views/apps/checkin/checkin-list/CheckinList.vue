@@ -70,7 +70,7 @@
                         <feather-icon icon="CodesandboxIcon" size="19" />
                         <h4 class="mb-0 ml-50">Checkin QR Code</h4>
                     </div>
-                    <vue-qr :text="checkInUrl" :size="150" :margin="0" color-dark="black" color-light="white" />
+                    <canvas id="checkin-qrcode" style="width: 150px; height: 150px"></canvas>
                     <div class="d-flex mb-1 mt-2">
                         <feather-icon icon="CodeIcon" size="19" />
                         <h4 class="mb-0 ml-50">Checkin Link</h4>
@@ -90,7 +90,7 @@ import { get_checkin_history, get_checkin_today } from '@/api/modules/checkin';
 import { get_merchant_detail } from '@/api/modules/merchant';
 
 import { BCard, BRow, BButtonGroup, BCol, BFormInput, BButton, BTable, BMedia, BAvatar, BLink, BBadge, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
-import vueQr from 'vue-qr';
+import QRCode from 'qrcode';
 
 import vSelect from 'vue-select';
 import store from '@/store';
@@ -100,7 +100,6 @@ import ToastificationContent from '@core/components/toastification/Toastificatio
 
 export default {
     components: {
-        vueQr,
         BCard,
         BRow,
         BCol,
@@ -143,7 +142,8 @@ export default {
                     label: 'Amount'
                 }
             ],
-            checkInUrl: ''
+            checkInUrl: '',
+            qrcode: null
         };
     },
     computed: {
@@ -186,6 +186,11 @@ export default {
         },
         pageSize() {
             this.getCheckinList();
+        },
+        checkInUrl() {
+            this.$nextTick(() => {
+                this.generateQRCode();
+            });
         }
     },
     mounted() {
@@ -195,6 +200,25 @@ export default {
     methods: {
         openCheckInUrl() {
             window.open(this.checkInUrl, '_blank');
+        },
+        async generateQRCode() {
+            if (!this.checkInUrl || this.qrcode) return;
+            const qrcodeCanvas = document.getElementById('checkin-qrcode');
+            if (!qrcodeCanvas) return;
+
+            try {
+                await QRCode.toCanvas(qrcodeCanvas, this.checkInUrl, {
+                    width: 150,
+                    margin: 0,
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+                this.qrcode = true;
+            } catch (error) {
+                console.error('生成二维码失败:', error);
+            }
         },
         getMerchantDetail() {
             get_merchant_detail(this.queryParams).then((res) => {

@@ -106,9 +106,9 @@
                 </div>
             </div>
         </div>
-        <LoadCodeModal :downloadName="downloadName" :title="$t('previewDual')" :codeUrl="codeUrl" ref="loadCodeModal">
+        <LoadCodeModal :downloadName="downloadName" :title="$t('previewDual')" :codeUrl="codeUrl" ref="loadCodeModal" @download="codeDownload">
             <template #url>
-                <div style="margin-top: 20px; text-align: center">
+                <div class="mt-12 text-center">
                     {{ codeUrl }}
                     <feather-icon icon="CopyIcon" class="copy-icon" style="margin-left: 8px; cursor: pointer" @click="copyCodeUrl" />
                 </div>
@@ -148,6 +148,8 @@ import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import { mapState } from 'vuex';
 import { get_menu_code } from '@/api/modules/product.js';
 import LoadCodeModal from '@/components/LoadCodeModal/LoadCodeModal.vue';
+import { merchant_marketing_qrcode_image } from '@/api/modules/marketing';
+import { exportFileFun } from '@/utils/export';
 export default {
     components: {
         AddMenu,
@@ -237,7 +239,6 @@ export default {
     },
     methods: {
         langReplace,
-
         //餐品搜索
         searchMeal() {
             this.mealKeyword = this.mealKeyword.trim();
@@ -427,6 +428,21 @@ export default {
                 document.body.removeChild(input);
                 this.$message.success('已复制到剪贴板');
             }
+        },
+        codeDownload({ codeUrl, showSubmitLoading }) {
+            let params = {
+                bizType: 2,
+                merchantId: this.merchantDetail.merchantId,
+                url: codeUrl
+            };
+            showSubmitLoading(true);
+            merchant_marketing_qrcode_image(params)
+                .then((res) => {
+                    exportFileFun(res, this.downloadName, 'png');
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         }
     }
 };

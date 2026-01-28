@@ -10,7 +10,7 @@
             <LineTitle :title="$t('reviewBasicSettings')" class="mt-24"></LineTitle>
             <div class="d-flex align-items-center mt-24">
                 <div class="w-184">{{ $t('reviewQrCode') }}</div>
-                <div id="review-qrcode" style="width: 100px; height: 100px"></div>
+                <canvas id="review-qrcode" style="width: 100px; height: 100px"></canvas>
                 <div class="ml-20">
                     <div class="text-primary">{{ shortLink }}</div>
                     <div class="mt-12">
@@ -122,7 +122,7 @@ import { ratingOptionsFun, notifyLowOptionsFun } from '@/dictionary/review.js';
 import ShareLinkModal from './ShareLinkModal.vue';
 import { merchant_review_config, merchant_review_config_detail } from '@/api/modules/review';
 import { mapState } from 'vuex';
-import QRCode from 'qrcodejs2';
+import QRCode from 'qrcode';
 import { domainNameList } from '@/dictionary/domain';
 import { get_generate_short_link } from '@/api/modules/common';
 import { downLoadImage } from '@/utils/export';
@@ -300,19 +300,26 @@ export default {
                 url
             };
             this.shortLink = await get_generate_short_link(params);
-            this.qrcode = new QRCode(document.getElementById('review-qrcode'), {
-                text: this.shortLink,
-                width: 100,
-                height: 100,
-                colorDark: '#000000',
-                colorLight: '#ffffff'
-            });
+            const qrcodeCanvas = document.getElementById('review-qrcode');
+            try {
+                await QRCode.toCanvas(qrcodeCanvas, this.shortLink, {
+                    width: 100,
+                    margin: 0, // 去除白色边框
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+                this.qrcode = true;
+            } catch (error) {
+                console.error('生成二维码失败:', error);
+            }
         },
-        downloadCodeBtn() {
+        async downloadCodeBtn() {
             if (!this.shortLink) {
                 return;
             }
-            downLoadImage({
+            await downLoadImage({
                 fileName: 'Customer Review',
                 type: 'png',
                 qrText: this.shortLink

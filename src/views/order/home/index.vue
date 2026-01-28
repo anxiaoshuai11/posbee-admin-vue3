@@ -1,7 +1,7 @@
 <template>
     <section>
         <HomeMenu :title="$t('order')" :options="menuOptions" @clickItem="clickItemFun" @copyFun="copyOnlineOrderUrl" @codeFun="openCodeModal"></HomeMenu>
-        <LoadCodeModal ref="loadCodeModal"></LoadCodeModal>
+        <LoadCodeModal ref="loadCodeModal" @download="codeDownload"></LoadCodeModal>
     </section>
 </template>
 
@@ -11,6 +11,8 @@ import { orderOption } from './option';
 import { mapState } from 'vuex';
 import { domainNameList } from '@/dictionary/domain';
 import LoadCodeModal from '@/components/LoadCodeModal/LoadCodeModal.vue';
+import { merchant_marketing_qrcode_image } from '@/api/modules/marketing';
+import { exportFileFun } from '@/utils/export';
 
 export default {
     components: {
@@ -57,6 +59,21 @@ export default {
         openCodeModal() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$refs.loadCodeModal.visible = true;
+        },
+        codeDownload({ codeUrl, showSubmitLoading }) {
+            let params = {
+                bizType: 1,
+                merchantId: this.merchantDetail.merchantId,
+                url: codeUrl
+            };
+            showSubmitLoading(true);
+            merchant_marketing_qrcode_image(params)
+                .then((res) => {
+                    exportFileFun(res, `${this.merchantDetail.merchantName}(Online)`, 'png');
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         }
     }
 };
