@@ -3005,6 +3005,7 @@
     "maxLabel": "Max",
     "discountReason": "Discount Reason",
     "orderCancelFree": "Revoke Comp",
+    "priceDiffTips": "Total Price Difference = After − Before",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -3291,5 +3292,22 @@
         "confirmRemoveItem": "This modifier is already linked to the milk tea machine. Deleting it may cause the QR code failing to print. Are you sure you want to delete it?",
         "onlyOneMachineTip": "You have already set up one bubble tea machine. Please disable it before activating another one.",
         "delete": "Continue to delete this item?"
+    },
+    "report": {
+        "location": "Location",
+        "netSales": "Net Sales",
+        "discounts": "Discounts",
+        "discountsAmount": "Discounts amount",
+        "refundAmount": "Refund amount",
+        "grossSales": "Gross Sales",
+        "orders": "Orders",
+        "avgOrder": "Avg/order",
+        "checks": "Checks",
+        "avgCheck": "Avg/check"
+    },
+    "repot": {
+        "guests": "Guests",
+        "avgGuest": "Avg/Guest",
+        "laborCost": "Labor cost"
     }
 }

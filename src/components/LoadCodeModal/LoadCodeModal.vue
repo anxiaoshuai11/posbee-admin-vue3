@@ -1,18 +1,18 @@
 <template>
-    <el-dialog :title="$t(title)" center :show-close="false" :visible.sync="visible" width="350px">
+    <Modal v-model="visible" :title="$t(title)" size="sm" hide-footer>
         <div class="content-box">
-            <div id="qrcode" class="code"></div>
-            <div id="qrcode-download" class="code-download"></div>
+            <canvas id="qrcode" class="code"></canvas>
+            <canvas id="qrcode-download" class="code-download"></canvas>
         </div>
         <slot name="url"></slot>
-        <div class="footer">
-            <el-button @click="downLoadQR" type="primary">{{ $t('codeDownload') }}</el-button>
+        <div class="footer mb-24">
+            <SubmitButton :text="$t('codeDownload')" :loadingText="$t('codeDownload')" variant="primary" :loading.sync="downloadLoading" @click="downLoadQR"></SubmitButton>
         </div>
-    </el-dialog>
+    </Modal>
 </template>
 
 <script>
-import QRCode from 'qrcodejs2';
+import QRCode from 'qrcode';
 import { mapState } from 'vuex';
 import { domainNameList } from '@/dictionary/domain';
 export default {
@@ -20,7 +20,8 @@ export default {
         return {
             visible: false,
             url: '',
-            qrcode: null
+            qrcode: null,
+            downloadLoading: false
         };
     },
     props: {
@@ -47,6 +48,9 @@ export default {
                     this.$nextTick(() => {
                         this.getCode();
                     });
+                } else {
+                    // 弹窗关闭时重置状态，以便下次打开时重新生成二维码
+                    this.qrcode = null;
                 }
             }
         }
@@ -62,32 +66,49 @@ export default {
         this.url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
     },
     methods: {
-        getCode() {
+        async getCode() {
             if (this.qrcode) return;
-            this.qrcode = new QRCode(document.getElementById('qrcode'), {
-                text: this.codeUrl || this.url,
-                width: 200,
-                height: 200,
-                colorDark: '#000000',
-                colorLight: '#ffffff'
-            });
-            new QRCode(document.getElementById('qrcode-download'), {
-                text: this.codeUrl || this.url,
-                width: 400,
-                height: 400,
-                colorDark: '#000000',
-                colorLight: '#ffffff'
-            });
+            const text = this.codeUrl || this.url;
+            const qrcodeCanvas = document.getElementById('qrcode');
+            const downloadCanvas = document.getElementById('qrcode-download');
+
+            try {
+                await QRCode.toCanvas(qrcodeCanvas, text, {
+                    width: 200,
+                    margin: 0,
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+
+                await QRCode.toCanvas(downloadCanvas, text, {
+                    width: 400,
+                    margin: 0,
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+
+                this.qrcode = true;
+            } catch (error) {
+                console.error('生成二维码失败:', error);
+            }
         },
-        downLoadQR() {
-            const qrcode = document.getElementById('qrcode-download');
-            const canvas = qrcode.querySelector('canvas');
-            const imgUrl = canvas.toDataURL('image/png', 1.0);
-            const a = document.createElement('a');
-            a.href = imgUrl;
-            a.download = this.downloadName || `${this.merchantDetail.merchantName}(Online).png`;
-            a.click();
-            this.visible = false;
+        downLoadQR({ showSubmitLoading }) {
+            // 判断是否有自定义事件监听器
+            if (this.$listeners.download) {
+                this.$emit('download', { codeUrl: this.codeUrl || this.url, showSubmitLoading });
+            } else {
+                const canvas = document.getElementById('qrcode-download');
+                const imgUrl = canvas.toDataURL('image/png', 1.0);
+                const a = document.createElement('a');
+                a.href = imgUrl;
+                a.download = this.downloadName || `${this.merchantDetail.merchantName}(Online).png`;
+                a.click();
+                this.visible = false;
+            }
         }
     }
 };

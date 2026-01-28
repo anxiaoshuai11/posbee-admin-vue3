@@ -3005,6 +3005,7 @@
   "maxLabel": "最多",
   "discountReason": "折扣原因",
   "orderCancelFree": "取消免单",
+  "priceDiffTips": "改价前后菜品的差额，差价合计 = 改后金额 - 改前金额",
   "placeholder": {
     "nameAndMobile": "客户名称/电话",
     "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -3291,5 +3292,22 @@
     "confirmRemoveItem": "该口味加料已经关联至奶茶机，删除后可能会导致奶茶机二维码无法打印，确认要删除吗？",
     "onlyOneMachineTip": "您已经设置了一台奶茶机，如需开启，请先将另一台进行关闭。",
     "delete": "确认要移除吗？"
+  },
+  "report": {
+    "location": "门店名称",
+    "netSales": "净销售额",
+    "discounts": "折扣订单",
+    "discountsAmount": "折扣金额",
+    "refundAmount": "退款金额",
+    "grossSales": "总销售额",
+    "orders": "订单数",
+    "avgOrder": "单均",
+    "checks": "有效订单",
+    "avgCheck": "有效单均"
+  },
+  "repot": {
+    "guests": "顾客",
+    "avgGuest": "人均",
+    "laborCost": "人工成本"
   }
 }

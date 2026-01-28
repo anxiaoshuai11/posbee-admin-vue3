@@ -1,85 +1,87 @@
 <template>
-  <el-dialog :title="$t('menuPreview')" :visible.sync="visible" width="350px">
-    <div class="content-box">
-      <div id="qrcode" class="code"></div>
-
-      <div class="text">{{ $t('scanCodePreview') }}</div>
-    </div>
-    <div class="footer">
-      <el-button @click="visible = false">{{ $t('closeBtn') }}</el-button>
-    </div>
-  </el-dialog>
+    <Modal v-model="visible" :title="$t('menuPreview')" size="sm" hide-footer>
+        <div class="content-box">
+            <canvas id="qrcode" class="code"></canvas>
+            <div class="mt-12">{{ $t('scanCodePreview') }}</div>
+        </div>
+    </Modal>
 </template>
 
 <script>
-import QRCode from 'qrcodejs2';
+import QRCode from 'qrcode';
 import { mapState } from 'vuex';
 import { domainNameList } from '@/dictionary/domain';
 export default {
-  data() {
-    return {
-      visible: false,
-      qrcode: null
-    };
-  },
-  computed: {
-    ...mapState('user', ['merchantDetail'])
-  },
-  watch: {
-    visible: {
-      handler(newVal) {
-        if (newVal) {
-          this.$nextTick(() => {
-            this.getCode();
-          });
+    data() {
+        return {
+            visible: false,
+            qrcode: null
+        };
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+        visible: {
+            handler(newVal) {
+                if (newVal) {
+                    this.$nextTick(() => {
+                        this.getCode();
+                    });
+                } else {
+                    // 弹窗关闭时重置状态，以便下次打开时重新生成二维码
+                    this.qrcode = null;
+                }
+            }
         }
-      }
-    }
-  },
-  methods: {
-    getCode() {
-      let base = 'https://www.fronteats.com';
-      if (process.env.VUE_APP_BASE_ENV !== 'production') {
-        let obj = domainNameList.find(item => item.env === process.env.VUE_APP_BASE_ENV);
-        if (obj) {
-          base = obj.origin;
+    },
+    methods: {
+        async getCode() {
+            if (this.qrcode) return;
+            let base = 'https://www.fronteats.com';
+            if (process.env.VUE_APP_BASE_ENV !== 'production') {
+                let obj = domainNameList.find((item) => item.env === process.env.VUE_APP_BASE_ENV);
+                if (obj) {
+                    base = obj.origin;
+                }
+            }
+            // const url = `http://localhost:8081/#/pos/order/index?mid=${this.merchantDetail.mid}&merchantId=${this.merchantDetail.merchantId}&channelOrderingId=3&menuPreview=1`
+            const url = `${base}/product/#/pos/order/index?mid=${this.merchantDetail.mid}&merchantId=${this.merchantDetail.merchantId}&channelOrderingId=3&menuPreview=1`;
+            const qrcodeCanvas = document.getElementById('qrcode');
+
+            try {
+                await QRCode.toCanvas(qrcodeCanvas, url, {
+                    width: 200,
+                    margin: 0,
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+                this.qrcode = true;
+            } catch (error) {
+                console.error('生成二维码失败:', error);
+            }
         }
-      }
-      // const url = `http://localhost:8081/#/pos/order/index?mid=${this.merchantDetail.mid}&merchantId=${this.merchantDetail.merchantId}&channelOrderingId=3&menuPreview=1`
-      const url = `${base}/product/#/pos/order/index?mid=${this.merchantDetail.mid}&merchantId=${this.merchantDetail.merchantId}&channelOrderingId=3&menuPreview=1`;
-      console.log('url', url);
-      console.log('base', base);
-      if (this.qrcode) return;
-      this.qrcode = new QRCode(document.getElementById('qrcode'), {
-        text: url,
-        width: 200,
-        height: 200,
-        colorDark: '#000000',
-        colorLight: '#ffffff'
-      });
     }
-  }
 };
 </script>
 
 <style lang="scss" scoped>
 .content-box {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  .code {
-    width: 200px;
-    height: 200px;
-  }
-  .text {
-    margin-top: 30px;
-  }
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    .code {
+        width: 200px;
+        height: 200px;
+    }
 }
 
 .footer {
-  display: flex;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
 }
 </style>
