@@ -17,7 +17,7 @@
             </template>
             <template #cell(appType)="{ item }">
                 <div class="color333 ws-noWrp">
-                    {{ item.appType == 1 ? 'Front Station' : item.appType == 2 ? 'Fronttab' : item.appType == 3 ? 'Front KIOSK' : '' }}
+                    {{ appTypeMap[item.appType] || '' }}
                 </div>
             </template>
             <template #cell(actions)="{ item }">
@@ -80,9 +80,15 @@ export default {
             { label: this.$t('paired'), value: 1 }
         ];
         return {
-            // tableData: [
-            //   {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
-            // ],
+            // 应用类型映射表
+            appTypeMap: {
+                1: 'Front Station',
+                2: 'Fronttab',
+                3: 'Front KIOSK',
+                5: 'Front KDS',
+                6: 'Front',
+                7: 'Front Table'
+            },
             tableColumns: [
                 // 设备名称
                 { key: 'realDeviceName', label: this.$t('deviceName') },
@@ -101,7 +107,6 @@ export default {
             ]
         };
     },
-    mounted() {},
     methods: {
         actionFun(action, row) {
             const { type } = action;
