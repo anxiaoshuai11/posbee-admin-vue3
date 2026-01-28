@@ -3006,6 +3006,10 @@
   "discountReason": "折扣原因",
   "orderCancelFree": "取消免单",
   "priceDiffTips": "改价前后菜品的差额，差价合计 = 改后金额 - 改前金额",
+  "promotionNameSpanish": "活动名称-西语",
+  "storeList": "门店列表",
+  "uploadFileSizeLimit": "{xxx} 文件大小限制为 {xxx}",
+  "uploadFileTypeSupported": "{xxx} 文件类型不支持",
   "placeholder": {
     "nameAndMobile": "客户名称/电话",
     "startAndEndTime": "请选择开始时间 ~ 结束时间",
