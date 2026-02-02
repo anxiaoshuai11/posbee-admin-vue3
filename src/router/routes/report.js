@@ -89,5 +89,14 @@ export default [
             resource: 'product-recommend',
             contentClass: 'bg-FAFAFA'
         }
+    },
+    {
+        path: '/report/abnormal-analysis',
+        name: 'abnormal-analysis',
+        component: () => import('@/views/report/abnormal/AbnormalAnalysis.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA'
+        }
     }
 ];

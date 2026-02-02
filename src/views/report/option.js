@@ -52,6 +52,12 @@ export const reportOption = [
                 remark: 'template.salesClassificationAnalysis',
                 name: 'saleClass-analysis',
                 icon: 'category'
+            },
+            {
+                label: 'abnormalAnalysis',
+                remark: 'template.abnormalAnalysis',
+                name: 'abnormal-analysis',
+                icon: 'report'
             }
         ]
     },
