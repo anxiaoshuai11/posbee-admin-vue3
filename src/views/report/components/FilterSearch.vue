@@ -203,7 +203,8 @@ export default {
         },
         getEmployeeList() {
             if (this.searchParams.hasOwnProperty('operatorId')) {
-                this.searchParams.operatorId = '';
+                // 保存当前的 operatorId 值
+                const currentOperatorId = this.searchParams.operatorId || '';
                 account_employee_list({
                     startTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' }),
                     endTime: Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' }),
@@ -212,6 +213,10 @@ export default {
                     orderChannel: this.searchParams.orderWay.join(',')
                 }).then((res) => {
                     this.waiterList = [{ nickName: this.$t('all'), accountId: '' }, ...res];
+                    // 检查返回结果中是否包含当前的 operatorId
+                    const hasCurrentOperator = res && res.some((item) => item.accountId === currentOperatorId);
+                    // 如果结果中包含现有的 operatorId 则保留，否则重置为空字符串
+                    this.searchParams.operatorId = hasCurrentOperator ? currentOperatorId : '';
                 });
             }
         },
