@@ -18,8 +18,8 @@
                     @mouseleave="active = -1"
                 >
                     <div>
-                        <span class="text-truncate item-name">{{ item.name }}</span>
-                        <div class="color999" v-show="type == 'specification'">{{ item.specification }}</div>
+                        <span class="text-truncate item-name">{{ getDisplayName(item) }}</span>
+                        <div class="color999" v-show="type == 'specification' && (useCustomDisplay ? !item.isAllDishes : true)">{{ item.specification }}</div>
                     </div>
                     <b-img src="@assets/image/common/icon-close-violet.svg" v-show="active === index" style="width: 15px; cursor: pointer" @click.stop="removeGroup(item.id)"></b-img>
                 </div>
@@ -60,6 +60,11 @@ export default {
         type: {
             type: String,
             default: ''
+        },
+        // 是否使用自定义显示逻辑（仅在 MealLimitStepModal 中使用）
+        useCustomDisplay: {
+            type: Boolean,
+            default: false
         }
     },
     data() {
@@ -73,6 +78,55 @@ export default {
         },
         removeGroup(id) {
             this.$emit('removeGroup', id);
+        },
+        // 获取显示名称，如果是"所有菜品"，显示完整路径
+        getDisplayName(item) {
+            // 只有在启用自定义显示逻辑时才使用新逻辑
+            if (this.useCustomDisplay) {
+                // 如果标记为"所有菜品"，显示完整路径：菜单名 > 分组名 > (所有菜品)
+                if (item.isAllDishes) {
+                    const parts = [];
+                    if (item.menuName) parts.push(item.menuName);
+                    if (item.groupName) parts.push(item.groupName);
+                    parts.push(`(${this.$t('allDishes')})`);
+                    return parts.join(' > ') || item.paths || item.name || '';
+                }
+
+                // 如果是按菜品限购（type === 'specification'），显示完整路径：菜单名/分组名/菜品名
+                if (this.type === 'specification') {
+                    const parts = [];
+                    if (item.menuName) parts.push(item.menuName);
+                    if (item.groupName) parts.push(item.groupName);
+                    if (item.mealName || item.name) parts.push(item.mealName || item.name);
+
+                    // 如果有完整的路径信息，使用斜杠分隔
+                    if (parts.length > 0) {
+                        return parts.join('/');
+                    }
+
+                    // 如果 paths 是字符串格式，尝试转换
+                    if (item.paths && typeof item.paths === 'string') {
+                        // 如果 paths 是用 " > " 分隔的，转换为斜杠分隔
+                        if (item.paths.includes(' > ')) {
+                            return item.paths.replace(/\s*>\s*/g, '/');
+                        }
+                        return item.paths;
+                    }
+                }
+
+                // 如果有 paths 且不是"所有菜品"，优先使用 paths
+                if (item.paths && typeof item.paths === 'string') {
+                    return item.paths;
+                }
+            }
+
+            // 默认逻辑：优先使用 paths，否则使用 name（保持向后兼容）
+            if (item.paths && typeof item.paths === 'string') {
+                return item.paths;
+            }
+
+            // 否则使用 name
+            return item.name || '';
         }
     }
 };

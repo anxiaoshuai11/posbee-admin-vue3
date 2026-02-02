@@ -79,5 +79,14 @@ export default [
             resource: 'product-online',
             contentClass: 'bg-f5f5f5'
         }
+    },
+    {
+        path: '/product/ayce',
+        name: 'product-ayce',
+        component: () => import('@/views/product/ayce/index.vue'),
+        meta: {
+            resource: 'product-ayce',
+            contentClass: 'bg-f5f5f5'
+        }
     }
 ];

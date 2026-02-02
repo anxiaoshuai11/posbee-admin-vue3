@@ -3007,10 +3007,10 @@
   "orderCancelFree": "Revoke Comp",
   "priceDiffTips": "Total Price Difference = After − Before",
   "promotionNameSpanish": "Promotion Name-Spanish",
-  "storeList": "",
+  "storeList": "Store List",
   "uploadFileSizeLimit": "{xxx} file size limit: {xxx}.",
   "uploadFileTypeSupported": "{xxx} file type not supported",
-  "storeNameOrIdQuery": "",
+  "storeNameOrIdQuery": "Store Name/Store ID Query",
   "selfOrderReady": "{x} orders: Notification sent when your order is ready for pickup.",
   "rewardsPageSettings": "Rewards Page Settings",
   "rewardsPageSettingsToast": "All your rewards and offers in one place",
@@ -3030,15 +3030,15 @@
   "guestGreeting": "Hello, Guest!",
   "memberGreeting": "Hello, username!",
   "vipGreeting": "Hello, VIP Member!",
-  "pointsEarningRate": "Spend $1 and get N Pts",
-  "pointsRedemptionRate": "N Pts = $1 at check out",
-  "pointsRedeemable": "Points Redeemable",
-  "loginToViewPoints": "",
-  "viewAll": "View All (N)",
-  "addToCart": "Add to cart",
-  "coupons": "Coupons",
-  "currentPromotion": "Current Promotion",
+  "orderingAvailable": "Orderable",
+  "orderingUnavailableWithAuth": "Requires Authorization",
   "priceAdjustment": "Price Adjustment",
+  "setPassword": "",
+  "firstLoginSetPasswordTip": "",
+  "confirmAndLogin": "",
+  "passwordRequired": "",
+  "passwordNotMatch": "",
+  "confirmPasswordRequired": "",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -3336,12 +3336,9 @@
     "orders": "Orders",
     "avgOrder": "Avg/order",
     "checks": "Checks",
-    "avgCheck": "Avg/check"
-  },
-  "repot": {
+    "avgCheck": "Avg/check",
     "guests": "Guests",
     "avgGuest": "Avg/Guest",
     "laborCost": "Labor cost"
   }
-}
 }

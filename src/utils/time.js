@@ -259,3 +259,51 @@ export function setOtherTimeToToday(timestamp, startNum = 0) {
 export function setSecondsToZero(timestamp) {
     return dayjs(timestamp).second(0).millisecond(0).valueOf();
 }
+
+/**
+ * 将时间单位转换为秒
+ * @param {number|null|undefined} value - 时间值
+ * @param {string} unit - 时间单位，支持：'minute'(分钟)、'hour'(小时)、'day'(天)
+ * @returns {number|null} 返回秒数，如果 value 为 null 或 undefined，返回 null
+ * @example
+ * convertToSeconds(5, 'minute') // 返回 300 (5分钟 = 300秒)
+ * convertToSeconds(2, 'hour') // 返回 7200 (2小时 = 7200秒)
+ * convertToSeconds(null, 'minute') // 返回 null
+ */
+export function convertToSeconds(value, unit = 'minute') {
+    if (value === null || value === undefined) {
+        return null;
+    }
+
+    const numValue = Number(value);
+    if (isNaN(numValue)) {
+        return null;
+    }
+
+    const unitMap = {
+        minute: 60, // 1分钟 = 60秒
+        hour: 3600, // 1小时 = 3600秒
+        day: 86400 // 1天 = 86400秒
+    };
+
+    const multiplier = unitMap[unit] || unitMap.minute;
+    return numValue * multiplier;
+}
+
+/**
+ * 将秒转换为分钟（向下取整）
+ * @param {number|null|undefined} seconds - 秒数
+ * @returns {number|null} 返回分钟（向下取整），如果输入为 null/undefined/NaN 返回 null
+ * @example
+ * convertSecondsToMinutes(300) // 返回 5
+ * convertSecondsToMinutes(350) // 返回 5
+ * convertSecondsToMinutes(null) // 返回 null
+ */
+export function convertSecondsToMinutes(seconds) {
+    if (seconds === null || seconds === undefined) {
+        return null;
+    }
+    const num = Number(seconds);
+    if (isNaN(num)) return null;
+    return Math.floor(num / 60);
+}
