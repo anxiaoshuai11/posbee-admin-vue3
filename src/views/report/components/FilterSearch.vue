@@ -10,7 +10,7 @@
                     :shortcuts="searchParams.shortcuts"
                     :disabledDays="searchParams.disabledDays"
                     @shortChange="shortChange"
-                    @changeTime="getEmployeeList"
+                    @changeTime="handleTimeChange"
                 />
             </el-form-item>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
@@ -19,11 +19,24 @@
                 </p-select>
             </el-form-item>
             <el-form-item :label="$t('eatWay')" class="formItemNone">
-                <p-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags @change="changeMealType">
+                <p-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags adaptive-collapse just-one @change="changeMealType">
                     <p-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></p-option>
                 </p-select>
             </el-form-item>
-            <el-form-item :label="$t('waiter_2')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId')">
+            <!-- 异常报表的操作人筛选 -->
+            <el-form-item :label="$t('operator')" class="formItemNone" v-if="typeName === 'AbnormalReport' && searchParams.hasOwnProperty('operatorId')">
+                <p-select class="mb-16 w-full" v-model="searchParams.operatorId">
+                    <p-option v-for="(item, index) in abnormalOperatorList" :key="index" :label="item.nickName" :value="item.accountId"></p-option>
+                </p-select>
+            </el-form-item>
+            <!-- 异常报表的授权人筛选 -->
+            <el-form-item :label="$t('authorizer')" class="formItemNone" v-if="typeName === 'AbnormalReport' && searchParams.hasOwnProperty('authorizedUserId')">
+                <p-select class="mb-16 w-full" v-model="searchParams.authorizedUserId">
+                    <p-option v-for="(item, index) in abnormalAuthorizerList" :key="index" :label="item.nickName" :value="item.accountId"></p-option>
+                </p-select>
+            </el-form-item>
+            <!-- 原有的服务生筛选（保持不变，用于普通报表） -->
+            <el-form-item :label="$t('waiter_2')" class="formItemNone" v-if="searchParams.hasOwnProperty('operatorId') && typeName !== 'AbnormalReport'">
                 <p-select class="mb-16 w-full" v-model="searchParams.operatorId">
                     <p-option v-for="(item, index) in waiterList" :key="index" :label="item.nickName" :value="item.accountId"></p-option>
                 </p-select>
@@ -38,6 +51,8 @@
                 <b-button class="resetBtn cancel-btn ml-16 px-24" @click="$emit('reset')" variant="outline-primary">
                     {{ $t('reset') }}
                 </b-button>
+                <!-- 放导出 -->
+                <slot name="export"></slot>
             </el-form-item>
         </el-form>
 
@@ -84,7 +99,16 @@
                         <el-form-item :label="$t('eatWay')" class="mt-12">
                             <SelectMobile v-model="searchParams.mealType" multiple :list="mealTypeOPtions" valueKey="value" />
                         </el-form-item>
-                        <el-form-item :label="$t('waiter')" class="mt-12" v-if="searchParams.hasOwnProperty('operatorId')">
+                        <!-- 异常报表的操作人筛选（移动端） -->
+                        <el-form-item :label="$t('operator')" class="mt-12" v-if="typeName === 'AbnormalReport' && searchParams.hasOwnProperty('operatorId')">
+                            <SelectMobile v-model="searchParams.operatorId" :list="abnormalOperatorList" valueKey="accountId" labelKey="nickName" />
+                        </el-form-item>
+                        <!-- 异常报表的授权人筛选（移动端） -->
+                        <el-form-item :label="$t('authorizer')" class="mt-12" v-if="typeName === 'AbnormalReport' && searchParams.hasOwnProperty('authorizedUserId')">
+                            <SelectMobile v-model="searchParams.authorizedUserId" :list="abnormalAuthorizerList" valueKey="accountId" labelKey="nickName" />
+                        </el-form-item>
+                        <!-- 原有的服务生筛选（移动端，保持不变，用于普通报表） -->
+                        <el-form-item :label="$t('waiter')" class="mt-12" v-if="searchParams.hasOwnProperty('operatorId') && typeName !== 'AbnormalReport'">
                             <SelectMobile v-model="searchParams.operatorId" :list="waiterList" valueKey="accountId" labelKey="nickName" />
                         </el-form-item>
                     </el-form>
@@ -112,7 +136,7 @@ import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 import SubmitButton from '@/components/SubmitButton/SubmitButton.vue';
 import { mapState } from 'vuex';
 import { get_filte_methods } from '@/api/modules/order';
-import { account_employee_list } from '@/api/modules/report';
+import { account_employee_list, get_abnormal_operation_user_list, get_dining_style_list } from '@/api/modules/report';
 export default {
     /*
         searchParams : {
@@ -133,6 +157,14 @@ export default {
         searchLoading: {
             type: Boolean,
             default: false
+        },
+        typeName: {
+            type: String,
+            default: ''
+        },
+        configType: {
+            type: Array,
+            default: null
         }
     },
     components: {
@@ -152,25 +184,29 @@ export default {
         }).then((data) => {
             this.orderWayList = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
         });
+        // 获取就餐方式列表
+        this.getDiningStyleList();
     },
     mounted() {
-        this.getEmployeeList();
+        // 初始化时根据类型调用不同的方法
+        if (this.typeName === 'AbnormalReport' && this.configType && this.configType.length > 0) {
+            this.getAbnormalUserList();
+        } else {
+            this.getEmployeeList();
+        }
     },
     data() {
         return {
             //就餐方式 orderType
-            mealTypeOPtions: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('dine'), value: '1' }, // 堂食
-                { label: this.$t('delivery'), value: '2' }, // 自营外卖
-                { label: this.$t('pickup'), value: '3' }, // 门店自提
-                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-                { label: this.$t('walkIn'), value: '5' } //来取
-            ],
+            mealTypeOPtions: [{ label: this.$t('all'), value: '' }],
             // 点餐渠道
             orderWayList: [{ id: '', label: this.$t('all') }],
-            // 服务生
+            // 服务生（用于普通报表）
             waiterList: [],
+            // 异常报表的操作人列表
+            abnormalOperatorList: [],
+            // 异常报表的授权人列表
+            abnormalAuthorizerList: [],
             selectionShow: false,
             showContent: false
         };
@@ -182,25 +218,114 @@ export default {
                     this.$emit('default');
                 }
             }
+        },
+        // 监听 configType 变化（tab切换时会变化），更新操作人和授权人列表
+        configType: {
+            handler(newVal, oldVal) {
+                // 只在异常报表类型且 configType 发生变化时调用
+                if (this.typeName === 'AbnormalReport' && newVal && newVal.length > 0) {
+                    // 确保时间范围已设置
+                    if (this.searchParams.datePicker && this.searchParams.datePicker[0] && this.searchParams.datePicker[1]) {
+                        this.getAbnormalUserList();
+                    }
+                }
+            },
+            immediate: false
         }
     },
     methods: {
         changeMealType(val) {
             this.searchParams.mealType = val[val.length - 1] ? this.searchParams.mealType.filter((item) => item) : [''];
-            this.getEmployeeList();
+            // 普通报表的服务生列表在就餐方式变化时更新
+            if (this.typeName !== 'AbnormalReport') {
+                this.getEmployeeList();
+            }
         },
         changeOrderWay(val) {
             this.searchParams.orderWay = val[val.length - 1] ? this.searchParams.orderWay.filter((item) => item) : [''];
-            this.getEmployeeList();
+            // 普通报表的服务生列表在点餐渠道变化时更新
+            if (this.typeName !== 'AbnormalReport') {
+                this.getEmployeeList();
+            }
         },
         updateDatePicker(time) {
             this.searchParams.datePicker = time;
-            this.getEmployeeList();
+            this.handleTimeChange();
+        },
+        handleTimeChange() {
+            // 时间变化时，异常报表需要重新获取操作人和授权人列表
+            if (this.typeName === 'AbnormalReport' && this.configType && this.configType.length > 0) {
+                this.getAbnormalUserList();
+            } else {
+                // 普通报表的服务生列表在时间变化时更新
+                this.getEmployeeList();
+            }
         },
         shortChange(val) {
             this.searchParams.shortValue = val;
             this.$emit('shortChange', val);
         },
+        // 获取异常报表的操作人和授权人列表（仅根据时间变化调用）
+        getAbnormalUserList() {
+            if (!this.searchParams.datePicker || !this.searchParams.datePicker[0] || !this.searchParams.datePicker[1]) {
+                return;
+            }
+            const startTime = new Date(Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[0], format: 'YYYY-MM-DD hh:mm:ss A' })).getTime();
+            const endTime = new Date(Date.convertToTimeStringInTimezone({ timeString: this.searchParams.datePicker[1], format: 'YYYY-MM-DD hh:mm:ss A' })).getTime();
+
+            get_abnormal_operation_user_list({
+                merchantId: this.userInfo.merchantId,
+                startTime: startTime,
+                endTime: endTime,
+                type: this.configType
+            })
+                .then((res) => {
+                    // 处理响应数据：可能是 res.data 或直接是 res
+                    const responseData = res?.data || res;
+                    if (responseData) {
+                        // 保存当前选择的用户ID（用于异常报表的操作人和授权人）
+                        const currentOperatorId = this.searchParams.operatorId || null;
+                        const currentAuthorizerId = this.searchParams.authorizedUserId || null;
+
+                        // 处理操作人列表（用于异常报表）
+                        const operatorList = responseData.operatorList || [];
+                        const operatorIdList = operatorList.map((item) => String(item.userId)); // 转换为字符串以便比较
+                        this.abnormalOperatorList = [
+                            { nickName: this.$t('all') + this.$t('operator'), accountId: null },
+                            ...operatorList.map((item) => ({
+                                nickName: item.userName,
+                                accountId: String(item.userId) // 确保 accountId 是字符串类型
+                            }))
+                        ];
+
+                        // 检查当前选择的操作人是否在新列表中，如果不在则重置
+                        if (currentOperatorId && !operatorIdList.includes(String(currentOperatorId))) {
+                            this.$set(this.searchParams, 'operatorId', null);
+                        }
+
+                        // 处理授权人列表（用于异常报表）
+                        const authorizedUserList = responseData.authorizedUserList || [];
+                        const authorizedIdList = authorizedUserList.map((item) => String(item.userId)); // 转换为字符串以便比较
+                        this.abnormalAuthorizerList = [
+                            { nickName: this.$t('all') + this.$t('authorizer'), accountId: null },
+                            ...authorizedUserList.map((item) => ({
+                                nickName: item.userName,
+                                accountId: String(item.userId) // 确保 accountId 是字符串类型
+                            }))
+                        ];
+
+                        // 检查当前选择的授权人是否在新列表中，如果不在则重置
+                        if (currentAuthorizerId && !authorizedIdList.includes(String(currentAuthorizerId))) {
+                            this.$set(this.searchParams, 'authorizedUserId', null);
+                        }
+                    }
+                })
+                .catch(() => {
+                    this.abnormalOperatorList = [{ nickName: this.$t('all') + this.$t('operator'), accountId: null }];
+                    this.abnormalAuthorizerList = [{ nickName: this.$t('all') + this.$t('authorizer'), accountId: null }];
+                });
+        },
+        // 获取普通报表的服务生列表
         getEmployeeList() {
             if (this.searchParams.hasOwnProperty('operatorId')) {
                 // 保存当前的 operatorId 值
@@ -238,6 +363,34 @@ export default {
             }
             this.selectionShow = false;
             this.showContent = false;
+        },
+        // 获取就餐方式列表
+        getDiningStyleList() {
+            get_dining_style_list({
+                merchantId: this.userInfo.merchantId
+            })
+                .then((res) => {
+                    const data = res?.data || res || [];
+                    // 将接口返回的数据格式转换为组件需要的格式
+                    this.mealTypeOPtions = [
+                        { label: this.$t('all'), value: '' },
+                        ...data.map((item) => ({
+                            label: item.name,
+                            value: String(item.id)
+                        }))
+                    ];
+                })
+                .catch(() => {
+                    // 如果接口调用失败，使用默认值
+                    this.mealTypeOPtions = [
+                        { label: this.$t('all'), value: '' },
+                        { label: this.$t('dine'), value: '1' },
+                        { label: this.$t('delivery'), value: '2' },
+                        { label: this.$t('pickup'), value: '3' },
+                        { label: this.$t('carPickUp'), value: '4' },
+                        { label: this.$t('walkIn'), value: '5' }
+                    ];
+                });
         }
     }
 };

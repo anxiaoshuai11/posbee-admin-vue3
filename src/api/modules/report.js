@@ -610,3 +610,84 @@ export function account_employee_list(data) {
         timeout: 120000
     });
 }
+
+// 异常操作列表查询（统一接口）
+export function get_abnormal_operation_list(data) {
+    return request({
+        url: 'report/abnormal/operation/list',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 查询操作人/授权人列表
+export function get_abnormal_operation_user_list(data) {
+    return request({
+        url: 'report/abnormal/operation/user/list',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 按退单原因分组统计
+export function get_abnormal_refund_reason_group(data) {
+    return request({
+        url: 'report/abnormal/operation/refund/reason/group',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 异常操作详情查询
+export function get_abnormal_operation_info(data) {
+    return request({
+        url: 'report/abnormal/operation/info',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 获取异常操作统计信息
+export function get_abnormal_operation_statistics(data) {
+    return request({
+        url: 'report/abnormal/operation/statistics',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 员工/授权人分组统计
+export function get_abnormal_operation_statistics_by_user(data) {
+    return request({
+        url: 'report/abnormal/operation/statistics/by/user',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
+
+// 查询就餐方式列表（包含id和名称）
+export function get_dining_style_list(params) {
+    return request({
+        url: 'report/report/common/dining/style/list',
+        method: 'post',
+        params,
+        timeout: 120000
+    });
+}
+
+// 导出异常操作报表
+export function export_abnormal_operation_report(data) {
+    return request({
+        url: 'report/export/abnormal/operation',
+        method: 'post',
+        data,
+        timeout: 120000,
+        responseType: 'blob'
+    });
+}
