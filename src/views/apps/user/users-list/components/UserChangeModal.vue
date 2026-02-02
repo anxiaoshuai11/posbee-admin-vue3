@@ -135,7 +135,7 @@
                             <!-- Field: Mobile -->
                             <b-col cols="12" md="6" lg="6">
                                 <b-form-group :label="$t('customerTags')">
-                                    <p-cascader
+                                    <el-cascader
                                         ref="cascaderTag"
                                         class="w-100"
                                         v-model="form.tagList"
@@ -147,7 +147,7 @@
                                         :placeholder="$t('addTag')"
                                         @change="handleChange"
                                         @remove-tag="handleRemove"
-                                    ></p-cascader>
+                                    ></el-cascader>
                                 </b-form-group>
                                 <!-- 展示标签 -->
                                 <!--                                <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">

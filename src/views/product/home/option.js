@@ -100,6 +100,11 @@ export const productOptions = [
                 label: 'specialDemand',
                 remark: 'demandRemark',
                 name: 'special-demand'
+            },
+            {
+                label: 'ayceManage',
+                remark: 'template.ayceManage',
+                name: 'product-ayce'
             }
         ]
     }

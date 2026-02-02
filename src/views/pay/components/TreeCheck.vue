@@ -8,7 +8,7 @@
             </el-tooltip>
         </div>
         <div v-show="copyTreeData.show">
-            <div v-for="child in copyTreeData.childMenuList" :key="child.id">
+            <div v-for="(child, index) in copyTreeData.childMenuList" :key="child.id">
                 <div class="first-box d-flex align-items-center">
                     <i v-if="hasChildren(child)" class="el-icon-caret-right icon mr-12" :class="{ rotate90: child.show }" @click="child.show = !child.show"></i>
                     <b-form-checkbox v-model="child.check" class="mr-12" @change="nodeChange($event, child.level, child)" />
@@ -17,10 +17,12 @@
                     </el-tooltip>
                 </div>
                 <div v-show="child.show">
-                    <div class="second-box d-flex align-items-center" v-for="subChild in child.childMenuList" :key="subChild.id">
+                    <div class="second-box d-flex align-items-center" v-for="(subChild, subIndex) in child.childMenuList" :key="subChild.id">
                         <b-form-checkbox v-model="subChild.check" class="mr-12" @change="nodeChange($event, subChild.level, child)" />
-                        <el-tooltip class="item" effect="light" :content="child.name" transition="" :open-delay="450" placement="top" :manual="true" :value="subChild.showSubNametip">
-                            <div class="text-omit" @mouseenter="showTooltip(subChild, index, 'showSubNametip')" @mouseleave="hideTooltip(subChild, index, 'showSubNametip')">{{ subChild.name }}</div>
+                        <el-tooltip class="item" effect="light" :content="subChild.name" transition="" :open-delay="450" placement="top" :manual="true" :value="subChild.showSubNametip">
+                            <div class="text-omit" @mouseenter="showTooltip(subChild, subIndex, 'showSubNametip')" @mouseleave="hideTooltip(subChild, subIndex, 'showSubNametip')">
+                                {{ subChild.name }}
+                            </div>
                         </el-tooltip>
                     </div>
                 </div>

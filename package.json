@@ -123,5 +123,8 @@
   },
   "lint-staged": {
     "*.{js,css,md,vue}": "prettier --write"
+  },
+  "volta": {
+    "node": "16.13.2"
   }
 }
