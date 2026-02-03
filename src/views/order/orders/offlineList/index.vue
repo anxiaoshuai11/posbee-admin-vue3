@@ -45,7 +45,7 @@
                     <b-col cols="12" md="2">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
-                            <p-select v-model="mealType" multiple style="width: 100%">
+                            <p-select v-model="mealType" multiple collapse-tags adaptive-collapse just-one style="width: 100%">
                                 <p-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
                             </p-select>
                         </b-form-group>
