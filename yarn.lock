@@ -5672,10 +5672,10 @@
     "inherits" "^2.0.1"
     "readable-stream" "^2.0.0"
 
-"front-ui-admin@^1.2.6":
-  "integrity" "sha512-K1jx9gRmmCqG1+F5gbU9QbY47FlSrVrFIfFvNfenyP70EFNQ31JVK4nGSaZf274kp/ZkYRrRYqagpwtMbSBgFg=="
-  "resolved" "https://registry.npmjs.org/front-ui-admin/-/front-ui-admin-1.2.6.tgz"
-  "version" "1.2.6"
+"front-ui-admin@^1.2.8":
+  "integrity" "sha512-0OHwutLy01cFSdK2O8xdkiVOzRGK+pA/601DxeSNKv6HITh5iyxQp+0Zkj9U8m/akSK5tFLUVUs+upXqC1Bysg=="
+  "resolved" "https://registry.npmjs.org/front-ui-admin/-/front-ui-admin-1.2.8.tgz"
+  "version" "1.2.8"
 
 "fs-constants@^1.0.0":
   "integrity" "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow=="
