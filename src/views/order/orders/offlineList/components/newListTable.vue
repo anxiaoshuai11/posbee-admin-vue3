@@ -59,7 +59,7 @@
             <TableSet :headerType="12" :defaultColumns="defaultColumns" @change="changeHeader"></TableSet>
         </div>
         <!-- 详情弹层 -->
-        <DetailModal ref="detailModal"></DetailModal>
+        <DetailModal ref="detailModal" :typeOptions="typeOptions"></DetailModal>
     </div>
 </template>
 
@@ -96,6 +96,10 @@ export default {
         fetchPage: {
             type: Function,
             default: null
+        },
+        typeOptions: {
+            type: Array,
+            default: () => []
         }
     },
     mixins: [orderAllStatus, tableCheck],
@@ -271,6 +275,23 @@ export default {
             });
             this.setFunc();
         },
+        setOrderType(orderType) {
+            if (!this.typeOptions || !this.typeOptions.length) {
+                return '-';
+            }
+            const tar = {
+                1: 1,
+                2: 2,
+                4: 1,
+                10: 1,
+                11: 11,
+                12: 12,
+                13: 2
+            };
+            const num = tar[orderType];
+            const option = this.typeOptions.find((item) => item.value == num);
+            return option?.label || '-';
+        },
         setFunc() {
             const vm = this;
             const list = [
@@ -283,7 +304,7 @@ export default {
                 {
                     key: 'eatWay',
                     keyHtml: function (row) {
-                        return `<div>${vm.selectDictLabel(vm.returMmealTypeOPtions, row.type)}</div>`;
+                        return `<div>${vm.setOrderType(row.type)}</div>`;
                     }
                 },
                 {

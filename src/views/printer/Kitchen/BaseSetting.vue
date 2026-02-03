@@ -122,6 +122,7 @@ import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
 import { receiptList } from '@/dictionary/printer';
 import i18n from '@/libs/i18n';
+
 import {
     typeOption,
     momentOption,
@@ -137,6 +138,7 @@ import {
 } from '@/dictionary/printer';
 import { forPrintedOptions } from '@/dictionary/template/foregroundTicket';
 import { kitPrintedOptions } from '@/dictionary/template/kitchenTicket';
+import { language_dingstyle_map } from '@/api/modules/language';
 
 export default {
     components: {
@@ -144,7 +146,6 @@ export default {
     },
     data() {
         this.typeOption = typeOption;
-        this.diningStyleOption = diningStyleOption;
         this.orderChannelOption = orderChannelOption;
         this.copiesOption = copiesOption;
         this.printMethod = printMethod;
@@ -184,7 +185,9 @@ export default {
             //退菜单
             returnMenu: { label: i18n.t('1serving'), value: 1 },
             //是否打印References
-            isPrintReferences: false
+            isPrintReferences: false,
+            diningStyleOption: [...diningStyleOption], // 初始化为默认值，后续可以通过 getOrderTypeMap 更新
+            diningStyleOptionLoaded: false // 标记 diningStyleOption 是否已从 API 加载完成
         };
     },
     computed: {
@@ -215,75 +218,12 @@ export default {
                 if (!newVal?.type) {
                     return;
                 }
-
-                this.language = [];
-                this.schemeName = newVal.name;
-                // this.schemeType = typeOption.find((item) => item.value == newVal.type);
-                this.diningStyle = diningStyleOption.filter((item) => {
-                    return newVal.dingStyleIds.includes(item.value);
-                });
-
-                // 回显
-                if (newVal.extendJson?.orderChannels) {
-                    this.orderChannel = orderChannelOption?.filter((item) => {
-                        return newVal.extendJson?.orderChannels?.includes(item?.value);
-                    });
-                    this.printMomentShow = newVal.extendJson.orderChannels.includes(2);
-                    this.$emit('channelChange', this.orderChannel);
+                // 如果 diningStyleOption 还未从 API 加载完成，等待加载完成后再执行回显
+                // getOrderTypeMap 完成后会自动调用 initSchemeDetail
+                if (!this.diningStyleOptionLoaded) {
+                    return;
                 }
-                // 打印设置 回显 转换回来
-                if (newVal.extendJson?.printSetting) {
-                    this.printSetting = newVal.extendJson?.printSetting?.map((it) => ({
-                        orderChannel: it.orderChannel,
-                        type: printMethod.find((p) => p.value == it.type),
-                        copies: copiesOption.find((c) => c.value == it.copies)
-                    }));
-                }
-                // 打印时机 回显
-                if (newVal.extendJson?.printMoment) {
-                    this.printMoment = momentOption.find((item) => newVal.extendJson.printMoment === item.value);
-                }
-                //获取ticket样式的就餐方式多语言配置
-                this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
-
-                this.copies = copiesOption.find((item) => newVal.extendJson.copies?.value === item.value);
-
-                this.receiptIds = newVal.extendJson.receiptIds;
-                //报表小票
-                let optionList = newVal.type === 6 ? this.reportLanguageOptions : this.languageList;
-                if (newVal?.languageIds) {
-                    newVal.languageIds.map((id) => {
-                        let obj = optionList.find((item) => item.id === id);
-                        if (obj) {
-                            this.language.push(obj);
-                        }
-                    });
-                } else {
-                    this.language = [optionList[0]];
-                }
-
-                if (newVal.extendJson.hasOwnProperty('printMethod')) {
-                    this.printMethodObj = this.printMethodOption.find((item) => item.value === newVal.extendJson.printMethod);
-                } else {
-                    if (newVal.extendJson?.onePortion) {
-                        this.printMethodObj = this.printMethodOption.find((item) => item.value === 4);
-                    } else if (newVal.extendJson?.singlePrint) {
-                        this.printMethodObj = this.printMethodOption.find((item) => item.value === 3);
-                    }
-                }
-
-                //交易小票才有付款方式
-                if (newVal.extendJson.hasOwnProperty('paymentMethod')) {
-                    this.paymentMethod = paymentMethod().find((item) => item.value === newVal.extendJson.paymentMethod?.value);
-                }
-                //后厨小票才有是否打印References
-                if (newVal.extendJson.hasOwnProperty('isPrintReferences')) {
-                    this.isPrintReferences = newVal.extendJson.isPrintReferences;
-                }
-                //退菜单
-                if (newVal.extendJson.hasOwnProperty('returnMenu')) {
-                    this.returnMenu = this.copiesOption.find((item) => Number(item.value) === Number(newVal.extendJson.returnMenu));
-                }
+                this.initSchemeDetail(newVal);
             },
             immediate: true
         },
@@ -300,6 +240,9 @@ export default {
             immediate: true
         }
     },
+    created() {
+        this.getOrderTypeMap();
+    },
     mounted() {
         this.$bus.$on('saveBaseSettingData', this.saveBaseSettingData);
     },
@@ -307,13 +250,115 @@ export default {
         this.$bus.$off('saveBaseSettingData', this.saveBaseSettingData);
     },
     methods: {
+        // 初始化方案详情的回显逻辑
+        initSchemeDetail(newVal) {
+            if (!newVal?.type) {
+                return;
+            }
+
+            this.language = [];
+            this.schemeName = newVal.name;
+            // this.schemeType = typeOption.find((item) => item.value == newVal.type);
+            this.diningStyle = this.diningStyleOption.filter((item) => {
+                return newVal.dingStyleIds.includes(item.value);
+            });
+
+            // 回显
+            if (newVal.extendJson?.orderChannels) {
+                this.orderChannel = orderChannelOption?.filter((item) => {
+                    return newVal.extendJson?.orderChannels?.includes(item?.value);
+                });
+                this.printMomentShow = newVal.extendJson.orderChannels.includes(2);
+                this.$emit('channelChange', this.orderChannel);
+            }
+            // 打印设置 回显 转换回来
+            if (newVal.extendJson?.printSetting) {
+                this.printSetting = newVal.extendJson?.printSetting?.map((it) => ({
+                    orderChannel: it.orderChannel,
+                    type: printMethod.find((p) => p.value == it.type),
+                    copies: copiesOption.find((c) => c.value == it.copies)
+                }));
+            }
+            // 打印时机 回显
+            if (newVal.extendJson?.printMoment) {
+                this.printMoment = momentOption.find((item) => newVal.extendJson.printMoment === item.value);
+            }
+            //获取ticket样式的就餐方式多语言配置
+            if (this.diningStyle && this.diningStyle.length > 0) {
+                this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
+            }
+
+            this.copies = copiesOption.find((item) => newVal.extendJson.copies?.value === item.value);
+
+            this.receiptIds = newVal.extendJson.receiptIds;
+            //报表小票
+            let optionList = newVal.type === 6 ? this.reportLanguageOptions : this.languageList;
+            if (newVal?.languageIds) {
+                newVal.languageIds.map((id) => {
+                    let obj = optionList.find((item) => item.id === id);
+                    if (obj) {
+                        this.language.push(obj);
+                    }
+                });
+            } else {
+                this.language = [optionList[0]];
+            }
+
+            if (newVal.extendJson.hasOwnProperty('printMethod')) {
+                this.printMethodObj = this.printMethodOption.find((item) => item.value === newVal.extendJson.printMethod);
+            } else {
+                if (newVal.extendJson?.onePortion) {
+                    this.printMethodObj = this.printMethodOption.find((item) => item.value === 4);
+                } else if (newVal.extendJson?.singlePrint) {
+                    this.printMethodObj = this.printMethodOption.find((item) => item.value === 3);
+                }
+            }
+
+            //交易小票才有付款方式
+            if (newVal.extendJson.hasOwnProperty('paymentMethod')) {
+                this.paymentMethod = paymentMethod().find((item) => item.value === newVal.extendJson.paymentMethod?.value);
+            }
+            //后厨小票才有是否打印References
+            if (newVal.extendJson.hasOwnProperty('isPrintReferences')) {
+                this.isPrintReferences = newVal.extendJson.isPrintReferences;
+            }
+            //退菜单
+            if (newVal.extendJson.hasOwnProperty('returnMenu')) {
+                this.returnMenu = this.copiesOption.find((item) => Number(item.value) === Number(newVal.extendJson.returnMenu));
+            }
+        },
+        getOrderTypeMap() {
+            language_dingstyle_map(this.merchantDetail.merchantId)
+                .then((res) => {
+                    const array = [
+                        { label: res.dineIn || this.$t('dine'), value: 1 },
+                        { label: res.pickup || this.$t('pickup'), value: 3 },
+                        { label: res.delivery || this.$t('delivery'), value: 2 },
+                        { label: res.curbside || this.$t('carPickUp'), value: 4 },
+                        { label: res.walkIn || this.$t('walkIn'), value: 12 }
+                    ];
+                    this.diningStyleOption = array;
+                    this.diningStyleOptionLoaded = true;
+                    // 如果 schemeDetail 已存在，重新执行回显逻辑
+                    if (this.schemeDetail?.type) {
+                        this.$nextTick(() => {
+                            this.initSchemeDetail(this.schemeDetail);
+                        });
+                    }
+                })
+                .catch((error) => {
+                    console.error('获取就餐方式多语言配置失败:', error);
+                    // 即使失败也标记为已加载，使用默认值
+                    this.diningStyleOptionLoaded = true;
+                });
+        },
         //重置data数据
         resetData(type) {
             //重置vuex中submitParams的值
             this.$store.commit('printer/SUBMIT_PARAMS', {});
             Object.assign(this.$data, this.$options.data());
             // this.schemeType = this.typeOption[0];
-            this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption));
+            this.diningStyle = [...this.diningStyleOption];
             this.orderChannel = JSON.parse(JSON.stringify(this.orderChannelOption));
             if (type === 'create' && this.languageList?.length) {
                 this.language = this.languageList.filter((item, index) => index === 0);
@@ -438,7 +483,7 @@ export default {
         },
         diningStyleSelectFun(val) {
             if (this.diningStyleDisabled) {
-                this.diningStyle = [...diningStyleOption];
+                this.diningStyle = [...this.diningStyleOption];
             }
             if (val[0]?.value) {
                 //获取ticket样式的就餐方式多语言配置

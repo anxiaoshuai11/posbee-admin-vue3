@@ -146,6 +146,10 @@ export default {
         id: {
             type: Number,
             default: null
+        },
+        orderTypeOptions: {
+            type: Object,
+            default: () => ({})
         }
     },
     data() {
@@ -153,28 +157,7 @@ export default {
             visible: false,
             taxOptions: [],
             editLoad: false,
-            orderTypeList: [
-                {
-                    id: '1',
-                    label: i18n.t('dine')
-                },
-                {
-                    id: '12',
-                    label: i18n.t('walkIn')
-                },
-                {
-                    id: '3',
-                    label: i18n.t('pickup')
-                },
-                {
-                    id: '4',
-                    label: i18n.t('carPickUp')
-                },
-                {
-                    id: '2',
-                    label: i18n.t('delivery')
-                }
-            ],
+            orderTypeList: [],
             form: {
                 serviceFeeName: '',
                 feeType: 1,
@@ -194,6 +177,28 @@ export default {
         visible(newVal) {
             if (newVal) {
                 this.getTax();
+                this.orderTypeList = [
+                    {
+                        id: '1',
+                        label: this.orderTypeOptions.dineIn || this.$t('dine')
+                    },
+                    {
+                        id: '12',
+                        label: this.orderTypeOptions.walkIn || this.$t('walkIn')
+                    },
+                    {
+                        id: '3',
+                        label: this.orderTypeOptions.pickup || this.$t('pickup')
+                    },
+                    {
+                        id: '4',
+                        label: this.orderTypeOptions.curbside || this.$t('carPickUp')
+                    },
+                    {
+                        id: '2',
+                        label: this.orderTypeOptions.delivery || this.$t('delivery')
+                    }
+                ];
                 if (this.id) {
                     // 编辑
                     this.editLoad = true;
@@ -251,45 +256,45 @@ export default {
                 1: [
                     {
                         id: '3',
-                        label: i18n.t('pickup')
+                        label: this.orderTypeOptions.pickup || this.$t('pickup')
                     },
                     {
                         id: '4',
-                        label: i18n.t('carPickUp')
+                        label: this.orderTypeOptions.curbside || this.$t('carPickUp')
                     },
                     {
                         id: '2',
-                        label: i18n.t('delivery')
+                        label: this.orderTypeOptions.delivery || this.$t('delivery')
                     }
                 ],
                 2: [
                     // pos
                     {
                         id: '1',
-                        label: i18n.t('dine')
+                        label: this.orderTypeOptions.dineIn || this.$t('dine')
                     },
                     {
                         id: '12',
-                        label: i18n.t('walkIn')
+                        label: this.orderTypeOptions.walkIn || this.$t('walkIn')
                     },
                     {
                         id: '3',
-                        label: this.$t('pickup')
+                        label: this.orderTypeOptions.pickup || this.$t('pickup')
                     },
                     {
                         id: '2',
-                        label: this.$t('delivery')
+                        label: this.orderTypeOptions.delivery || this.$t('delivery')
                     }
                 ],
                 3: [
                     // kiosk
                     {
                         id: '1',
-                        label: this.$t('dine')
+                        label: this.orderTypeOptions.dineIn || this.$t('dine')
                     },
                     {
                         id: '12',
-                        label: this.$t('walkIn')
+                        label: this.orderTypeOptions.walkIn || this.$t('walkIn')
                     }
                 ]
             }[id];

@@ -39,7 +39,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('eatWay')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ selectDictLabel(returMealTypeOPtions, formData.orderType) }}</div>
+                        <div class="mt-half">{{ setOrderType(formData.orderType) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -361,6 +361,10 @@ export default {
         cancelDetail: {
             type: Object,
             default: () => {}
+        },
+        typeOptions: {
+            type: Array,
+            default: () => []
         }
     },
     mixins: [orderAllStatus],
@@ -440,6 +444,18 @@ export default {
                 return '-';
             }
             return serverName === 'sys_online' ? 'Online' : serverName;
+        },
+        setOrderType(orderType) {
+            if (!this.typeOptions || !this.typeOptions.length) {
+                return '-';
+            }
+            const option = this.typeOptions.find((item) => {
+                if (Array.isArray(item.value)) {
+                    return item.value.includes(orderType);
+                }
+                return item.value === orderType;
+            });
+            return option?.label || '-';
         }
     }
 };

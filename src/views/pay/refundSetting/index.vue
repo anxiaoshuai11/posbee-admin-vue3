@@ -64,6 +64,12 @@ export default {
         RefundModal
     },
     mixins: [sortTable],
+    props: {
+        orderTypeOptions: {
+            type: Object,
+            default: () => ({})
+        }
+    },
     data() {
         this.tableColumns1 = [{ key: 'option', label: this.$t('refundReason') }];
         this.tableColumns = [
@@ -75,9 +81,9 @@ export default {
             refundReasonList: [],
             refundSwitchData: [
                 { key: 'name', label: '' },
-                { key: 'pickupEnable', label: this.$t('pickup') },
-                { key: 'driveThruEnable', label: this.$t('carPickUp') },
-                { key: 'deliveryEnable', label: this.$t('delivery') }
+                { key: 'pickupEnable', label: this.orderTypeOptions.pickup || this.$t('pickup') },
+                { key: 'driveThruEnable', label: this.orderTypeOptions.curbside || this.$t('carPickUp') },
+                { key: 'deliveryEnable', label: this.orderTypeOptions.delivery || this.$t('delivery') }
             ],
             refundSwitchList: [{ deliveryEnable: false, driveThruEnable: false, pickupEnable: false }]
         };
@@ -85,7 +91,21 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
+    watch: {
+        orderTypeOptions: {
+            handler(newVal) {
+                this.refundSwitchData = [
+                    { key: 'name', label: '' },
+                    { key: 'pickupEnable', label: newVal.pickup || this.$t('pickup') },
+                    { key: 'driveThruEnable', label: newVal.curbside || this.$t('carPickUp') },
+                    { key: 'deliveryEnable', label: newVal.delivery || this.$t('delivery') }
+                ];
+            },
+            deep: true
+        }
+    },
     mounted() {
+        console.log('this.orderTypeOptions', this.orderTypeOptions);
         this.getRefund();
         this.getReason();
     },

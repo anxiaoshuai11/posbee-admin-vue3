@@ -29,19 +29,19 @@
                 <div v-if="item.enable" class="d-flex align-items-center selected-box">
                     <span>{{ $t('usageScenarioSelection') }}</span>
                     <div class="channel-box">
-                        <span class="mr-8">{{ $t('dine') }}</span>
+                        <span class="mr-8">{{ orderTypeOptions.dineIn || $t('dine') }}</span>
                         <el-switch v-model="item.dineInEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
                     </div>
                     <div class="channel-box">
-                        <span class="mr-8">{{ $t('pickup') }}</span>
+                        <span class="mr-8">{{ orderTypeOptions.pickup || $t('pickup') }}</span>
                         <el-switch v-model="item.pickupEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
                     </div>
                     <div class="channel-box">
-                        <span class="mr-8">{{ $t('carPickUp') }}</span>
+                        <span class="mr-8">{{ orderTypeOptions.curbside || $t('carPickUp') }}</span>
                         <el-switch v-model="item.driveThruEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
                     </div>
                     <div class="channel-box">
-                        <span class="mr-8">{{ $t('delivery') }}</span>
+                        <span class="mr-8">{{ orderTypeOptions.delivery || $t('delivery') }}</span>
                         <el-switch v-model="item.deliveryEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
                     </div>
                 </div>
@@ -70,6 +70,12 @@ import { flat } from 'postcss-rtl/lib/affected-props';
 import { mapState } from 'vuex';
 export default {
     components: {},
+    props: {
+        orderTypeOptions: {
+            type: Object,
+            default: () => ({})
+        }
+    },
     data() {
         return {
             inStoreSwitch: false,
@@ -134,6 +140,7 @@ export default {
                 this.channelList = res;
             });
         },
+
         //获取客服电话
         getCustomerPhone() {
             get_common_dictionary({ code: 'CUSTOMER_SERVICE_MOBILE' }).then((res) => {
@@ -159,7 +166,7 @@ export default {
     border: 1px solid #e6e6e6;
     padding: 20px;
     width: 100%;
-    max-width: 56rem;
+    max-width: 76rem;
     &:nth-child(2) {
         border-top: none;
     }

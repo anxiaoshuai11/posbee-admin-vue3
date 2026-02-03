@@ -8,7 +8,7 @@
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('eatWay') }}/{{ $t('channel') }}</div>
-                <div class="key-value">{{ selectDictLabel(returMmealTypeOPtions, orderInfo.type) }}/{{ selectDictLabel(orderChanelOptions, orderInfo.orderChannel) }}</div>
+                <div class="key-value">{{ setOrderType(orderInfo.type) }}/{{ selectDictLabel(orderChanelOptions, orderInfo.orderChannel) }}</div>
             </div>
 
             <div class="attribute">
@@ -278,6 +278,10 @@ export default {
         colsMd: {
             type: [Number, String],
             default: 2
+        },
+        typeOptions: {
+            type: Array,
+            default: () => []
         }
     },
     mixins: [orderAllStatus],
@@ -326,6 +330,23 @@ export default {
         },
         setTax(tax) {
             return tax.displayName ? tax.displayName : this.$t(tax.nameKey);
+        },
+        setOrderType(orderType) {
+            if (!this.typeOptions || !this.typeOptions.length) {
+                return '-';
+            }
+            const tar = {
+                1: 1,
+                2: 2,
+                4: 1,
+                10: 1,
+                11: 11,
+                12: 12,
+                13: 2
+            };
+            const num = tar[orderType];
+            const option = this.typeOptions.find((item) => item.value == num);
+            return option?.label || '-';
         }
     }
 };

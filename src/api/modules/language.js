@@ -168,3 +168,11 @@ export function language_import(merchantId, data) {
         data
     });
 }
+
+//获取就餐方式多语言
+export function language_dingstyle_map(merchantId) {
+    return request({
+        url: `language/dingstyle/map/${merchantId}`,
+        method: 'get'
+    });
+}

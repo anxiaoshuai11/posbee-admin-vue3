@@ -4,7 +4,7 @@
             <button class="nav-btn prev" :disabled="!hasPrev || loadingNav || loadingDetail" @click="handleNavigate('prev')">
                 <feather-icon icon="ChevronLeftIcon" size="20" />
             </button>
-            <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="4" :cancelDetail="cancelDetail"></Details>
+            <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="4" :cancelDetail="cancelDetail" :typeOptions="typeOptions"></Details>
             <button class="nav-btn next" :disabled="!hasNext || loadingNav || loadingDetail" @click="handleNavigate('next')">
                 <feather-icon icon="ChevronRightIcon" size="20" />
             </button>
@@ -22,6 +22,12 @@ export default {
         Details
     },
     mixins: [orderAllStatus],
+    props: {
+        typeOptions: {
+            type: Array,
+            default: () => []
+        }
+    },
     data() {
         return {
             visible: false,

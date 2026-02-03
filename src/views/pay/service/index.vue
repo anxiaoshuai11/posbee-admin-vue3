@@ -33,11 +33,11 @@
             <template #cell(orderType)="{ item }">
                 <div>
                     <span v-for="(i, index) in item.orderType" :key="index">
-                        <span v-show="i == 1">{{ $t('dine') }}</span>
-                        <span v-show="i == 12">{{ $t('walkIn') }}</span>
-                        <span v-show="i == 3">{{ $t('pickup') }}</span>
-                        <span v-show="i == 4">{{ $t('carPickUp') }}</span>
-                        <span v-show="i == 2">{{ $t('delivery') }}</span>
+                        <span v-show="i == 1">{{ orderTypeOptions.dineIn || $t('dine') }}</span>
+                        <span v-show="i == 12">{{ orderTypeOptions.walkIn || $t('walkIn') }}</span>
+                        <span v-show="i == 3">{{ orderTypeOptions.pickup || $t('pickup') }}</span>
+                        <span v-show="i == 4">{{ orderTypeOptions.curbside || $t('carPickUp') }}</span>
+                        <span v-show="i == 2">{{ orderTypeOptions.delivery || $t('delivery') }}</span>
                         <span v-show="index < item.orderType.length - 1">/</span>
                     </span>
                 </div>
@@ -58,7 +58,7 @@
             </template>
         </b-table>
         <SortModal @confirmData="getList" :list="serviceTable" ref="sortModal"></SortModal>
-        <AddServiceFeeModal :id="currentId" @confirmData="getList" ref="addEditModal"></AddServiceFeeModal>
+        <AddServiceFeeModal :id="currentId" @confirmData="getList" ref="addEditModal" :orderTypeOptions="orderTypeOptions"></AddServiceFeeModal>
     </div>
 </template>
 <script>
@@ -70,6 +70,12 @@ import { divideNums } from '@/utils/calculate';
 
 export default {
     components: { SortModal, AddServiceFeeModal },
+    props: {
+        orderTypeOptions: {
+            type: Object,
+            default: () => ({})
+        }
+    },
     data() {
         this.tableColumns = [
             { key: 'serviceFeeName', label: this.$t('name') },

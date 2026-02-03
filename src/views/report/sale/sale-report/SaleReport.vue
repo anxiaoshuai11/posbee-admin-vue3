@@ -251,6 +251,7 @@ export default {
             const dineWayPromise = report_sale_order_type(params)
                 .then((res) => {
                     this.dineWay = res ?? [];
+                    console.log('cess', this.dineWay);
                 })
                 .catch(() => {
                     this.dineWay = [];
