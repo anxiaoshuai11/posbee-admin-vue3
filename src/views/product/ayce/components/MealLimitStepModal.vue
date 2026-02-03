@@ -64,7 +64,7 @@
                                         @focus="selectQuantity('custom')"
                                         @click.stop
                                     ></cleave>
-                                    <span class="ml-8">{{ quantityUnit }}</span>
+                                    <span class="ml-8">{{ getQuantityUnit(parseInt(customQuantityValue) || formData.quantity || 0) }}</span>
                                 </div>
                             </div>
                         </div>
@@ -219,22 +219,18 @@ export default {
                 }
             ];
         },
-        // 根据限购类型获取单位文本
+        // 根据限购类型获取单位文本（用于计算属性，默认使用复数）
         quantityUnit() {
-            if (this.formData.limitType === 'byTable') {
-                return this.$t('portionsPerTable');
-            } else if (this.formData.limitType === 'byPerson') {
-                return this.$t('portionsPerPerson');
-            }
-            return this.$t('portionsPerPerson'); // 默认返回份/人
+            // 获取当前数量，如果为空则使用复数形式
+            const quantity = this.formData.quantity || this.customQuantityValue || 0;
+            return this.getQuantityUnit(quantity);
         },
         // 根据限购类型动态生成数量选项
         quantityOptions() {
-            const unit = this.quantityUnit;
             return [
-                { label: `1 ${unit}`, value: 1 },
-                { label: `3 ${unit}`, value: 3 },
-                { label: `10 ${unit}`, value: 10 }
+                { label: `1 ${this.getQuantityUnit(1)}`, value: 1 },
+                { label: `3 ${this.getQuantityUnit(3)}`, value: 3 },
+                { label: `10 ${this.getQuantityUnit(10)}`, value: 10 }
             ];
         },
         isCustomQuantity() {
@@ -282,6 +278,17 @@ export default {
         }
     },
     methods: {
+        // 根据限购类型和数量获取单位文本（支持单复数）
+        getQuantityUnit(quantity) {
+            const isSingular = quantity === 1;
+            if (this.formData.limitType === 'byTable') {
+                return isSingular ? this.$t('portionsPerTableSingular') : this.$t('portionsPerTable');
+            } else if (this.formData.limitType === 'byPerson') {
+                return isSingular ? this.$t('portionsPerPersonSingular') : this.$t('portionsPerPerson');
+            }
+            // 默认返回份/人
+            return isSingular ? this.$t('portionsPerPersonSingular') : this.$t('portionsPerPerson');
+        },
         open(existingLimitRules = []) {
             this.visible = true;
             this.currentStep = 1;
