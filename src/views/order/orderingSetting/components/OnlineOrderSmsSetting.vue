@@ -50,7 +50,7 @@
             class="smsPosition"
             :defaultSwitch="pickupReadySmsEnable"
             :defaultHTML="SMSsetting.pickupReadySmsContent"
-            :title="$t('template.orderReady')"
+            :title="$t('selfOrderReady', { x: target })"
             :defaultVariable="orderReadyGuestVariables"
             :showSaveBtn="false"
             @switchChange="(val) => handleOrderReadyGuestSwitchChange(val)"
@@ -90,6 +90,7 @@
 import SmsTemplate from '@/components/SmsTemplate/SmsTemplate.vue';
 import { online_sms_content, pickup_sms_content, online_sms_enable, pickup_sms_enable, online_setting_get } from '@/api/modules/order';
 import { mapState } from 'vuex';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     components: {
         SmsTemplate
@@ -118,11 +119,12 @@ export default {
             orderSuccessGuestData: {},
             orderSuccessMemberData: {},
             orderReadyGuestData: {},
-            orderReadyMemberData: {}
+            orderReadyMemberData: {},
+            target: ''
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['userInfo', 'merchantDetail']),
         // 订单成功短信变量列表 - 游客
         orderSuccessGuestVariables() {
             return ['merchant_name', 'consignee', 'online_url', 'total_amount'];
@@ -160,6 +162,7 @@ export default {
     },
     created() {
         this.getSms();
+        this.getOrderTypeMap();
     },
     methods: {
         getSms() {
@@ -235,6 +238,11 @@ export default {
             };
             pickup_sms_content(data).then((res) => {
                 this.$message.success();
+            });
+        },
+        getOrderTypeMap() {
+            language_dingstyle_map(this.merchantDetail.merchantId).then((res) => {
+                this.target = (res.pickup || this.$t('pickup')) + '/' + (res.curbside || this.$t('carPickUp'));
             });
         }
     }

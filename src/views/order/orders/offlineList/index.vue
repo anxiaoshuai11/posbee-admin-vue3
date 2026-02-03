@@ -46,7 +46,7 @@
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
                             <p-select v-model="mealType" multiple style="width: 100%">
-                                <p-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                                <p-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
                             </p-select>
                         </b-form-group>
                     </b-col>
@@ -111,6 +111,7 @@
                     :page-num="pagination.pageNum"
                     :page-size="pagination.pageSize"
                     :fetch-page="fetchOrderPage"
+                    :typeOptions="typeOptions"
                 ></AllistTable>
             </div>
         </div>
@@ -126,6 +127,7 @@ import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { timeCount } from '@/utils/time';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     components: {
         AllistTable,
@@ -178,7 +180,8 @@ export default {
                         this.selectDate = '';
                     }
                 }
-            }
+            },
+            typeOptions: []
         };
     },
     watch: {
@@ -243,7 +246,7 @@ export default {
             if (this.mealType.includes(2)) {
                 mealList.push(13);
             }
-            return this.mealType.length === this.diningMethodsOptions.length ? [] : mealList;
+            return this.mealType.length === this.typeOptions.length ? [] : mealList;
         },
         //支付方式
         payMethodTitles() {
@@ -253,6 +256,9 @@ export default {
         orderChannels() {
             return this.orderChannel.length === this.orderChanelOptions.length ? [] : this.orderChannel;
         }
+    },
+    created() {
+        this.getOrderTypeMap();
     },
     mounted() {
         this.getWaitersList();
@@ -268,6 +274,23 @@ export default {
         this.$bus.$off('updateOfflineOrderList');
     },
     methods: {
+        async getOrderTypeMap() {
+            const res = await language_dingstyle_map(this.merchantDetail.merchantId);
+            const array = [
+                { label: this.$t('dine'), value: 2, key: 'dineIn' }, // 堂食
+                { label: this.$t('pickup'), value: 1, key: 'pickup' }, //自提
+                { label: this.$t('walkIn'), value: 11, key: 'walkIn' },
+                { label: this.$t('delivery'), value: 12, key: 'delivery' }
+            ];
+            Object.keys(res).forEach((key) => {
+                array.forEach((item) => {
+                    if (item.key == key) {
+                        item.label = res[key];
+                    }
+                });
+            });
+            this.typeOptions = array;
+        },
         mobileDateChange(val) {
             if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
                 this.datePicker = [val.beginDate, val.endDate];

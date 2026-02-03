@@ -224,6 +224,12 @@ export default {
         TipModal,
         TipList
     },
+    props: {
+        orderTypeOptions: {
+            type: Object,
+            default: () => ({})
+        }
+    },
     data() {
         this.tipTableColumns = [
             { key: 'eatWay', label: this.$t('eatWay') },
@@ -290,11 +296,22 @@ export default {
     watch: {
         list(newVal) {
             this.getSetting(newVal);
+        },
+        orderTypeOptions: {
+            handler(newVal) {
+                if (newVal) {
+                    this.tipTable.forEach((item) => {
+                        item.eatWay = newVal[item.key] || item.key;
+                    });
+                }
+            },
+            deep: true
         }
     },
     created() {
         this.setDefineRule();
     },
+
     mounted() {
         this.getList({ merchantId: this.merchantDetail.merchantId });
         this.$bus.$on('getList', () => {
@@ -392,18 +409,21 @@ export default {
                 this.tipTable = [
                     {
                         key: 'dineInTip',
-                        eatWay: this.$t('dine'),
-                        tipOP: this.transformOptions(dineInOption)
+                        eatWay: this.orderTypeOptions.dineIn || this.$t('dine'),
+                        tipOP: this.transformOptions(dineInOption),
+                        key: 'dineIn'
                     },
                     {
                         key: 'deliveryTip',
-                        eatWay: this.$t('delivery'),
-                        tipOP: this.transformOptions(deliveryOption)
+                        eatWay: this.orderTypeOptions.delivery || this.$t('delivery'),
+                        tipOP: this.transformOptions(deliveryOption),
+                        key: 'delivery'
                     },
                     {
                         key: 'pickupTip',
-                        eatWay: this.$t('pickupAndCar'),
-                        tipOP: this.transformOptions(pickupOption)
+                        eatWay: (this.orderTypeOptions.pickup || this.$t('pickup')) + '/' + (this.orderTypeOptions.curbside || this.$t('carPickUp')),
+                        tipOP: this.transformOptions(pickupOption),
+                        key: 'pickup'
                     }
                 ];
                 this.calculateType = calculateType;

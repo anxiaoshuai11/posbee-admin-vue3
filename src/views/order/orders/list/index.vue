@@ -43,7 +43,7 @@
                     <b-col cols="12" md="2">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
-                            <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="mealTypeOPtions" :clearable="false" />
+                            <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="typeOptions" :clearable="false" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2">
@@ -56,7 +56,7 @@
                         <!--支付方式-->
                         <b-form-group :label="$t('paymentMethods')" label-for="input-default">
                             <p-select class="mb-16 w-full" v-model="payType" :placeholder="$t('selectPlease')">
-                                <p-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
+                                <p-option v-for="item in paytypeOptions" :key="item.value" :label="item.label" :value="item.value"></p-option>
                             </p-select>
                         </b-form-group>
                     </b-col>
@@ -116,6 +116,7 @@
                     :page-num="pagination.pageNum"
                     :page-size="pagination.pageSize"
                     :fetch-page="fetchOrderPage"
+                    :typeOptions="typeOptions"
                 ></AllistTable>
             </div>
         </div>
@@ -132,6 +133,7 @@ import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { timeCount } from '@/utils/time';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     components: {
         AllistTable,
@@ -142,7 +144,7 @@ export default {
         return {
             // 在线点餐订单-筛选点餐渠道
             payWayOptions: [],
-            payTypeOptions: [],
+            paytypeOptions: [],
             tableData: [],
             totalRows: 0,
             activeIndex: 0,
@@ -190,7 +192,8 @@ export default {
             },
             //服务生列表
             waitersList: [],
-            serverId: ''
+            serverId: '',
+            typeOptions: []
         };
     },
     watch: {
@@ -223,7 +226,7 @@ export default {
             return obj?.value || '';
         },
         mealtype() {
-            let obj = this.mealTypeOPtions.find((item) => item.label === this.mealType.label);
+            let obj = this.typeOptions.find((item) => item.label === this.mealType.label);
             return obj?.value || '';
         },
         paystatus() {
@@ -232,12 +235,13 @@ export default {
         }
     },
     created() {
+        this.getOrderTypeMap();
         get_filte_methods({
             merchantId: this.merchantDetail.merchantId,
             needOrderChannelConfig: true,
             orderChannelType: 1
         }).then((data) => {
-            this.payTypeOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'payType')?.paramList];
+            this.paytypeOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'payType')?.paramList];
             this.payWayOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
         });
     },
@@ -259,6 +263,25 @@ export default {
         this.$bus.$off('updateOrderList');
     },
     methods: {
+        async getOrderTypeMap() {
+            const res = await language_dingstyle_map(this.merchantDetail.merchantId);
+            const array = [
+                { label: this.$t('all'), value: '', key: 'all' },
+                { label: this.$t('dine'), value: [1, 7, 14], key: 'dineIn' }, // 堂食
+                { label: this.$t('delivery'), value: [2], key: 'delivery' }, // 自营外卖
+                { label: this.$t('pickup'), value: [3], key: 'pickup' }, // 门店自提
+                { label: this.$t('carPickUp'), value: [4], key: 'curbside' }, // 车道自提
+                { label: this.$t('walkIn'), value: [5], key: 'walkIn' } // 来取
+            ];
+            Object.keys(res).forEach((key) => {
+                array.forEach((item) => {
+                    if (item.key == key) {
+                        item.label = res[key];
+                    }
+                });
+            });
+            this.typeOptions = array;
+        },
         //获取服务生列表
         accountEmployeeList() {
             account_employee_list({
@@ -293,7 +316,7 @@ export default {
                 address: this.address,
                 keyword: this.keyword,
                 orderStatus: this.orderstatus,
-                orderType: this.mealtype,
+                orderType: Array.isArray(this.mealtype) ? this.mealtype.join(',') : this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 payStatus: this.paystatus,
                 payType: this.payType,
@@ -351,7 +374,7 @@ export default {
         resetSearchBtn() {
             this.$refs['MobileDatePicker'].clearDate();
             this.orderStatus = { label: this.$t('allStates') };
-            this.mealType = { label: this.$t('all'), value: '' };
+            this.mealType = { label: this.$t('all'), value: [] };
             this.payStatus = { label: this.$t('allStates'), value: '' };
             this.payType = '';
             this.keyword = '';
@@ -373,7 +396,7 @@ export default {
                 maxPrice: this.maxPrice ? multiply100(Number(this.maxPrice)) : this.maxPrice,
                 merchantId: this.merchantDetail.merchantId,
                 orderStatus: this.orderstatus,
-                orderType: this.mealtype,
+                orderType: Array.isArray(this.mealtype) ? this.mealtype.join(',') : this.mealtype,
                 payStatus: this.paystatus,
                 payType: this.payType,
                 startTime: this.startTime,

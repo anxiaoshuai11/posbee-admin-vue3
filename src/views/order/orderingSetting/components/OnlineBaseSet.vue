@@ -343,6 +343,7 @@ import SelfTakeaway from './SelfTakeaway';
 import PackingModal from './PackingModal.vue';
 import { payment_setting_get, payment_packfee } from '@/api/modules/pay.js';
 import Cleave from 'vue-cleave-component';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     components: {
         AddContactNotificationModal,
@@ -372,13 +373,7 @@ export default {
         ];
         return {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            fields: [
-                { key: 'name', label: this.$t('taxName') },
-                { key: 'dineinEnable', label: this.$t('dine') },
-                { key: 'pickupEnable', label: this.$t('pickup') },
-                { key: 'curbsideEnable', label: this.$t('carPickUp') },
-                { key: 'deliveryEnable', label: this.$t('delivery') }
-            ],
+            fields: [],
             packTable: [{ id: 1, type: '', packfee: '', packFeeType: '' }],
             tableList: [{ dineinEnable: true, pickupEnable: false, curbsideEnable: false, deliveryEnable: false }],
             langueOptions: [], // 语言下拉框
@@ -491,6 +486,7 @@ export default {
     },
     created() {
         this.getDefaultLangue();
+        this.getOrderTypeMap();
     },
     mounted() {
         this.getFunctionSwitch();
@@ -499,6 +495,26 @@ export default {
         this.getPaySetting();
     },
     methods: {
+        //获取订单类型映射
+        async getOrderTypeMap() {
+            const res = await language_dingstyle_map(this.merchantDetail.merchantId);
+            const array = [
+                { key: 'name', label: this.$t('taxName') },
+                { key: 'dineinEnable', label: this.$t('dine'), value: 'dineIn' },
+                { key: 'pickupEnable', label: this.$t('pickup'), value: 'pickup' },
+                { key: 'curbsideEnable', label: this.$t('carPickUp'), value: 'curbside' },
+                { key: 'deliveryEnable', label: this.$t('delivery'), value: 'delivery' }
+            ];
+
+            Object.keys(res).forEach((key) => {
+                array.forEach((item) => {
+                    if (item.value == key) {
+                        item.label = res[key];
+                    }
+                });
+            });
+            this.fields = array;
+        },
         //获取页面配置
         getOnlineBaseSet() {
             let params = {

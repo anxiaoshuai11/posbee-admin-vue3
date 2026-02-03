@@ -3,7 +3,7 @@
         <!-- 预计取餐时间 -->
         <div class="p-40 p-sm-32 p-xs-28">
             <validation-observer #default="{ invalid }">
-                <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
+                <LineTitle :title="pickupTimeText"></LineTitle>
                 <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('pickupTime')" rules="required|positive|integer">
                     <div>
                         <b-input-group :append="$t('minutes')" class="input-group-merge w-128 mt-2">
@@ -48,7 +48,7 @@
 <script>
 import { order_base_get, order_base_post } from '@/api/modules/order';
 import { mapState } from 'vuex';
-
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     data() {
         return {
@@ -60,15 +60,21 @@ export default {
             takeOrdersMethodsOptions: [
                 { text: this.$t('autoAccess'), value: 1 },
                 { text: this.$t('notAutoAccess'), value: 0 }
-            ]
+            ],
+            orderTypeOptions: {}
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        pickupTimeText() {
+            const title = (this.orderTypeOptions.pickup || this.$t('pickup')) + '/' + (this.orderTypeOptions.curbside || this.$t('carPickUp'));
+            return this.$t('pickupTime') + '(' + title + ')';
+        }
     },
 
     mounted() {
         this.getOrderBase();
+        this.getOrderTypeMap();
     },
     methods: {
         //获取基础设置
@@ -129,6 +135,12 @@ export default {
             };
             order_base_post(data).then((res) => {
                 this.$message.success();
+            });
+        },
+        //获取订单类型映射
+        getOrderTypeMap() {
+            language_dingstyle_map(this.merchantDetail.merchantId).then((res) => {
+                this.orderTypeOptions = res;
             });
         }
     }

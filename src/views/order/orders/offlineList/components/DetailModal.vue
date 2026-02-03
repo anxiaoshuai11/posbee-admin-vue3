@@ -14,6 +14,7 @@
                 :taxList="taxList"
                 :paymentInfos="paymentInfos"
                 :colsMd="4"
+                :typeOptions="typeOptions"
             ></Details>
             <button class="nav-btn next" :disabled="!hasNext || loadingNav" @click="handleNavigate('next')">
                 <feather-icon icon="ChevronRightIcon" size="20" />
@@ -29,6 +30,12 @@ import Details from './Details';
 export default {
     components: {
         Details
+    },
+    props: {
+        typeOptions: {
+            type: Array,
+            default: () => []
+        }
     },
     mixins: [orderAllStatus],
     data() {

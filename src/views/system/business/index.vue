@@ -124,6 +124,7 @@ import { get_dict } from '@/api/modules/common';
 import { BCard } from 'bootstrap-vue';
 import { mapState } from 'vuex';
 import i18n from '@/libs/i18n';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     data() {
         return {
@@ -197,12 +198,25 @@ export default {
         }
     },
     created() {
-        get_dict({ code: 'POS_PAY_FIRST_TYPE' }).then(({ codeValue }) => {
-            this.checkOptions = codeValue;
-        });
+        this.getCheckOptions();
         this.getPayFirstSetting();
     },
     methods: {
+        //获取就餐方式多语言
+        async getCheckOptions() {
+            const [res1, res2] = await Promise.all([language_dingstyle_map(this.merchantDetail.merchantId), get_dict({ code: 'POS_PAY_FIRST_TYPE' })]);
+
+            Object.keys(res1).forEach((key) => {
+                //将对应key对应  通过全部小写来判断
+                let newKey = key + 'Enable';
+                res2.codeValue.forEach((item) => {
+                    if (item.value.toLowerCase() == newKey.toLowerCase()) {
+                        item.label = res1[key];
+                    }
+                });
+            });
+            this.checkOptions = res2.codeValue;
+        },
         // 支付设置的接口
         getPayFirstSetting() {
             let params = {

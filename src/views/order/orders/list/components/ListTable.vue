@@ -68,7 +68,7 @@
                 <div class="mealClass">{{ item.mealName }}</div>
             </template>
             <template #cell(orderType)="data">
-                <div>{{ selectDictLabel(returMealTypeOPtions, data.item.orderType) }}</div>
+                <div>{{ setOrderType(data.item.orderType) }}</div>
             </template>
             <template #cell(paymentDetail)="{ item }">
                 <div>
@@ -116,7 +116,7 @@
         </div>
 
         <!-- 详情弹层 -->
-        <DetailModal ref="detailModal" :formData="list" @switch-modal="handleDetailSwitch"></DetailModal>
+        <DetailModal ref="detailModal" :typeOptions="typeOptions" :formData="list" @switch-modal="handleDetailSwitch"></DetailModal>
         <!-- pos详情弹层 -->
         <POSDetailModal ref="posDetailModal" @switch-modal="handleDetailSwitch"></POSDetailModal>
         <!-- 退款 和 详情 -->
@@ -153,6 +153,7 @@ import { order_status_update, order_list_detail, order_retry_batch, order_refund
 import Pagination from '@/components/Pagination/index.vue';
 import { priceLimit } from '@/utils/validators';
 import { dealPrice } from '@/utils/calculate';
+import { language_dingstyle_map } from '@/api/modules/language';
 export default {
     components: {
         DetailModal,
@@ -183,6 +184,10 @@ export default {
         fetchPage: {
             type: Function,
             default: null
+        },
+        typeOptions: {
+            type: Array,
+            default: () => []
         }
     },
     mixins: [orderAllStatus, tableCheck],
@@ -515,6 +520,18 @@ export default {
                 return '-';
             }
             return serverName === 'sys_online' ? 'Online' : serverName;
+        },
+        setOrderType(orderType) {
+            if (!this.typeOptions || !this.typeOptions.length) {
+                return '-';
+            }
+            const option = this.typeOptions.find((item) => {
+                if (Array.isArray(item.value)) {
+                    return item.value.includes(orderType);
+                }
+                return item.value === orderType;
+            });
+            return option?.label || '-';
         }
     }
 };
