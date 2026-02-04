@@ -163,11 +163,13 @@ export default {
                 this.$store.dispatch('menuList/getGroupsList');
             }
         },
+        //监听分组是否有变化，移动分组也会触犯
         groupsList: {
             handler(newVal) {
                 const list = cloneDeep(newVal);
                 this.groups = this.addProps(list, 1) || [];
-                if (this.activeGroupId === null) {
+                //判断当前是否有选中的分组，如果没有则默认选中第一个
+                if (!this.activeGroupId) {
                     const hasChild = this.groups[0]?.childMenuList.length > 0;
                     const group = hasChild ? this.groups[0].childMenuList[0] : this.groups[0];
                     this.$emit('updateActiveGroup', group);

@@ -100,8 +100,9 @@ export default {
             let res = await menu_group_all_list(params);
             this.setGroupOption(res);
         },
-        submitFun() {
+        submitFun({ showSubmitLoading }) {
             if (this.$permissionIntercept(this.$route.name)) return;
+            showSubmitLoading(true);
             const mealIds = this.meals.map((meal) => meal.mealId);
             meal_others_move({
                 mealIds,
@@ -109,12 +110,18 @@ export default {
                 menuId: this.group.menuId,
                 oldMenuId: this.activeGroupId,
                 merchantId: this.merchantDetail.merchantId
-            }).then((res) => {
-                this.$store.dispatch('menuList/getGroupsList');
-                this.$store.dispatch('mealList/getMealList');
-                this.visible = false;
-                this.$message.success();
-            });
+            })
+                .then((res) => {
+                    this.$store.dispatch('menuList/getGroupsList');
+                    // this.$store.dispatch('mealList/getMealList');
+                    //更新当前分组的餐品数据
+                    this.$bus.$emit('updateOnlineMealList');
+                    this.visible = false;
+                    this.$message.success();
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         },
         //树形转扁平
         setGroupOption(arr) {

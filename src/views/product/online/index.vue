@@ -117,7 +117,7 @@ import ImportExportPopup from '@/views/product/components/ImportExportPopup/inde
 import SetLunchHourModal from '@/views/product/components/SetLunchHourModal.vue';
 import MenuPreviewModal from '@/views/product/components/MenuPreviewModal.vue';
 
-import { langReplace } from '@/utils/tools';
+import { debounceFun, langReplace } from '@/utils/tools';
 import { localTimeFormat } from '@/utils/time';
 import { mapState } from 'vuex';
 
@@ -137,7 +137,6 @@ export default {
     data() {
         return {
             mealKeyword: '', //餐品搜索关键字
-            showTaxTips: false,
             formaSaleTime: ''
         };
     },
@@ -151,8 +150,9 @@ export default {
     },
     watch: {
         activeMenuId: {
-            handler(newVal, oldVal) {
+            handler(newVal) {
                 if (!newVal) return;
+                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
                 this.$store.dispatch('menuList/getMenuDetail');
                 this.$store.dispatch('menuList/getGroupsList');
                 this.$store.commit('mealList/SET_SEARCH_PARAMS', {
@@ -166,7 +166,6 @@ export default {
                         { column: 'id', asc: true }
                     ]
                 });
-                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
             }
         },
         menuSetDetail: {
@@ -221,10 +220,6 @@ export default {
         //发布更新
         releaseFun() {
             this.$refs.effectiveDate.visible = true;
-            // this.showTaxTips = true;
-            // setInterval(() => {
-            //     this.showTaxTips = false;
-            // }, 5000);
         },
         //导入导出
         ImportExport() {
@@ -239,6 +234,7 @@ export default {
         //切换分组，联动餐品列表
         updateActiveGroup(group) {
             if (!group) {
+                //分组为空，则清除餐品列表
                 this.$store.commit('mealList/SET_MEAL_LIST', []);
                 this.$store.commit('mealList/SET_SELECTED_MENU_NAME', '');
                 return;
@@ -284,7 +280,6 @@ export default {
                     this.$refs.addGroup.cancel();
                 })
                 .catch((error) => {
-                    console.log(error.msg);
                     this.$refs.addGroup.cancel();
                 });
         },
