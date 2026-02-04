@@ -228,7 +228,7 @@ export default {
             immediate: true
         },
         activeGroupId: {
-            async handler(newVal) {
+            handler() {
                 //切换分组时，所有选中数据清零
                 this.allTableChceked = [];
                 this.currentListId = [];

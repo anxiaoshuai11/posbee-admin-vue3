@@ -39,14 +39,14 @@ export default {
     mounted() {
         this.$nextTick(() => {
             const scrollableDiv = document.getElementById('scrollableDiv');
-            scrollableDiv.addEventListener('wheel', this.handleScroll);
+            scrollableDiv && scrollableDiv.addEventListener('wheel', this.handleScroll);
         });
     },
     beforeDestroy() {
         this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
         this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
         const scrollableDiv = document.getElementById('scrollableDiv');
-        scrollableDiv.removeEventListener('wheel', this.handleScroll);
+        scrollableDiv && scrollableDiv.removeEventListener('wheel', this.handleScroll);
     },
     methods: {
         deleteMenu() {

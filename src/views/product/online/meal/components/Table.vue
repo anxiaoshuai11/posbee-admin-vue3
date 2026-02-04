@@ -162,54 +162,22 @@ export default {
         };
     },
     watch: {
-        mealList: {
-            async handler(newVal) {
-                this.currentListId = newVal.map((item) => item.mealId);
-                this.tableChecked = this.allTableChceked.filter((mealId) => this.currentListId.includes(mealId));
-                let list = JSON.parse(JSON.stringify(newVal));
-                if (newVal && newVal.length) {
-                    await this.getMenuDetail();
-                }
-
-                list.map((item) => {
-                    item.dineIn = false;
-                    item.pickup = false;
-                    item.carPickUp = false;
-                    item.delivery = false;
-
-                    item.dineInDisabled = this.groupChannels.indexOf(14) === -1;
-                    item.pickupDisabled = this.groupChannels.indexOf(3) === -1;
-                    item.carPickUpDisabled = this.groupChannels.indexOf(4) === -1;
-                    item.deliveryDisabled = this.groupChannels.indexOf(2) === -1;
-
-                    item.channelIds.map((id) => {
-                        switch (id) {
-                            case 14:
-                                item.dineIn = true;
-                                break;
-                            case 2:
-                                item.delivery = true;
-                                break;
-                            case 3:
-                                item.pickup = true;
-                                break;
-                            case 4:
-                                item.carPickUp = true;
-                                break;
-                        }
-                    });
-                });
-                this.tableList = list;
-            },
-            immediate: true
-        },
         activeGroupId: {
             handler(newVal) {
                 //切换分组时，所有选中数据重置
                 this.allTableChceked = [];
                 this.currentListId = [];
                 this.tableChecked = [];
-            }
+                if (newVal) {
+                    this.$store.dispatch('mealList/getMealList').then(({ list }) => {
+                        this.handleMealList(newVal, list);
+                    });
+                } else {
+                    //如果分组id为null，则清空餐品列表
+                    this.tableList = [];
+                }
+            },
+            immediate: true
         },
         allTableChceked(newVal) {
             this.$store.commit('mealList/SET_MEAL_IDS', newVal);
@@ -245,12 +213,58 @@ export default {
     },
     created() {
         this.defaultColumns = this.tableColumns;
+        //刷新餐品数据
+        this.$bus.$on('updateOnlineMealList', () => {
+            this.$store.dispatch('mealList/getMealList').then(({ list }) => {
+                this.handleMealList(this.activeGroupId, list);
+            });
+        });
     },
-
+    beforeDestroy() {
+        this.$bus.$off('updateOnlineMealList');
+    },
     methods: {
+        async handleMealList(activeGroupId, mealList) {
+            this.currentListId = mealList.map((item) => item.mealId);
+            this.tableChecked = this.allTableChceked.filter((mealId) => this.currentListId.includes(mealId));
+            let newList = JSON.parse(JSON.stringify(mealList));
+            if (newList && newList.length) {
+                await this.getMenuDetail(activeGroupId);
+            }
+
+            newList.map((item) => {
+                item.dineIn = false;
+                item.pickup = false;
+                item.carPickUp = false;
+                item.delivery = false;
+
+                item.dineInDisabled = this.groupChannels.indexOf(14) === -1;
+                item.pickupDisabled = this.groupChannels.indexOf(3) === -1;
+                item.carPickUpDisabled = this.groupChannels.indexOf(4) === -1;
+                item.deliveryDisabled = this.groupChannels.indexOf(2) === -1;
+
+                item.channelIds.map((id) => {
+                    switch (id) {
+                        case 14:
+                            item.dineIn = true;
+                            break;
+                        case 2:
+                            item.delivery = true;
+                            break;
+                        case 3:
+                            item.pickup = true;
+                            break;
+                        case 4:
+                            item.carPickUp = true;
+                            break;
+                    }
+                });
+            });
+            this.tableList = newList;
+        },
         //获取菜单详情
-        async getMenuDetail() {
-            const res = await menu_detail(this.activeGroupId);
+        async getMenuDetail(activeGroupId) {
+            const res = await menu_detail(activeGroupId);
             if (res) {
                 const channels = res.channelList[2].child.filter((item) => item.isChange).map((item) => item.changeChannelOrderingId);
                 this.$store.commit('menuList/SET_GROUP_CHANNELS', channels);

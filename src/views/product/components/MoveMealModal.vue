@@ -2,7 +2,7 @@
     <Modal v-model="visible" :title="$t('moveItem')" size="lg" :confirm-text="$t('confirmBtn')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="d-flex justify-content-center align-items-center py-40">
             <b-col lg="9" md="10" sm="12">
-                <div class="mealWrp" v-html="langReplaceColor($t('selectMealNum'), String(meals.length))"></div>
+                <div class="mealWrp" v-html="langReplaceColor($t('selectMealNum'), String(mealIds.length))"></div>
                 <el-divider></el-divider>
                 <b-row class="mt-40">
                     <b-col lg="12" md="12" sm="12">
@@ -103,12 +103,13 @@ export default {
             let res = await menu_others_list(params);
             this.setGroupOption(res);
         },
-        submitFun() {
+        submitFun({ showSubmitLoading }) {
             if (this.$permissionIntercept(this.$route.name)) return;
             if (!this.group) {
                 this.$message.error(this.$t('placeholder.selectGroup'));
                 return;
             }
+            showSubmitLoading(true);
             meal_others_move({
                 mealIds: this.mealIds,
                 menuType: this.menuType,
@@ -116,31 +117,40 @@ export default {
                 oldMenuId: this.activeGroupId,
                 toMenuId: this.selectMenu.id,
                 merchantId: this.merchantDetail.merchantId
-            }).then((res) => {
-                const currentMenuId = this.activeMenuId;
-                if (currentMenuId === this.selectMenu.id) {
-                    this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', this.group.menuId);
-                    //保存查询参数修改
-                    this.$store.commit('mealList/SET_SEARCH_PARAMS', {
-                        menuId: this.group.menuId,
-                        pagination: {
-                            pageSize: 25,
-                            pageNum: 1
-                        },
-                        orders: [
-                            { column: 'sort', asc: true },
-                            { column: 'id', asc: true }
-                        ]
-                    });
-                    this.$store.dispatch('menuList/getGroupsList');
-                    this.$store.dispatch('mealList/getMealList');
-                } else {
-                    this.$store.commit('menuList/SET_ACTIVE_MENU_ID', this.selectMenu.id);
-                    this.$store.commit('menuList/SET_MOVED_GROUP_ID', this.group.menuId);
-                }
-                this.visible = false;
-                this.$message.success();
-            });
+            })
+                .then((res) => {
+                    const currentMenuId = this.activeMenuId;
+                    if (currentMenuId === this.selectMenu.id) {
+                        this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', this.group.menuId);
+                        //更新分组名称
+                        if (this.group?.name) {
+                            this.$store.commit('mealList/SET_SELECTED_MENU_NAME', this.group.name);
+                        }
+
+                        //保存查询参数修改
+                        this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                            menuId: this.group.menuId,
+                            pagination: {
+                                pageSize: 25,
+                                pageNum: 1
+                            },
+                            orders: [
+                                { column: 'sort', asc: true },
+                                { column: 'id', asc: true }
+                            ]
+                        });
+                        this.$store.dispatch('menuList/getGroupsList');
+                        this.$store.dispatch('mealList/getMealList');
+                    } else {
+                        this.$store.commit('menuList/SET_ACTIVE_MENU_ID', this.selectMenu.id);
+                        this.$store.commit('menuList/SET_MOVED_GROUP_ID', this.group.menuId);
+                    }
+                    this.visible = false;
+                    this.$message.success();
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         },
         selectedMenuFun() {
             this.$nextTick(() => {
