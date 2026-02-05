@@ -410,20 +410,17 @@ export default {
                     {
                         key: 'dineInTip',
                         eatWay: this.orderTypeOptions.dineIn || this.$t('dine'),
-                        tipOP: this.transformOptions(dineInOption),
-                        key: 'dineIn'
+                        tipOP: this.transformOptions(dineInOption)
                     },
                     {
                         key: 'deliveryTip',
                         eatWay: this.orderTypeOptions.delivery || this.$t('delivery'),
-                        tipOP: this.transformOptions(deliveryOption),
-                        key: 'delivery'
+                        tipOP: this.transformOptions(deliveryOption)
                     },
                     {
                         key: 'pickupTip',
                         eatWay: (this.orderTypeOptions.pickup || this.$t('pickup')) + '/' + (this.orderTypeOptions.curbside || this.$t('carPickUp')),
-                        tipOP: this.transformOptions(pickupOption),
-                        key: 'pickup'
+                        tipOP: this.transformOptions(pickupOption)
                     }
                 ];
                 this.calculateType = calculateType;
