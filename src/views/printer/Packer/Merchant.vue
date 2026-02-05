@@ -242,6 +242,7 @@ export default {
             this.contraction = val;
         },
         setTicketConfigFun(newVal) {
+            console.log('newVal====', newVal);
             //订单号
             this.$bus.$emit('updateTicketConfig', 'orderSort', {
                 showPart: newVal.includes('orderSort')
@@ -312,6 +313,7 @@ export default {
                 showPart: val,
                 ...obj
             });
+            this.stationChangeFun(this.otherChecked);
         },
         onlineOrderAllChange(val) {
             if (!val) {
@@ -325,6 +327,7 @@ export default {
                 showPart: val,
                 ...obj
             });
+            this.onlineOrderChangeFun(this.onlineOrderChecked);
         },
         stationChangeFun(newVal) {
             let obj = {};
