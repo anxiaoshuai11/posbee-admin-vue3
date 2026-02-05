@@ -333,6 +333,7 @@ export default {
             }
             //旧版本使用的是order模块，现在可以废弃
             this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: Object.values(obj).some((v) => v === true),
                 ...obj
             });
             //订单类型
@@ -378,6 +379,7 @@ export default {
             }
             //旧版本使用的是order模块，现在可以废弃
             this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: Object.values(obj).some((v) => v === true),
                 ...obj
             });
 

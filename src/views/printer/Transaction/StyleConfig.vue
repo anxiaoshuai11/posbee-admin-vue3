@@ -249,9 +249,7 @@ export default {
                 delete obj.deviceName;
             }
             this.$bus.$emit('updateTicketConfig', 'order', {
-                ...obj
-            });
-            this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: Object.values(obj).some((v) => v === true),
                 ...obj
             });
             //订单号
