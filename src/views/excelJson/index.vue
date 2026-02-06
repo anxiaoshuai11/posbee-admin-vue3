@@ -12,12 +12,25 @@
                 :auto-upload="false"
             >
                 <el-button size="small" type="primary">导入 Excel</el-button>
-                <div slot="tip" class="el-upload__tip mt-16">请上传 Excel 文件（格式：key、中文、英文）</div>
+                <div slot="tip" class="el-upload__tip mt-16">请上传 Excel 文件（格式：key、中文、英文、西班牙语）</div>
             </el-upload>
         </div>
 
+        <!-- 重复 key 提示 -->
+        <el-alert v-if="duplicateKeys.length > 0" class="mt-16" type="warning" :closable="false" show-icon>
+            <template slot="title">
+                <span>检测到重复的 key（共 {{ duplicateKeys.length }} 个），以下 key 在 Excel 中出现多次，仅保留最后一次的值：</span>
+            </template>
+            <div class="duplicate-list mt-12">
+                <div v-for="(item, index) in duplicateKeys" :key="index" class="duplicate-item">
+                    <strong>{{ item.key }}</strong>
+                    <span class="ml-8">— 出现在第 {{ item.rows.join('、') }} 行</span>
+                </div>
+            </div>
+        </el-alert>
+
         <b-row v-if="zhJsonStr || enJsonStr" class="mt-24">
-            <b-col cols="12" md="6" class="mb-24">
+            <b-col cols="8" md="4" class="mb-24">
                 <div class="json-container">
                     <div class="d-flex justify-content-between align-items-center mb-16">
                         <h5 class="mb-0">中文 JSON</h5>
@@ -26,13 +39,22 @@
                     <pre class="json-display">{{ zhJsonStr }}</pre>
                 </div>
             </b-col>
-            <b-col cols="12" md="6" class="mb-24">
+            <b-col cols="8" md="4" class="mb-24">
                 <div class="json-container">
                     <div class="d-flex justify-content-between align-items-center mb-16">
                         <h5 class="mb-0">英文 JSON</h5>
                         <b-button variant="outline-primary" size="sm" @click="copyJson('en')">复制</b-button>
                     </div>
                     <pre class="json-display">{{ enJsonStr }}</pre>
+                </div>
+            </b-col>
+            <b-col cols="8" md="4" class="mb-24">
+                <div class="json-container">
+                    <div class="d-flex justify-content-between align-items-center mb-16">
+                        <h5 class="mb-0">西班牙语 JSON</h5>
+                        <b-button variant="outline-primary" size="sm" @click="copyJson('es')">复制</b-button>
+                    </div>
+                    <pre class="json-display">{{ esJsonStr }}</pre>
                 </div>
             </b-col>
         </b-row>
@@ -55,8 +77,11 @@ export default {
             fileTemp: null,
             zhJson: {},
             enJson: {},
+            esJson: {},
             zhJsonStr: '',
-            enJsonStr: ''
+            enJsonStr: '',
+            esJsonStr: '',
+            duplicateKeys: [] // 重复的 key：{ key, rows: [行号...] }
         };
     },
     methods: {
@@ -65,6 +90,8 @@ export default {
             this.fileListUpload = fileList;
             this.zhJsonStr = '';
             this.enJsonStr = '';
+            this.esJsonStr = '';
+            this.duplicateKeys = [];
         },
         handleChange(file, fileList) {
             this.fileTemp = file.raw;
@@ -102,12 +129,28 @@ export default {
                         range: 1 // 跳过第一行（表头）
                     });
 
+                    // 先收集所有 key 及出现行号，检测重复
+                    const keyToRows = {}; // key -> [行号...]，Excel 行号从 1 起，第 1 行为表头
+                    outdata.forEach((item, index) => {
+                        if (item.A) {
+                            const key = String(item.A).trim();
+                            if (!keyToRows[key]) keyToRows[key] = [];
+                            keyToRows[key].push(index + 2); // 表头占第 1 行，数据从第 2 行起
+                        }
+                    });
+                    const duplicateKeysList = Object.keys(keyToRows)
+                        .filter((k) => keyToRows[k].length > 1)
+                        .map((key) => ({ key, rows: keyToRows[key] }));
+                    that.duplicateKeys = duplicateKeysList;
+
                     let zh_json = {};
                     let en_json = {};
+                    let es_json = {};
                     outdata.forEach((item) => {
                         if (item.A) {
                             zh_json[String(item.A).trim()] = item.B ? String(item.B).trim() : ''; // A列为key  B列为中文
                             en_json[String(item.A).trim()] = item.C ? String(item.C).trim() : ''; // A列为key  C列为英文
+                            es_json[String(item.A).trim()] = item.D ? String(item.D).trim() : ''; // A列为key  D列为西班牙语
                         }
                     });
 
@@ -166,12 +209,40 @@ export default {
                             en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]));
                         }
                     }
+                    // 处理嵌套 JSON - 英文
+                    let json_child3 = {};
+                    for (const key in es_json) {
+                        if (key.includes('.')) {
+                            // 是否是嵌套json
+                            json_child3[key] = JSON.parse(JSON.stringify(es_json[key]));
+                            delete es_json[key];
+                        }
+                    }
+                    for (const key in json_child3) {
+                        let name = key.split('.')[0]; // templete
+                        let name_key = key.split('.')[1]; // reply
+                        let find = false;
+                        if (es_json[name]) {
+                            find = true;
 
+                            if (!es_json[name][name_key]) {
+                                es_json[name][name_key] = JSON.parse(JSON.stringify(json_child3[key]));
+                            }
+                            delete json_child3[key];
+                        }
+                        if (!find) {
+                            find = false;
+                            es_json[name] = {};
+                            es_json[name][name_key] = JSON.parse(JSON.stringify(json_child3[key]));
+                        }
+                    }
                     // 保存到 data 中
                     that.zhJson = zh_json;
                     that.enJson = en_json;
+                    that.esJson = es_json;
                     that.zhJsonStr = JSON.stringify(zh_json, null, 2);
                     that.enJsonStr = JSON.stringify(en_json, null, 2);
+                    that.esJsonStr = JSON.stringify(es_json, null, 2);
                     that.$message.success('解析成功');
                 } catch (error) {
                     that.$message.error('解析失败：' + error.message);
@@ -185,7 +256,14 @@ export default {
             reader.readAsArrayBuffer(file);
         },
         copyJson(type) {
-            const jsonStr = type === 'zh' ? this.zhJsonStr : this.enJsonStr;
+            let jsonStr = '';
+            if (type === 'zh') {
+                jsonStr = this.zhJsonStr;
+            } else if (type === 'en') {
+                jsonStr = this.enJsonStr;
+            } else if (type === 'es') {
+                jsonStr = this.esJsonStr;
+            }
             if (!jsonStr) {
                 this.$message.error('没有可复制的内容');
                 return;
@@ -222,6 +300,19 @@ export default {
     border-radius: 4px;
     padding: 16px;
     height: 100%;
+}
+
+.duplicate-list {
+    font-size: 13px;
+}
+.duplicate-item {
+    margin-bottom: 6px;
+}
+.duplicate-item:last-child {
+    margin-bottom: 0;
+}
+.ml-8 {
+    margin-left: 8px;
 }
 
 .json-display {

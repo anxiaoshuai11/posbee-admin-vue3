@@ -132,6 +132,10 @@ export const foregroundTest = {
             if (!diningOptionDom && orderMsgType !== 1) {
                 diningOptionDom = `<span style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px">Delivery</span>`;
             }
+            //staion的话要打印dinein
+            if (orderMsgType === 1) {
+                diningOptionDom = `<div style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px;text-align: right;">DINEIN</div>`;
+            }
 
             //小计
             let subtotal = '';
@@ -465,7 +469,6 @@ export const foregroundTest = {
             } else if (orderMsgType === 3) {
                 orderingChannelText = 'UberEats';
             }
-
             return {
                 emailInfo: '',
                 updateInfo: '',

@@ -111,6 +111,11 @@ export const kitchenLogic = {
             let obj = this.selectLanguageList.find((item) => item.code === 'zh_hans');
             return Boolean(obj);
         },
+        //西班牙语言
+        es() {
+            let obj = this.selectLanguageList.find((item) => item.code === 'es');
+            return Boolean(obj);
+        },
         diy() {
             let obj = this.selectLanguageList.find((item) => item.code === 'diy');
             return Boolean(obj);

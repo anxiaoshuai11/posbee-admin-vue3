@@ -137,6 +137,10 @@ export const kitchenTest = {
             if (!diningOptionDom && orderMsgType !== 1) {
                 diningOptionDom = `<span style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px">Delivery</span>`;
             }
+            //staion的话要打印dinein
+            if (orderMsgType === 1) {
+                diningOptionDom = `<div style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px;text-align: right;">DINEIN</div>`;
+            }
             if (!footerDiningDom) {
                 footerDiningDom = `<span style="font-size:${this.fontSizeFun(config.footer.size_2_0)}px">Delivery</span>`;
             }

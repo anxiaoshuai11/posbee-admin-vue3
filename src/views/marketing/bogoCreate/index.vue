@@ -38,6 +38,13 @@
                                 </b-form-group>
                             </b-col>
                         </b-row>
+                        <b-row>
+                            <b-col lg="12" md="12" sm="12">
+                                <b-form-group label-cols="2" :label="$t('promotionNameSpanish')">
+                                    <b-form-input v-trim v-model="form.esName" maxlength="50" :disabled="isDisabled" />
+                                </b-form-group>
+                            </b-col>
+                        </b-row>
                         <div class="line"></div>
                         <div class="mt-40 fw-700">{{ $t('promotionRules') }}</div>
                         <!-- 折扣率（本期不做） -->
@@ -288,6 +295,7 @@ export default {
             form: {
                 enName: '',
                 zhName: '',
+                esName: '',
                 activityEnable: 1,
                 alwaysEnable: 1,
                 bogoRangeEquals: 1, //赠送的餐品范围=购买的餐品范围 0:否 1:是
@@ -437,6 +445,7 @@ export default {
                 this.form.activityEnable = res.activityEnable;
                 this.form.enName = res.enName;
                 this.form.zhName = res.zhName;
+                this.form.esName = res.esName;
                 this.form.discountValue = res.discountValue;
                 this.form.alwaysEnable = res.alwaysEnable;
                 this.form.bogoRangeEquals = res.bogoRangeEquals;
