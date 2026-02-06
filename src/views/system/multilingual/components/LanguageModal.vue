@@ -47,8 +47,9 @@ export default {
     },
     data() {
         this.codeOptions = [
-            { code: 'zh-hans', codeText: 'zh-hans', name: this.$t('zh-hans') },
-            { code: 'en', codeText: 'en', name: 'English' },
+            { code: 'zh-hans', codeText: '简体中文', name: this.$t('zh-hans') },
+            { code: 'en', codeText: 'English', name: 'English' },
+            { code: 'es', codeText: 'Español', name: 'Español' },
             { code: 'diy', codeText: this.$t('diy'), name: this.$t('diy') }
         ];
         return {
@@ -120,7 +121,7 @@ export default {
             if (code === 'diy') {
                 return this.$t('diy');
             }
-            return code ? code : this.$t('selectLangPlease');
+            return code ? this.codeOptions.find((option) => option.code === code)?.codeText : this.$t('selectLangPlease');
         },
         submitFun({ showSubmitLoading }) {
             showSubmitLoading(true);

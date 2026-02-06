@@ -40,6 +40,13 @@
                         </b-row>
                         <b-row>
                             <b-col lg="12" md="12" sm="12">
+                                <b-form-group label-cols="2" :label="$t('promotionNameSpanish')">
+                                    <b-form-input v-trim v-model="form.esName" maxlength="50" :disabled="isDisabled" />
+                                </b-form-group>
+                            </b-col>
+                        </b-row>
+                        <b-row>
+                            <b-col lg="12" md="12" sm="12">
                                 <b-form-group label-cols="2">
                                     <template #label>
                                         <div class="label-required">
@@ -203,6 +210,7 @@ export default {
                 id: '',
                 enName: '',
                 zhName: '',
+                esName: '',
                 discountRate: '',
                 activityCrowd: 1,
                 customizationUpSellDTOList: []
@@ -291,6 +299,7 @@ export default {
                 this.form.id = res.id;
                 this.form.enName = res.enName;
                 this.form.zhName = res.zhName;
+                this.form.esName = res.esName;
                 this.form.activityCrowd = res.activityCrowd;
                 this.startDay = Date.intlDateTimeFormat({ timestamp: res.startDay, format: 'MM/DD/YYYY' });
                 this.endDay = Date.intlDateTimeFormat({ timestamp: res.endDay, format: 'MM/DD/YYYY' });
@@ -375,6 +384,7 @@ export default {
                     activityTimes: JSON.stringify([{ startTime: startTime, endTime: endTime }]),
                     zhName: this.form.zhName,
                     enName: this.form.enName,
+                    esName: this.form.esName,
                     merchantFreeItemRulesList: customizationUpSellDTOList
                 };
                 this.submitLoading = true;

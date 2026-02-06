@@ -87,10 +87,10 @@
                     <div class="d-flex justify-content-between" v-if="tranId.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranId[`size_1_${zh_hans_id}`], tranId)">交易ID</span>
-                            <span v-if="english || diy" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
                         </div>
                         <div v-else>
-                            <span v-if="english || diy" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
                             <span v-if="zhHans" :style="setFontSize(tranId[`size_1_${zh_hans_id}`], tranId)">交易ID</span>
                         </div>
                         <div :style="setFontSize(tranId.size_1_0, tranId)">A000000031010</div>
@@ -98,10 +98,10 @@
                     <div class="d-flex justify-content-between" v-if="tranTime.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranTime[`size_1_${zh_hans_id}`], tranTime)">交易时间</span>
-                            <span v-if="english || diy" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
                         </div>
                         <div v-else>
-                            <span v-if="english || diy" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
                             <span v-if="zhHans" :style="setFontSize(tranTime[`size_1_${zh_hans_id}`], tranTime)">交易时间</span>
                         </div>
                         <div :style="setFontSize(tranTime.size_1_0, tranTime)">09/25/2024 10:37 AM</div>
@@ -109,10 +109,10 @@
                     <div class="d-flex justify-content-between" v-if="tranPayMethod.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranPayMethod[`size_1_${zh_hans_id}`], tranPayMethod)">支付方式</span>
-                            <span v-if="english || diy" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
                         </div>
                         <div v-else>
-                            <span v-if="english || diy" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
                             <span v-if="zhHans" :style="setFontSize(tranPayMethod[`size_1_${zh_hans_id}`], tranPayMethod)">支付方式</span>
                         </div>
                         <div :style="setFontSize(tranPayMethod.size_1_0, tranPayMethod)">Card</div>
@@ -126,21 +126,21 @@
                         <div class="font-weight-bolder">
                             <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">刷卡信息</div>
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
                             </div>
                             <div v-else class="d-flex">
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">刷卡信息</div>
                             </div>
                         </div>
                         <div>
                             <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">卡号</div>
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
                                 <div class="align-content-center">:****8797</div>
                             </div>
                             <div v-else class="d-flex">
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">卡号</div>
                                 <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">:****8797</div>
                             </div>
@@ -148,11 +148,11 @@
                         <div>
                             <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">授权码</div>
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
                                 <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">: 02455R</div>
                             </div>
                             <div v-else class="d-flex">
-                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
+                                <div v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
                                 <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">授权码</div>
                                 <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">: 02455R</div>
                             </div>
@@ -164,10 +164,10 @@
                     <div class="d-flex justify-content-between font-weight-bolder">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
-                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
                         </div>
                         <div v-else>
-                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                            <span v-if="english || diy || es" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
                             <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
                         </div>
                         <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$50.00</div>
@@ -368,6 +368,11 @@ export default {
         },
         zhHans() {
             let obj = this.selectLanguageList.find((item) => item.code === 'zh_hans');
+            return Boolean(obj);
+        },
+        //西班牙语言
+        es() {
+            let obj = this.selectLanguageList.find((item) => item.code === 'es');
             return Boolean(obj);
         },
         diy() {
