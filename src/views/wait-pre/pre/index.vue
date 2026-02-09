@@ -20,7 +20,7 @@
 <script>
 import { get_generate_short_link } from '@/api/modules/common';
 import ReservationList from './list/index.vue';
-import BaseSetting from './base-setting/index.vue';
+import BaseSetting from './baseSetting/index.vue';
 import { domainNameList } from '@/dictionary/domain';
 import SMS from './SMS/index.vue';
 import { mapState } from 'vuex';

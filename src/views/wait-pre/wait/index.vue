@@ -21,7 +21,7 @@
 <script>
 import { get_generate_short_link } from '@/api/modules/common';
 import WaitList from './list/index.vue';
-import BaseSetting from './base-setting/index.vue';
+import BaseSetting from './baseSetting/index.vue';
 import SMS from './SMS/index.vue';
 import SendMsg from './send-msg/index.vue';
 import { mapState } from 'vuex';
