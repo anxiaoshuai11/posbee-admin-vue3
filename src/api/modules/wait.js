@@ -451,3 +451,12 @@ export function wait_timer_again(data) {
         data
     });
 }
+
+//保存切换模式时需要登录开关
+export function wait_model_enable_setting(data) {
+    return request({
+        url: 'merchant/model/enable/setting',
+        method: 'PUT',
+        data
+    });
+}

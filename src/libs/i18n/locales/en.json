@@ -3034,7 +3034,7 @@
   "vipGreeting": "Hello, VIP Member!",
   "orderingAvailable": "Orderable",
   "orderingUnavailableWithAuth": "Not Orderable (Authorization Required)",
-  "modeSwitchRequireLogin": "Login required to switch mode.",
+  "modeSwitchRequireLogin": "Login required to switch mode",
   "modeSwitchNoLoginAfterDisabled": "No login needed when switching between merchant and customer sides after closure.",
   "priceAdjustment": "Price Adjustment",
   "setPassword": "",

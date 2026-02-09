@@ -10,11 +10,12 @@
         <!--线上等位设置-->
         <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineWaitlistSet')"></LineTitle>
-            <div class="mt-2 mb-32 pb-36 pt-36 d-flex color333 flex-start border-b">
+            <div class="mt-2 pt-36 d-flex color333 flex-start">
                 <!--在线等位功能开关-->
                 <span class="mr-1">{{ $t('onlineAllelicSwitch') }}</span>
                 <b-form-checkbox v-model="waitSwitch" name="check-button" v-permiss="$route.name" switch inline @change="waitSwitchChange"></b-form-checkbox>
             </div>
+            <hr class="invoice-spacing my-24" />
             <span class="mr-1">{{ $t('onlineWaitlistTimeLimit') }}</span>
             <div class="mt-2 color333">
                 <b-row class="mt-2">
@@ -37,7 +38,15 @@
             <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
             <div class="mt-2 font-small-2 color999">{{ $t('waitLimitRemark') }}</div>
             <!--保存-->
-            <b-button class="w-94 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
+            <b-button class="mt-20" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
+            <hr class="invoice-spacing my-24" />
+            <!-- 切换模式时需要登录-->
+            <div class="mt-40 d-flex align-items-center">
+                <span class="mr-12">{{ $t('modeSwitchRequireLogin') }}</span>
+                <b-form-checkbox v-model="modelLoginEnable" name="wait-login" switch inline></b-form-checkbox>
+            </div>
+            <div class="color999 font-small-3 mt-12">{{ $t('modeSwitchNoLoginAfterDisabled') }}</div>
+            <SubmitButton class="mt-12" :loading.sync="loginSettingLoading" @click="loginBeforeModeSave"></SubmitButton>
         </div>
         <!--添加等位页的选项设置-->
         <WaitConfig></WaitConfig>
@@ -53,7 +62,7 @@ import WaitConfig from './components/WaitConfig';
 import PcSet from './components/pcSet';
 import MobileSet from './components/MobileSet';
 import { mapState } from 'vuex';
-import { get_wait_base_setting, set_wait_online_open, set_wait_timer, merchant_business, get_wait_setting_party } from '@/api/modules/wait';
+import { get_wait_base_setting, set_wait_online_open, set_wait_timer, merchant_business, get_wait_setting_party, wait_model_enable_setting } from '@/api/modules/wait';
 import { businessHours } from '@/mixins/businessHours';
 
 export default {
@@ -85,7 +94,10 @@ export default {
                 { tableName: 'large', serialName: 'C', minNum: 6, maxNum: 8 }
             ],
             curIndex: 0,
-            screenWidth: 0
+            screenWidth: 0,
+            loginSettingLoading: false,
+            //切换模式时需要登录
+            modelLoginEnable: false
         };
     },
     computed: {
@@ -187,6 +199,7 @@ export default {
                 if (weekAvailableTimeVO.hasOwnProperty('1')) {
                     this.setWeekAvailableTimeVO(weekAvailableTimeVO);
                 }
+                this.modelLoginEnable = res.modelLoginEnable === 1;
             });
         },
         //在线等位开关设置
@@ -217,6 +230,23 @@ export default {
                     });
                 }
             });
+        },
+        loginBeforeModeSave({ showSubmitLoading }) {
+            showSubmitLoading(true);
+            let params = {
+                merchantId: this.merchantDetail.merchantId,
+                modelLoginEnable: this.modelLoginEnable ? 1 : 0
+            };
+            wait_model_enable_setting(params)
+                .then(() => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.modelLoginEnable = !this.modelLoginEnable;
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
+                });
         }
     }
 };
