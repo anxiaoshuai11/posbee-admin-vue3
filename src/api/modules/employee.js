@@ -81,6 +81,15 @@ export function get_pin_value(params) {
     });
 }
 
+//保存coupon-setting
+export function save_coupon_setting(data) {
+    return request({
+        url: 'merchant/pos/coupon/setting',
+        method: 'POST',
+        data
+    });
+}
+
 //获取考勤列表
 export function get_account_clock_list(data) {
     return request({

@@ -7,7 +7,11 @@
                 </svg>
                 <h2 class="title">{{ $t('couponText') }}</h2>
             </div>
-            <b-button variant="primary" v-if="couponList.length > 0" @click="$refs.AddCoupon.open()">{{ $t('addCoupon') }}</b-button>
+
+            <div class="d-flex align-items-center">
+                <feather-icon icon="SettingsIcon" size="26" class="settings-icon" @click="openSettingsModal" />
+                <b-button variant="primary" v-if="couponList.length > 0" @click="$refs.AddCoupon.open()">{{ $t('addCoupon') }}</b-button>
+            </div>
         </div>
 
         <div class="default-card pb-20 mt-1 flex-grow-1 d-flex flex-column justify-content-between">
@@ -76,6 +80,16 @@
         </div>
         <!-- 添加优惠券 -->
         <AddCoupon ref="AddCoupon" :timezoneOptions="timezoneOptions" @confirm="addCouponSubmit"></AddCoupon>
+        <Modal v-model="settingsModalVisible" :title="$t('couponSetting')" width="600px" @confirm="saveSettings" @cancel="settingsModalVisible = false">
+            <div class="mt-10">
+                <div class="mr-10">{{ $t('showCouponOnline') }}</div>
+                <b-form-radio-group class="mt-10" v-model="couponOoShowType" :options="modeOptions" />
+            </div>
+            <div class="couponUsageMethod">
+                <div class="mr-10">{{ $t('couponUsageMethod') }}</div>
+                <b-form-radio-group class="mt-10" v-model="couponUseType" :options="methodOptions" />
+            </div>
+        </Modal>
     </div>
 </template>
 <script>
@@ -84,11 +98,21 @@ import { coupon_list, add_coupon, update_coupon, del_coupon } from '@/api/module
 import { mapState } from 'vuex';
 import { get_dict } from '@/api/modules/common';
 import dayjs from 'dayjs';
-
+import i18n from '@/libs/i18n';
+import { save_coupon_setting, get_pin_value } from '@/api/modules/employee';
 export default {
     name: 'coupon',
     components: { AddCoupon },
     data() {
+        this.modeOptions = [
+            { text: i18n.t('visibleAllCustomer'), value: 1 },
+            { text: i18n.t('visibleMembers'), value: 2 },
+            { text: i18n.t('hiddenFromAll'), value: 3 }
+        ];
+        this.methodOptions = [
+            { text: i18n.t('couponMemberView'), value: 1 },
+            { text: i18n.t('couponCodeHidden'), value: 2 }
+        ];
         return {
             // 优惠券列表
             couponList: [],
@@ -111,7 +135,10 @@ export default {
             },
             orderBy: 'create_time desc',
             unactive: true,
-            timezoneOptions: []
+            timezoneOptions: [],
+            settingsModalVisible: false,
+            couponOoShowType: 1,
+            couponUseType: 1
         };
     },
     computed: {
@@ -140,6 +167,7 @@ export default {
     },
     mounted() {
         this.getCouponList();
+        this.getSettings();
         get_dict({ code: 'TIME_ZONE' }).then((res) => {
             this.timezoneOptions = res.codeValue;
         });
@@ -294,6 +322,28 @@ export default {
             this.orderBy = 'status';
             this.unactive = false;
             this.getCouponList();
+        },
+        openSettingsModal() {
+            this.settingsModalVisible = true;
+        },
+        saveSettings() {
+            save_coupon_setting({
+                couponOoShowType: this.couponOoShowType,
+                couponUseType: this.couponUseType,
+                merchantId: this.merchantDetail.merchantId
+            }).then((res) => {
+                this.$message.success();
+                this.getSettings();
+                this.settingsModalVisible = false;
+            });
+        },
+        getSettings() {
+            get_pin_value({
+                merchantId: this.merchantDetail.merchantId
+            }).then((res) => {
+                this.couponOoShowType = res.couponOoShowType;
+                this.couponUseType = res.couponUseType;
+            });
         }
     }
 };
@@ -301,6 +351,7 @@ export default {
 <style scoped lang="scss">
 .cursor-pointer {
     display: flex;
+
     .title {
         font-weight: bold;
         margin-top: 5px;
@@ -312,5 +363,14 @@ export default {
     width: 32px;
     height: 24px;
     margin-left: 6px;
+}
+
+.settings-icon {
+    color: #333333;
+    margin-right: 30px;
+    cursor: pointer;
+}
+.couponUsageMethod {
+    margin-top: 50px;
 }
 </style>
