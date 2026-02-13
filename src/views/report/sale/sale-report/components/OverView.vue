@@ -288,6 +288,15 @@
                         <span>{{ dealPrice(saleDatas.amountCollected) }}</span>
                     </b-td>
                 </b-tr>
+                <!-- CC Tip Out -->
+                <b-tr class="tr-style" v-if="saleDatas.creditCardTipOut">
+                    <b-td class="col-two">
+                        {{ $t('ccTipOut') }}
+                    </b-td>
+                    <b-td class="alignRight">
+                        <span>{{ dealPrice(saleDatas.creditCardTipOut) }}</span>
+                    </b-td>
+                </b-tr>
                 <!-- 支付小费 -->
                 <b-tr class="tr-style">
                     <b-td class="col-two">

@@ -7,21 +7,24 @@
             <b-table-simple responsive outlined borderless :style="tableData.length <= 0 ? 'margin: 0' : ''">
                 <b-thead>
                     <b-tr>
-                        <b-th v-for="(it, index) in titleList" :key="index" class="th-font w-20" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : 'alignCenter'">
+                        <b-th v-for="(it, index) in titleList" :key="index" class="th-font w-d7" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : ''">
                             {{ it.title }}
+                            <TextPopoverTips v-if="it.tips" :label="''" :value="`cardEquip-${it.tips}-${index}`" :text-tips="it.tips" />
                         </b-th>
                     </b-tr>
                 </b-thead>
                 <b-tbody>
                     <!--总销售额-->
                     <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['合计', 'Total'].includes(item.deviceSn) ? 'bold-tr' : ''">
-                        <b-td class="col-two w-20">
+                        <b-td class="col-two w-d7">
                             {{ item.deviceSn }}
                         </b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.orderAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.refundAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.tipAmount) }}</b-td>
-                        <b-td class="alignRight w-20">{{ dealPrice(item.paidAmount) }}</b-td>
+                        <b-td class="w-d7">{{ dealPrice(item.orderAmount) }}</b-td>
+                        <b-td class="w-d7">{{ dealPrice(item.refundAmount) }}</b-td>
+                        <b-td class="w-d7">{{ dealPrice(item.netAmount) }}</b-td>
+                        <b-td class="w-d7">{{ dealPrice(item.gratuityAmount) }}</b-td>
+                        <b-td class="w-d7">{{ dealPrice(item.tipAmount) }}</b-td>
+                        <b-td class="w-d7 alignRight">{{ dealPrice(item.paidAmount) }}</b-td>
                     </b-tr>
                 </b-tbody>
             </b-table-simple>
@@ -43,9 +46,10 @@
 import { mapState } from 'vuex';
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate.js';
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 
 export default {
-    components: { Title },
+    components: { Title, TextPopoverTips },
     props: {
         tableData: {
             type: Array,
@@ -56,13 +60,22 @@ export default {
         tableData: {
             handler(newVal) {
                 this.transChange();
-            }
+            },
+            immediate: true
         }
     },
     data() {
         return {
             mobileData: [],
-            titleList: [{ title: this.$t('project') }, { title: this.$t('saleAmount') }, { title: this.$t('refundFee') }, { title: this.$t('tip') }, { title: this.$t('reallyAmount') }],
+            titleList: [
+                { title: this.$t('project') },
+                { title: this.$t('transactionAmount') },
+                { title: this.$t('refundFee') },
+                { title: this.$t('netCardAmount'), tips: 'netCardAmountTips' },
+                { title: 'Gratuity' },
+                { title: this.$t('tip') },
+                { title: this.$t('reallyAmount'), tips: 'cardDeviceReallyAmountTips' }
+            ],
             moduleShow: true
         };
     },
@@ -78,8 +91,10 @@ export default {
                 list[0][`item${index}`] = item.deviceSn;
                 list[1][`item${index}`] = this.dealPrice(item.orderAmount);
                 list[2][`item${index}`] = this.dealPrice(item.refundAmount);
-                list[3][`item${index}`] = this.dealPrice(item.tipAmount);
-                list[4][`item${index}`] = this.dealPrice(item.paidAmount);
+                list[3][`item${index}`] = this.dealPrice(item.netAmount);
+                list[4][`item${index}`] = this.dealPrice(item.gratuityAmount);
+                list[5][`item${index}`] = this.dealPrice(item.tipAmount);
+                list[6][`item${index}`] = this.dealPrice(item.paidAmount);
             });
             this.mobileData = list;
         },
