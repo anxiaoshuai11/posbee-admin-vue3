@@ -3058,6 +3058,9 @@
   "netCardAmount": "Net Collected",
   "ccTipOut": "Credit Crad Tip Out",
   "currentNoSetPermission": "This account is not authorized to log in.",
+  "netCardAmountTips": "Total card amount after deducting tips and Gratuity (Net Collected = Gross Amount - Refund - Gratuity - Tips)",
+  "cardDeviceReallyAmountTips": "Total amount actually collected, including tips and Gratuity (Amount Collected = Net Collected + Gratuity + Tips)",
+  "currentNoPermission": "This account currently has no permission.",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

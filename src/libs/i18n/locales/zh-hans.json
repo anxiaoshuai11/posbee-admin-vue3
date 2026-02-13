@@ -3012,7 +3012,7 @@
   "storeList": "门店列表",
   "uploadFileSizeLimit": "{xxx} 文件大小限制为 {xxx}",
   "uploadFileTypeSupported": "{xxx} 文件类型不支持",
-  "storeNameOrIdQuery": "门店名称/门店ID查询",
+  "storeNameOrIdQuery": "门店名称/MID查询",
   "selfOrderReady": "{x}：订单已准备就绪，自动发送该信息",
   "rewardsPageSettings": "在线点餐奖励页设置",
   "rewardsPageSettingsToast": "店内积分、优惠券、活动整合页面",
@@ -3058,6 +3058,9 @@
   "netCardAmount": "净刷卡额",
   "ccTipOut": "小费预扣",
   "currentNoSetPermission": "当前账号无权限登录",
+  "netCardAmountTips": "扣除小费和Gratuity后的刷卡总金额（净刷卡额 = 交易总额 - 退款金额 - Gratuity - 小费）",
+  "cardDeviceReallyAmountTips": "实际收到的刷卡总金额，包含小费和Gratuity（实收金额 = 净刷卡额 + Gratuity + 小费）",
+  "currentNoPermission": "当前账号暂无权限",
   "placeholder": {
     "nameAndMobile": "客户名称/电话",
     "startAndEndTime": "请选择开始时间 ~ 结束时间",

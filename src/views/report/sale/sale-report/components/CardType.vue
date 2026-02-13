@@ -8,7 +8,7 @@
             <b-table-simple responsive outlined borderless :style="tableData.length <= 0 ? 'margin: 0' : ''">
                 <b-thead>
                     <b-tr>
-                        <b-th v-for="(it, index) in titleList" :key="index" class="th-font w-20" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : 'alignCenter'">
+                        <b-th v-for="(it, index) in titleList" :key="index" class="th-font w-d6" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : ''">
                             {{ it.title }}
                         </b-th>
                     </b-tr>
@@ -16,18 +16,18 @@
                 <b-tbody>
                     <!--总销售额-->
                     <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.cardType) ? 'bold-tr' : ''">
-                        <b-td class="col-two w-20">
+                        <b-td class="col-two w-d6">
                             {{ item.cardType }}
                         </b-td>
-                        <b-td class="alignCenter w-20">
+                        <b-td class="w-d6">
                             {{ item.orderCount }}
                         </b-td>
-                        <b-td class="alignCenter w-20">
+                        <b-td class="w-d6">
                             {{ item.orderNum }}
                         </b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.totalAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">{{ dealPrice(item.refundAmount) }}</b-td>
-                        <b-td class="alignRight w-20">{{ dealPrice(item.actualAmount) }}</b-td>
+                        <b-td class="w-d6">{{ dealPrice(item.totalAmount) }}</b-td>
+                        <b-td class="w-d6">{{ dealPrice(item.refundAmount) }}</b-td>
+                        <b-td class="alignRight w-d6">{{ dealPrice(item.actualAmount) }}</b-td>
                     </b-tr>
                 </b-tbody>
             </b-table-simple>
