@@ -1,8 +1,9 @@
 <template>
-    <b-nav-item-dropdown id="dropdown-grouped" variant="link" class="dropdown-language mr-1" right>
+    <b-nav-item-dropdown id="dropdown-grouped" variant="link" class="dropdown-language mr-1" right no-caret>
         <template #button-content>
             <b-img :src="currentLocale.img" height="14px" width="22px" :alt="currentLocale.locale" />
             <span class="ml-50 text-body xs-dis-none">{{ currentLocale.name }}</span>
+            <i class="el-icon-arrow-down locale-arrow-icon"></i>
         </template>
         <b-dropdown-item v-for="localeObj in locales" :key="localeObj.locale" @click="changeI18Fun(localeObj)">
             <b-img :src="localeObj.img" height="14px" width="22px" :alt="localeObj.locale" />
@@ -78,4 +79,10 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped lang="scss">
+.locale-arrow-icon {
+    margin-left: 4px;
+    font-size: 12px;
+    color: #6e6b7b;
+}
+</style>

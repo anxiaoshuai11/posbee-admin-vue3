@@ -126,6 +126,7 @@ import QRCode from 'qrcode';
 import { domainNameList } from '@/dictionary/domain';
 import { get_generate_short_link } from '@/api/modules/common';
 import { downLoadImage } from '@/utils/export';
+import { checkPermissionWithToast } from '@/utils/permission';
 export default {
     components: {
         NotificationMethod,
@@ -222,7 +223,12 @@ export default {
         shareLinkModalFun() {
             this.$refs.ShareLinkModal.visible = true;
         },
-        toTicketPage() {
+        async toTicketPage() {
+            // 检查打印权限，如果没有权限则显示提示并阻止跳转
+            if (!(await checkPermissionWithToast('MERCHANTPOWER_PRINTER'))) {
+                return;
+            }
+
             if (this.hasDataChanged) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,

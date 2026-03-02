@@ -1,9 +1,9 @@
 <template>
-    <b-nav-item-dropdown right toggle-class="d-flex align-items-center dropdown-user-link" class="dropdown-user ml-1">
+    <b-nav-item-dropdown right no-caret toggle-class="d-flex align-items-center dropdown-user-link" class="dropdown-user ml-1">
         <template #button-content v-if="!visitToken">
             <div class="d-sm-flex d-none user-nav">
                 <p class="user-name font-weight-bolder mb-0">
-                    {{ userData.username }}
+                    {{ displayName }}
                 </p>
                 <!-- <span class="user-status">{{ userData.role }}</span> -->
             </div>
@@ -12,6 +12,7 @@
             <b-avatar size="40" :src="userData.headImg" variant="light-primary" class="badge-minimal">
                 <feather-icon v-if="!userData.headImg" icon="UserIcon" size="22" />
             </b-avatar>
+            <i class="el-icon-arrow-down user-arrow-icon"></i>
         </template>
         <web-socket />
 
@@ -67,6 +68,10 @@
           <feather-icon size="16" icon="HelpCircleIcon" class="mr-50" />
           <span>FAQ</span>
         </b-dropdown-item> -->
+        <b-dropdown-item v-if="showAccount" :to="{ name: 'personal-center' }" link-class="d-flex align-items-center">
+            <feather-icon size="16" icon="UserIcon" class="mr-50" />
+            <span>{{ $t('personalCenter') }}</span>
+        </b-dropdown-item>
         <b-dropdown-item link-class="d-flex align-items-center" @click="logout">
             <feather-icon size="16" icon="LogOutIcon" class="mr-50" />
             <span>Logout</span>
@@ -90,6 +95,12 @@ export default {
         BAvatar,
         WebSocket
     },
+    props: {
+        showAccount: {
+            type: Boolean,
+            default: true
+        }
+    },
     data() {
         return {
             // userData: JSON.parse(localStorage.getItem('userData')),
@@ -100,6 +111,11 @@ export default {
         ...mapState('user', ['visitToken']),
         userData() {
             return this.$store.state.user.userInfo || {};
+        },
+        displayName() {
+            const username = (this.userData && this.userData.username ? String(this.userData.username) : '').trim();
+            if (username) return username;
+            return this.userData && this.userData.mobile ? this.userData.mobile : '';
         }
     },
     methods: {
@@ -125,3 +141,11 @@ export default {
     }
 };
 </script>
+
+<style scoped lang="scss">
+.user-arrow-icon {
+    margin-left: 6px;
+    font-size: 12px;
+    color: #6e6b7b;
+}
+</style>

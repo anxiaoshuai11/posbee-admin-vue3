@@ -19,6 +19,16 @@ export default [
         }
     },
     {
+        path: '/personal-center',
+        name: 'personal-center',
+        component: () => import('@/views/system/account/personal/Personal.vue'),
+        meta: {
+            resource: 'ACCOUNT',
+            action: 'read',
+            contentClass: 'bg-f5f5f5'
+        }
+    },
+    {
         path: '/device',
         name: 'device',
         component: () => import('@/views/system/device/index.vue'),

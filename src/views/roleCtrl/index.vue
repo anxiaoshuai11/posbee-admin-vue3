@@ -37,8 +37,21 @@
             </p-table-column>
         </p-table>
         <el-dialog :title="detail.name + ' ' + $t('Permissions')" :visible.sync="dialogVisible" width="800px">
-            <Role disabled ref="diaRoles" key="dialogKey" title="FrontStation" :roleList="roleList" :permissionList="permissionList" :boxStyle="boxStyle" />
-            <Role disabled title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="roleList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+            <Role disabled ref="diaRoles" key="dialogKey" title="FrontStation" :roleList="frontStationRoleList" :permissionList="permissionList" :boxStyle="boxStyle" />
+            <Role
+                disabled
+                title="Merchant Portal"
+                :permissionList="merchantManagePermissionList"
+                :roleList="merchantManageRoleList"
+                :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"
+            />
+            <Role
+                disabled
+                title="Front Manager APP"
+                :permissionList="frontManagerPermissionList"
+                :roleList="frontManagerRoleList"
+                :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"
+            />
             <span slot="footer" class="dialog-footer">
                 <el-button type="primary" @click="closeDialog">{{ $t('gotIt') }}</el-button>
             </span>
@@ -70,8 +83,12 @@ export default {
             },
             permissionList: [],
             frontManagerPermissionList: [],
+            merchantManagePermissionList: [],
             dialogKey: 'dialogKey',
             roleList: [],
+            frontStationRoleList: [],
+            frontManagerRoleList: [],
+            merchantManageRoleList: [],
             errordialogVisible: false,
             content: ''
         };
@@ -83,6 +100,7 @@ export default {
         this.getList();
         this.permissionList = await this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
         this.frontManagerPermissionList = await this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
+        this.merchantManagePermissionList = await this.$store.dispatch('user/getPermissionList', 'MERCHANT_MANAGE_POWER');
     },
     computed: {
         ...mapState('user', ['userInfo'])
@@ -100,8 +118,15 @@ export default {
             this.detail = item;
             try {
                 this.roleList = JSON.parse(item.rule);
+                // 分别过滤出三个权限列表
+                this.frontStationRoleList = this.roleList.filter((ruleItem) => this.permissionList.some((permissionItem) => permissionItem.value == ruleItem.value));
+                this.frontManagerRoleList = this.roleList.filter((ruleItem) => this.frontManagerPermissionList.some((permissionItem) => permissionItem.value == ruleItem.value));
+                this.merchantManageRoleList = this.roleList.filter((ruleItem) => this.merchantManagePermissionList.some((permissionItem) => permissionItem.value == ruleItem.value));
             } catch (e) {
                 this.roleList = [];
+                this.frontStationRoleList = [];
+                this.frontManagerRoleList = [];
+                this.merchantManageRoleList = [];
             }
 
             this.dialogVisible = true;

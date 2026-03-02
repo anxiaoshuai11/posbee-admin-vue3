@@ -87,7 +87,7 @@
                                             :type="passwordFieldType"
                                             :state="errors.length > 0 ? false : null"
                                             name="register-password"
-                                            placeholder="············"
+                                            :placeholder="$t('password')"
                                         />
                                         <b-input-group-append is-text>
                                             <feather-icon :icon="passwordToggleIcon" class="cursor-pointer" @click="togglePasswordVisibility" />

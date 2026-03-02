@@ -62,6 +62,24 @@ export function send_reset_pwd_validate_code(params) {
     });
 }
 
+// 检查是否有密码（判断是否首次登录）
+export function check_has_password(params) {
+    return request({
+        url: 'merchant/account/has/password',
+        method: 'get',
+        params
+    });
+}
+
+// 设置密码
+export function set_password(data) {
+    return request({
+        url: 'merchant/account/set/password',
+        method: 'post',
+        data
+    });
+}
+
 // 获取visitTimes、GET /user/checkin/detail
 export function get_visit_time_list(params) {
     return request({

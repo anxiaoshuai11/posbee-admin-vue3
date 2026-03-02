@@ -16,6 +16,14 @@ try {
     console.warn('code-inspector-plugin 加载失败，可能是由于 Node 版本不兼容，将跳过此插件');
 }
 
+// 动态加载 webpack-bundle-analyzer，用于分析打包体积
+let BundleAnalyzerPlugin = null;
+try {
+    BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+} catch (error) {
+    console.warn('webpack-bundle-analyzer 未安装，将跳过打包分析');
+}
+
 // 开辟一个线程池，拿到系统CPU的核数，happypack 将编译工作利用所有线程
 const happyThreadPool = HappyPack.ThreadPool({ size: os.cpus().length });
 
@@ -152,6 +160,19 @@ module.exports = {
                 ? [
                       new CodeInspectorPlugin({
                           bundler: 'webpack'
+                      })
+                  ]
+                : []),
+            // webpack-bundle-analyzer 仅在设置 ANALYZE=true 时启用
+            ...(process.env.ANALYZE === 'true' && BundleAnalyzerPlugin
+                ? [
+                      new BundleAnalyzerPlugin({
+                          analyzerMode: 'server', // 可选值: 'server', 'static', 'json', 'disabled'
+                          openAnalyzer: true, // 是否自动打开浏览器
+                          reportFilename: 'bundle-report.html', // 报告文件名
+                          defaultSizes: 'parsed', // 显示方式: 'stat', 'parsed', 'gzip'
+                          generateStatsFile: true, // 是否生成 stats.json 文件
+                          statsFilename: 'bundle-stats.json' // stats.json 文件名
                       })
                   ]
                 : [])

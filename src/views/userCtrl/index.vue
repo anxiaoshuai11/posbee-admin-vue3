@@ -52,12 +52,19 @@
             </el-dialog>
             <!-- 查看权限 -->
             <el-dialog :title="selectedRoleName + ' ' + $t('Permissions')" :visible.sync="roleDialog" width="800px">
-                <Role disabled title="FrontStation" :permissionList="permissionList" :roleList="selectedList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+                <Role disabled title="FrontStation" :permissionList="permissionList" :roleList="frontStationRoleList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+                <Role
+                    disabled
+                    title="Merchant Portal"
+                    :permissionList="merchantManagePermissionList"
+                    :roleList="merchantManageRoleList"
+                    :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"
+                />
                 <Role
                     disabled
                     title="Front Manager APP"
                     :permissionList="frontManagerPermissionList"
-                    :roleList="selectedList"
+                    :roleList="frontManagerRoleList"
                     :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"
                 />
                 <span slot="footer" class="dialog-footer">
@@ -95,11 +102,24 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'permissionList', 'frontManagerPermissionList', 'roleList'])
+        ...mapState('user', ['userInfo', 'permissionList', 'frontManagerPermissionList', 'merchantManagePermissionList', 'roleList']),
+        // 过滤出 FrontStation 权限
+        frontStationRoleList() {
+            return this.selectedList.filter((ruleItem) => this.permissionList.some((item) => item.value == ruleItem.value));
+        },
+        // 过滤出商家后台权限
+        merchantManageRoleList() {
+            return this.selectedList.filter((ruleItem) => this.merchantManagePermissionList.some((item) => item.value == ruleItem.value));
+        },
+        // 过滤出 Front Manager APP 权限
+        frontManagerRoleList() {
+            return this.selectedList.filter((ruleItem) => this.frontManagerPermissionList.some((item) => item.value == ruleItem.value));
+        }
     },
     mounted() {
         this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
         this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
+        this.$store.dispatch('user/getPermissionList', 'MERCHANT_MANAGE_POWER');
         this.getList();
 
         this.$store.dispatch('user/getRoleList');

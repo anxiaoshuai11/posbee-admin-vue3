@@ -156,9 +156,12 @@ export default {
                 const res = await get_manage_user_VO();
                 const userInfo = {
                     merchantId: obj.merId,
+                    userId: res?.id,
                     ...res
                 };
-                store.dispatch('user/silentLogin', userInfo).then(() => {
+                store.dispatch('user/silentLogin', userInfo).then(async () => {
+                    // 预加载商家后台权限字典（供 checkPermission 使用）
+                    await store.dispatch('user/getPermissionList', 'MERCHANT_MANAGE_POWER');
                     this.$router.replace('/');
                 });
             }

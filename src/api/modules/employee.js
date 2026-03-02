@@ -72,6 +72,24 @@ export function get_role_list(params) {
     });
 }
 
+//获取账号菜单权限列表
+export function get_account_menu_permissions(params) {
+    return request({
+        url: '/merchant/account/menu/permissions',
+        method: 'GET',
+        params
+    });
+}
+
+//获取当前用户的角色权限
+export function get_account_role(params) {
+    return request({
+        url: '/merchant/account/role',
+        method: 'GET',
+        params
+    });
+}
+
 //获取pin值
 export function get_pin_value(params) {
     return request({

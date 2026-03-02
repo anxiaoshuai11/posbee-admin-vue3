@@ -37,7 +37,8 @@ export default {
         pinValue: 4,
         roleList: [],
         permissionList: [],
-        frontManagerPermissionList: []
+        frontManagerPermissionList: [],
+        merchantManagePermissionList: []
     },
     getters: {
         merchantName(state) {
@@ -118,6 +119,9 @@ export default {
         },
         SET_FRONT_MANAGER_PERMISSION_LIST(state, frontManagerPermissionList) {
             state.frontManagerPermissionList = frontManagerPermissionList;
+        },
+        SET_MERCHANT_MANAGE_PERMISSION_LIST(state, merchantManagePermissionList) {
+            state.merchantManagePermissionList = merchantManagePermissionList;
         }
     },
     actions: {
@@ -225,6 +229,8 @@ export default {
                         commit('SET_PERMISSION_LIST', res.codeValue);
                     } else if (code === 'MANAGE_APP_POWER') {
                         commit('SET_FRONT_MANAGER_PERMISSION_LIST', res.codeValue);
+                    } else if (code === 'MERCHANT_MANAGE_POWER') {
+                        commit('SET_MERCHANT_MANAGE_PERMISSION_LIST', res.codeValue);
                     }
                     resolve(res.codeValue);
                 });

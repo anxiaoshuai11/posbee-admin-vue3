@@ -187,6 +187,7 @@ import { merchant_domain_check } from '@/api/modules/merchant';
 import { mapGetters } from 'vuex';
 import { get_function_switch } from '@/api/modules/permission';
 import { common_dst_check } from '@/api/modules/common';
+import { merchantLoginType } from '@/mixins/merchantLoginType';
 
 export default {
     components: {
@@ -197,7 +198,7 @@ export default {
         WeekSet,
         AddressSelectModal
     },
-    mixins: [businessHours],
+    mixins: [businessHours, merchantLoginType],
     data() {
         this.limitTimeTypeOption = [
             //按天设置
@@ -419,11 +420,13 @@ export default {
                             this.$store.commit('user/SET_SWITCH_PERMISSION', res);
                         });
                         set_last_merchant({ merchantId }).then((_) => {
-                            get_merchant_list().then((list) => {
+                            get_merchant_list().then(async (rawOrganizationList) => {
+                                const list = this.filterLoginTypeOrganizations(rawOrganizationList);
                                 this.$store.commit('user/UPDATE_USERINFO', { merchantId });
                                 this.$store.commit('user/UPDATE_ORGANIZATION_LIST', list);
                                 const org = list.find((org) => org.merchantList.some((mer) => mer.merchantId === merchantId));
                                 this.$store.commit('user/UPDATE_CURRENT_ORGANIZATION', org);
+                                await this.$store.dispatch('menu/getMenuList', { merchantId });
                                 if (this.$route.query.type == 'home') {
                                     this.$router.replace({ name: 'home' });
                                 } else {

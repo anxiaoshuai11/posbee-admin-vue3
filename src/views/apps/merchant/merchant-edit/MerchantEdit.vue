@@ -203,6 +203,7 @@ import { mapState, mapActions } from 'vuex';
 import { businessHours } from '@/mixins/businessHours';
 import { common_dst_check } from '@/api/modules/common';
 import axios from 'axios';
+import { merchantLoginType } from '@/mixins/merchantLoginType';
 
 export default {
     components: {
@@ -213,7 +214,7 @@ export default {
         WeekSet,
         AddressSelectModal
     },
-    mixins: [businessHours],
+    mixins: [businessHours, merchantLoginType],
     data() {
         this.limitTimeTypeOption = [
             //按天设置
@@ -503,7 +504,8 @@ export default {
                 .then(async () => {
                     //静默登录不需要回到列表页面
                     if (!this.visitToken) {
-                        const list = await get_merchant_list();
+                        const rawOrganizationList = await get_merchant_list();
+                        const list = this.filterLoginTypeOrganizations(rawOrganizationList);
                         this.$store.commit('user/UPDATE_ORGANIZATION_LIST', list);
                     }
                     //非静默登录

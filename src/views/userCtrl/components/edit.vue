@@ -64,7 +64,14 @@
                         title="FrontStation"
                         :permissionList="permissionList"
                         :key="roleKey"
-                        :roleList="selectedList"
+                        :roleList="frontStationRoleList"
+                        :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
+                    />
+                    <Role
+                        disabled
+                        title="Merchant Portal"
+                        :permissionList="merchantManagePermissionList"
+                        :roleList="merchantManageRoleList"
                         :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
                     />
                     <Role
@@ -72,7 +79,7 @@
                         disabled
                         title="Front Manager APP"
                         :permissionList="frontManagerPermissionList"
-                        :roleList="selectedList"
+                        :roleList="frontManagerRoleList"
                         :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
                     />
                 </el-form-item>
@@ -173,14 +180,27 @@ export default {
         Role
     },
     computed: {
-        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList', 'frontManagerPermissionList']),
+        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList', 'frontManagerPermissionList', 'merchantManagePermissionList']),
         noOwerRoleList() {
             return this.roleList.filter((item) => item.level != 1);
+        },
+        // 过滤出 FrontStation 权限
+        frontStationRoleList() {
+            return this.selectedList.filter((ruleItem) => this.permissionList.some((item) => item.value == ruleItem.value));
+        },
+        // 过滤出商家后台权限
+        merchantManageRoleList() {
+            return this.selectedList.filter((ruleItem) => this.merchantManagePermissionList.some((item) => item.value == ruleItem.value));
+        },
+        // 过滤出 Front Manager APP 权限
+        frontManagerRoleList() {
+            return this.selectedList.filter((ruleItem) => this.frontManagerPermissionList.some((item) => item.value == ruleItem.value));
         }
     },
     async created() {
         await this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
         await this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
+        await this.$store.dispatch('user/getPermissionList', 'MERCHANT_MANAGE_POWER');
         this.getDetail(this.selectUser.accountId);
         const data = await this.$store.dispatch('user/getPinValue');
         this.pinValue = data?.pinCodeLength;

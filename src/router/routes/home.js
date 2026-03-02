@@ -8,5 +8,16 @@ export default [
             action: 'read',
             contentClass: 'bg-f5f5f5'
         }
+    },
+    {
+        path: '/group',
+        name: 'group-home',
+        component: () => import('@/views/home/groupIndex.vue'),
+        meta: {
+            layout: 'full',
+            resource: 'GROUP_HOME',
+            action: 'read',
+            contentClass: 'bg-f5f5f5'
+        }
     }
 ];
