@@ -128,7 +128,7 @@ module.exports = {
         resolve: {
             extensions: ['.js', '.json', '.jsx'],
             alias: {
-                vue$: 'vue/dist/vue.runtime.esm.js',
+                vue$: 'vue/dist/vue.runtime.esm.js', // 使用运行时版本，减少体积
                 'bootstrap-vue$': 'bootstrap-vue/dist/bootstrap-vue.esm.min.js',
                 '@themeConfig': path.resolve(__dirname, 'themeConfig.js'),
                 '@core': path.resolve(__dirname, 'src/@core'),
@@ -137,7 +137,9 @@ module.exports = {
                 '@assets': path.resolve(__dirname, 'src/assets'),
                 '@components': path.resolve(__dirname, 'src/components'),
                 '@pages': path.resolve(__dirname, 'src/views')
-            }
+            },
+            // 优化模块解析，减少查找时间
+            modules: ['node_modules', path.resolve(__dirname, 'src')]
         },
         plugins: [
             // gzip，压缩js
@@ -199,26 +201,65 @@ module.exports = {
             }
         },
         optimization: {
-            usedExports: true,
+            usedExports: true, // 启用 Tree Shaking
+            sideEffects: false, // 标记为无副作用，帮助 Tree Shaking
             minimize: ENV === 'production',
             minimizer: [
                 new TerserPlugin({
                     minify: TerserPlugin.uglifyJsMinify,
-                    parallel: true
+                    parallel: true,
+                    terserOptions: {
+                        compress: {
+                            drop_console: ENV === 'production', // 生产环境移除 console
+                            drop_debugger: ENV === 'production', // 生产环境移除 debugger
+                            pure_funcs: ['console.log', 'console.info', 'console.debug'], // 移除特定函数
+                            passes: 2 // 多次压缩以获得更好的压缩效果
+                        },
+                        mangle: {
+                            safari10: true // 兼容 Safari 10
+                        },
+                        output: {
+                            comments: false, // 移除注释
+                            beautify: false // 不美化代码
+                        }
+                    },
+                    extractComments: false // 不提取注释到单独文件
                 })
             ]
         }
     },
     chainWebpack: (config) => {
+        // Terser 配置已在 configureWebpack 中优化，这里可以移除重复配置
+        // 如果需要更细粒度的控制，可以在这里添加
         if (ENV === 'production') {
-            config.optimization.minimizer('terser').tap((args) => {
-                args[0].terserOptions.compress.drop_console = true;
-                args[0].terserOptions.compress.drop_debugger = true;
-                args[0].terserOptions.output = {
-                    comments: false
-                };
-                return args;
-            });
+            // 生产环境优化
+            config.optimization
+                .minimize(true)
+                .minimizer('terser')
+                .tap((args) => {
+                    // 确保压缩配置生效
+                    if (!args[0].terserOptions) {
+                        args[0].terserOptions = {};
+                    }
+                    if (!args[0].terserOptions.compress) {
+                        args[0].terserOptions.compress = {};
+                    }
+                    // 合并压缩选项（如果 configureWebpack 中的配置未生效，这里作为备用）
+                    Object.assign(args[0].terserOptions.compress, {
+                        drop_console: true,
+                        drop_debugger: true,
+                        pure_funcs: ['console.log', 'console.info', 'console.debug'],
+                        passes: 2
+                    });
+                    if (!args[0].terserOptions.output) {
+                        args[0].terserOptions.output = {};
+                    }
+                    Object.assign(args[0].terserOptions.output, {
+                        comments: false,
+                        beautify: false
+                    });
+                    return args;
+                });
         }
 
         config.plugin('preload').tap(() => [
@@ -229,9 +270,154 @@ module.exports = {
             }
         ]);
 
+        // 优化代码分割配置
         config.optimization.splitChunks({
-            // include all types of chunks
-            chunks: 'all'
+            chunks: 'all',
+            // 最小 chunk 大小（字节），小于此值的模块不会被单独拆分
+            // 降低到 15000，让更小的模块也能被拆分，提高缓存效率
+            minSize: 15000,
+            // 最大 chunk 大小（字节），超过此值会尝试拆分
+            // 降低到 400000，让 chunk 更小，加载更快
+            maxSize: 400000,
+            // 最小被引用次数，超过此值才会被拆分
+            minChunks: 1,
+            // 最大异步请求数，用于控制并行加载的 chunk 数量
+            maxAsyncRequests: 10,
+            // 最大初始请求数，用于控制入口点的并行请求数
+            maxInitialRequests: 10,
+            // 自动命名分隔符
+            automaticNameDelimiter: '~',
+            // 缓存组配置
+            cacheGroups: {
+                // 默认组配置
+                default: {
+                    minChunks: 2,
+                    priority: -20,
+                    reuseExistingChunk: true
+                },
+                // 核心 Vue 生态库（vue、vue-router、vuex、vue-i18n）
+                vue: {
+                    name: 'chunk-vue',
+                    test: /[\\/]node_modules[\\/](vue|vue-router|vuex|vue-i18n|@vue)[\\/]/,
+                    priority: 30,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // UI 组件库 - Element UI
+                elementUI: {
+                    name: 'chunk-element-ui',
+                    test: /[\\/]node_modules[\\/]element-ui[\\/]/,
+                    priority: 25,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // UI 组件库 - Bootstrap Vue
+                bootstrapVue: {
+                    name: 'chunk-bootstrap-vue',
+                    test: /[\\/]node_modules[\\/](bootstrap-vue|bootstrap)[\\/]/,
+                    priority: 25,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // UI 组件库 - Vant
+                vant: {
+                    name: 'chunk-vant',
+                    test: /[\\/]node_modules[\\/]vant[\\/]/,
+                    priority: 25,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // UI 组件库 - Front UI Admin
+                frontUI: {
+                    name: 'chunk-front-ui',
+                    test: /[\\/]node_modules[\\/]front-ui-admin[\\/]/,
+                    priority: 25,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // 图表库 - ECharts（包含 zrender）- 异步加载
+                echarts: {
+                    name: 'chunk-echarts',
+                    test: /[\\/]node_modules[\\/](echarts|zrender|vue-echarts)[\\/]/,
+                    priority: 20,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 图表库 - ApexCharts - 异步加载
+                apexcharts: {
+                    name: 'chunk-apexcharts',
+                    test: /[\\/]node_modules[\\/](apexcharts|vue-apexcharts)[\\/]/,
+                    priority: 20,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 图表库 - Chart.js - 异步加载
+                chartjs: {
+                    name: 'chunk-chartjs',
+                    test: /[\\/]node_modules[\\/](chart\.js|vue-chartjs)[\\/]/,
+                    priority: 20,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // Excel 处理库 - 异步加载
+                excel: {
+                    name: 'chunk-excel',
+                    test: /[\\/]node_modules[\\/](xlsx|exceljs)[\\/]/,
+                    priority: 20,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 富文本编辑器 - 异步加载
+                editor: {
+                    name: 'chunk-editor',
+                    test: /[\\/]node_modules[\\/](quill|vue-quill-editor)[\\/]/,
+                    priority: 20,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 工具库 - Lodash - 异步加载
+                lodash: {
+                    name: 'chunk-lodash',
+                    test: /[\\/]node_modules[\\/]lodash[\\/]/,
+                    priority: 15,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 工具库 - Dayjs
+                dayjs: {
+                    name: 'chunk-dayjs',
+                    test: /[\\/]node_modules[\\/]dayjs[\\/]/,
+                    priority: 15,
+                    chunks: 'all',
+                    reuseExistingChunk: true
+                },
+                // 其他大型库 - 异步加载
+                largeLibs: {
+                    name: 'chunk-large-libs',
+                    test: /[\\/]node_modules[\\/](mjml-browser|pinyin-pro|aws-sdk|leaflet|vue2-google-maps|vue2-leaflet)[\\/]/,
+                    priority: 15,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle
+                    reuseExistingChunk: true
+                },
+                // 其他 Vue 插件和组件 - 部分异步加载
+                vuePlugins: {
+                    name: 'chunk-vue-plugins',
+                    test: /[\\/]node_modules[\\/]vue-(print-nb|cropper|tour|slider-component|sweetalert2|toastification|good-table|color|select|form-wizard|tree-halower|clipboard2|context|ripple-directive|prism-component|perfect-scrollbar|autosuggest|awesome-swiper|cleave-component|flatpickr-component)[\\/]/,
+                    priority: 10,
+                    chunks: 'async', // 改为异步加载，不进入初始 bundle（如果某些插件必须在初始加载，可以在代码中同步导入）
+                    reuseExistingChunk: true
+                },
+                // 其他第三方库
+                vendors: {
+                    name: 'chunk-vendors',
+                    test: /[\\/]node_modules[\\/]/,
+                    priority: 5,
+                    chunks: 'all',
+                    reuseExistingChunk: true,
+                    // 如果某个库已经在其他组中，则不会进入此组
+                    enforce: true
+                }
+            }
         });
 
         config.module
