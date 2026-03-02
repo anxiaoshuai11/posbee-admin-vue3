@@ -134,7 +134,7 @@ export const foregroundTest = {
             }
             //staion的话要打印dinein
             if (orderMsgType === 1) {
-                diningOptionDom = `<div style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px;text-align: right;">DINEIN</div>`;
+                diningOptionDom = `<div style="font-size:${this.fontSizeFun(ooOrderType[`size_2_${expense_diy_id}`])}px;text-align: right;">Delivery</div>`;
             }
 
             //小计
@@ -463,7 +463,7 @@ export const foregroundTest = {
             //渠道名称
             let orderingChannelText = null;
             if (orderChannel === 55) {
-                orderingChannelText = 'DINEIN';
+                orderingChannelText = 'Delivery';
             } else if (orderMsgType === 2) {
                 orderingChannelText = selectLanguageList[0].code === 'zh_hans' ? '在线点餐' : 'Online';
             } else if (orderMsgType === 3) {

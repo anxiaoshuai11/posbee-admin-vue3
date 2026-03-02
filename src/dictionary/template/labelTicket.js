@@ -68,7 +68,7 @@ export function labelTicket() {
             default_size_1_0: 20,
             slider_0: 50,
             lineSpacing: 1,
-            defaultSampleText: 'PICK UP',
+            defaultSampleText: 'Delivery',
             bold: 700,
             //多语言
             languageIds: []

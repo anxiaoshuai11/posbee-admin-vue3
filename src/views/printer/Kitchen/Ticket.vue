@@ -35,7 +35,7 @@
                                 :class="activeFun(orderType)"
                                 @click="selectPartFun('orderType')"
                             >
-                                DINEIN
+                                Delivery
                             </div>
                         </div>
                         <div class="canvas--order--flex">
@@ -155,7 +155,7 @@
                 <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart" @click="selectPartFun('user')">
                     <div class="canvas--userInfo-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_1_0, user)">
                         <span v-if="defaultLangId === zh_hans_id">顾客取餐时间</span>
-                        <span v-else>Customer PickUp Time</span>
+                        <span v-else>Customer Delivery Time</span>
                     </div>
                     <div class="canvas--userInfo-text bold-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_2_0, user)">12/8/24 7:58 PM</div>
                     <div class="canvas--userInfo-text" v-show="user.userName" :style="setFontSize(user.size_1_0, user)">
