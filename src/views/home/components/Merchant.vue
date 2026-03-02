@@ -23,7 +23,7 @@
                         </div>
                     </div>
                     <div class="mt-xs-12 d-xs-flex justify-content-end">
-                        <b-button v-ripple.400="'rgba(113, 102, 240, 0.15)'" variant="primary" @click="toEditMerchant" class="ws-noWrp">
+                        <b-button v-resource-permiss="'MERCHANTPOWER_ORGANIZATION'" v-ripple.400="'rgba(113, 102, 240, 0.15)'" variant="primary" @click="toEditMerchant" class="ws-noWrp">
                             {{ $t('goToEdit') }}
                         </b-button>
                     </div>

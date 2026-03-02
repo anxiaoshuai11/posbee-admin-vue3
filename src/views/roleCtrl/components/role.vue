@@ -147,28 +147,37 @@ export default {
                     }
                 });
 
-                if (val.length === this.permissArray.length) {
-                    this.isIndeterminate = false;
-                    this.checkAll = true;
-                } else if (val.length > 0) {
-                    this.isIndeterminate = true;
-                    this.checkAll = false;
-                } else {
-                    this.isIndeterminate = false;
-                    this.checkAll = false;
+                // 确保 permissArray 已经设置好，且长度大于0
+                if (this.permissArray && this.permissArray.length > 0) {
+                    if (val.length === this.permissArray.length) {
+                        this.isIndeterminate = false;
+                        this.checkAll = true;
+                    } else if (val.length > 0) {
+                        this.isIndeterminate = true;
+                        this.checkAll = false;
+                    } else {
+                        this.isIndeterminate = false;
+                        this.checkAll = false;
+                    }
                 }
-            }
+            },
+            immediate: false
         }
     },
     methods: {
         //显示权限
         setPermission(newVal) {
             newVal = newVal || this.roleList;
-            this.checkedValues = [];
             const permissionList = this.deepClone(this.permissionList);
+            const permissionValueSet = new Set(permissionList.map((item) => item.value)); // 当前权限列表的所有 value
+            const checkedValues = [];
+            const checkedValuesSet = new Set(); // 用于去重
+
             newVal?.map((item) => {
-                if (item.show) {
-                    this.checkedValues.push(item.value);
+                // 只添加属于当前 permissionList 的权限，并且去重
+                if (item.show && permissionValueSet.has(item.value) && !checkedValuesSet.has(item.value)) {
+                    checkedValues.push(item.value);
+                    checkedValuesSet.add(item.value);
                 }
 
                 if (item.discountCeiling) {
@@ -209,9 +218,24 @@ export default {
                     this.$set(item, 'show', false);
                 }
             });
+
+            // 先设置 permissArray
             this.permissArray = permissionList;
-            // this.checkedValues = newVal;
-            this.isIndeterminate = true;
+
+            // 先设置 checkedValues（使用 Vue.set 确保响应式）
+            this.$set(this, 'checkedValues', checkedValues);
+
+            // 同步设置父 checkbox 的状态（不依赖 watch，直接设置）
+            if (checkedValues.length === permissionList.length && permissionList.length > 0) {
+                this.isIndeterminate = false;
+                this.checkAll = true;
+            } else if (checkedValues.length > 0) {
+                this.isIndeterminate = true;
+                this.checkAll = false;
+            } else {
+                this.isIndeterminate = false;
+                this.checkAll = false;
+            }
         },
         handleCheckAllChange(val) {
             this.checkedValues = val ? this.permissArray.map((item) => item.value) : [];

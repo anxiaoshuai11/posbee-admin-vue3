@@ -1,149 +1,33 @@
 import i18n from '@/libs/i18n';
+import { get_account_menu_permissions } from '@/api/modules/employee';
+
+// Home 页面配置（前端写死，不包含在后端返回的数据中）
+const HOME_MENU = {
+    title: 'home',
+    icon: require('../../assets/image/menus/home.svg'),
+    activeIcon: require('../../assets/image/menus/home-active.svg'),
+    route: 'home',
+    resource: null,
+    action: 'read',
+    sort: 1
+};
 
 export default {
     namespaced: true,
     state: {
         keepAliveList: ['sales-report', 'menu-meal-sale-report'],
-        meuns: [
-            {
-                //主页
-                title: 'home',
-                icon: require('../../assets/image/menus/home.svg'),
-                activeIcon: require('../../assets/image/menus/home-active.svg'),
-                route: 'home'
-            },
-            {
-                //菜单管理
-                title: 'menu',
-                icon: require('../../assets/image/menus/menu.svg'),
-                activeIcon: require('../../assets/image/menus/menu-active.svg'),
-                route: 'product'
-            },
-            {
-                //门店管理
-                title: 'storeManagement',
-                route: 'store',
-                icon: require('../../assets/image/menus/organization.svg'),
-                activeIcon: require('../../assets/image/menus/organization-active.svg')
-            },
-            // {
-            //     // 优惠券
-            //     title: 'couponText',
-            //     icon: require('../../assets/image/menus/coupon.svg'),
-            //     activeIcon: require('../../assets/image/menus/coupon-active.svg'),
-            //     route: 'coupon'
-            // },
-            {
-                // 营销
-                title: 'marketing',
-                icon: require('../../assets/image/menus/marketing.svg'),
-                activeIcon: require('../../assets/image/menus/marketing-active.svg'),
-                route: 'marketing'
-            },
-            {
-                //订单
-                title: 'order',
-                icon: require('../../assets/image/menus/order.svg'),
-                activeIcon: require('../../assets/image/menus/order-active.svg'),
-                route: 'order'
-            },
-            //支付
-            {
-                title: 'payAndTax',
-                icon: require('../../assets/image/menus/pay-tax.svg'),
-                activeIcon: require('../../assets/image/menus/pay-tax-active.svg'),
-                route: 'pay'
-            },
-            // {
-            //     //merchant
-            //     title: 'merchant',
-            //     route: 'apps-merchant-list',
-            //     icon: require('../../assets/image/menus/merchant.svg'),
-            //     activeIcon: require('../../assets/image/menus/merchant-active.svg'),
-            // },
-            {
-                //organization
-                title: 'organization',
-                route: 'organization',
-                icon: require('../../assets/image/menus/organization.svg'),
-                activeIcon: require('../../assets/image/menus/organization-active.svg')
-            },
-            // {
-            //     //客户
-            //     title: 'customer',
-            //     icon: require('../../assets/image/menus/customer.svg'),
-            //     activeIcon: require('../../assets/image/menus/customer-active.svg'),
-            //     route: 'customer'
-            // },
-            {
-                //报表
-                title: 'reportForm',
-                icon: require('../../assets/image/menus/report.svg'),
-                activeIcon: require('../../assets/image/menus/report-active.svg'),
-                route: 'report'
-            },
-            {
-                //打印机
-                title: 'print',
-                icon: require('../../assets/image/menus/parint.svg'),
-                activeIcon: require('../../assets/image/menus/parint-active.svg'),
-                route: 'printer'
-            },
-            {
-                //等位&预约
-                title: 'waitAndReservation',
-                icon: require('../../assets/image/menus/wait-pre.svg'),
-                activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
-                route: 'wait-pre'
-            },
-            // {
-            //     //反馈 =>隐藏
-            //     title: 'feedback',
-            //     route: 'apps-feedback-list',
-            //     icon: require('../../assets/image/menus/feedback.svg'),
-            //     activeIcon: require('../../assets/image/menus/feedback-active.svg'),
-            // },
-            // {
-            //     //chat
-            //     title: 'chat',
-            //     route: 'apps-chat',
-            //     tag: '',
-            //     icon: require('../../assets/image/menus/chat.svg'),
-            //     activeIcon: require('../../assets/image/menus/chat-active.svg'),
-            // },
-
-            // {
-            //   title: 'CheckIn',
-            //   route: 'apps-checkin-list',
-            //   icon: 'MapPinIcon',
-            // },
-            {
-                title: 'interdevice',
-                icon: require('../../assets/image/menus/milk-tea.svg'),
-                activeIcon: require('../../assets/image/menus/milk-tea-active.svg'),
-                route: 'milk-tea'
-            },
-            {
-                //评论管理
-                title: 'review',
-                icon: require('../../assets/image/menus/review.svg'),
-                activeIcon: require('../../assets/image/menus/review-active.svg'),
-                route: 'review'
-            },
-            {
-                //系统
-                title: 'system',
-                icon: require('../../assets/image/menus/setting.svg'),
-                activeIcon: require('../../assets/image/menus/setting-active.svg'),
-                route: 'system'
-            }
-        ]
+        // 默认包含 home 页面，不依赖后端接口
+        meuns: [HOME_MENU]
     },
     getters: {},
     mutations: {
         // UPDATE_CHAT_TAG(state, tag) {
         //     state.meuns[3].tag = tag
         // },
+        SET_MENUS(state, menus) {
+            // 将 home 页面放在最前面，然后拼接后端返回的菜单
+            state.meuns = [HOME_MENU, ...menus];
+        },
         PUSH_KEEP_ALIVE_LIST(state, routeName) {
             if (state.keepAliveList.includes(routeName)) {
                 return;
@@ -154,5 +38,40 @@ export default {
             state.keepAliveList = state.keepAliveList.filter((item) => item !== routeName);
         }
     },
-    actions: {}
+    actions: {
+        // 获取菜单列表
+        async getMenuList({ commit, rootState }, { merchantId } = {}) {
+            try {
+                // 优先使用传入的参数，否则从 store 中获取
+                const finalAccountId = rootState.user.userInfo?.userId;
+                const finalMerchantId = merchantId || rootState.user.merchantDetail?.merchantId || rootState.user.userInfo?.merchantId;
+
+                if (!finalAccountId || !finalMerchantId) {
+                    console.warn('账号ID或商户ID不完整，无法获取菜单权限', { accountId: finalAccountId, merchantId: finalMerchantId });
+                    return [];
+                }
+
+                const res = await get_account_menu_permissions({
+                    accountId: finalAccountId,
+                    merchantId: finalMerchantId
+                });
+
+                // 响应拦截器在 code === '200' 时返回 data.data（菜单数组），而不是整个响应对象
+                // 所以 res 直接就是菜单数组
+                if (res && Array.isArray(res) && res.length > 0) {
+                    // 直接使用后端返回的菜单数据，按 sort 字段排序
+                    const menus = [...res].sort((a, b) => (a.sort || 0) - (b.sort || 0));
+                    commit('SET_MENUS', menus);
+                    return menus;
+                }
+                console.warn('获取菜单权限列表失败，返回数据格式不正确', res);
+                // 即使接口失败，也确保 home 页面存在
+                commit('SET_MENUS', []);
+                return [];
+            } catch (error) {
+                console.error('获取菜单权限列表失败:', error);
+                return [];
+            }
+        }
+    }
 };

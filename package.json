@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve --mode development",
+    "serve:test": "vue-cli-service serve --mode test",
+    "serve:pre": "vue-cli-service serve --mode pre",
     "build:dev": "vue-cli-service build --mode development --report",
     "build:test": "vue-cli-service build --mode test",
     "build:pre": "vue-cli-service build --mode pre",
     "build:prod": "vue-cli-service build --mode production",
+    "analyze": "ANALYZE=true vue-cli-service build --mode production",
     "lint": "vue-cli-service lint",
     "prepare": "husky install"
   },
@@ -40,6 +43,7 @@
     "file-loader": "^6.2.0",
     "file-saver": "^2.0.5",
     "front-ui-admin": "^1.2.9",
+    "js-cookie": "^3.0.5",
     "js-md5": "^0.7.3",
     "jsonwebtoken": "8.5.1",
     "leaflet": "1.6.0",
@@ -124,6 +128,19 @@
   "lint-staged": {
     "*.{js,css,md,vue}": "prettier --write"
   },
+  "sideEffects": [
+    "*.vue",
+    "*.css",
+    "*.scss",
+    "*.sass",
+    "*.less",
+    "*.styl",
+    "*.stylus",
+    "@core/scss/**",
+    "@core/assets/**",
+    "src/assets/**",
+    "src/main.js"
+  ],
   "volta": {
     "node": "16.13.2"
   }

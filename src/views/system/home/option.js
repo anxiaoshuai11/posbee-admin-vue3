@@ -9,32 +9,13 @@ export const systemOption = [
         menus: {
             id: 1,
             type: 'account-center',
-            label: 'accountCenter'
+            label: 'messageNotice'
         },
         list: [
             {
-                label: 'personalData',
-                remark: 'template.userInfoEdit',
-                name: 'account',
-                params: {
-                    tabIndex: 0
-                }
-            },
-            {
-                label: 'packageAndBill',
-                remark: 'template.lookRecord',
-                name: 'account',
-                params: {
-                    tabIndex: 1
-                }
-            },
-            {
                 label: 'messageNotice',
                 remark: 'template.messageNotice',
-                name: 'account',
-                params: {
-                    tabIndex: 2
-                }
+                name: 'account'
             }
         ]
     },

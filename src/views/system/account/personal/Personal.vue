@@ -10,7 +10,7 @@
                         <div class="ml-28 ml-xs-12">
                             <div>Hello</div>
                             <div class="color333 font-weight-bolder" style="font-size: 1.42rem">
-                                {{ userInfo.username }}
+                                {{ displayName }}
                             </div>
                         </div>
                     </div>
@@ -95,7 +95,12 @@ export default {
         return {};
     },
     computed: {
-        ...mapState('user', ['userInfo', 'merchantDetail'])
+        ...mapState('user', ['userInfo', 'merchantDetail']),
+        displayName() {
+            const username = (this.userInfo && this.userInfo.username ? String(this.userInfo.username) : '').trim();
+            if (username) return username;
+            return this.userInfo && this.userInfo.mobile ? this.userInfo.mobile : '';
+        }
     },
     methods: {
         editPasswordFun() {

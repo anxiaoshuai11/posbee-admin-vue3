@@ -25,7 +25,9 @@
 </template>
 <script>
 import { merchant_change_organization, get_merchant_list } from '@/api/modules/merchant';
+import { merchantLoginType } from '@/mixins/merchantLoginType';
 export default {
+    mixins: [merchantLoginType],
     props: {
         organizationList: {
             type: Array,
@@ -68,7 +70,8 @@ export default {
                 showSubmitLoading(true);
                 merchant_change_organization(params)
                     .then(async () => {
-                        const organizationList = await get_merchant_list();
+                        const rawOrganizationList = await get_merchant_list();
+                        const organizationList = this.filterLoginTypeOrganizations(rawOrganizationList);
                         this.$store.commit('user/UPDATE_ORGANIZATION_LIST', organizationList);
                         const org = organizationList.find((org) => org.organizationId === this.selectedOrganizationId);
                         this.$store.commit('user/UPDATE_CURRENT_ORGANIZATION', org);

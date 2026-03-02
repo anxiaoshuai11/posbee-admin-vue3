@@ -18,6 +18,7 @@
                 </el-form-item>
                 <el-form-item :label="$t('Permissions')">
                     <Role ref="roles1" title="FrontStation" :permissionList="permissionList" :roleList="frontStationSelectedList" :boxStyle="boxStyle" />
+                    <Role ref="roles3" title="Merchant Portal" :permissionList="merchantManagePermissionList" :roleList="merchantManageSelectedList" :boxStyle="boxStyle" />
                     <Role ref="roles2" title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="frontManagerAPPSelectedList" :boxStyle="boxStyle" />
                 </el-form-item>
 
@@ -78,23 +79,26 @@ export default {
             name: '',
             frontStationSelectedList: [],
             frontManagerAPPSelectedList: [],
+            merchantManageSelectedList: [],
             submitLoading: false
         };
     },
 
     computed: {
-        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList', 'frontManagerPermissionList'])
+        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList', 'frontManagerPermissionList', 'merchantManagePermissionList'])
     },
     created() {},
     async mounted() {
         await this.$store.dispatch('user/getPermissionList', 'MERCHANT_POWER');
         await this.$store.dispatch('user/getPermissionList', 'MANAGE_APP_POWER');
+        await this.$store.dispatch('user/getPermissionList', 'MERCHANT_MANAGE_POWER');
         let data = this.$route.query.target ? JSON.parse(this.$route.query.target) : null;
         if (data) {
             this.name = data.name;
             this.form = data;
             this.frontStationSelectedList = JSON.parse(data.rule).filter((ruleItem) => this.permissionList.some((item) => item.value == ruleItem.value));
             this.frontManagerAPPSelectedList = JSON.parse(data.rule).filter((ruleItem) => this.frontManagerPermissionList.some((item) => item.value == ruleItem.value));
+            this.merchantManageSelectedList = JSON.parse(data.rule).filter((ruleItem) => this.merchantManagePermissionList.some((item) => item.value == ruleItem.value));
         }
     },
     methods: {
@@ -128,15 +132,17 @@ export default {
                         return item;
                     });
                     let rule2 = JSON.parse(JSON.stringify(this.$refs.roles2.permissArray));
+                    let rule3 = JSON.parse(JSON.stringify(this.$refs.roles3.permissArray));
                     let param = {
                         note: this.form.note,
                         merchantId: this.userInfo.merchantId,
                         name: this.form.name,
-                        rule: JSON.stringify(rule1.concat(rule2)),
+                        rule: JSON.stringify(rule1.concat(rule2).concat(rule3)),
                         id: this.form.roleId ? this.form.roleId : null
                     };
                     add_role(param)
-                        .then((res) => {
+                        .then(async (res) => {
+                            await this.$store.dispatch('menu/getMenuList', { merchantId: this.userInfo.merchantId });
                             this.goBackFun();
                         })
                         .finally((err) => {

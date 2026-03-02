@@ -1,4 +1,5 @@
 import request from '../index';
+import store from '@/store';
 
 // 设置默认门店
 export function set_last_merchant(params) {
@@ -9,12 +10,14 @@ export function set_last_merchant(params) {
     });
 }
 
-// 获取列表
-export function get_merchant_list(params) {
+// 获取列表（自动附带当前登录用户的 userId）
+export function get_merchant_list(params = {}) {
+    const userId = store.state.user?.userInfo?.userId;
     return request({
-        url: 'merchant/list/of/organization',
+        // url: 'merchant/list/of/organization',
+        url: '/merchant/list/of/organization/level0',
         method: 'get',
-        params
+        params: { ...params, ...(userId != null ? { userId } : {}) }
     });
 }
 

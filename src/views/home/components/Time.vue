@@ -1,6 +1,6 @@
 <template>
     <div class="default-card timeWrp w-100 d-flex align-items-center justify-content-center flex-sm-column flex-xs-column flex-lg-row">
-        <div class="title" @click="clickItemFun">Hi，{{ userInfo.username }}</div>
+        <div class="title" @click="clickItemFun">Hi，{{ displayName }}</div>
         <div class="time d-flex align-items-center pl-lg-64 pr-lg-20 mt-xs-12 mt-sm-12 mt-md-12">
             <div class="time--item">{{ timeObj.hours }}</div>
             <div class="time--roundWrp">
@@ -49,7 +49,12 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['userInfo']),
+        displayName() {
+            const username = (this.userInfo && this.userInfo.username ? String(this.userInfo.username) : '').trim();
+            if (username) return username;
+            return this.userInfo && this.userInfo.mobile ? this.userInfo.mobile : '';
+        }
     },
     mounted() {
         clearInterval(this.timeInterval);

@@ -96,6 +96,7 @@ import CollapseHeader from '../components/CollapseHeader';
 import { orderOptions, barCodeOptions, blankOptions, starStyleOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 import Cleave from 'vue-cleave-component';
+import { checkPermissionWithToast } from '@/utils/permission';
 
 export default {
     components: {
@@ -397,12 +398,22 @@ export default {
         visibleChange(val) {
             this.contraction = val;
         },
-        toReviewSettingPage() {
+        async toReviewSettingPage() {
+            // 检查评价权限，如果没有权限则显示提示并阻止跳转
+            if (!(await checkPermissionWithToast('MERCHANTPOWER_CUSTOMER_REVIEW'))) {
+                return;
+            }
+
             this.$router.push({
                 path: '/review'
             });
         },
-        toPointsSettingPage() {
+        async toPointsSettingPage() {
+            // 检查营销 =》积分权限，如果没有权限则显示提示并阻止跳转
+            if (!(await checkPermissionWithToast('MERCHANTPOWER_MARKETING'))) {
+                return;
+            }
+
             this.$router.push({
                 path: '/integral/setting'
             });

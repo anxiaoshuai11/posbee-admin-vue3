@@ -18,16 +18,18 @@
             <!-- /Left Text-->
 
             <!-- Forgot password-->
-            <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
-                <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
+            <b-col lg="4" class="d-flex align-items-start auth-bg px-2 p-lg-3">
+                <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto auth-content-wrapper">
                     <!--Forgot Password-->
-                    <b-card-title class="mb-1">{{ $t('forgotPassword') }} 🔒</b-card-title>
+                    <b-card-title class="mb-1 font-weight-bold" title-tag="h1">
+                        {{ $t('forgotPassword') }}
+                    </b-card-title>
                     <b-card-text class="mb-2">{{ $t('forgotRemark') }}</b-card-text>
 
                     <!-- form -->
                     <validation-observer ref="resetPasswordForm" #default="{ invalid }">
                         <b-form class="auth-reset-password-form mt-2" @submit.prevent="resetPassword">
-                            <!-- email -->
+                            <!-- mobile -->
                             <b-form-group :label="$t('mobile')" label-for="reset-password-mobile">
                                 <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
                                     <b-form-input id="reset-password-mobile" v-model="mobile" name="reset-password-mobile" :state="errors.length > 0 ? false : null" :placeholder="$t('mobile')" />
@@ -35,10 +37,8 @@
                                 </validation-provider>
                             </b-form-group>
 
-                            <b-form-group>
-                                <div class="d-flex justify-content-between">
-                                    <label for="reset-password-validate-code">{{ $t('verificationCode') }}</label>
-                                </div>
+                            <!-- verification code -->
+                            <b-form-group :label="$t('verificationCode')" label-for="reset-password-validate-code">
                                 <validation-provider #default="{ errors }" :name="$t('verificationCode')" vid="validateCode" rules="required">
                                     <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
                                         <b-form-input
@@ -60,7 +60,7 @@
                             </b-form-group>
 
                             <!-- password -->
-                            <b-form-group label-for="reset-password-password" :label="$t('password')">
+                            <b-form-group :label="$t('password')" label-for="reset-password-password">
                                 <validation-provider #default="{ errors }" :name="$t('password')" vid="password" rules="required">
                                     <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
                                         <b-form-input
@@ -70,7 +70,7 @@
                                             :type="passwordFieldType"
                                             :state="errors.length > 0 ? false : null"
                                             name="reset-password-password"
-                                            placeholder="············"
+                                            :placeholder="$t('password')"
                                         />
                                         <b-input-group-append is-text>
                                             <feather-icon :icon="passwordToggleIcon" class="cursor-pointer" @click="togglePasswordVisibility" />
@@ -80,18 +80,21 @@
                                 </validation-provider>
                             </b-form-group>
 
-                            <b-button variant="primary" block type="submit" :disabled="invalid">
-                                {{ $t('resetPassword') }}
-                            </b-button>
+                            <!-- action buttons -->
+                            <b-row class="mt-2">
+                                <b-col cols="6" class="pr-1">
+                                    <b-button variant="outline-primary" block @click="goBackToLogin">
+                                        {{ $t('backToLogin') }}
+                                    </b-button>
+                                </b-col>
+                                <b-col cols="6" class="pl-1">
+                                    <b-button variant="primary" block type="submit" :disabled="invalid">
+                                        {{ $t('resetPassword') }}
+                                    </b-button>
+                                </b-col>
+                            </b-row>
                         </b-form>
                     </validation-observer>
-
-                    <p class="text-center mt-2">
-                        <b-link :to="{ name: 'auth-login' }">
-                            <feather-icon icon="ChevronLeftIcon" />
-                            {{ $t('backToLogin') }}
-                        </b-link>
-                    </p>
                 </b-col>
             </b-col>
             <!-- /Forgot password-->
@@ -106,40 +109,18 @@ import md5 from 'js-md5';
 import { ValidationProvider, ValidationObserver } from 'vee-validate';
 import { togglePasswordVisibility } from '@core/mixins/ui/forms';
 import VuexyLogo from '@core/layouts/components/Logo.vue';
-import {
-    // BRow,
-    // BCol,
-    // BLink,
-    BCardTitle
-    // BCardText,
-    // BImg,
-    // BForm,
-    // BInputGroupAppend,
-    // BFormGroup,
-    // BFormInput,
-    // BInputGroup,
-    // BButton,
-} from 'bootstrap-vue';
+import { BRow, BCol, BCardTitle, BCardText } from 'bootstrap-vue';
 import { required, email } from '@validations';
 import store from '@/store/index';
-import { get_merchant_list, get_other_store_list } from '@/api/modules/merchant';
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 
 export default {
     components: {
         VuexyLogo,
-        // BRow,
-        // BCol,
-        // BLink,
-        // BImg,
-        // BForm,
-        // BButton,
-        // BFormGroup,
-        // BInputGroup,
-        // BFormInput,
+        BRow,
+        BCol,
         BCardTitle,
-        // BInputGroupAppend,
-        // BCardText,
+        BCardText,
         ValidationProvider,
         ValidationObserver
     },
@@ -180,6 +161,9 @@ export default {
         });
     },
     methods: {
+        goBackToLogin() {
+            this.$router.push({ name: 'auth-login' });
+        },
         startCountdown() {
             this.countdown--;
             this.sendText = `${this.$t('send')}(${this.countdown})`;
@@ -228,6 +212,8 @@ export default {
                                     tabIndex: 1
                                 }
                             });
+                        } else {
+                            this.$router.replace({ name: 'auth-login' });
                         }
                     });
                 }
@@ -239,4 +225,9 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/pages/page-auth.scss';
+
+// 右侧内容整体上移（适度调整）
+.auth-content-wrapper {
+    padding-top: 180px;
+}
 </style>

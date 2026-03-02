@@ -10,11 +10,9 @@
         </ul>
 
         <!-- Left Col -->
-        <!-- <div
-      class="bookmark-wrapper align-items-center flex-grow-1 d-none d-lg-flex"
-    >
-      <bookmarks />
-    </div> -->
+        <b-navbar-nav class="nav align-items-center nav-left-area">
+            <merchant-toggle />
+        </b-navbar-nav>
 
         <b-navbar-nav class="nav align-items-center ml-auto nav-right-area">
             <locale />
@@ -22,7 +20,6 @@
       <search-bar />
       <cart-dropdown />
       <notification-dropdown /> -->
-            <merchant-toggle />
             <user-dropdown />
         </b-navbar-nav>
     </div>
@@ -84,6 +81,13 @@ export default {
         top: -20%;
     }
 }
+.nav-left-area {
+    margin-right: auto;
+    & > li {
+        position: relative !important;
+    }
+}
+
 .nav-right-area {
     & > li {
         position: relative !important;

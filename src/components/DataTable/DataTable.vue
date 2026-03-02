@@ -1,7 +1,20 @@
 <template>
-    <div class="p-table-wrapper">
+    <div ref="wrapperRef" class="p-table-wrapper">
         <!-- 使用项目内的 p-table（Element UI 二次封装）渲染表格 -->
-        <p-table ref="internalTable" :data="tableData" :row-key="rowKey" stripe :style="tableStyle" @selection-change="handleSelectionChange" @sort-change="handleSortChange">
+        <p-table
+            ref="internalTable"
+            :data="tableData"
+            :row-key="rowKey"
+            stripe
+            :style="tableStyle"
+            :height="scrollable ? scrollHeight : null"
+            :show-summary="showFixedTotals && !!summaryRow"
+            :summary-method="showFixedTotals ? summaryMethod : null"
+            :sum-text="sumTextTranslated"
+            @selection-change="handleSelectionChange"
+            @sort-change="handleSortChange"
+            @row-click="handleRowClick"
+        >
             <!-- 可选的选择列 -->
             <p-table-column v-if="selectable" type="selection" width="48">
                 <!-- 如果不希望表头展示全选复选框，可通过 showSelectAll 控制 -->
@@ -20,6 +33,7 @@
                 :type="col.key === 'num' ? 'index' : null"
                 :prop="col.key"
                 :label="col.label"
+                :fixed="col.fixed"
                 :width="col.width"
                 :sortable="col.sortable ? 'custom' : false"
             >
@@ -33,8 +47,19 @@
                     -->
                     <div v-if="Array.isArray(col.actions)">
                         <div class="datatable-actions-cell">
-                            <b-button v-for="(act, ai) in col.actions" :key="ai" :variant="act.variant || 'link'" :class="act.class || 'p-0'" @click="handleActionClick(act, scope.row, scope.$index)">
-                                {{ act.label }}
+                            <b-button
+                                v-for="(act, ai) in col.actions"
+                                :key="ai"
+                                :variant="act.variant || 'link'"
+                                :class="act.class || 'p-0'"
+                                @click.stop="handleActionClick(act, scope.row, scope.$index)"
+                            >
+                                <template v-if="act.name === 'go-next'">
+                                    <img :src="require('@/assets/image/common/icon_go-next.png')" alt="go" style="width: 32px; height: 32px; display: inline-block" />
+                                </template>
+                                <template v-else>
+                                    {{ act.label }}
+                                </template>
                             </b-button>
                         </div>
                     </div>
@@ -54,12 +79,14 @@
             </p-table-column>
         </p-table>
 
-        <!-- 内置分页：使用项目现有的 Pagination 组件 -->
-        <Pagination :tableData="tableData" :totalRows="total" @pagination="onPagination" />
+        <!-- 内置分页：使用项目现有的 Pagination 组件（可通过 showPagination 关闭） -->
+        <Pagination v-if="showPagination" :tableData="tableData" :totalRows="total" @pagination="onPagination" />
     </div>
 </template>
 
 <script>
+import { dealPrice } from '@/utils/calculate';
+
 export default {
     name: 'DataTable',
     props: {
@@ -115,6 +142,24 @@ export default {
         scrollHeight: {
             type: String,
             default: '60vh'
+        },
+        // 是否显示分页控件（某些页面后端返回全部数据时希望隐藏分页）
+        showPagination: {
+            type: Boolean,
+            default: true
+        },
+        // 使用后端/父组件提供的 summaryRow 显示底部汇总（优先）
+        showFixedTotals: {
+            type: Boolean,
+            default: false
+        },
+        summaryRow: {
+            type: Object,
+            default: null
+        },
+        sumText: {
+            type: String,
+            default: 'Total'
         }
     },
     data() {
@@ -131,16 +176,59 @@ export default {
     },
     mounted() {
         this.load();
+        // 监听窗口大小变化，重新计算表格布局（解决打开 F12 时表格错位问题）
+        this.handleResize = this.debounce(() => {
+            this.$nextTick(() => this.doLayoutIfReady());
+        }, 150);
+        window.addEventListener('resize', this.handleResize);
+        // 使用 ResizeObserver 监听容器尺寸变化（缩放浏览器、侧边栏折叠等），避免固定列错位
+        this.$nextTick(() => this.observeWrapperResize());
+        // 延迟再次执行 doLayout，解决「缩放后刷新」时首帧容器尺寸未稳定导致的错位
+        this._layoutTimer = setTimeout(() => this.doLayoutIfReady(), 200);
+    },
+    beforeDestroy() {
+        if (this.handleResize) {
+            window.removeEventListener('resize', this.handleResize);
+        }
+        if (this._layoutTimer) {
+            clearTimeout(this._layoutTimer);
+        }
+        if (this._loadLayoutTimer) {
+            clearTimeout(this._loadLayoutTimer);
+        }
+        if (this._resizeObserver && this.$refs.wrapperRef) {
+            this._resizeObserver.unobserve(this.$refs.wrapperRef);
+        }
     },
     computed: {
         tableStyle() {
             if (this.scrollable) {
-                return { width: '100%', height: this.scrollHeight, overflow: 'auto' };
+                // 仅由 el-table 内部滚动容器负责滚动，避免外层 overflow 导致 fixed 列错位
+                return { width: '100%', height: this.scrollHeight };
             }
             return { width: '100%' };
+        },
+        // 翻译后的 sumText，如果未传入或为默认值 'Total'，则使用翻译
+        sumTextTranslated() {
+            if (!this.sumText || this.sumText === 'Total') {
+                return this.$t('total');
+            }
+            return this.sumText;
         }
     },
     methods: {
+        // 防抖函数，用于优化 resize 事件处理
+        debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        },
         // 处理行选择变化，向父组件派发选中行数组
         handleSelectionChange(selectedRows) {
             // 更新内部已选中行缓存
@@ -154,6 +242,15 @@ export default {
         // 转发表格排序事件给父组件，payload: { prop, order }
         handleSortChange({ column, prop, order }) {
             this.$emit('sort-change', { prop, order });
+        },
+        // 处理行点击事件，转发给父组件
+        handleRowClick(row, column, event) {
+            // 排除汇总行（Total 行）
+            if (row && row.isTotal) {
+                return;
+            }
+            // 向外派发行点击事件，传递行数据和列信息
+            this.$emit('row-click', { row, column, event });
         },
         // 如果列定义里有 render 函数，调用它并返回字符串（用于 v-html）
         renderCell(col, row, index) {
@@ -182,12 +279,104 @@ export default {
             this.$emit('action', { name: action.name, action, row, index });
         },
         // 简单的默认单元格渲染：直接输出字段值
+        // 如果列配置了 isMoney，则使用 dealPrice 格式化显示（加$符号）
         defaultCellText(item, key) {
-            return item ? item[key] : '';
+            if (!item) return '';
+            const col = this.columns.find((c) => c.key === key);
+            const value = item[key];
+            // 如果列配置了 isMoney 且值为数字，则格式化显示
+            if (col && col.isMoney && (typeof value === 'number' || !isNaN(Number(value)))) {
+                return dealPrice(Number(value || 0));
+            }
+            return value !== undefined && value !== null ? value : '';
         },
         onPagination(newPageVO) {
             this.pageVO = { ...newPageVO };
             this.load();
+        },
+        // 汇总方法：优先使用父组件/后端提供的 summaryRow；若无则回退到基于表格数据计算汇总
+        summaryMethod(columns, data) {
+            // 支持两种调用形态：
+            // - (columnsArray, dataArray)
+            // - (paramObject)，其中 paramObject.columns 为列数组，paramObject.data 为数据数组
+            let cols = [];
+            let dat = [];
+            if (Array.isArray(columns)) {
+                cols = columns;
+                dat = Array.isArray(data) ? data : [];
+            } else if (columns && Array.isArray(columns.columns)) {
+                cols = columns.columns;
+                dat = Array.isArray(columns.data) ? columns.data : [];
+            }
+
+            const summary = new Array(cols.length).fill('');
+            // 若提供了 summaryRow，则优先使用
+            if (this.summaryRow) {
+                // 按列的 property（prop）映射 summaryRow 的字段值
+                for (let i = 0; i < cols.length; i += 1) {
+                    const col = cols[i];
+                    const prop = col.property || col.prop || '';
+                    if (prop && this.summaryRow[prop] !== undefined) {
+                        summary[i] = this.summaryRow[prop];
+                    }
+                }
+                // 确保在第一个非选择/非序号列显示合计文本（sumText 或 summaryRow.merchantName）
+                let placed = false;
+                for (let i = 0; i < cols.length; i += 1) {
+                    const col = cols[i];
+                    if (col.type === 'selection' || col.type === 'index') continue;
+                    // 仅将空字符串/undefined/null 视为缺失，数值 0 仍然保留显示
+                    if (summary[i] === '' || summary[i] === undefined || summary[i] === null) {
+                        const label = this.summaryRow.merchantName !== undefined ? this.summaryRow.merchantName : this.sumTextTranslated;
+                        summary[i] = label !== undefined && label !== null ? String(label) : '';
+                    }
+                    placed = true;
+                    break;
+                }
+                if (!placed && cols.length) summary[0] = this.summaryRow.merchantName !== undefined ? this.summaryRow.merchantName : this.sumTextTranslated;
+
+                return summary;
+            }
+
+            // 回退方案：按 element-ui 示例在表体数据上计算各列合计
+            for (let i = 0; i < cols.length; i += 1) {
+                const column = cols[i];
+                if (i === 0) {
+                    summary[i] = this.sumTextTranslated;
+                    continue;
+                }
+                const prop = column.property || column.prop;
+                const values = dat.map((item) => Number(item[prop]));
+                if (!values.every((v) => Number.isNaN(v))) {
+                    const s = values.reduce((prev, curr) => {
+                        const num = Number(curr);
+                        if (!Number.isNaN(num)) return prev + num;
+                        return prev;
+                    }, 0);
+                    // 确保数值（包括 0）能正确显示，强制转为字符串
+                    summary[i] = String(s);
+                } else {
+                    summary[i] = '';
+                }
+            }
+
+            return summary;
+        },
+
+        // 供 resize/observer 调用的统一布局方法，避免固定列与可滚动列错位
+        doLayoutIfReady() {
+            this.$nextTick(() => {
+                const table = this.$refs.internalTable;
+                if (table && typeof table.doLayout === 'function') {
+                    table.doLayout();
+                }
+            });
+        },
+        observeWrapperResize() {
+            if (typeof ResizeObserver === 'undefined' || !this.$refs.wrapperRef) return;
+            const debouncedLayout = this.debounce(() => this.doLayoutIfReady(), 100);
+            this._resizeObserver = new ResizeObserver(debouncedLayout);
+            this._resizeObserver.observe(this.$refs.wrapperRef);
         },
         // 加载数据并返回 Promise，供父组件链式使用
         load() {
@@ -197,6 +386,15 @@ export default {
                     this.tableData = res.list || [];
                     this.total = res.total || (Array.isArray(res.list) ? res.list.length : 0);
                     this.isLoading = false;
+                    // 数据更新后延迟执行 doLayout，等 DOM 与容器尺寸稳定再重算（解决刷新/缩放后错位）
+                    this.$nextTick(() => {
+                        this.doLayoutIfReady();
+                        const t = setTimeout(() => {
+                            this.doLayoutIfReady();
+                        }, 150);
+                        if (this._loadLayoutTimer) clearTimeout(this._loadLayoutTimer);
+                        this._loadLayoutTimer = t;
+                    });
                     return res;
                 })
                 .catch((err) => {
@@ -210,6 +408,19 @@ export default {
                 this.pageVO.pageNum = pageNum;
             }
             return this.load();
+        }
+    },
+    watch: {
+        summaryRow() {
+            this.$nextTick(() => {
+                this.doLayoutIfReady();
+                // trigger re-render
+                this.tableData = Array.isArray(this.tableData) ? [...this.tableData] : this.tableData;
+            });
+        },
+        tableData() {
+            // 当表体数据到达时，强制重新布局以便 summary 与固定列对齐
+            this.$nextTick(() => this.doLayoutIfReady());
         }
     }
 };

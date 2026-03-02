@@ -589,6 +589,15 @@ export function report_user_sale(data) {
         timeout: 120000
     });
 }
+// 集团首页数据（app端） /report/manage/app/home/page
+export function report_home_page(data) {
+    return request({
+        url: 'report/manage/app/home/page',
+        method: 'post',
+        data,
+        timeout: 120000
+    });
+}
 
 // 导出员工报表
 export function report_export_user(data) {

@@ -86,7 +86,9 @@ import AddStores from '../components/AddStores';
 import ChangeOrganization from '../components/ChangeOrganization';
 import EditOrganizationModal from '../components/EditOrganizationModal';
 import { mapState } from 'vuex';
+import { merchantLoginType } from '@/mixins/merchantLoginType';
 export default {
+    mixins: [merchantLoginType],
     components: {
         AddStores,
         ChangeOrganization,
@@ -171,7 +173,8 @@ export default {
             update_organization(params)
                 .then(async () => {
                     this.getOrganizationDetail();
-                    const organizationList = await get_merchant_list();
+                    const rawOrganizationList = await get_merchant_list();
+                    const organizationList = this.filterLoginTypeOrganizations(rawOrganizationList);
                     this.$store.commit('user/UPDATE_ORGANIZATION_LIST', organizationList);
                     this.$message.success();
                     this.$refs.editOrganizationModal.visible = false;

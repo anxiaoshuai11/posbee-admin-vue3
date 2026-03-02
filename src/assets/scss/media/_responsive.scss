@@ -1,0 +1,94 @@
+/* ============================================
+   通用响应式工具函数和 Mixin
+   ============================================ */
+
+/**
+ * 将 px 值转换为响应式的 clamp 值
+ * @param {number} $px - px 值
+ * @param {number} $min-ratio - 最小值比例（相对于原值），默认 0.25
+ * @param {number} $max-ratio - 最大值比例（相对于原值），默认 1
+ * @param {number} $vw-ratio - vw 比例，默认 0.08（即 8vw）
+ * @returns {string} - 返回 clamp() 值
+ * 
+ * @example
+ * responsive-px(120px) => clamp(30px, 9.6vw, 120px)
+ * responsive-px(32px) => clamp(8px, 2.56vw, 32px)
+ */
+ @function responsive-px($px, $min-ratio: 0.25, $max-ratio: 1, $vw-ratio: 0.08) {
+    // 获取 px 的数值部分（去掉单位）
+    $px-value: $px / 1px;
+    
+    // 计算最小值、最大值和 vw 值
+    $min: $px-value * $min-ratio * 1px;
+    $max: $px-value * $max-ratio * 1px;
+    $vw: $px-value * $vw-ratio;
+    
+    @return clamp(#{$min}, #{$vw}vw, #{$max});
+}
+
+/**
+ * 响应式属性 mixin - 自动将 px 值转换为响应式
+ * @param {string} $property - CSS 属性名（如 margin, padding, width 等）
+ * @param {string|number|list} $values - 属性值，支持多个值（如 32px 120px 或 (32px, 120px)）
+ * 
+ * @example
+ * @include responsive(margin, 32px 120px);
+ * @include responsive(padding, 16px);
+ * @include responsive(width, 200px);
+ */
+@mixin responsive($property, $values) {
+    $responsive-values: ();
+    
+    // 将值转换为列表（如果传入的是单个值，也转换为列表）
+    $value-list: if(type-of($values) == list, $values, ($values,));
+    
+    // 处理每个值
+    @each $value in $value-list {
+        @if type-of($value) == number and unit($value) == 'px' {
+            // 如果是 px 值，转换为响应式
+            $responsive-values: append($responsive-values, responsive-px($value), space);
+        } @else {
+            // 其他值（如 auto, 0, 百分比等）保持不变
+            $responsive-values: append($responsive-values, $value, space);
+        }
+    }
+    
+    #{$property}: $responsive-values;
+}
+
+/* ============================================
+   便捷的响应式 margin mixin（向后兼容）
+   ============================================ */
+@mixin mx-responsive {
+    margin-left: responsive-px(120px);
+    margin-right: responsive-px(120px);
+    
+    @media screen and (max-width: 768px) {
+        margin-left: responsive-px(32px);
+        margin-right: responsive-px(32px);
+    }
+    @media screen and (min-width: 769px) and (max-width: 1200px) {
+        margin-left: responsive-px(80px);
+        margin-right: responsive-px(80px);
+    }
+}
+
+@mixin m-responsive {
+    margin: 32px responsive-px(120px);
+    
+    @media screen and (max-width: 768px) {
+        margin: 16px responsive-px(32px);
+    }
+    @media screen and (min-width: 769px) and (max-width: 1200px) {
+        margin: 24px responsive-px(80px);
+    }
+}
+
+/* 响应式 margin 工具类 - 可在 HTML 中直接使用 */
+.mx-responsive {
+    @include mx-responsive;
+}
+
+.m-responsive {
+    @include m-responsive;
+}

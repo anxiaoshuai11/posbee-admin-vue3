@@ -150,6 +150,7 @@ import { get_menu_code } from '@/api/modules/product.js';
 import LoadCodeModal from '@/components/LoadCodeModal/LoadCodeModal.vue';
 import { merchant_marketing_qrcode_image } from '@/api/modules/marketing';
 import { exportFileFun } from '@/utils/export';
+import { checkPermissionWithToast } from '@/utils/permission';
 export default {
     components: {
         AddMenu,
@@ -334,7 +335,11 @@ export default {
         openAddGroup() {
             this.$refs.addGroup.visible = true;
         },
-        routerJump() {
+        async routerJump() {
+            // 检查支付&税权限，如果没有权限则显示提示并阻止跳转
+            if (!(await checkPermissionWithToast('MERCHANTPOWER_PAYMENT_TAX'))) {
+                return;
+            }
             this.$router.push({
                 name: 'pay-set',
                 params: {
