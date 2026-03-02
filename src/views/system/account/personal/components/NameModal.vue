@@ -6,8 +6,17 @@
                 <b-col lg="12" md="12" sm="12">
                     <!--名称-->
                     <b-form-group :label="$t('userName')">
-                        <validation-provider #default="{ errors }" :name="$t('userName')" rules="required">
-                            <AppendInput v-model="username" type="text" rules="required" :placeholder="$t('userName')" is-form :class-arr="['w-100']" :append-val="appendVal" />
+                        <validation-provider #default="{ errors }" vid="userName" :name="$t('userName')" rules="required">
+                            <AppendInput
+                                v-model="username"
+                                type="text"
+                                rules="required"
+                                :validationProviderName="$t('userName')"
+                                :placeholder="$t('userName')"
+                                is-form
+                                :class-arr="['w-100']"
+                                :append-val="appendVal"
+                            />
                         </validation-provider>
                     </b-form-group>
                 </b-col>
@@ -17,7 +26,6 @@
 </template>
 
 <script>
-import { required, email } from '@validations';
 import { edit_username } from '@/api/modules/account';
 import { mapState } from 'vuex';
 
