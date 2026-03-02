@@ -9,7 +9,7 @@
                             <!--旧密码-->
                             <b-form-group :label="$t('oldPassword')">
                                 <b-input-group class="input-group-merge">
-                                    <b-form-input id="old-psw" v-model="form.oldPassword" :type="oldType" placeholder="Your Password" />
+                                    <b-form-input id="old-psw" v-model="form.oldPassword" :type="oldType" :placeholder="$t('oldPassword')" />
                                     <b-input-group-append is-text>
                                         <feather-icon :icon="oldPasswordIcon" class="cursor-pointer" @click="oldPasswordVisibility" />
                                     </b-input-group-append>
@@ -21,7 +21,7 @@
                             <!--新密码-->
                             <b-form-group :label="$t('newPassword')">
                                 <b-input-group class="input-group-merge">
-                                    <b-form-input id="new-psw" v-model="form.newPassword" :type="newType" placeholder="Your Password" />
+                                    <b-form-input id="new-psw" v-model="form.newPassword" :type="newType" :placeholder="$t('newPassword')" />
                                     <b-input-group-append is-text>
                                         <feather-icon :icon="newPasswordIcon" class="cursor-pointer" @click="newPasswordVisibility" />
                                     </b-input-group-append>
@@ -33,7 +33,7 @@
                             <!--确认密码-->
                             <b-form-group :label="$t('confirmPassword')">
                                 <b-input-group class="input-group-merge">
-                                    <b-form-input id="confirm-psw" v-model="form.confirmPassword" :type="confirmType" placeholder="Your Password" />
+                                    <b-form-input id="confirm-psw" v-model="form.confirmPassword" :type="confirmType" :placeholder="$t('confirmPassword')" />
                                     <b-input-group-append is-text>
                                         <feather-icon :icon="confirmPasswordIcon" class="cursor-pointer" @click="confirmPasswordVisibility" />
                                     </b-input-group-append>
