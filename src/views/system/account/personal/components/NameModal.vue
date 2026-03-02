@@ -39,20 +39,21 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
         appendVal() {
-            return `${this.username.length}/40`;
+            const name = this.username ?? '';
+            return `${name.length}/40`;
         }
     },
     watch: {
         username(newVal) {
             this.$nextTick(() => {
-                if (newVal.length > 40) {
+                if (newVal && newVal.length > 40) {
                     this.username = newVal.substring(0, 40);
                 }
             });
         },
         visible(newVal) {
             if (newVal) {
-                this.username = this.userInfo.username;
+                this.username = this.userInfo?.username ?? '';
             }
         }
     },
