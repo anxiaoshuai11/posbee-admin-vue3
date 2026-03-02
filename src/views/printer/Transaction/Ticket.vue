@@ -38,7 +38,7 @@
                             :class="activeFun(channel)"
                             @click="selectPartFun('channel')"
                         >
-                            DINEIN
+                            Delivery
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
