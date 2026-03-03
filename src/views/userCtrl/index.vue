@@ -55,7 +55,7 @@
                 <Role disabled title="FrontStation" :permissionList="permissionList" :roleList="frontStationRoleList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
                 <Role
                     disabled
-                    title="Merchant Portal"
+                    :title="$t('merchantPortal')"
                     :permissionList="merchantManagePermissionList"
                     :roleList="merchantManageRoleList"
                     :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"

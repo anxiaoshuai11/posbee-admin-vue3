@@ -69,7 +69,7 @@
                     />
                     <Role
                         disabled
-                        title="Merchant Portal"
+                        :title="$t('merchantPortal')"
                         :permissionList="merchantManagePermissionList"
                         :roleList="merchantManageRoleList"
                         :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }"
