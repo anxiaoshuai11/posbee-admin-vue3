@@ -3,7 +3,6 @@ import Vuex from 'vuex';
 import createPersistedState from 'vuex-persistedstate';
 
 // Modules
-import ecommerceStoreModule from '@/views/apps/e-commerce/eCommerceStoreModule';
 import app from './app';
 import appConfig from './app-config';
 import verticalMenu from './vertical-menu';
@@ -64,8 +63,7 @@ export default $wrapStore(
             report,
             message,
             review,
-            customer,
-            'app-ecommerce': ecommerceStoreModule
+            customer
         },
         strict: process.env.DEV,
         // 配置

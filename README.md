@@ -100,15 +100,6 @@
         |   |       \---pages
         |   \---utils
         |       \---validations
-        +---@fake-db
-        |   +---data
-        |   |   +---apps
-        |   |   +---card
-        |   |   +---dashboard
-        |   |   +---extensions
-        |   |   +---other
-        |   |   \---pages
-        |   \---jwt
         +---api
         |   \---modules
         +---assets

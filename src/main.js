@@ -24,9 +24,6 @@ import '@/libs/sweet-alerts';
 import '@/libs/vue-select';
 import '@/libs/tour';
 
-// Axios Mock Adapter
-// import '@/@fake-db/db';
-
 import './utils/time';
 
 import './utils/vant';
