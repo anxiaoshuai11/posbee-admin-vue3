@@ -40,7 +40,7 @@
             <Role disabled ref="diaRoles" key="dialogKey" title="FrontStation" :roleList="frontStationRoleList" :permissionList="permissionList" :boxStyle="boxStyle" />
             <Role
                 disabled
-                title="Merchant Portal"
+                :title="$t('merchantPortal')"
                 :permissionList="merchantManagePermissionList"
                 :roleList="merchantManageRoleList"
                 :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }"

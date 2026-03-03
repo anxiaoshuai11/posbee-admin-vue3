@@ -3064,6 +3064,8 @@
   "cardDeviceReallyAmountTips": "Total amount actually collected, including tips and Gratuity (Amount Collected = Net Collected + Gratuity + Tips)",
   "currentNoPermission": "This account currently has no permission.",
   "personalCenter": "Personal Center",
+  "noModules": "The following modules are not configured: {Module Names}. They will remain hidden.",
+  "merchantPortal": "Merchant Portal",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

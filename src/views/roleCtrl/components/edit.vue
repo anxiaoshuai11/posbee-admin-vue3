@@ -18,7 +18,7 @@
                 </el-form-item>
                 <el-form-item :label="$t('Permissions')">
                     <Role ref="roles1" title="FrontStation" :permissionList="permissionList" :roleList="frontStationSelectedList" :boxStyle="boxStyle" />
-                    <Role ref="roles3" title="Merchant Portal" :permissionList="merchantManagePermissionList" :roleList="merchantManageSelectedList" :boxStyle="boxStyle" />
+                    <Role ref="roles3" :title="$t('merchantPortal')" :permissionList="merchantManagePermissionList" :roleList="merchantManageSelectedList" :boxStyle="boxStyle" />
                     <Role ref="roles2" title="Front Manager APP" :permissionList="frontManagerPermissionList" :roleList="frontManagerAPPSelectedList" :boxStyle="boxStyle" />
                 </el-form-item>
 
