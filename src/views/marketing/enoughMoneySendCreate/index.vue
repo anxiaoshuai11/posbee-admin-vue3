@@ -230,8 +230,8 @@ export default {
 
             //活动渠道
             channelArr: [
-                { id: 6, label: 'Kiosk', preview: require('@/assets/image/marketing/enough-kiosk.svg') },
-                { id: 1, label: this.$t('onlineOrder'), preview: require('@/assets/image/marketing/enough-oo.svg') }
+                { id: 6, label: 'Kiosk', preview: require('@/assets/image/marketing/enough-kiosk.png') },
+                { id: 1, label: this.$t('onlineOrder'), preview: require('@/assets/image/marketing/enough-oo.png') }
             ],
             //推荐折扣率
             recommendArr: [20, 30, 50],
