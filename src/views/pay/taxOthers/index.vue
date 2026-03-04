@@ -116,8 +116,8 @@ export default {
     },
     mounted() {
         this.getList({ merchantId: this.merchantDetail.merchantId });
-        this.$bus.$on('getList', () => {
-            this.getList({ merchantId: this.merchantDetail.merchantId });
+        this.$bus.$on('getList', (callback) => {
+            this.getList({ merchantId: this.merchantDetail.merchantId }).finally(callback);
         });
         payment_setting_detail({ merchantId: this.merchantDetail.merchantId }).then((res) => {
             this.taxExemptNumberEnable = res.taxExemptNumberEnable === 1;
