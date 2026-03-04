@@ -394,7 +394,8 @@ export default {
                     try {
                         // 调用接口检查是否有密码（判断是否首次登录）
                         // hasPassword 为 false 表示没有密码（首次登录），hasPassword 为 true 表示有密码（非首次登录）
-                        const hasPassword = await check_has_password({ mobile: this.mobileForm.mobile });
+                        let mobile = this.mobileForm.mobile?.trim()?.replace(/[^\d]/g, '');
+                        const hasPassword = await check_has_password({ mobile });
                         this.isFirstLogin = !hasPassword;
 
                         // 更新 mobile 变量（用于后续登录）
