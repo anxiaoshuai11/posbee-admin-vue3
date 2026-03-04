@@ -3058,7 +3058,7 @@
   "couponCodeHidden": "Enter code only",
   "transactionAmount": "Gross Amount",
   "netCardAmount": "Net Collected",
-  "ccTipOut": "Credit Crad Tip Out",
+  "ccTipOut": "Credit Card Tip Out",
   "currentNoSetPermission": "This account is not authorized to log in.",
   "netCardAmountTips": "Total card amount after deducting tips and Gratuity (Net Collected = Gross Amount - Refund - Gratuity - Tips)",
   "cardDeviceReallyAmountTips": "Total amount actually collected, including tips and Gratuity (Amount Collected = Net Collected + Gratuity + Tips)",
