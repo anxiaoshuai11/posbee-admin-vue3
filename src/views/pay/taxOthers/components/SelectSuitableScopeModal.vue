@@ -162,12 +162,13 @@ export default {
             try {
                 await menu_all_tax_update(data);
                 this.$message.success();
-                this.$bus.$emit('getList');
-                this.visible = false;
+                //2026年3月4日在弱网情况下接口返回较慢会有问题，所以优化：等接口返回了之后再关闭弹窗
+                this.$bus.$emit('getList', () => {
+                    this.visible = false;
+                    showSubmitLoading(false);
+                });
                 this.$emit('confirm');
             } catch (error) {
-                console.log(error);
-            } finally {
                 showSubmitLoading(false);
             }
         },

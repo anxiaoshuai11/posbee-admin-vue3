@@ -45,8 +45,8 @@ export default {
             default: false
         },
         flavorGroupingList: {
-            type: Object,
-            default: []
+            type: Array,
+            default: () => []
         }
     },
     data() {
