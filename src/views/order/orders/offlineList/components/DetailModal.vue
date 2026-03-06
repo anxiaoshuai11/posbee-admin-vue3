@@ -120,7 +120,19 @@ export default {
                 if (res) {
                     this.itemInfos = res.itemInfos;
                     this.orderInfo = res.orderInfo;
-                    this.taxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => fee.isTax);
+                    //将vip折扣放在OPF下方
+                    let taxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => fee.isTax).map((item) => ({ ...item, serviceFeePrice: `$${item.serviceFeePrice}` }));
+                    let indexOPF = taxServiceFeeList.findIndex((item) => item.serviceFeeName === 'OPF');
+                    //vip优惠
+                    if (indexOPF !== -1 && res.orderInfo?.cashDiscountType === 1) {
+                        taxServiceFeeList.splice(indexOPF + 1, 0, {
+                            serviceFeeName: this.$t('vipDiscount'),
+                            serviceFeePrice: `-$${res.orderInfo?.cashDiscount}`,
+                            feeType: 0
+                        });
+                    }
+                    this.taxServiceFeeList = taxServiceFeeList;
+
                     this.noTaxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => !fee.isTax);
                     this.subTotalInfo = res.subTotalInfo;
                     this.taxList = res.taxList;
