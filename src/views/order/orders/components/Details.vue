@@ -187,20 +187,25 @@
                     <b-col cols="12" lg="8" md="8" sm="12">
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr>
-                                <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
+                                <b-td class="text-right">{{ $t('subtotal') }}</b-td>
                                 <b-td>${{ smallAmount(formData) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.discountAmount">
-                                <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
+                                <b-td class="text-right">{{ $t('discountAmount') }}</b-td>
                                 <b-td>-{{ dealPrice(formData.discountAmount) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.orderDiscount">
-                                <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
+                                <b-td class="text-right">{{ $t('discountAmount') }}</b-td>
                                 <b-td>-{{ dealPrice(formData.orderDiscount) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.couponDiscountPrice">
-                                <b-td class="text-right">{{ this.$t('couponText') }}</b-td>
+                                <b-td class="text-right">{{ $t('couponText') }}</b-td>
                                 <b-td>-{{ dealPrice(formData.couponDiscountPrice) }}</b-td>
+                            </b-tr>
+                            <!--vip优惠/现金优惠-->
+                            <b-tr v-if="formData.cashDiscount">
+                                <b-td class="text-right">{{ formData.cashDiscountType === 1 ? $t('vipDiscount') : $t('cashDiscount') }}</b-td>
+                                <b-td>-{{ dealPrice(formData.cashDiscount) }}</b-td>
                             </b-tr>
                             <!-- 服务费（需征税） -->
                             <b-tr v-for="(service, index) in formData.taxServiceFeeList" :key="'serviceNeddTax' + index">
@@ -219,7 +224,7 @@
                                     </b-tr>
                                 </template>
                                 <template v-else>
-                                    <b-td class="text-right">{{ this.$t('tax') }}</b-td>
+                                    <b-td class="text-right">{{ $t('tax') }}</b-td>
                                     <b-td>{{ dealPrice(formData.taxFee) }}</b-td>
                                 </template>
                             </template>
@@ -233,44 +238,45 @@
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">
-                                    {{ this.$t('gratuity') }}
+                                    {{ $t('gratuity') }}
                                     <span v-if="formData.tipPercent">({{ formData.tipPercent }}%)</span>
                                 </b-td>
                                 <b-td>{{ formData.orderChannel < 0 ? '$0.00' : dealPrice(formData.tip) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">
-                                    {{ this.$t('tip') }}
+                                    {{ $t('tip') }}
                                     <span v-if="formData.paymentVOS && formData.paymentVOS[0] && formData.paymentVOS[0].tipPercent">({{ formData.paymentVOS[0].tipPercent }}%)</span>
                                 </b-td>
                                 <b-td>{{ formData.orderChannel < 0 ? dealPrice(formData.otherTipFee) : dealPrice(formData.otherTipFee - formData.tip) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
-                                <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>
+                                <b-td class="text-right">{{ $t('serviceCharge') }}</b-td>
                                 <b-td>{{ dealPrice(formData.serviceFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="(formData.thirdChannelName && formData.boxFee > 0) || !formData.thirdChannelName">
-                                <b-td class="text-right">{{ this.$t('package') }}</b-td>
+                                <b-td class="text-right">{{ $t('package') }}</b-td>
                                 <b-td>{{ dealPrice(formData.boxFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.orderType == 2">
-                                <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
+                                <b-td class="text-right">{{ $t('deliveryFee') }}</b-td>
                                 <b-td>{{ dealPrice(formData.deliveryFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="(formData.thirdChannelName && formData.convFee > 0) || !formData.thirdChannelName">
-                                <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
+                                <b-td class="text-right">{{ $t('convFee') }}</b-td>
                                 <b-td>{{ dealPrice(formData.convFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="!formData.thirdChannelName && formData.transactionFee > 0">
-                                <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
+                                <b-td class="text-right">{{ $t('displayNamePopover') }}</b-td>
                                 <b-td>{{ dealPrice(formData.transactionFee) }}</b-td>
                             </b-tr>
+
                             <b-tr>
-                                <b-td class="text-right">{{ this.$t('total') }}</b-td>
+                                <b-td class="text-right">{{ $t('total') }}</b-td>
                                 <b-td>{{ dealPrice(formData.subTotal) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.paymentAmount && formData.paymentAmount > 0 && formData.payStatus != 5">
-                                <b-td class="text-right">{{ this.$t('customerPay') }}</b-td>
+                                <b-td class="text-right">{{ $t('customerPay') }}</b-td>
                                 <b-td>{{ dealPrice(formData.paymentAmount) }}</b-td>
                             </b-tr>
                         </b-table-simple>

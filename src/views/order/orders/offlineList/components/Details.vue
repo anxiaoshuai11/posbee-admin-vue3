@@ -105,13 +105,18 @@
                                     <b-td class="text-right">{{ $t('discountMoney') }}</b-td>
                                     <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
                                 </b-tr>
+                                <!-- 现金优惠-->
+                                <b-tr v-if="orderInfo.cashDiscount && orderInfo.cashDiscountType !== 1">
+                                    <b-td class="text-right">{{ $t('cashDiscount') }}</b-td>
+                                    <b-td class="text-right">-${{ orderInfo.cashDiscount }}</b-td>
+                                </b-tr>
                                 <!-- 服务费（需征税） -->
                                 <b-tr v-for="(service, index) in taxServiceFeeList" :key="'serviceNeedTax' + index">
                                     <b-td class="text-right">
                                         {{ service.serviceFeeName }}
                                         <span v-show="service.feeType == 1">({{ divideNums(service.feeRatio, 1000) }}%)</span>
                                     </b-td>
-                                    <b-td class="text-right">${{ service.serviceFeePrice }}</b-td>
+                                    <b-td class="text-right">{{ service.serviceFeePrice }}</b-td>
                                 </b-tr>
                                 <div v-if="taxList.length">
                                     <b-tr v-for="(tax, index) in taxList" :key="index">
@@ -155,6 +160,7 @@
                                     <b-td class="text-right">{{ $t('displayNamePopover') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.totalCardFee }}</b-td>
                                 </b-tr>
+
                                 <b-tr v-if="orderInfo.status === 2 || orderInfo.status === 10">
                                     <b-td class="text-right">{{ $t('orderAmount_2') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.price }}</b-td>
