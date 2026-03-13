@@ -94,7 +94,7 @@
         <!--新建分组-->
         <AddGroup ref="addGroup" @confirm="createGroup" />
         <!-- 菜单排序 -->
-        <MenuSortModal ref="menuSortModal" />
+        <MenuSortModal type="online" ref="menuSortModal" />
         <!--导入导出-->
         <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
         <!-- 发布更新 -->

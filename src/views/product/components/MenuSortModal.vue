@@ -2,8 +2,8 @@
     <Modal :title="$t('menuOrderAutoSwitchSettings')" v-model="visible" size="md" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="p-20">
             <b-col>
-                <div class="font-weight-bold">{{ $t('posMenuSwitchingRules') }}</div>
-                <div class="mt-20">
+                <div class="font-weight-bold" v-if="type != 'online'">{{ $t('posMenuSwitchingRules') }}</div>
+                <div class="mt-20" v-if="type != 'online'">
                     <b-form-radio v-for="item in posMenuSwitchingRulesOption" v-model="posMenuJumpRulePublish" class="mb-12" :value="item.value" :key="item.value">
                         <span class="font-weight-normal mr-12">{{ item.text }}</span>
                     </b-form-radio>
@@ -38,6 +38,12 @@ import { Sortable } from 'sortablejs';
 import { positiveInteger } from '@/utils/validators';
 import { mapState } from 'vuex';
 export default {
+    props: {
+        type: {
+            type: String,
+            default: 'offline'
+        }
+    },
     components: {
         draggable
     },
