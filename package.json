@@ -3,14 +3,14 @@
   "version": "2.2.2",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve --mode development",
-    "serve:test": "vue-cli-service serve --mode test",
-    "serve:pre": "vue-cli-service serve --mode pre",
-    "build:dev": "vue-cli-service build --mode development --report",
-    "build:test": "vue-cli-service build --mode test",
-    "build:pre": "vue-cli-service build --mode pre",
-    "build:prod": "vue-cli-service build --mode production",
-    "analyze": "ANALYZE=true vue-cli-service build --mode production",
+    "serve": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode development",
+    "serve:test": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode test",
+    "serve:pre": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode pre",
+    "build:dev": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode development --report",
+    "build:test": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode test",
+    "build:pre": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode pre",
+    "build:prod": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode production",
+    "analyze": "NODE_OPTIONS=--openssl-legacy-provider ANALYZE=true vue-cli-service build --mode production",
     "lint": "vue-cli-service lint",
     "prepare": "husky install"
   },
@@ -142,6 +142,9 @@
     "src/main.js"
   ],
   "volta": {
-    "node": "16.13.2"
+    "node": "20.11.1"
+  },
+  "engines": {
+    "node": "20.11.1"
   }
 }
