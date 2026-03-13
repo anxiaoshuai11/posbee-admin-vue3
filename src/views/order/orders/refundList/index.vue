@@ -401,7 +401,7 @@ export default {
                 // 大于 180 天 报错 恢复上一次值
                 if (new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
                     this.datePicker = oldVal;
-                    this.$message.error(this.$t('exceed180daysTip'));
+                    this.$message.error(this.langReplace(this.$t('exceed180daysTip'), [180]));
                 }
             }
         },
@@ -410,7 +410,7 @@ export default {
                 // 大于 180 天 报错 恢复上一次值
                 if (new Date(newVal[1]).getTime() - new Date(newVal[0]).getTime() > 180 * 24 * 60 * 60 * 1000) {
                     this.refunDatePicker = oldVal;
-                    this.$message.error(this.$t('exceed180daysTip'));
+                    this.$message.error(this.langReplace(this.$t('exceed180daysTip'), [180]));
                 }
             }
         },
