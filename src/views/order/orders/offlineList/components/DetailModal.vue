@@ -35,11 +35,6 @@ export default {
         typeOptions: {
             type: Array,
             default: () => []
-        },
-        //OPF选择的服务费id
-        waiveServiceChargeId: {
-            type: [String, Number],
-            default: 0
         }
     },
     mixins: [orderAllStatus],
@@ -127,8 +122,7 @@ export default {
                     this.orderInfo = res.orderInfo;
                     //将vip折扣放在OPF下方
                     let taxServiceFeeList = res.serviceFeeOrderVOList.filter((fee) => fee.isTax).map((item) => ({ ...item, serviceFeePrice: `$${item.serviceFeePrice}` }));
-                    //查找serviceFeeOrderVOList中是否有匹配的OPF的服务费id
-                    let indexOPF = res.serviceFeeOrderVOList?.findIndex((item) => item.serviceFeeId === this.waiveServiceChargeId);
+                    let indexOPF = taxServiceFeeList.findIndex((item) => item.serviceFeeName === 'OPF');
                     //vip优惠
                     if (indexOPF !== -1 && res.orderInfo?.cashDiscountType === 1) {
                         taxServiceFeeList.splice(indexOPF + 1, 0, {
