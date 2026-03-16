@@ -40,8 +40,8 @@
                 <!-- 当处于非可售时段时，POS端是否可点餐 -->
                 <div class="option-title mt-20">{{ $t('allowPosOrderOffSaleTime') }}</div>
                 <b-form-radio-group class="mt-20" v-model="allowPosOrderOffSaleTime">
-                    <b-form-radio class="mr-40" :key="1" :value="1">{{ $t('yes') }}</b-form-radio>
-                    <b-form-radio :key="0" :value="0">{{ $t('no') }}</b-form-radio>
+                    <b-form-radio class="mr-40" :key="1" :value="1">{{ $t('orderingAvailable') }}</b-form-radio>
+                    <b-form-radio :key="0" :value="0">{{ $t('orderingUnavailableWithAuth') }}</b-form-radio>
                 </b-form-radio-group>
             </b-col>
         </b-row>
