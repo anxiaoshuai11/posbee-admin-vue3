@@ -43,11 +43,8 @@
                     <span v-if="col.render === 'goodsNameWithModifiers'">
                         <div class="goods-name-cell">
                             <div class="goods-name">
-                                <div>
-                                    {{ scope.row.goodsName || '-' }}
-                                    <span v-if="scope.row.skuName">({{ scope.row.skuName }})</span>
-                                </div>
-                                <div v-if="scope.row.menuName || scope.row.groupName" :id="`references-tip-${scope.$index}`" class="popover-icon ml-8" style="flex-shrink: 0"></div>
+                                {{ scope.row.goodsName || '-' }}
+                                <div v-if="scope.row.menuName || scope.row.groupName" :id="`references-tip-${scope.$index}`" class="popover-icon ml-8"></div>
                                 <b-popover v-if="scope.row.menuName || scope.row.groupName" :target="`references-tip-${scope.$index}`" triggers="hover" placement="right">
                                     <div class="menu-group-info">
                                         <div class="title">{{ $t('menu') }} / {{ $t('group') }}:</div>
@@ -371,6 +368,7 @@ export default {
             font-weight: 500;
             margin-bottom: 4px;
             display: flex;
+            align-items: center;
         }
 
         .modifiers {

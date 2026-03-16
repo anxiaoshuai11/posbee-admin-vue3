@@ -247,69 +247,14 @@ export default {
             let exportStartTime = null;
             let exportEndTime = null;
             if (exportParams?.datePicker?.length) {
-                // 处理开始时间：支持 Date 对象、时间戳或字符串
-                let startTimeValue = exportParams.datePicker[0];
-                if (startTimeValue instanceof Date) {
-                    // 如果是 Date 对象，转换为时间戳再转换为字符串
-                    startTimeValue = startTimeValue.getTime();
-                }
-                if (typeof startTimeValue === 'number') {
-                    // 如果是时间戳，使用 intlDateTimeFormat 转换为字符串
-                    exportStartTime = Date.intlDateTimeFormat({
-                        timestamp: startTimeValue,
-                        format: 'YYYY-MM-DD hh:mm:ss A'
-                    });
-                } else if (typeof startTimeValue === 'string') {
-                    // 如果是字符串，使用 convertToTimeStringInTimezone
-                    try {
-                        exportStartTime = Date.convertToTimeStringInTimezone({
-                            timeString: startTimeValue,
-                            format: 'YYYY-MM-DD hh:mm:ss A'
-                        });
-                    } catch (error) {
-                        console.error('开始时间转换失败:', error, startTimeValue);
-                        // 如果转换失败，尝试直接使用时间戳转换
-                        const timestamp = new Date(startTimeValue).getTime();
-                        if (!isNaN(timestamp)) {
-                            exportStartTime = Date.intlDateTimeFormat({
-                                timestamp: timestamp,
-                                format: 'YYYY-MM-DD hh:mm:ss A'
-                            });
-                        }
-                    }
-                }
-
-                // 处理结束时间：支持 Date 对象、时间戳或字符串
-                let endTimeValue = exportParams.datePicker[1];
-                if (endTimeValue instanceof Date) {
-                    // 如果是 Date 对象，转换为时间戳再转换为字符串
-                    endTimeValue = endTimeValue.getTime();
-                }
-                if (typeof endTimeValue === 'number') {
-                    // 如果是时间戳，使用 intlDateTimeFormat 转换为字符串
-                    exportEndTime = Date.intlDateTimeFormat({
-                        timestamp: endTimeValue,
-                        format: 'YYYY-MM-DD hh:mm:ss A'
-                    });
-                } else if (typeof endTimeValue === 'string') {
-                    // 如果是字符串，使用 convertToTimeStringInTimezone
-                    try {
-                        exportEndTime = Date.convertToTimeStringInTimezone({
-                            timeString: endTimeValue,
-                            format: 'YYYY-MM-DD hh:mm:ss A'
-                        });
-                    } catch (error) {
-                        console.error('结束时间转换失败:', error, endTimeValue);
-                        // 如果转换失败，尝试直接使用时间戳转换
-                        const timestamp = new Date(endTimeValue).getTime();
-                        if (!isNaN(timestamp)) {
-                            exportEndTime = Date.intlDateTimeFormat({
-                                timestamp: timestamp,
-                                format: 'YYYY-MM-DD hh:mm:ss A'
-                            });
-                        }
-                    }
-                }
+                exportStartTime = Date.convertToTimeStringInTimezone({
+                    timeString: exportParams.datePicker[0],
+                    format: 'YYYY-MM-DD hh:mm:ss A'
+                });
+                exportEndTime = Date.convertToTimeStringInTimezone({
+                    timeString: exportParams.datePicker[1],
+                    format: 'YYYY-MM-DD hh:mm:ss A'
+                });
             }
 
             if (!exportStartTime || !exportEndTime) {
