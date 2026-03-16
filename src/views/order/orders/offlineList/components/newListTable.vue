@@ -59,7 +59,7 @@
             <TableSet :headerType="12" :defaultColumns="defaultColumns" @change="changeHeader"></TableSet>
         </div>
         <!-- 详情弹层 -->
-        <DetailModal ref="detailModal" :typeOptions="typeOptions"></DetailModal>
+        <DetailModal ref="detailModal" :waiveServiceChargeId="waiveServiceChargeId" :typeOptions="typeOptions"></DetailModal>
     </div>
 </template>
 
@@ -71,6 +71,7 @@ import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { deepClone } from '@/utils/tools';
 import { get_table_header } from '@/api/modules/tableSet';
+import { payment_setting_get } from '@/api/modules/pay';
 export default {
     components: {
         DetailModal,
@@ -222,7 +223,9 @@ export default {
                     active: true
                 }
             ],
-            defaultColumns: []
+            defaultColumns: [],
+            //OPF选择的服务费id
+            waiveServiceChargeId: 0
         };
     },
     computed: {
@@ -257,6 +260,11 @@ export default {
         this.pagination.pageSize = this.pageSize;
         this.defaultColumns = deepClone(this.columnList);
         this.getColumnList();
+        //获取 税&其他费用 相关设置
+        payment_setting_get({ merchantId: this.merchantDetail.merchantId }).then((res) => {
+            //拿到OPF对应的服务费id，用于详情页的匹配
+            this.waiveServiceChargeId = res.posTransactionFeeVO.waiveServiceChargeId;
+        });
     },
     methods: {
         async getColumnList() {
