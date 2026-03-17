@@ -1205,6 +1205,54 @@
   resolved "https://registry.npmmirror.com/@casl/vue/-/vue-1.1.1.tgz"
   integrity sha512-lJnPGJ2sdid22IGNPegWsMH0136WSMKZqqZb2YjLWL/vsRvw+wuLZE+yaR7enEfETmH5KZE55WAfXpyZgy99hQ==
 
+"@code-inspector/core@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/core/-/core-1.4.4.tgz"
+  integrity sha512-bQNcbiiTodOiVuJ9JQ/AgyArfc5rH9qexzDya3ugasIbUMfUNBPKCwoq6He4Y6/bwUx6mUqwTODwPtu13BR75Q==
+  dependencies:
+    "@vue/compiler-dom" "^3.5.13"
+    chalk "^4.1.1"
+    dotenv "^16.1.4"
+    launch-ide "1.4.3"
+    portfinder "^1.0.28"
+
+"@code-inspector/esbuild@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/esbuild/-/esbuild-1.4.4.tgz"
+  integrity sha512-quGKHsPiFRIPMGOhtHhSQhqDAdvC5aGvKKk4EAhvNvZG1TGxt0nXu99+O0shHdl6TQhlq1NgmPyTWqGyVM5s6g==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+
+"@code-inspector/mako@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/mako/-/mako-1.4.4.tgz"
+  integrity sha512-SSs9oo3THS7vAFceAcICvVbbmaU9z6omwiXbCjIGhCxMvm7T6s/au4VHuOyU8Z3+floz+lDg/6W72VdBxWwVSg==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+
+"@code-inspector/turbopack@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/turbopack/-/turbopack-1.4.4.tgz"
+  integrity sha512-ZK/sHPB4A+qcHXg+sR+0qCSFA2CYTfuPXaHC9GdnwwNdz6lhO3bkG7Ju0csKVxEp3LR8UVfMsKsRYbGSs8Ly8w==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+    "@code-inspector/webpack" "1.4.4"
+
+"@code-inspector/vite@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/vite/-/vite-1.4.4.tgz"
+  integrity sha512-UWnkaRTHwUDezKp1vXUrjr8Q93s91iYHbsyhfjOJGIiqBvmcaa3nqBlEAt7rzEi5hdaQVVeFdh+9q+4cVpK26A==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+    chalk "4.1.1"
+
+"@code-inspector/webpack@1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@code-inspector/webpack/-/webpack-1.4.4.tgz"
+  integrity sha512-icYvkENomjUhlBXhYwkDFMtk62BPEWJCNsfYyHnQlGNJWW8SKuLU3AAbJQJMvA6Nmp++r9D/8xj1OJ2K1Y+/Dg==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+
 "@fast-csv/format@4.3.5":
   version "4.3.5"
   resolved "https://registry.npmjs.org/@fast-csv/format/-/format-4.3.5.tgz"
@@ -1945,7 +1993,7 @@
     estree-walker "^2.0.2"
     source-map-js "^1.2.1"
 
-"@vue/compiler-dom@3.5.15":
+"@vue/compiler-dom@^3.5.13", "@vue/compiler-dom@3.5.15":
   version "3.5.15"
   resolved "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.15.tgz"
   integrity sha512-ZelQd9n+O/UCBdL00rlwCrsArSak+YLZpBVuNDio1hN3+wrCshYZEDUO3khSLAzPbF1oQS2duEoMDUHScUlYjA==
@@ -3378,10 +3426,18 @@ chalk@^3.0.0:
     ansi-styles "^4.1.0"
     supports-color "^7.1.0"
 
-chalk@^4.0.0, chalk@^4.1.0:
+chalk@^4.0.0, chalk@^4.1.0, chalk@^4.1.1:
   version "4.1.2"
   resolved "https://registry.npmmirror.com/chalk/-/chalk-4.1.2.tgz"
   integrity sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==
+  dependencies:
+    ansi-styles "^4.1.0"
+    supports-color "^7.1.0"
+
+chalk@4.1.1:
+  version "4.1.1"
+  resolved "https://registry.npmjs.org/chalk/-/chalk-4.1.1.tgz"
+  integrity sha512-diHzdDKxcU+bAsUboHLPEDQiw0qEe0qd7SYUn3HgcFlWgbDcfLGswOHYeGrHKzG9z6UYf01d9VFMfZxPM1xZSg==
   dependencies:
     ansi-styles "^4.1.0"
     supports-color "^7.1.0"
@@ -3641,6 +3697,19 @@ coa@^2.0.2:
     "@types/q" "^1.5.1"
     chalk "^2.4.1"
     q "^1.1.2"
+
+code-inspector-plugin@^1.4.4:
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/code-inspector-plugin/-/code-inspector-plugin-1.4.4.tgz"
+  integrity sha512-fdrSiP5jJ+FFLQmUyaF52xBB1yelJJtGdzr9wwFUJlbq5di4+rfyBHIzSrYgCTU5EAMrsRZ2eSnJb4zFa8Svvw==
+  dependencies:
+    "@code-inspector/core" "1.4.4"
+    "@code-inspector/esbuild" "1.4.4"
+    "@code-inspector/mako" "1.4.4"
+    "@code-inspector/turbopack" "1.4.4"
+    "@code-inspector/vite" "1.4.4"
+    "@code-inspector/webpack" "1.4.4"
+    chalk "4.1.1"
 
 code-point-at@^1.0.0:
   version "1.1.0"
@@ -4671,6 +4740,11 @@ dotenv-expand@^5.1.0:
   version "5.1.0"
   resolved "https://registry.npmmirror.com/dotenv-expand/-/dotenv-expand-5.1.0.tgz"
   integrity sha512-YXQl1DSa4/PQyRfgrv6aoNjhasp/p4qs9FjJ4q4cQk+8m4r6k4ZSiEyytKG8f8W9gi8WsQtIObNmKd+tMzNTmA==
+
+dotenv@^16.1.4:
+  version "16.6.1"
+  resolved "https://registry.npmjs.org/dotenv/-/dotenv-16.6.1.tgz"
+  integrity sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==
 
 dotenv@^8.2.0:
   version "8.6.0"
@@ -7153,6 +7227,14 @@ launch-editor@^2.2.1, launch-editor@^2.5.0:
     picocolors "^1.0.0"
     shell-quote "^1.7.3"
 
+launch-ide@1.4.3:
+  version "1.4.3"
+  resolved "https://registry.npmjs.org/launch-ide/-/launch-ide-1.4.3.tgz"
+  integrity sha512-v2xMAarJOFy51kuesYEIIx5r4WHvsV+VLMU49K24bdiRZGUpo1ZulO1DRrLozM5BMbXUfRfrUTM2PbBfYCeA4Q==
+  dependencies:
+    chalk "^4.1.1"
+    dotenv "^16.1.4"
+
 lazystream@^1.0.0:
   version "1.0.1"
   resolved "https://registry.npmjs.org/lazystream/-/lazystream-1.0.1.tgz"
@@ -8735,7 +8817,7 @@ portal-vue@^2.1.7, portal-vue@2.1.7:
   resolved "https://registry.npmmirror.com/portal-vue/-/portal-vue-2.1.7.tgz"
   integrity sha512-+yCno2oB3xA7irTt0EU5Ezw22L2J51uKAacE/6hMPMoO/mx3h4rXFkkBkT4GFsMDv/vEe8TNKC3ujJJ0PTwb6g==
 
-portfinder@^1.0.26:
+portfinder@^1.0.26, portfinder@^1.0.28:
   version "1.0.29"
   resolved "https://registry.npmmirror.com/portfinder/-/portfinder-1.0.29.tgz"
   integrity sha512-Z5+DarHWCKlufshB9Z1pN95oLtANoY5Wn9X3JGELGyQ6VhEcBfT2t+1fGUBq7MwUant6g/mqowH+4HifByPbiQ==
