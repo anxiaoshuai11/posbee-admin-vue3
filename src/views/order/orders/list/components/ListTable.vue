@@ -72,7 +72,7 @@
             </template>
             <template #cell(paymentDetail)="{ item }">
                 <div>
-                    {{ item.cardLastNum ? `${item.cardType}(****${item.cardLastNum})` : '-' }}
+                    {{ item.cardLastNum ? `${normalizeCardBrand(item.cardType)}(****${item.cardLastNum})` : '-' }}
                 </div>
             </template>
             <template #cell(payType)="data">
@@ -148,6 +148,7 @@ import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/orderStatus';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 import CancelOrderModal from './CancelOrderModal.vue';
 import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, mark_refund } from '@/api/modules/order';
 import Pagination from '@/components/Pagination/index.vue';
@@ -190,7 +191,7 @@ export default {
             default: () => []
         }
     },
-    mixins: [orderAllStatus, tableCheck],
+    mixins: [orderAllStatus, tableCheck, cardBrandNormalize],
     data() {
         return {
             sortBy: 'createTime',

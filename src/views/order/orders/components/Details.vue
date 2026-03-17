@@ -350,6 +350,7 @@
 <script>
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { divideNums } from '@/utils/calculate';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 export default {
     props: {
         formData: {
@@ -373,7 +374,7 @@ export default {
             default: () => []
         }
     },
-    mixins: [orderAllStatus],
+    mixins: [orderAllStatus, cardBrandNormalize],
     data() {
         return {};
     },
@@ -435,11 +436,9 @@ export default {
             return this.selectDictLabel(options, orderInfo.payType);
         },
         payMethod(item) {
-            if (item.payType == 11) {
-                return item.payMethodTitle;
-            } else if (item.cardLastNum) {
+            if (item.cardLastNum) {
                 // 类型为银行卡
-                return item.cardType;
+                return this.normalizeCardBrand(item.cardType);
             } else {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeOption, item.payType);

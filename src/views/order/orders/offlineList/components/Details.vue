@@ -248,6 +248,7 @@
 </template>
 <script>
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 import { mapState } from 'vuex';
 import { divideNums } from '@/utils/calculate';
 
@@ -290,7 +291,7 @@ export default {
             default: () => []
         }
     },
-    mixins: [orderAllStatus],
+    mixins: [orderAllStatus, cardBrandNormalize],
     computed: {
         ...mapState('app', ['systemLanguage']),
         isPartyPay() {
@@ -328,7 +329,7 @@ export default {
         payMethod(item) {
             if (this.selectDictLabel(this.payTypeListOption, item.payMethodTitle) === this.$t('bankCard_2')) {
                 // 类型为银行卡
-                return item.cardType;
+                return this.normalizeCardBrand(item.cardType);
             } else {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeListOption, item.payMethodTitle);
