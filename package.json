@@ -3,14 +3,14 @@
   "version": "2.2.2",
   "private": true,
   "scripts": {
-    "serve": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode development",
-    "serve:test": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode test",
-    "serve:pre": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode pre",
-    "build:dev": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode development --report",
-    "build:test": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode test",
-    "build:pre": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode pre",
-    "build:prod": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode production",
-    "analyze": "NODE_OPTIONS=--openssl-legacy-provider ANALYZE=true vue-cli-service build --mode production",
+    "serve": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode development",
+    "serve:test": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode test",
+    "serve:pre": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve --mode pre",
+    "build:dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode development --report",
+    "build:test": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode test",
+    "build:pre": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode pre",
+    "build:prod": "cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build --mode production",
+    "analyze": "cross-env NODE_OPTIONS=--openssl-legacy-provider ANALYZE=true vue-cli-service build --mode production",
     "lint": "vue-cli-service lint",
     "prepare": "husky install"
   },
@@ -97,6 +97,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "@babel/plugin-syntax-dynamic-import": "^7.8.3",
     "@vue/cli-plugin-babel": "~4.5.9",
     "@vue/cli-plugin-eslint": "~4.5.9",
