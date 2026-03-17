@@ -79,6 +79,12 @@ if (ENV === 'production') {
     devtool = 'eval-cheap-module-source-map';
 }
 
+const isServeCommand = process.argv.includes('serve');
+const isCI = process.env.CI === 'true' || Boolean(process.env.JENKINS_URL);
+const manualEnableInspector = process.env.ENABLE_CODE_INSPECTOR !== 'false';
+// code-inspector 默认关闭；仅本地 serve 且显式开启时启用，避免 CI/build 卡住
+const enableCodeInspector = ENV !== 'production' && isServeCommand && !isCI && CodeInspectorPlugin && manualEnableInspector;
+
 externals.xlsx = 'XLSX';
 cdn.prefetch.push('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
 
@@ -157,8 +163,8 @@ module.exports = {
                 loaders: ['babel-loader'],
                 threadPool: happyThreadPool
             }),
-            // code-inspector-plugin 仅在本地开发服务器（npm run serve）时启用，构建时禁用
-            ...(ENV === 'development' && CodeInspectorPlugin
+            // code-inspector 仅本地 serve 显式开启时启用
+            ...(enableCodeInspector
                 ? [
                       new CodeInspectorPlugin({
                           bundler: 'webpack'
