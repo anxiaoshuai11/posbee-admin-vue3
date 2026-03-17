@@ -1,5 +1,13 @@
 <template>
-    <Modal :title="$t('menuOrderAutoSwitchSettings')" v-model="visible" size="md" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
+    <Modal
+        :title="type != 'online' ? $t('menuOrderAutoSwitchSettings') : $t('menuSort')"
+        v-model="visible"
+        size="md"
+        :confirm-text="$t('save')"
+        :cancel-text="$t('closeBtn')"
+        @confirm="submitFun"
+        @cancel="visible = false"
+    >
         <b-row class="p-20">
             <b-col>
                 <div class="font-weight-bold" v-if="type != 'online'">{{ $t('posMenuSwitchingRules') }}</div>
