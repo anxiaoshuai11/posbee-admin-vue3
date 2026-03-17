@@ -108,9 +108,20 @@
             </div>
             <div class="color999 mt-2">{{ $t('preOrderTip') }}</div>
 
-            <div class="mt-2 d-flex color333">
-                <span class="mr-1">{{ $t('preOrderPrintNow') }}</span>
-                <b-form-checkbox v-model="preOrderPrintNowEnable" switch inline @change="printNowSwitchChange"></b-form-checkbox>
+            <div class="mt-2 color333">
+                <span>{{ $t('preOrderPrintNow') }}</span>
+            </div>
+            <div class="mt-1 d-flex color333 align-items-center">
+                <div class="d-flex align-items-center mr-2">
+                    <b-form-checkbox v-model="preOrderPrintNowEnable" @change="(val) => printNowSwitchChange('preOrderPrintNowEnable', val)">
+                        {{ $t('preOrderNoticeTicket') }} (Receipt)
+                    </b-form-checkbox>
+                </div>
+                <div class="d-flex align-items-center">
+                    <b-form-checkbox v-model="preKitchenPrintNowEnable" @change="(val) => printNowSwitchChange('preKitchenPrintNowEnable', val)">
+                        {{ $t('kitchenProductionOrder') }} (Kitchen / Packer / Label)
+                    </b-form-checkbox>
+                </div>
             </div>
         </div>
         <!-- 背景图 -->
@@ -385,6 +396,7 @@ export default {
             orderFileList: [],
             orderAheadEnable: false,
             preOrderPrintNowEnable: false,
+            preKitchenPrintNowEnable: false,
             langSwitchEnable: false,
             // 0 语音电话 1 短信 2 邮箱
             tableType: 0,
@@ -529,6 +541,7 @@ export default {
                         pickupEnable,
                         orderAheadEnable,
                         preOrderPrintNowEnable,
+                        preKitchenPrintNowEnable,
                         langSwitchEnable,
                         langOption,
                         homePageImg,
@@ -546,6 +559,7 @@ export default {
                     this.tableList[0].curbsideEnable = driveThruPickupEnable === 1;
                     this.orderAheadEnable = orderAheadEnable === 1;
                     this.preOrderPrintNowEnable = preOrderPrintNowEnable === 1;
+                    this.preKitchenPrintNowEnable = preKitchenPrintNowEnable === 1;
                     this.langSwitchEnable = langSwitchEnable === 1;
                     this.homeFileList = homePageImg ? [{ url: homePageImg }] : [];
                     this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : [];
@@ -842,10 +856,10 @@ export default {
                 });
         },
         //预约单立即打印
-        printNowSwitchChange(val) {
+        printNowSwitchChange(type, val) {
             if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
-                preOrderPrintNowEnable: val ? 1 : 0,
+                [type]: val ? 1 : 0,
                 merchantId: this.merchantDetail.merchantId
             };
             order_online_base_post(params)
@@ -853,7 +867,7 @@ export default {
                     this.$message.success();
                 })
                 .catch((err) => {
-                    this.preOrderPrintNowEnable = !val;
+                    this[type] = !val;
                 });
         },
         //线上点餐开关
