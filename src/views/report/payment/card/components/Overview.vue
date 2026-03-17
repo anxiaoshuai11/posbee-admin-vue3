@@ -73,7 +73,7 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody v-for="(item, index) in chartData" :key="index" style="font-size: 24px">
+                    <tbody v-for="(item, index) in displayChartData" :key="index" style="font-size: 24px">
                         <tr style="font-weight: 700; font-size: 26px; height: 88px">
                             <td style="text-align: left; padding: 0.72rem 2rem; vertical-align: middle">
                                 {{ item.cardType }}
@@ -108,7 +108,7 @@
             </div>
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
-        <CardPie :key="JSON.stringify(chartData)" :data="chartData" />
+        <CardPie :key="JSON.stringify(displayChartData)" :data="displayChartData" />
         <div class="flex-row py-20" style="flex-wrap: wrap; gap: 20px">
             <div>
                 <span>{{ this.$t('total') }}</span>
@@ -131,7 +131,7 @@
                     </b-th>
                 </b-tr>
             </b-thead>
-            <b-tbody v-for="(item, index) in chartData" :key="index">
+            <b-tbody v-for="(item, index) in displayChartData" :key="index">
                 <b-tr>
                     <b-td>{{ item.cardType }}</b-td>
                     <b-td>{{ item.orderNum }}</b-td>
@@ -151,7 +151,7 @@
           </b-td>
         </b-tr> -->
             </b-tbody>
-            <b-tbody v-show="chartData.length === 0">
+            <b-tbody v-show="displayChartData.length === 0">
                 <b-tr>
                     <b-td colspan="3">
                         <div class="empty-table">{{ $t('noMoreData') }}</div>
@@ -166,8 +166,10 @@
 import CardPie from '@/views/report/payment/card/components/CardPie.vue';
 import { mapState } from 'vuex';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 
 export default {
+    mixins: [cardBrandNormalize],
     components: {
         TextPopoverTips,
         CardPie
@@ -185,7 +187,15 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        displayChartData() {
+            return (this.chartData || [])
+                .map((item) => ({
+                    ...item,
+                    cardType: this.normalizeCardBrand(item.cardType)
+                }))
+                .filter((item) => !['OTHER'].includes(String(item.cardType).toUpperCase()));
+        }
     }
 };
 </script>

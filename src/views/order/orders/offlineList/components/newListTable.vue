@@ -69,6 +69,7 @@ import Pagination from '@/components/Pagination/index.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 import { deepClone } from '@/utils/tools';
 import { get_table_header } from '@/api/modules/tableSet';
 import { payment_setting_get } from '@/api/modules/pay';
@@ -104,7 +105,7 @@ export default {
             default: () => []
         }
     },
-    mixins: [orderAllStatus, tableCheck],
+    mixins: [orderAllStatus, tableCheck, cardBrandNormalize],
     data() {
         return {
             pagination: {
@@ -454,7 +455,7 @@ export default {
         payMethod(row) {
             if (this.selectDictLabel(this.payTypeListOption, row.payMethodTitle) === this.$t('bankCard_2')) {
                 // 类型为银行卡
-                return row.cardType;
+                return this.normalizeCardBrand(row.cardType);
             } else {
                 // 类型不为银行卡
                 return this.selectDictLabel(this.payTypeListOption, row.payMethodTitle);

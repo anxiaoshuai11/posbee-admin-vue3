@@ -17,7 +17,7 @@
                     <!--总销售额-->
                     <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.cardType) ? 'bold-tr' : ''">
                         <b-td class="col-two w-d6">
-                            {{ item.cardType }}
+                            {{ formatCardType(item.cardType) }}
                         </b-td>
                         <b-td class="w-d6">
                             {{ item.orderCount }}
@@ -48,8 +48,10 @@
 <script>
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate.js';
+import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
 
 export default {
+    mixins: [cardBrandNormalize],
     components: { Title },
     props: {
         tableData: {
@@ -93,13 +95,19 @@ export default {
         transChange() {
             const list = JSON.parse(JSON.stringify(this.titleList));
             this.tableData.map((item, index) => {
-                list[0][`item${index}`] = item.cardType;
+                list[0][`item${index}`] = this.formatCardType(item.cardType);
                 list[1][`item${index}`] = item.orderNum;
                 list[2][`item${index}`] = this.dealPrice(item.totalAmount);
                 list[3][`item${index}`] = this.dealPrice(item.refundAmount);
                 list[4][`item${index}`] = this.dealPrice(item.actualAmount);
             });
             this.mobileData = list;
+        },
+        formatCardType(cardType) {
+            if (['合计', 'Total'].includes(String(cardType).trim())) {
+                return cardType;
+            }
+            return this.normalizeCardBrand(cardType);
         },
         getClass(index) {
             // 是否为合计
