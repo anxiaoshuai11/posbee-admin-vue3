@@ -243,21 +243,7 @@ export default {
             // 使用最后一次查询的参数快照（初始化时已设置，点击查询后会更新）
             const exportParams = this.lastSearchParams || this.searchParams;
 
-            // 计算导出时的时间范围
-            let exportStartTime = null;
-            let exportEndTime = null;
-            if (exportParams?.datePicker?.length) {
-                exportStartTime = Date.convertToTimeStringInTimezone({
-                    timeString: exportParams.datePicker[0],
-                    format: 'YYYY-MM-DD hh:mm:ss A'
-                });
-                exportEndTime = Date.convertToTimeStringInTimezone({
-                    timeString: exportParams.datePicker[1],
-                    format: 'YYYY-MM-DD hh:mm:ss A'
-                });
-            }
-
-            if (!exportStartTime || !exportEndTime) {
+            if (!this.startTime || !this.endTime) {
                 this.$message.warning(this.$t('pleaseSelectDateRange'));
                 return;
             }
@@ -271,9 +257,8 @@ export default {
             this.exportLoading = true;
 
             try {
-                // 使用最后一次查询的参数快照
-                const filteredOrderWay = exportParams.orderWay.filter((v) => v);
-                const filteredMealType = exportParams.mealType.filter((v) => v);
+                const orderWay = Array.isArray(exportParams.orderWay) ? exportParams.orderWay : [];
+                const mealType = Array.isArray(exportParams.mealType) ? exportParams.mealType : [];
 
                 // 获取操作人和授权人名称（使用最后一次查询时的参数）
                 let userName = '';
@@ -296,12 +281,12 @@ export default {
                 // 构建导出参数
                 const params = {
                     merchantId: this.merchantDetail.merchantId,
-                    startTime: new Date(exportStartTime).getTime(),
-                    endTime: new Date(exportEndTime).getTime(),
+                    startTime: this.startTime,
+                    endTime: this.endTime,
                     type: this.currentConfigType,
                     exportIndexs: this.tabExportIndexs[this.activeTab] || [0],
-                    orderChannel: filteredOrderWay.length > 0 ? filteredOrderWay.join(',') : '',
-                    orderType: filteredMealType.length > 0 ? filteredMealType.join(',') : '',
+                    orderChannel: orderWay.length > 0 ? orderWay.filter((v) => v).join(',') : '',
+                    orderType: mealType.length > 0 ? mealType.filter((v) => v).join(',') : '',
                     ...(exportParams.operatorId ? { userId: String(exportParams.operatorId) } : {}),
                     ...(exportParams.authorizedUserId ? { authorizedUserId: String(exportParams.authorizedUserId) } : {}),
                     ...(userName ? { userName } : {}),
@@ -319,7 +304,7 @@ export default {
                     3: 'discount',
                     4: 'freeOrder'
                 };
-                const fileName = `${this.$t('abnormalAnalysis')}_${this.$t(tabNames[this.activeTab])}.xlsx`;
+                const fileName = `${this.$t('abnormalAnalysis')}_${this.$t(tabNames[this.activeTab])}_${this.merchantDetail.merchantName}.xlsx`;
 
                 // 处理文件下载
                 exportFileFun(response, fileName);
