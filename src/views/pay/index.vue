@@ -64,7 +64,10 @@ export default {
         //获取订单类型映射
         getOrderTypeMap() {
             language_dingstyle_map(this.merchantDetail.merchantId).then((res) => {
-                this.orderTypeOptions = res;
+                this.orderTypeOptions = {
+                    ...this.orderTypeOptions,
+                    ...res
+                };
             });
         }
     }
