@@ -295,15 +295,20 @@ export default {
     },
     watch: {
         list(newVal) {
-            this.getSetting(newVal);
+            //orderTypeOptions接口返回并且list有值
+            if (Object.keys(this.orderTypeOptions).length > 0 && newVal?.merchantId) {
+                this.getSetting(newVal);
+            }
         },
         orderTypeOptions: {
             handler(newVal) {
-                if (newVal) {
-                    this.tipTable.forEach((item) => {
-                        item.eatWay = newVal[item.key] || item.key;
-                    });
+                //orderTypeOptions接口返回并且list有值
+                if (Object.keys(newVal).length > 0 && this.list?.merchantId) {
+                    this.getSetting(this.list);
                 }
+                // this.tipTable.forEach((item) => {
+                //     item.eatWay = newVal[item.key] || item.eatWay;
+                // });
             },
             deep: true
         }
