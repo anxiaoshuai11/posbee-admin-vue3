@@ -72,10 +72,19 @@
                     <div class="line mb-12"></div>
                     <!-- 是否征税 -->
                     <b-col cols="12">
-                        <b-form-group class="ml-8" :label="$t('isTax')" label-for="isTax" label-cols-md="3">
+                        <b-form-group class="ml-8" :label="$t('isTax')" label-cols-md="3">
+                            <template #label>
+                                <div class="d-flex align-items-center" @click.stop.prevent>
+                                    <span class="font-small-4">{{ $t('isTax') }}</span>
+                                    <div id="isTax-tip" class="popover-icon ml-8"></div>
+                                </div>
+                            </template>
                             <b-form-checkbox id="isTax" v-model="form.isTax" name="isTax" switch inline :value="1" :unchecked-value="0" />
-                            <small style="color: #999">{{ $t('isTaxTips') }}</small>
+                            <span style="color: #999">{{ $t('isTaxTips') }}</span>
                         </b-form-group>
+                        <b-popover target="isTax-tip" triggers="hover" placement="top">
+                            <div>{{ $t('opfTaxRecommendation') }}</div>
+                        </b-popover>
                     </b-col>
                     <!-- 选择税率 -->
                     <b-col cols="12" v-show="form.isTax">
