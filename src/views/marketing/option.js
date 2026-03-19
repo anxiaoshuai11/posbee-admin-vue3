@@ -152,6 +152,15 @@ export function getMarketing() {
                     icon: require('@/assets/image/marketing/enoughMoney.svg'),
                     launchDate: '',
                     path: '/marketing/enoughMoneySend'
+                },
+                {
+                    //在线点餐
+                    id: 6,
+                    label: 'rewardsPageSettings',
+                    icon: require('@/assets/image/marketing/reward.svg'),
+                    launchDate: '',
+                    path: '/marketing/rewardsPageSettings',
+                    tips: 'rewardsPageSettingsToast'
                 }
             ]
         }

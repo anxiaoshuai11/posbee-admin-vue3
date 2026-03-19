@@ -115,5 +115,10 @@ export default [
         path: '/marketing/enoughMoneySendCreate',
         name: 'enoughMoneySendCreate',
         component: () => import('@/views/marketing/enoughMoneySendCreate/index.vue')
+    },
+    {
+        path: '/marketing/rewardsPageSettings',
+        name: 'rewardsPageSettings',
+        component: () => import('@/views/marketing/rewardsPageSettings/index.vue')
     }
 ];
