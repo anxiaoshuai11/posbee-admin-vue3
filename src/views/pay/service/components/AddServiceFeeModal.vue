@@ -82,10 +82,10 @@
                             <b-form-checkbox id="isTax" v-model="form.isTax" name="isTax" switch inline :value="1" :unchecked-value="0" />
                             <span style="color: #999">{{ $t('isTaxTips') }}</span>
                         </b-form-group>
-                        <b-popover target="isTax-tip" triggers="hover" placement="top">
-                            <div>{{ $t('opfTaxRecommendation') }}</div>
-                        </b-popover>
                     </b-col>
+                    <b-popover target="isTax-tip" triggers="hover" placement="top" custom-class="service-fee-popover">
+                        <div>{{ $t('opfTaxRecommendation') }}</div>
+                    </b-popover>
                     <!-- 选择税率 -->
                     <b-col cols="12" v-show="form.isTax">
                         <b-form-group class="ml-8" :label="$t('chooseTax')" label-for="chooseTax" label-cols-md="3">
@@ -358,5 +358,10 @@ export default {
 <style lang="scss" scoped>
 ::v-deep .form-row {
     align-items: center;
+}
+.service-fee-popover {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 0 !important;
 }
 </style>
