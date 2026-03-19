@@ -355,7 +355,7 @@ export default {
     }
 };
 </script>
-<style lang="scss" scoped>
+<style lang="scss">
 ::v-deep .form-row {
     align-items: center;
 }
