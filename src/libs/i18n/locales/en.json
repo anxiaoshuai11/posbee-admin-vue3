@@ -3064,7 +3064,7 @@
   "cardDeviceReallyAmountTips": "Total amount actually collected, including tips and Gratuity (Amount Collected = Net Collected + Gratuity + Tips)",
   "currentNoPermission": "This account currently has no permission.",
   "personalCenter": "Personal Center",
-  "noModules": "The following modules are not configured: {moduleName}，}. They will remain hidden.",
+  "noModules": "The following modules are not configured: {moduleName}. They will remain hidden.",
   "merchantPortal": "Merchant Portal",
   "nowActive": "Current Promotion",
   "setAsDefault": "Set as Default",
