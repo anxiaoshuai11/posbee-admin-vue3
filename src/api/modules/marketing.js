@@ -82,3 +82,12 @@ export function merchant_marketing_qrcode_image(params) {
         responseType: 'blob'
     });
 }
+
+//获取会员设置
+export function get_member_setting(data) {
+    return request({
+        url: 'merchant/marketing/unconfigured/modules',
+        method: 'post',
+        data
+    });
+}

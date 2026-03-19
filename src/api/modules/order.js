@@ -198,6 +198,23 @@ export function online_setting_get(params) {
     });
 }
 
+//获取在线点餐设置
+export function online_setting_order_get(params) {
+    return request({
+        url: 'online/setting/order',
+        method: 'get',
+        params
+    });
+}
+
+//保存在线点餐设置
+export function online_setting_order_enable(data) {
+    return request({
+        url: 'online/setting/order/enable',
+        method: 'post',
+        data
+    });
+}
 // ================================================ SMS信息设置
 
 //获取短信文案、 开关状态
