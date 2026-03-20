@@ -69,7 +69,7 @@
                             <el-tag class="togo">{{ meal.togoName || '' }}</el-tag>
                         </div>
                     </div>
-                    <div v-for="(item, index) in meal.attrItems" :key="index" class="mb-0 color999">{{ `+${item.num} * ${item.name}` }}</div>
+                    <OrderAttrDisplay :attr-items="meal.attrItems"></OrderAttrDisplay>
                 </div>
                 <div class="w-70">{{ meal.quantity }}</div>
                 <div class="w-70" v-if="!orderInfo.customerId">${{ meal.price }}</div>
@@ -249,10 +249,12 @@
 <script>
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { cardBrandNormalize } from '@/mixins/cardBrandNormalize';
+import OrderAttrDisplay from '@/components/OrderAttrDisplay.vue';
 import { mapState } from 'vuex';
 import { divideNums } from '@/utils/calculate';
 
 export default {
+    components: { OrderAttrDisplay },
     props: {
         itemInfos: {
             type: Array,
@@ -390,11 +392,10 @@ export default {
     text-decoration: line-through;
 }
 .goods-name {
-    margin-bottom: 20px;
+    margin-bottom: 5px;
     font-size: 16px;
     font-weight: 600;
 }
-
 .text-right {
     width: 44rem;
     text-align: right;
