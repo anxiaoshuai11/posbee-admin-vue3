@@ -39,7 +39,7 @@
                                         <b-dropdown-item>US +1</b-dropdown-item>
                                     </b-dropdown>
                                 </b-input-group-prepend>
-                                <b-form-input v-model="newMobile" :placeholder="$t('newMobile')" />
+                                <b-form-input v-model="newMobile" type="number" :placeholder="$t('newMobile')" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
