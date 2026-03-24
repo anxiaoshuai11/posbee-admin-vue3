@@ -3074,7 +3074,7 @@
   "fullScreen": "全屏显示",
   "opfTaxRecommendation": "建议对OPF费用征税，以确保合规性和报税准确性。",
   "googleStatsCodeTitle": "Google 统计代码",
-  "googleStatsCodeDesc": "粘贴 Google 代码（如 Google Analytics 或 Google Ads），用于在线点餐页面统计访问和转化。",
+  "googleStatsCodeDesc": "粘贴您的 Google 代码（如 Google Analytics 或 Google Ads），用于在 Online Order 页面统计访问情况及订单转化数据。",
   "googleStatsCodePlaceholder": "请输入 Google gtag.js / GTM script 代码",
   "googleStatsCodeRequired": "Google 统计代码是必填的",
   "googleStatsCodeMax": "Google 统计代码最多 5000 个字符",
