@@ -67,7 +67,7 @@ export default {
             guestData: {},
             memberData: {},
             // 变量配置
-            guestVariables: ['restaurant_name', 'customer_name', 'merchant_address', 'online_Ordering_url', 'total_amount']
+            guestVariables: ['restaurant_name', 'customer_name', 'merchant_address', 'online_Ordering_url', 'order_number', 'total_amount']
         };
     },
     props: {
@@ -104,7 +104,7 @@ export default {
         ...mapState('user', ['merchantDetail']),
         // 会员变量列表：根据评价功能开关动态计算
         memberVariables() {
-            let variables = ['restaurant_name', 'customer_name', 'merchant_address', 'online_Ordering_url', 'total_amount'];
+            let variables = ['restaurant_name', 'customer_name', 'merchant_address', 'online_Ordering_url', 'order_number', 'total_amount'];
             // 如果积分功能开启，添加积分参数
             if (this.pointsEnable) {
                 variables.push('point_num', 'remind_point');

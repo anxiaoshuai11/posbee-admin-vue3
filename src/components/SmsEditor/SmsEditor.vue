@@ -270,8 +270,15 @@ export default {
                             let targetVariable = updatedContainer.querySelector(`[data-temp-id="${tempId}"]`);
 
                             if (targetVariable) {
-                                // 保存变量节点的文本内容，用于后续定位
-                                let variableText = targetVariable.textContent;
+                                // 记录变量节点在同类节点中的位置，避免文本重复导致定位错误
+                                let variableIndex = -1;
+                                let variableNodes = updatedContainer.querySelectorAll('.editor-variable');
+                                for (let i = 0; i < variableNodes.length; i++) {
+                                    if (variableNodes[i] === targetVariable) {
+                                        variableIndex = i;
+                                        break;
+                                    }
+                                }
 
                                 // 移除临时标记
                                 targetVariable.removeAttribute('data-temp-id');
@@ -297,20 +304,12 @@ export default {
                                         // 更新editorHTML
                                         this.editorHTML = finalContainer.innerHTML;
 
-                                        // 再次恢复光标位置（通过查找变量节点）
+                                        // 再次恢复光标位置（通过变量节点索引）
                                         this.$nextTick(() => {
                                             try {
-                                                // 通过变量文本内容查找变量节点
                                                 let variables = finalContainer.querySelectorAll('.editor-variable');
-                                                let targetVar = null;
-                                                for (let i = 0; i < variables.length; i++) {
-                                                    if (variables[i].textContent === variableText) {
-                                                        targetVar = variables[i];
-                                                        break;
-                                                    }
-                                                }
-
-                                                if (targetVar) {
+                                                if (variableIndex >= 0 && variables[variableIndex]) {
+                                                    let targetVar = variables[variableIndex];
                                                     let restoreRange = document.createRange();
                                                     let restoreSel = document.getSelection();
                                                     restoreRange.setStartAfter(targetVar);
