@@ -319,6 +319,10 @@
                 </b-col>
             </b-row>
         </div>
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
+            <LineTitle :title="$t('googleStatsCodeTitle')"></LineTitle>
+            <GoogleTagCodeSetting />
+        </div>
         <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
         <AddContactNotificationModal ref="AddContactNotificationModal" @confirm="addOrderNotice"></AddContactNotificationModal>
         <!-- 暂停营业弹框 -->
@@ -355,6 +359,8 @@ import PackingModal from './PackingModal.vue';
 import { payment_setting_get, payment_packfee } from '@/api/modules/pay.js';
 import Cleave from 'vue-cleave-component';
 import { language_dingstyle_map } from '@/api/modules/language';
+import GoogleTagCodeSetting from './GoogleTagCodeSetting.vue';
+
 export default {
     components: {
         AddContactNotificationModal,
@@ -366,6 +372,7 @@ export default {
         NoticeFailModal,
         BusinessStateSwitchModal,
         SelfTakeaway,
+        GoogleTagCodeSetting,
         PackingModal,
         Cleave
     },
@@ -534,6 +541,7 @@ export default {
             };
             online_setting_get(params)
                 .then((res) => {
+                    const onlineOrderBaseSettingVO = res.onlineOrderBaseSettingVO || {};
                     let {
                         dineinEnable,
                         deliveryEnable,
@@ -550,7 +558,7 @@ export default {
                         recoverBusinessTime,
                         qrLimitDistance,
                         qrLimitDistanceValue
-                    } = res.onlineOrderBaseSettingVO;
+                    } = onlineOrderBaseSettingVO;
                     let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO;
 
                     this.tableList[0].dineinEnable = dineinEnable === 1;
