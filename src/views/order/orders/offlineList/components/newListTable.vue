@@ -43,8 +43,8 @@
             <p-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
                 <template slot-scope="{ row }">{{ selectDictLabel(payTypeListOption, row.payMethodTitle) || '-' }}</template>
             </p-table-column>
-            <p-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
-                <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
+            <p-table-column prop="showStatus" :label="$t('orderStatus')" width="120" align="center">
+                <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.showStatus) }}</template>
             </p-table-column> -->
             <p-table-column :label="$t('actions')" align="left">
                 <template slot-scope="{ row }">
@@ -379,10 +379,12 @@ export default {
                 {
                     key: 'orderStatus',
                     keyHtml: function (row) {
-                        if (row.status == 4) {
-                            return `<div class="text-danger">${vm.selectDictLabel(vm.returnOrderStatusOPtions, row.status)}</div>`;
+                        const displayStatus = vm.getOfflineOrderDisplayStatus(row);
+                        const displayLabel = vm.getOfflineOrderDisplayLabel(row);
+                        if ([4, -11, -12].includes(displayStatus)) {
+                            return `<div class="text-danger">${displayLabel}</div>`;
                         } else {
-                            return `<div>${vm.selectDictLabel(vm.returnOrderStatusOPtions, row.status)}</div>`;
+                            return `<div>${displayLabel}</div>`;
                         }
                     }
                 }
@@ -426,24 +428,27 @@ export default {
             this.$emit('addChildren', tree, resolve);
         },
         showGratuity(row) {
-            if (row.status === 1 || row.status === 2) {
+            if (row.showStatus === 1 || row.showStatus === 2) {
                 return `$${row.tipGPrice != 0 ? row.tipGPrice : Number(row.tipGPrice).toFixed(2)}`;
             } else {
                 return '-';
             }
         },
         showTip(row) {
-            if (row.status === 1 || row.status === 2) {
+            if (row.showStatus === 1 || row.showStatus === 2) {
                 return `$${row.tipPrice != 0 ? row.tipPrice : Number(row.tipPrice).toFixed(2)}`;
             } else {
                 return '-';
             }
         },
         showTotal(row) {
-            if (row.status === 1) {
-                return `$${row.actualPrice != 0 ? row.actualPrice : Number(row.actualPrice).toFixed(2)}`;
-            } else if (row.status === 2) {
+            if (this.shouldHideOfflineAmount(row)) {
                 return '-';
+            }
+            if (row.showStatus === 1) {
+                return `$${row.actualPrice != 0 ? row.actualPrice : Number(row.actualPrice).toFixed(2)}`;
+            } else if (row.showStatus === 2) {
+                return '$0.00';
             } else {
                 return `$${row.price != 0 ? row.price : Number(row.price).toFixed(2)}`;
             }

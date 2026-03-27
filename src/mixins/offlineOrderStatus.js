@@ -76,5 +76,45 @@ export const orderAllStatus = {
                 { label: this.$t('environmentalTax'), value: 6173 }
             ]
         };
+    },
+    methods: {
+        getOfflinePaymentStatus(item = {}) {
+            const status = item.paymentStatus ?? '';
+            const normalized = Number(status);
+            return Number.isNaN(normalized) ? null : normalized;
+        },
+        getOfflineOrderDisplayStatus(item = {}, options = {}) {
+            const rawStatus = item.showStatus ?? 0;
+            const orderStatus = Number(rawStatus);
+            const paymentStatus = this.getOfflinePaymentStatus(item);
+            if (Number.isNaN(orderStatus)) return null;
+            if (orderStatus === 0) return null; //不走正常状态映射 显示 -
+            // 取消单统一展示为已作废
+            if (orderStatus === 10) return 10; // 已作废
+            // 已完成单：保持关闭时按退款状态展示，其余展示已结账
+            if (orderStatus === 1) {
+                if (paymentStatus === 4) return 2; // 已退款
+                return 1; // 已结账
+            }
+            // 未完成单：根据结账状态映射展示
+            if (orderStatus === 4) {
+                if (paymentStatus === 2) return -11; // 部分结账
+                if (paymentStatus === 3) return -12; // 部分退款
+                return 4; // 待结账
+            }
+            return orderStatus; // 待结账
+        },
+        shouldHideOfflineAmount(item = {}) {
+            // 仅主单数据执行“金额显示-”规则，子单数据不处理
+            if (item.__fromSplitApi) return false;
+            if (Number(item.showStatus) === 0) return true;
+            if (Number(item.showStatus) === 2) return true;
+            return Number(item.showStatus) === 10 && Number(item.splitType) > 0;
+        },
+        getOfflineOrderDisplayLabel(item = {}, options = {}) {
+            const displayStatus = this.getOfflineOrderDisplayStatus(item, options);
+            if (displayStatus === null) return '-';
+            return this.selectDictLabel(this.returnOrderStatusOPtions, displayStatus) || '-';
+        }
     }
 };

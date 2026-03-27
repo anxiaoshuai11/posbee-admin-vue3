@@ -17,7 +17,7 @@
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('orderStatus') }}</div>
-                <div class="key-value">{{ selectDictLabel(returnOrderStatusOPtions, orderInfo.status) }}</div>
+                <div class="key-value">{{ getDetailOrderStatusLabel() }}</div>
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('timeofOrder') }}</div>
@@ -356,6 +356,9 @@ export default {
             const num = tar[orderType];
             const option = this.typeOptions.find((item) => item.value == num);
             return option?.label || '-';
+        },
+        getDetailOrderStatusLabel() {
+            return this.getOfflineOrderDisplayLabel(this.orderInfo);
         }
     }
 };

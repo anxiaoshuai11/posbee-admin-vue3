@@ -342,6 +342,8 @@ export default {
             if (res?.list) {
                 res.list.map((item) => {
                     item.id = item.orderId;
+                    // 标记数据来源：false 表示主列表接口（offline/order/list）
+                    item.__fromSplitApi = false;
                 });
                 this.tableData = res.list;
                 this.totalRows = res.total || 0;
@@ -356,7 +358,14 @@ export default {
             if (res?.total !== undefined) {
                 this.totalRows = res.total;
             }
-            const list = Array.isArray(res?.list) ? res.list.map((item) => ({ ...item, id: item.orderId })) : [];
+            const list = Array.isArray(res?.list)
+                ? res.list.map((item) => ({
+                      ...item,
+                      id: item.orderId,
+                      // 标记数据来源：false 表示主列表接口（offline/order/list）
+                      __fromSplitApi: false
+                  }))
+                : [];
             if (pageNum !== this.pagination.pageNum || pageSize !== this.pagination.pageSize) {
                 this.tableData = list;
                 this.pagination.pageNum = pageNum;
@@ -377,6 +386,8 @@ export default {
                     if (res) {
                         res.map((item) => {
                             item.id = item.customerId;
+                            // 标记数据来源：true 表示分单接口（offline/order/split/list）
+                            item.__fromSplitApi = true;
                         });
                         resolve(res);
                     }
