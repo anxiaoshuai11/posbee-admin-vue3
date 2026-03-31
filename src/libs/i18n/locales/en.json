@@ -1795,6 +1795,7 @@
   "cardEquipReport": "Card Device Report",
   "cashReport": "Cash Report",
   "cashTip": "Tips Total",
+  "setAsDefault": "Set as Default",
   "cashTipTips": "Total Tips Collected During Reporting Period. \nTotal Tips = Cash tips + G-tip + Card Tips",
   "cashBoxAmount": "House Cash",
   "cashBoxAmountTips": "Cash remaining after tips are paid. House Cash = Cash Collected - Paid Tip.",
