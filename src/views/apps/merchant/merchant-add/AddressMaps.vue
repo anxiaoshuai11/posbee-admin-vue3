@@ -18,7 +18,7 @@
 </template>
 <script>
 import { gmapApi } from 'vue2-google-maps';
-import axios from 'axios';
+import { get_timezone_by_location } from '@/api/modules/common';
 
 export default {
     props: {
@@ -150,11 +150,12 @@ export default {
                         lng: results[0].geometry.location.lng()
                     };
                     //根据经纬度获取时区信息
-                    const apiKey = 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro';
                     const timestamp = Math.floor(Date.now() / 1000);
-                    const url = `https://maps.googleapis.com/maps/api/timezone/json?location=${location.lat},${location.lng}&timestamp=${timestamp}&key=${apiKey}`;
-                    const res = await axios.get(url, { timeout: 5000 });
-                    const timeZoneId = res.data?.timeZoneId;
+                    const res = await get_timezone_by_location({
+                        location: `${location.lat},${location.lng}`,
+                        timestamp
+                    });
+                    const timeZoneId = res?.timeZoneId;
                     if (timeZoneId) {
                         obj.timeZoneId = timeZoneId;
                     }
