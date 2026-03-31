@@ -12,12 +12,23 @@ const HOME_MENU = {
     sort: 1
 };
 
+// Online 页面配置（前端写死，不包含在后端返回的数据中）
+const ONLINE_MENU = {
+    title: 'onlineMenu',
+    icon: require('../../assets/image/menus/order.svg'),
+    activeIcon: require('../../assets/image/menus/order-active.svg'),
+    route: 'online',
+    resource: null,
+    action: 'read',
+    sort: 2
+};
+
 export default {
     namespaced: true,
     state: {
         keepAliveList: ['sales-report', 'menu-meal-sale-report'],
-        // 默认包含 home 页面，不依赖后端接口
-        meuns: [HOME_MENU]
+        // 默认包含 home 和 online 页面，不依赖后端接口
+        meuns: [HOME_MENU, ONLINE_MENU]
     },
     getters: {},
     mutations: {
@@ -25,8 +36,8 @@ export default {
         //     state.meuns[3].tag = tag
         // },
         SET_MENUS(state, menus) {
-            // 将 home 页面放在最前面，然后拼接后端返回的菜单
-            state.meuns = [HOME_MENU, ...menus];
+            // 将 home、online 页面放在最前面，然后拼接后端返回的菜单
+            state.meuns = [HOME_MENU, ONLINE_MENU, ...menus];
         },
         PUSH_KEEP_ALIVE_LIST(state, routeName) {
             if (state.keepAliveList.includes(routeName)) {

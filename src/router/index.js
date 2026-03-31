@@ -20,6 +20,7 @@ import system from './routes/system';
 import customer from './routes/customer';
 import product from './routes/product';
 import order from './routes/order';
+import online from './routes/online';
 import pay from './routes/pay';
 import report from './routes/report';
 import printer from './routes/printer';
@@ -46,6 +47,8 @@ const routes = [
     ...waitPre,
     //订单
     ...order,
+    // Online
+    ...online,
     //营销
     ...marketing,
     // 支付
