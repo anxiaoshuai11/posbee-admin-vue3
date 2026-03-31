@@ -136,7 +136,7 @@ export default {
     },
     computed: {
         isDefaultOrganization() {
-            return this.organizationList.length === 1 && this.organizationList[0].name === 'Default';
+            return Array.isArray(this.organizationList) && this.organizationList.length === 1 && this.organizationList[0]?.name === 'Default';
         }
     },
     mounted() {
@@ -145,14 +145,18 @@ export default {
     methods: {
         getOrganization() {
             organization_list().then((list) => {
-                this.organizationList = list;
+                this.organizationList = Array.isArray(list) ? list : [];
             });
         },
         async createMerchantFun(org) {
             // 判断是否符合打开弹窗条件
             const flag = await merchant_create_tip();
+            const firstOrganization = Array.isArray(this.organizationList) ? this.organizationList[0] : null;
+            if (!firstOrganization && !org) {
+                return;
+            }
             if (flag) {
-                this.defaultOrganization = this.organizationList[0];
+                this.defaultOrganization = org || firstOrganization || {};
                 this.$refs.addStoresModal.visible = true;
                 return;
             }
@@ -167,7 +171,7 @@ export default {
                 this.$router.push({
                     path: `/apps/merchant/add`,
                     query: {
-                        oId: this.organizationList[0].id
+                        oId: firstOrganization.id
                     }
                 });
             }

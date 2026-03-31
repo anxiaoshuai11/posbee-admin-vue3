@@ -68,3 +68,12 @@ export function common_dst_check(params) {
         params
     });
 }
+
+// 根据经纬度获取时区信息（后端代理 Google Time Zone API）
+export function get_timezone_by_location(params) {
+    return request({
+        url: 'googleapis/map/timezone',
+        method: 'get',
+        params
+    });
+}
