@@ -60,7 +60,7 @@ export default {
 <style lang="scss" scoped>
 .component-wrapper {
     position: relative;
-    margin-bottom: 10px;
+    margin-bottom: 0;
     cursor: pointer;
     user-select: none;
 }

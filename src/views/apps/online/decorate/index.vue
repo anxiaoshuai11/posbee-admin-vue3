@@ -10,7 +10,15 @@
             </div>
 
             <div class="header-center">
-                <b-form-select v-model="currentPage" :options="pageOptions" class="page-select" />
+                <v-select
+                    v-model="currentPage"
+                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                    label="label"
+                    :options="pageOptions"
+                    :reduce="(option) => option.value"
+                    :clearable="false"
+                    class="page-select"
+                />
                 <b-button size="sm" :variant="previewDevice === 'web' ? 'outline-primary' : 'outline-secondary'" @click="previewDevice = 'web'">
                     <feather-icon icon="MonitorIcon" size="14" class="mr-4" />
                     网页端
@@ -92,7 +100,6 @@
 <script>
 import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
-import { BFormSelect } from 'bootstrap-vue';
 import DecorateComponentTree from './components/DecorateComponentTree.vue';
 import DecorateCanvasComponent from './components/DecorateCanvasComponent.vue';
 import DecorateConfigPanel from './components/DecorateConfigPanel.vue';
@@ -102,7 +109,6 @@ export default {
     name: 'OnlineWebsiteDecorate',
     components: {
         draggable,
-        BFormSelect,
         DecorateComponentTree,
         DecorateCanvasComponent,
         DecorateConfigPanel
@@ -120,9 +126,9 @@ export default {
             // 组件 id 自增种子，保证新增组件 id 唯一
             componentIdSeed: 4,
             pageOptions: [
-                { value: 'home', text: '首页' },
-                { value: 'order', text: '点餐页' },
-                { value: 'center', text: '个人中心' }
+                { value: 'home', label: '首页' },
+                { value: 'order', label: '点餐页' },
+                { value: 'center', label: '个人中心' }
             ],
             languageOptions: [
                 { value: 'en', text: 'English' },
@@ -148,10 +154,10 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         storeName() {
-            return this.merchantDetail?.merchantName || this.merchantDetail?.storeName || '泡泡中餐厅Location Name';
+            return this.merchantDetail?.merchantName || '';
         },
         storeAddress() {
-            return this.merchantDetail?.address || 'Dunwoody, GA(City, State)';
+            return this.merchantDetail?.address || '';
         },
         selectedComponent() {
             // 当前画布选中的组件
@@ -298,163 +304,170 @@ export default {
 <style lang="scss" scoped>
 .decorate-page {
     background: #f5f5f5;
-    min-height: calc(100vh - 70px);
-}
+    height: calc(100vh - 70px);
+    overflow: hidden;
 
-.editor-header {
-    height: 68px;
-    background: #fff;
-    border: 1px solid #efefef;
-    padding: 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+    .editor-header {
+        height: 68px;
+        background: #fff;
+        border: 1px solid #efefef;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
-.store-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 230px;
-}
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 230px;
 
-.store-text {
-    line-height: 1.2;
-}
+            .store-text {
+                line-height: 1.2;
 
-.store-name {
-    font-size: 18px;
-    font-weight: 700;
-    color: #333;
-}
+                .store-name {
+                    font-size: 18px;
+                    font-weight: 700;
+                    color: #333;
+                }
 
-.store-address {
-    font-size: 12px;
-    color: #666;
-}
+                .store-address {
+                    font-size: 12px;
+                    color: #666;
+                }
+            }
+        }
 
-.header-center {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 12px;
 
-.page-select {
-    width: 180px;
-}
+            .page-select {
+                width: 180px;
+            }
+        }
 
-.header-actions {
-    display: flex;
-    gap: 10px;
-}
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+    }
 
-.editor-body {
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: 260px 1fr 340px;
-    gap: 12px;
-}
+    .editor-body {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 260px 1fr 340px;
+        gap: 12px;
+        height: calc(100% - 80px);
+        overflow: hidden;
 
-.left-panel {
-    background: #fff;
-    border: 1px solid #efefef;
-}
+        .left-panel {
+            background: #fff;
+            border: 1px solid #efefef;
 
-.left-tabs {
-    display: flex;
-    border-bottom: 1px solid #efefef;
-}
+            .left-tabs {
+                display: flex;
+                border-bottom: 1px solid #efefef;
 
-.left-tab {
-    flex: 1;
-    text-align: center;
-    padding: 12px 8px;
-    font-size: 14px;
-    cursor: pointer;
-}
+                .left-tab {
+                    flex: 1;
+                    text-align: center;
+                    padding: 12px 8px;
+                    font-size: 14px;
+                    cursor: pointer;
 
-.left-tab.active {
-    color: #695aff;
-    font-weight: 700;
-    border-bottom: 2px solid #695aff;
-}
+                    &.active {
+                        color: #695aff;
+                        font-weight: 700;
+                        border-bottom: 2px solid #695aff;
+                    }
+                }
+            }
 
-.page-setting {
-    padding: 12px;
-}
+            .page-setting {
+                padding: 12px;
 
-.setting-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
+                .setting-title {
+                    font-size: 16px;
+                    font-weight: 700;
+                    margin-bottom: 12px;
+                }
 
-.setting-item {
-    margin-bottom: 14px;
-}
+                .setting-item {
+                    margin-bottom: 14px;
 
-.setting-item label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    color: #333;
-}
+                    label {
+                        display: block;
+                        margin-bottom: 6px;
+                        font-size: 14px;
+                        color: #333;
+                    }
+                }
+            }
+        }
 
-.canvas-panel {
-    background: #fff;
-    border: 1px solid #efefef;
-    min-height: 740px;
-    padding: 18px;
-}
+        .canvas-panel {
+            background: #fff;
+            border: 1px solid #efefef;
+            height: 100%;
+            padding: 18px;
+            overflow-y: auto;
 
-.phone-canvas-wrap {
-    position: relative;
-    width: 390px;
-    margin: 0 auto;
-}
+            .phone-canvas-wrap {
+                position: relative;
+                width: 390px;
+                margin: 24px auto 96px;
 
-.size-tip {
-    position: absolute;
-    left: -90px;
-    color: #999;
-    font-size: 14px;
-}
+                .size-tip {
+                    position: absolute;
+                    left: -90px;
+                    color: #999;
+                    font-size: 14px;
 
-.size-tip.top {
-    top: 48%;
-}
+                    &.top {
+                        top: 48%;
+                    }
 
-.size-tip.bottom {
-    bottom: 8%;
-}
+                    &.bottom {
+                        bottom: 8%;
+                    }
+                }
 
-.phone-canvas {
-    width: 390px;
-    min-height: 690px;
-    background: #f8f8f8;
-    border: 1px solid #ddd;
-    padding: 8px;
-    position: relative;
-}
+                .phone-canvas {
+                    width: 390px;
+                    min-height: 690px;
+                    background: #f8f8f8;
+                    padding: 0;
+                    position: relative;
 
-.drop-indicator {
-    position: absolute;
-    left: 8px;
-    right: 8px;
-    height: 0;
-    border-top: 2px solid #2f6fff;
-    z-index: 10;
-    pointer-events: none;
-}
+                    .drop-indicator {
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        height: 0;
+                        border-top: 2px solid #2f6fff;
+                        z-index: 10;
+                        pointer-events: none;
 
-.drop-indicator::before {
-    content: '';
-    position: absolute;
-    left: -2px;
-    top: -4px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2f6fff;
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            left: -2px;
+                            top: -4px;
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 50%;
+                            background: #2f6fff;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
+</style>
+
+<style lang="scss">
+@import '@core/scss/vue/libs/vue-select.scss';
 </style>
