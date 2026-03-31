@@ -22,13 +22,13 @@
                     <b-table class="w-100 mt-2" fixed bordered :items="tipTable" responsive="lg" :fields="tipTableColumns">
                         <template #cell(tipOP)="{ item }">
                             <span v-for="(it, index) in item.tipOP" :key="index">
-                                <span v-show="!isNaN(it.value)">
+                                <span v-show="it.tipValue == 1">
                                     <span v-show="it.type == 2">$</span>
-                                    <span>{{ it.value }}</span>
+                                    <span>{{ formatTipDisplayValue(it) }}</span>
                                     <span v-show="it.type == 1">%</span>
                                     、
                                 </span>
-                                <span v-show="it.value == 'noTip' && it.open">{{ $t('noTip') }}、</span>
+                                <span v-show="it.tipValue == 2 && it.isOpen">{{ $t('noTip') }}、</span>
                             </span>
                             <span>{{ $t('diy') }}</span>
                         </template>
@@ -369,27 +369,7 @@ export default {
             this.tipsDatas = { ...item };
             this.$refs.tipModal.visible = true;
         },
-        transformOptions(options) {
-            const parsedOptions = JSON.parse(options);
-            const result = {};
-            for (const key in parsedOptions) {
-                // 1_0_2  1为值（类型为金额传分，百分比为整数），0 为排序， 2为类型 （ 1为百分比，2为金额）
-                const _first_value = key.split('_')[0];
-                const _second_index = key.split('_')[1];
-                const _third_type = key.split('_')[2];
-                const index = parseInt(_second_index);
-                result[index] = {
-                    // 固定金额存分 所以要除以100
-                    value: _third_type == 2 ? Number(_first_value) / 100 : _first_value,
-                    // 为兼容之前没有这个字段默认为1 noTip 跟 diyTip 为 null
-                    type: _third_type ? _third_type : isNaN(_first_value) ? null : '1'
-                };
-                if (_first_value.includes('noTip')) {
-                    result[index].open = parsedOptions[`noTip_${index}`];
-                }
-            }
-            return result;
-        },
+
         //获取页面数据
         getSetting(newVal) {
             const { tipVO } = newVal ? newVal : this.list;
@@ -408,26 +388,29 @@ export default {
                     tipPoolDistributionType,
                     tipRatioType,
                     tipRatio,
-                    tipPoolDistributionEmployees
+                    tipPoolDistributionEmployees,
+                    dineInOptionNew,
+                    deliveryOptionNew,
+                    pickupOptionNew
                 } = tipVO;
-
                 this.tipTable = [
                     {
                         key: 'dineInTip',
                         eatWay: this.orderTypeOptions.dineIn || this.$t('dine'),
-                        tipOP: this.transformOptions(dineInOption)
+                        tipOP: JSON.parse(dineInOptionNew)
                     },
                     {
                         key: 'deliveryTip',
                         eatWay: this.orderTypeOptions.delivery || this.$t('delivery'),
-                        tipOP: this.transformOptions(deliveryOption)
+                        tipOP: JSON.parse(deliveryOptionNew)
                     },
                     {
                         key: 'pickupTip',
                         eatWay: (this.orderTypeOptions.pickup || this.$t('pickup')) + '/' + (this.orderTypeOptions.curbside || this.$t('carPickUp')),
-                        tipOP: this.transformOptions(pickupOption)
+                        tipOP: JSON.parse(pickupOptionNew)
                     }
                 ];
+
                 this.calculateType = calculateType;
                 this.tipRatio = divide100(Number(tipRatio));
                 this.tipCardFeeRate = tipCardFeeRate;
@@ -665,6 +648,12 @@ export default {
                 this.ruleForm.calculationRules = 1;
             }
             this.calculationRulesFun(this.ruleForm.calculationRules);
+        },
+        formatTipDisplayValue(item) {
+            if (Number(item.type) === 2) {
+                return divide100(Number(item.value || 0));
+            }
+            return item.value;
         }
     }
 };
