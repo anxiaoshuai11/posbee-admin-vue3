@@ -2,7 +2,7 @@
     <div class="component-wrapper" :class="{ active: selected }" :data-index="index" @click.stop="$emit('select', componentItem.id)">
         <div v-if="selected" class="component-type-tag">{{ componentTypeLabel }}</div>
 
-        <div class="drag-handle">
+        <div v-if="selected" class="drag-handle">
             <feather-icon icon="MoveIcon" size="14" />
         </div>
 

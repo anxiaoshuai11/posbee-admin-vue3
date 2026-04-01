@@ -2,7 +2,7 @@ export default [
     {
         path: '/online',
         name: 'online',
-        component: () => import('@/views/apps/online/index.vue'),
+        component: () => import('@/views/online/index.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'
@@ -11,7 +11,7 @@ export default [
     {
         path: '/online/website',
         name: 'online-website',
-        component: () => import('@/views/apps/online/website/index.vue'),
+        component: () => import('@/views/online/website/index.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'
@@ -20,7 +20,7 @@ export default [
     {
         path: '/online/website/decorate',
         name: 'online-website-decorate',
-        component: () => import('@/views/apps/online/decorate/index.vue'),
+        component: () => import('@/views/online/decorate/index.vue'),
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'
