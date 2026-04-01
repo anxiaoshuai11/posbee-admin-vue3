@@ -66,7 +66,7 @@ export default {
 }
 
 .component-wrapper {
-    ::v-deep .preview-card {
+    ::v-deep .renderer-shell {
         box-sizing: border-box;
         user-select: none;
         -webkit-user-select: none;
@@ -75,19 +75,25 @@ export default {
 
 /* 禁用中间预览区内部控件交互，避免进入“可编辑”状态 */
 .component-wrapper {
-    ::v-deep .preview-card a,
-    ::v-deep .preview-card button,
-    ::v-deep .preview-card input,
-    ::v-deep .preview-card textarea,
-    ::v-deep .preview-card select,
-    ::v-deep .preview-card label {
+    ::v-deep .renderer-shell a,
+    ::v-deep .renderer-shell button,
+    ::v-deep .renderer-shell input,
+    ::v-deep .renderer-shell textarea,
+    ::v-deep .renderer-shell select,
+    ::v-deep .renderer-shell label {
         pointer-events: none;
     }
 }
 
 .component-wrapper.active {
-    ::v-deep .preview-card {
-        box-shadow: 0 0 0 2px #695aff inset;
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 2px solid #695aff;
+        box-sizing: border-box;
+        pointer-events: none;
+        z-index: 1;
     }
 }
 

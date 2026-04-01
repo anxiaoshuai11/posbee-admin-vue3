@@ -137,7 +137,8 @@ module.exports = {
                 '@axios': path.resolve(__dirname, 'src/libs/axios'),
                 '@assets': path.resolve(__dirname, 'src/assets'),
                 '@components': path.resolve(__dirname, 'src/components'),
-                '@pages': path.resolve(__dirname, 'src/views')
+                '@pages': path.resolve(__dirname, 'src/views'),
+                '@pb-components': path.resolve(__dirname, '../../packages/components')
             },
             // 优化模块解析，减少查找时间
             modules: ['node_modules', path.resolve(__dirname, 'src')]

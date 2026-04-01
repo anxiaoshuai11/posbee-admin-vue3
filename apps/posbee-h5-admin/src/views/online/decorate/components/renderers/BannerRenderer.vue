@@ -1,12 +1,22 @@
 <template>
-    <div class="preview-card banner-card" :style="componentStyle">
-        <div class="banner-text">{{ componentItem.contentConfig.title || '轮播图' }}</div>
-    </div>
+    <pb-banner
+        :title="bannerTitle"
+        :radius="componentStyle.radius"
+        :margin-top="componentStyle.marginTop"
+        :margin-bottom="componentStyle.marginBottom"
+        :margin-left="componentStyle.marginLeft"
+        :margin-right="componentStyle.marginRight"
+    />
 </template>
 
 <script>
+import PbBanner from '@posbee/components/src/banner';
+
 export default {
     name: 'BannerRenderer',
+    components: {
+        PbBanner
+    },
     props: {
         // 画布中的轮播图组件数据
         componentItem: {
@@ -15,40 +25,20 @@ export default {
         }
     },
     computed: {
+        bannerTitle() {
+            const contentConfig = this.componentItem.contentConfig || {};
+            return contentConfig.title || '轮播图';
+        },
         componentStyle() {
-            // 从 styleConfig 转成可直接渲染的内联样式
             const style = this.componentItem.styleConfig || {};
             return {
-                borderRadius: `${style.radius || 0}px`,
-                marginTop: `${style.pt || 0}px`,
-                marginBottom: `${style.pb || 0}px`,
-                marginLeft: `${style.pl || 0}px`,
-                marginRight: `${style.pr || 0}px`
+                radius: style.radius || 0,
+                marginTop: style.pt || 0,
+                marginBottom: style.pb || 0,
+                marginLeft: style.pl || 0,
+                marginRight: style.pr || 0
             };
         }
     }
 };
 </script>
-
-<style lang="scss" scoped>
-.preview-card {
-    width: 100%;
-    background: #fff;
-}
-
-.banner-card {
-    height: 220px;
-    border: 1px solid #d9d9d9;
-    position: relative;
-}
-
-.banner-text {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 56px;
-    color: #e1e1e1;
-    font-weight: 700;
-}
-</style>

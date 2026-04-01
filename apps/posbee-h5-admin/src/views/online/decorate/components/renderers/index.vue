@@ -1,5 +1,7 @@
 <template>
-    <component :is="currentRenderer" :component-item="componentItem" />
+    <div class="renderer-shell">
+        <component :is="currentRenderer" :component-item="componentItem" />
+    </div>
 </template>
 
 <script>
@@ -46,3 +48,10 @@ export default {
     }
 };
 </script>
+
+<style lang="scss" scoped>
+.renderer-shell {
+    width: 100%;
+    box-sizing: border-box;
+}
+</style>
