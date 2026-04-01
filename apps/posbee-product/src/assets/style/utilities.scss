@@ -1,0 +1,18 @@
+/**
+ * 全局工具类（与业务/表单无关），在 main.js 中只引入一次。
+ */
+
+/**
+ * 隐藏滚动条（仍可滚动），仅通过 class 使用。
+ * 用法：<div class="hide-scrollbar"> 或 class="coupon-scroll hide-scrollbar"
+ */
+.hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+}

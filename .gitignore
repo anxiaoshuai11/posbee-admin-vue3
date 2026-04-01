@@ -1,6 +1,9 @@
 .DS_Store
 node_modules
 /dist
+.turbo
+.pnpm-store/
+apps/*/dist
 
 # local env files
 .env.local

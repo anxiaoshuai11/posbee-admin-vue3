@@ -1,0 +1,87 @@
+a {
+    text-decoration: none;
+    color: black;
+}
+a:hover {
+    text-decoration: none;
+    cursor: pointer;
+}
+a:link {
+    text-decoration: none;
+    cursor: pointer;
+}
+a:visited {
+    text-decoration: none;
+    cursor: pointer;
+}
+a:active {
+    text-decoration: none;
+    cursor: pointer;
+}
+button::after {
+    border: none;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global input reset: remove browser default UI/border */
+input {
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+    font: inherit;
+    font-size: 14px;
+    caret-color: #7469f4;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Global textarea reset: remove browser default border / resize chrome quirks */
+textarea {
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    resize: vertical;
+    caret-color: #7469f4;
+}
+
+textarea:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Global button reset: remove browser default UI/border */
+button {
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:focus {
+    outline: none;
+    box-shadow: none;
+}

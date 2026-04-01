@@ -1,0 +1,12 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" rx="24" fill="#AAC5FF"/>
+<mask id="mask0_13747_1181" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+<circle cx="24" cy="24" r="24" fill="#DBD4FF"/>
+</mask>
+<g mask="url(#mask0_13747_1181)">
+<path d="M39.4107 41.6752L38.3762 32.5667C37.9171 28.5239 34.4965 25.4697 30.4277 25.4697H16.648C12.5792 25.4697 9.15855 28.5238 8.69941 32.5667L7.66496 41.6752C7.31052 44.796 9.75176 47.5302 12.8927 47.5302H34.1829C37.3239 47.5302 39.7651 44.796 39.4107 41.6752Z" fill="white"/>
+<circle cx="23.5227" cy="17.5237" r="10.5227" fill="white" stroke="#AAC5FF" stroke-width="1.75378"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M28.6173 29.0384C29.608 28.389 30.9231 29.0877 30.9376 30.2708L30.9962 35.0774C31.0108 36.2604 29.7144 36.9975 28.7081 36.3782L23.9982 33.4778L19.2882 36.3782C18.2819 36.9975 16.9856 36.2604 17.0001 35.0774L17.0587 30.2708C17.0733 29.0877 18.3883 28.389 19.379 29.0384L23.9982 32.0657L28.6173 29.0384Z" fill="#AAC5FF"/>
+<circle cx="24" cy="24" r="23" stroke="#AAC5FF" stroke-width="2"/>
+</g>
+</svg>

@@ -1,5 +1,1 @@
-const rtl = require('postcss-rtl');
-
-module.exports = {
-    plugins: [rtl()]
-};
+module.exports = require('./apps/posbee-h5-admin/postcss.config.js');

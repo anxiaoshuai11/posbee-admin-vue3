@@ -1,0 +1,69 @@
+body {
+    touch-action: manipulation;
+    -webkit-font-smoothing: antialiased;
+    font: var(--normal-font);
+}
+
+@mixin flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-start {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+@mixin flex-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+@mixin space-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin init-image {
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+@mixin text-ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@mixin inter {
+    font-family: 'Inter-ExtraBold-5';
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background-color: #e6e6e6;
+}
+
+.place-class {
+    color: #cccccc;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+:root {
+    --normal-font: normal 400 14px 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+$tab-bar-height: 56px;
+$color-red: #ff3a3a;
+
+.red-text {
+    color: #ff3a3a;
+    font-weight: 600;
+}

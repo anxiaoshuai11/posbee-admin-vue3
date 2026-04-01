@@ -1,0 +1,7 @@
+@font-face {
+    font-family: 'Inter-ExtraBold-5';
+    src: url('/Inter-ExtraBold-5.otf');
+}
+.uni-toast {
+    width: 350rpx;
+}

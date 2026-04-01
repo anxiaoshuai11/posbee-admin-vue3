@@ -1,0 +1,10 @@
+/**
+ * 表单字段校验错误（如 VeeField 下方提示），全局复用。
+ * 用法：<p class="form-field__error">{{ errorMessage }}</p>
+ */
+.form-field__error {
+    margin: 6px 0 0 2px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ff3a3a;
+}

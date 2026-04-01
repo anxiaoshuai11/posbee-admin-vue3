@@ -1,0 +1,17 @@
+# Ignore artifacts:
+dist
+node_modules
+uni_modules
+unpackage
+**/*.md
+**/*.svg
+**/*.html
+**/*.ejs
+**/*.png
+**/*.eot
+**/*.woff
+**/*.ttf
+**/*.gif
+**/*.jpg
+**/*.jpeg
+package.json
